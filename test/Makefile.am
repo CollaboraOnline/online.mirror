@@ -73,7 +73,6 @@ all_la_unit_tests = \
 	unit-oauth.la \
 	unit-wopi-versionrestore.la \
 	unit-convert.la \
-	unit-rendering-options.la \
 	unit-paste.la \
 	unit-large-paste.la \
 	unit-typing.la \
@@ -310,8 +309,6 @@ unit_save_torture_la_SOURCES = UnitSaveTorture.cpp
 unit_save_torture_la_LIBADD = $(CPPUNIT_LIBS)
 unit_synthetic_lok_la_SOURCES = UnitSyntheticLok.cpp
 unit_synthetic_lok_la_LIBADD = $(CPPUNIT_LIBS)
-unit_rendering_options_la_SOURCES = UnitRenderingOptions.cpp
-unit_rendering_options_la_LIBADD = $(CPPUNIT_LIBS)
 unit_password_protected_la_SOURCES = UnitPasswordProtected.cpp
 unit_password_protected_la_LIBADD = $(CPPUNIT_LIBS)
 unit_render_search_result_la_SOURCES = UnitRenderSearchResult.cpp

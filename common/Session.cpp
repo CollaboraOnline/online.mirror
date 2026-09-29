@@ -103,163 +103,125 @@ void Session::parseDocOptions(const StringVector& tokens, int& part, std::string
         if (name == "url")
         {
             _docURL = std::move(value);
-            ++offset;
         }
         else if (name == "jail")
         {
             _jailedFilePath = std::move(value);
-            ++offset;
         }
         else if (name == "xjail")
         {
             _jailedFilePathAnonym = std::move(value);
-            ++offset;
         }
         else if (name == "authorid")
         {
             _userId = Uri::decode(value);
-            ++offset;
         }
         else if (name == "xauthorid")
         {
             _userIdAnonym = Uri::decode(value);
-            ++offset;
         }
         else if (name == "author")
         {
             _userName = Uri::decode(value);
-            ++offset;
         }
         else if (name == "xauthor")
         {
             _userNameAnonym = Uri::decode(value);
-            ++offset;
         }
         else if (name == "authorextrainfo")
         {
             _userExtraInfo = Uri::decode(value);
-            ++offset;
         }
         else if (name == "authorprivateinfo")
         {
             _userPrivateInfo = Uri::decode(value);
-            ++offset;
         }
         else if (name == "serverprivateinfo")
         {
             _serverPrivateInfo = Uri::decode(value);
-            ++offset;
         }
         else if (name == "readonly")
         {
             _isReadOnly = value != "0";
-            ++offset;
         }
         else if (name == "password")
         {
             _docPassword = std::move(value);
             _haveDocPassword = true;
-            ++offset;
         }
         else if (name == "lang")
         {
             setLang(value);
-            ++offset;
         }
         else if (name == "timezone")
         {
             _timezone= std::move(value);
-            ++offset;
         }
         else if (name == "watermarkText")
         {
             _watermarkText = Uri::decode(value);
-            ++offset;
         }
         else if (name == "watermarkOpacity")
         {
             _watermarkOpacity = std::stod(value);
-            ++offset;
         }
         else if (name == "timestamp")
         {
             timestamp = std::move(value);
-            ++offset;
         }
         else if (name == "template")
         {
             _docTemplate = std::move(value);
-            ++offset;
         }
         else if (name == "deviceFormFactor")
         {
             _deviceFormFactor = std::move(value);
-            ++offset;
         }
         else if (name == "spellOnline")
         {
             _spellOnline = std::move(value);
-            ++offset;
         }
         else if (name == "darkTheme")
         {
             _darkTheme = std::move(value);
-            ++offset;
         }
         else if (name == "darkBackground")
         {
             _darkBackground = std::move(value);
-            ++offset;
         }
         else if (name == "batch")
         {
             _batch = std::move(value);
-            ++offset;
         }
         else if (name == "enableMacrosExecution")
         {
             _enableMacrosExecution = std::move(value);
-            ++offset;
         }
         else if (name == "macroSecurityLevel")
         {
             _macroSecurityLevel = std::move(value);
-            ++offset;
         }
         else if (name == "clientvisiblearea")
         {
             _initialClientVisibleArea = std::move(value);
-            ++offset;
         }
         else if (name == "accessibilityState")
         {
             _accessibilityState = value == "true";
-            ++offset;
         }
         else if (name == "isAllowChangeComments")
         {
             _isAllowChangeComments = value == "true";
-            ++offset;
         }
         else if (name == "verifyHost")
         {
             _disableVerifyHost = value == "false";
-            ++offset;
         }
     }
 
     Anonymizer::mapAnonymized(_userId, _userIdAnonym);
     Anonymizer::mapAnonymized(_userName, _userNameAnonym);
     Anonymizer::mapAnonymized(_jailedFilePath, _jailedFilePathAnonym);
-
-    if (tokens.size() > offset)
-    {
-        if (getTokenString(tokens[offset], "options", _docOptions))
-        {
-            if (tokens.size() > offset + 1)
-                _docOptions += tokens.cat(' ', offset + 1);
-        }
-    }
 
     // Disable spell check if the document is read-only
     disableSpellCheckIfReadOnly();
@@ -354,7 +316,6 @@ void Session::dumpState(std::ostream& os)
        << "\n\t\tdocPwd: " << _docPassword
        << "\n\t\thaveDocPwd: " << _haveDocPassword
        << "\n\t\tisDocPwdProtected: " << _isDocPasswordProtected
-       << "\n\t\tDocOptions: " << _docOptions
        << "\n\t\tuserId: " << _userId
        << "\n\t\tuserName: " << _userName
        << "\n\t\tlang: " << _lang

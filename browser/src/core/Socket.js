@@ -240,12 +240,6 @@ app.definitions.Socket = L.Class.extend({
 
 		msg += ' timezone=' + Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-		if (this._map.options.renderingOptions) {
-			var options = {
-				'rendering': this._map.options.renderingOptions
-			};
-			msg += ' options=' + JSON.stringify(options);
-		}
 		var spellOnline = window.prefs.get('SpellOnline');
 		if (spellOnline) {
 			msg += ' spellOnline=' + spellOnline;
