@@ -80,151 +80,59 @@ bool Session::sendBinaryFrame(const char *buffer, int length)
     return _protocol->sendBinaryMessage(buffer, length) >= length;
 }
 
-void Session::parseDocOptions(const StringVector& tokens, int& part, std::string& timestamp)
+bool Session::applyBrowserLoadOption(const std::string& name, std::string& value)
 {
-    // First token is the "load" command itself.
-    std::size_t offset = 1;
-    if (tokens.size() > 2 && tokens[1].find("part=") == 0)
+    if (name == "url")
     {
-        (void)getTokenInteger(tokens[1], "part", part);
-        ++offset;
+        _docURL = std::move(value);
+    }
+    else if (name == "password")
+    {
+        _docPassword = std::move(value);
+        _haveDocPassword = true;
+    }
+    else if (name == "lang")
+    {
+        setLang(value);
+    }
+    else if (name == "timezone")
+    {
+        _timezone= std::move(value);
+    }
+    else if (name == "deviceFormFactor")
+    {
+        _deviceFormFactor = std::move(value);
+    }
+    else if (name == "spellOnline")
+    {
+        _spellOnline = std::move(value);
+    }
+    else if (name == "darkTheme")
+    {
+        _darkTheme = std::move(value);
+    }
+    else if (name == "darkBackground")
+    {
+        _darkBackground = std::move(value);
+    }
+    else if (name == "batch")
+    {
+        _batch = std::move(value);
+    }
+    else if (name == "clientvisiblearea")
+    {
+        _initialClientVisibleArea = std::move(value);
+    }
+    else if (name == "accessibilityState")
+    {
+        _accessibilityState = value == "true";
+    }
+    else
+    {
+        return false;
     }
 
-    for (std::size_t i = offset; i < tokens.size(); ++i)
-    {
-        std::string name;
-        std::string value;
-        if (!COOLProtocol::parseNameValuePair(tokens[i], name, value))
-        {
-            LOG_WRN("Unexpected doc options token [" << tokens[i] << "]. Skipping.");
-            continue;
-        }
-
-        if (name == "url")
-        {
-            _docURL = std::move(value);
-        }
-        else if (name == "jail")
-        {
-            _jailedFilePath = std::move(value);
-        }
-        else if (name == "xjail")
-        {
-            _jailedFilePathAnonym = std::move(value);
-        }
-        else if (name == "authorid")
-        {
-            _userId = Uri::decode(value);
-        }
-        else if (name == "xauthorid")
-        {
-            _userIdAnonym = Uri::decode(value);
-        }
-        else if (name == "author")
-        {
-            _userName = Uri::decode(value);
-        }
-        else if (name == "xauthor")
-        {
-            _userNameAnonym = Uri::decode(value);
-        }
-        else if (name == "authorextrainfo")
-        {
-            _userExtraInfo = Uri::decode(value);
-        }
-        else if (name == "authorprivateinfo")
-        {
-            _userPrivateInfo = Uri::decode(value);
-        }
-        else if (name == "serverprivateinfo")
-        {
-            _serverPrivateInfo = Uri::decode(value);
-        }
-        else if (name == "readonly")
-        {
-            _isReadOnly = value != "0";
-        }
-        else if (name == "password")
-        {
-            _docPassword = std::move(value);
-            _haveDocPassword = true;
-        }
-        else if (name == "lang")
-        {
-            setLang(value);
-        }
-        else if (name == "timezone")
-        {
-            _timezone= std::move(value);
-        }
-        else if (name == "watermarkText")
-        {
-            _watermarkText = Uri::decode(value);
-        }
-        else if (name == "watermarkOpacity")
-        {
-            _watermarkOpacity = std::stod(value);
-        }
-        else if (name == "timestamp")
-        {
-            timestamp = std::move(value);
-        }
-        else if (name == "template")
-        {
-            _docTemplate = std::move(value);
-        }
-        else if (name == "deviceFormFactor")
-        {
-            _deviceFormFactor = std::move(value);
-        }
-        else if (name == "spellOnline")
-        {
-            _spellOnline = std::move(value);
-        }
-        else if (name == "darkTheme")
-        {
-            _darkTheme = std::move(value);
-        }
-        else if (name == "darkBackground")
-        {
-            _darkBackground = std::move(value);
-        }
-        else if (name == "batch")
-        {
-            _batch = std::move(value);
-        }
-        else if (name == "enableMacrosExecution")
-        {
-            _enableMacrosExecution = std::move(value);
-        }
-        else if (name == "macroSecurityLevel")
-        {
-            _macroSecurityLevel = std::move(value);
-        }
-        else if (name == "clientvisiblearea")
-        {
-            _initialClientVisibleArea = std::move(value);
-        }
-        else if (name == "accessibilityState")
-        {
-            _accessibilityState = value == "true";
-        }
-        else if (name == "isAllowChangeComments")
-        {
-            _isAllowChangeComments = value == "true";
-        }
-        else if (name == "verifyHost")
-        {
-            _disableVerifyHost = value == "false";
-        }
-    }
-
-    Anonymizer::mapAnonymized(_userId, _userIdAnonym);
-    Anonymizer::mapAnonymized(_userName, _userNameAnonym);
-    Anonymizer::mapAnonymized(_jailedFilePath, _jailedFilePathAnonym);
-
-    // Disable spell check if the document is read-only
-    disableSpellCheckIfReadOnly();
+    return true;
 }
 
 void Session::disableSpellCheckIfReadOnly()

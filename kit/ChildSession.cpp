@@ -915,6 +915,111 @@ namespace {
     }
 }
 
+void ChildSession::parseLoadCommand(const StringVector& tokens, int& part)
+{
+    // First token is the "load" command itself.
+    std::size_t offset = 1;
+    if (tokens.size() > 2 && tokens[1].find("part=") == 0)
+    {
+        (void)getTokenInteger(tokens[1], "part", part);
+        ++offset;
+    }
+
+    for (std::size_t i = offset; i < tokens.size(); ++i)
+    {
+        std::string name;
+        std::string value;
+        if (!COOLProtocol::parseNameValuePair(tokens[i], name, value))
+        {
+            LOG_WRN("Unexpected load token [" << tokens[i] << "]. Skipping.");
+            continue;
+        }
+
+        if (name == "jail")
+        {
+            _jailedFilePath = std::move(value);
+        }
+        else if (name == "xjail")
+        {
+            _jailedFilePathAnonym = std::move(value);
+        }
+        else if (name == "authorid")
+        {
+            _userId = Uri::decode(value);
+        }
+        else if (name == "xauthorid")
+        {
+            _userIdAnonym = Uri::decode(value);
+        }
+        else if (name == "author")
+        {
+            _userName = Uri::decode(value);
+        }
+        else if (name == "xauthor")
+        {
+            _userNameAnonym = Uri::decode(value);
+        }
+        else if (name == "authorextrainfo")
+        {
+            _userExtraInfo = Uri::decode(value);
+        }
+        else if (name == "authorprivateinfo")
+        {
+            _userPrivateInfo = Uri::decode(value);
+        }
+        else if (name == "serverprivateinfo")
+        {
+            _serverPrivateInfo = Uri::decode(value);
+        }
+        else if (name == "readonly")
+        {
+            _isReadOnly = value != "0";
+        }
+        else if (name == "watermarkText")
+        {
+            _watermarkText = Uri::decode(value);
+        }
+        else if (name == "watermarkOpacity")
+        {
+            _watermarkOpacity = std::stod(value);
+        }
+        else if (name == "template")
+        {
+            _docTemplate = std::move(value);
+        }
+        else if (name == "enableMacrosExecution")
+        {
+            _enableMacrosExecution = std::move(value);
+        }
+        else if (name == "macroSecurityLevel")
+        {
+            _macroSecurityLevel = std::move(value);
+        }
+        else if (name == "isAllowChangeComments")
+        {
+            _isAllowChangeComments = value == "true";
+        }
+        else if (name == "verifyHost")
+        {
+            _disableVerifyHost = value == "false";
+        }
+        else if (name == "part")
+        {
+            // Only a part named first on the line is read.
+        }
+        else if (!applyBrowserLoadOption(name, value))
+        {
+            LOG_WRN("Ignoring the unknown load option [" << name << ']');
+        }
+    }
+
+    Anonymizer::mapAnonymized(_userId, _userIdAnonym);
+    Anonymizer::mapAnonymized(_userName, _userNameAnonym);
+    Anonymizer::mapAnonymized(_jailedFilePath, _jailedFilePathAnonym);
+
+    disableSpellCheckIfReadOnly();
+}
+
 bool ChildSession::loadDocument(const StringVector& tokens)
 {
     int part = -1;
@@ -924,8 +1029,7 @@ bool ChildSession::loadDocument(const StringVector& tokens)
         return false;
     }
 
-    std::string timestamp;
-    parseDocOptions(tokens, part, timestamp);
+    parseLoadCommand(tokens, part);
     // coolwsd sends lang URI-encoded on the load line.
     std::string decodedLang;
     URI::decode(getLang(), decodedLang);
