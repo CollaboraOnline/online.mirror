@@ -258,8 +258,8 @@ describe(['tagdesktop'], 'Accessibility Calc Dialog Tests', { testIsolation: fal
             .then(() => helper.processToIdle(win))
             .then(() => {
                 a11yHelper.runA11yValidation(win, 'validatedialogsa11y');
-                cy.cGet('[role="dialog"][aria-labelledby*="Name"] #ok-button')
-                    .should('be.enabled').click();
+                cy.cGet('.ui-dialog-title').filter(':contains("Name")').closest('[role="dialog"]')
+                    .find('#ok-button').should('be.enabled').click();
                 return helper.processToIdle(win);
             });
 
@@ -269,8 +269,8 @@ describe(['tagdesktop'], 'Accessibility Calc Dialog Tests', { testIsolation: fal
             .then(() => helper.processToIdle(win))
             .then(() => {
                 cy.cGet('#name_entry-input').type('{selectall}{backspace}Hatching 1');
-                cy.cGet('[role="dialog"][aria-labelledby*="Name"] #ok-button')
-                    .should('be.enabled').click();
+                cy.cGet('.ui-dialog-title').filter(':contains("Name")').closest('[role="dialog"]')
+                    .find('#ok-button').should('be.enabled').click();
                 return helper.processToIdle(win);
             });
 
