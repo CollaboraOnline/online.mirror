@@ -273,6 +273,7 @@ clienttest_SOURCES = \
 	TestGlobals.cpp \
 	TestStubs.cpp \
 	ClientRequestDispatcherTests.cpp \
+	SaveErrorsWhiteBoxTests.cpp \
 	XcuScrubWhiteBoxTests.cpp \
 	test.cpp
 
