@@ -19,11 +19,52 @@
 #include <common/Log.hpp>
 #include <common/CommandControl.hpp>
 
-Util::RegexListMatcher HostUtil::WopiHosts;
+WopiHostList HostUtil::WopiHosts;
 std::map<std::string, std::string> HostUtil::AliasHosts;
 std::set<std::string> HostUtil::hostList;
 std::string HostUtil::FirstHost;
 bool HostUtil::WopiEnabled;
+
+bool WopiHostList::Entry::matches(const std::string& host) const
+{
+    return Util::matchRegex(pattern, host);
+}
+
+void WopiHostList::add(const std::string& host, int port, bool allow)
+{
+    Entry entry;
+    entry.pattern = host;
+    entry.port = port;
+    entry.allow = allow;
+    _entries.push_back(std::move(entry));
+}
+
+void WopiHostList::allow(const std::string& host, int port)
+{
+    add(host, port, true);
+}
+
+void WopiHostList::deny(const std::string& host)
+{
+    add(host, AnyPort, false);
+}
+
+bool WopiHostList::match(const std::string& host, int port) const
+{
+    bool allowed = false;
+    for (const Entry& entry : _entries)
+    {
+        if (!entry.matches(host))
+            continue;
+        // A blocked host is blocked on every port.
+        if (!entry.allow)
+            return false;
+        if (port == AnyPort || entry.port == AnyPort || entry.port == port)
+            allowed = true;
+    }
+
+    return allowed;
+}
 
 void HostUtil::parseWopiHost(const Poco::Util::LayeredConfiguration& conf)
 {
@@ -40,26 +81,32 @@ void HostUtil::parseWopiHost(const Poco::Util::LayeredConfiguration& conf)
                 break;
             }
 
-            HostUtil::addWopiHost(conf.getString(path, ""),
-                                      conf.getBool(path + "[@allow]", false));
+            HostUtil::addWopiHost(conf.getString(path, ""), 0,
+                                  conf.getBool(path + "[@allow]", false));
         }
     }
 }
 
-void HostUtil::addWopiHost(const std::string& host, bool allow)
+void HostUtil::addWopiHost(const std::string& host, int port, bool allow)
 {
-    if (!host.empty())
+    if (host.empty())
+        return;
+
+    if (allow)
     {
-        if (allow)
-        {
-            LOG_INF("Adding trusted WOPI host: [" << host << "].");
-            WopiHosts.allow(host);
-        }
-        else
-        {
-            LOG_INF("Adding blocked WOPI host: [" << host << "].");
-            WopiHosts.deny(host);
-        }
+        LOG_INF("Adding trusted WOPI host: [" << host << "] on "
+                                              << (port ? "port " + std::to_string(port)
+                                                       : std::string("any port")));
+        WopiHosts.allow(host, port);
+    }
+    else
+    {
+        // A blocked host is blocked on every port, so that no entry allows it elsewhere.
+        if (port)
+            LOG_WRN("The blocked WOPI host [" << host << "] is blocked on every port, not only on "
+                                              << port);
+        LOG_INF("Adding blocked WOPI host: [" << host << "].");
+        WopiHosts.deny(host);
     }
 }
 
@@ -68,9 +115,9 @@ bool HostUtil::allowedWopiHost(const std::string& host)
     return WopiEnabled && WopiHosts.match(host);
 }
 
-bool HostUtil::allowedWopiHostWithoutCache(const std::string& host)
+bool HostUtil::allowedWopiHost(const std::string& host, int port)
 {
-    return allowedWopiHost(host);
+    return WopiEnabled && WopiHosts.match(host, port);
 }
 
 void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
@@ -126,7 +173,8 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
             CommandControl::LockManager::mapUnlockLink(realUri.getHost(), path);
 #endif
             HostUtil::hostList.insert(realUri.getHost());
-            HostUtil::addWopiHost(realUri.getHost(), allow);
+            // A port counts only when it was written.
+            HostUtil::addWopiHost(realUri.getHost(), realUri.getSpecifiedPort(), allow);
         }
         catch (const Poco::Exception& exc)
         {
@@ -159,7 +207,8 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
 #if ENABLE_FEATURE_LOCK
                     CommandControl::LockManager::mapUnlockLink(aUri.getHost(), path);
 #endif
-                    HostUtil::addWopiHost(aUri.getHost(), allow);
+                    // A port counts only when it was written on the alias.
+                    HostUtil::addWopiHost(aUri.getHost(), aliasUri.getSpecifiedPort(), allow);
                 }
             }
             catch (const Poco::Exception& exc)
@@ -234,7 +283,7 @@ void HostUtil::setFirstHost(const Poco::URI& uri)
         if (FirstHost.empty())
         {
             FirstHost = uri.getAuthority();
-            addWopiHost(uri.getHost(), true);
+            addWopiHost(uri.getHost(), 0, true);
         }
     }
     else if(!FirstHost.empty() && FirstHost != uri.getAuthority())

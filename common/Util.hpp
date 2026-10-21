@@ -1163,6 +1163,11 @@ int main(int argc, char**argv)
     /// either for a URL or for a file path
     std::string cleanupFilename(const std::string &filename);
 
+    /// Return true if the subject is the pattern itself, or matches the pattern in full as a
+    /// regular expression, ignoring case. A pattern that is not a valid regular expression matches
+    /// only itself.
+    bool matchRegex(const std::string& pattern, const std::string& subject);
+
     /// Return true if the subject matches in given set. It uses regex
     /// Mainly used to match WOPI hosts patterns
     bool matchRegex(const std::set<std::string>& set, const std::string& subject);

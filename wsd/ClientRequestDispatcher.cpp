@@ -1275,9 +1275,9 @@ bool ClientRequestDispatcher::handleWopiAccessCheckRequest(const Poco::Net::HTTP
         wopiHostAllowed = HostUtil::isWopiHostsEmpty();
 
     if (!wopiHostAllowed) {
-        // port and scheme from wopi host config are currently ignored by HostUtil
-        LOG_TRC("Wopi Access Check, matching allowed wopi host for host " << host);
-        wopiHostAllowed = HostUtil::allowedWopiHost(host);
+        LOG_TRC("Wopi Access Check, matching allowed wopi host for host " << host << " port "
+                                                                          << port);
+        wopiHostAllowed = HostUtil::allowedWopiHost(host, static_cast<int>(port));
     }
     if (!wopiHostAllowed)
     {

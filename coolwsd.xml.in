@@ -277,9 +277,9 @@
                  names as aliases, as in this example. -->
             <!--
             <group>
-                    <host desc="hostname to allow or deny." allow="true">scheme://hostname:port</host>
-                    <alias desc="regex pattern of aliasname">scheme://aliasname1:port</alias>
-                    <alias desc="regex pattern of aliasname">scheme://aliasname2:port</alias>
+                    <host desc="hostname to allow or deny. A port counts only when it is written; without one the host is allowed on any port." allow="true">scheme://hostname:port</host>
+                    <alias desc="regex pattern of aliasname, with an optional port after it that counts the same way">scheme://aliasname1:port</alias>
+                    <alias desc="regex pattern of aliasname, with an optional port after it that counts the same way">scheme://aliasname2:port</alias>
                     @UNLOCK_LINK_PER_HOST@
             </group>-->
             <!-- More "group"s possible here -->

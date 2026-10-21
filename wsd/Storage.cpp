@@ -140,7 +140,7 @@ StorageBase::StorageType StorageBase::validate(const Poco::URI& uri, bool takeOw
     {
         const auto& targetHost = uri.getHost();
         HostUtil::setFirstHost(uri);
-        if (HostUtil::allowedWopiHost(targetHost))
+        if (HostUtil::allowedWopiHost(targetHost, uri.getPort()))
         {
             LOG_DBG("Validated URI [" << COOLWSD::anonymizeUrl(uri.toString()) << "] as WOPI");
             return StorageBase::StorageType::Wopi;
@@ -150,7 +150,7 @@ StorageBase::StorageType StorageBase::validate(const Poco::URI& uri, bool takeOw
         const auto hostAddresses(net::resolveAddresses(targetHost));
         for (const auto& address : hostAddresses)
         {
-            if (HostUtil::allowedWopiHost(address))
+            if (HostUtil::allowedWopiHost(address, uri.getPort()))
             {
                 LOG_DBG("Validated URI [" << COOLWSD::anonymizeUrl(uri.toString()) << "] as WOPI");
                 return StorageBase::StorageType::Wopi;
