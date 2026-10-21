@@ -240,14 +240,14 @@ bool isAllowedWopiHost(const Poco::URI& uri)
         return false;
 
     const std::string& targetHost = uri.getHost();
-    if (HostUtil::allowedWopiHost(targetHost))
+    if (HostUtil::allowedWopiHost(targetHost, uri.getPort()))
         return true;
 
     // Check if a resolved IP address is in the allowlist.
     const auto hostAddresses(net::resolveAddresses(targetHost));
     for (const auto& address : hostAddresses)
     {
-        if (HostUtil::allowedWopiHost(address))
+        if (HostUtil::allowedWopiHost(address, uri.getPort()))
             return true;
     }
 

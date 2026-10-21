@@ -22,15 +22,57 @@
 #include <common/RegexUtil.hpp>
 
 #include <map>
+#include <regex>
 #include <set>
 #include <string>
 
-RegexUtil::RegexListMatcher HostUtil::WopiHosts;
+WopiHostList HostUtil::WopiHosts;
 std::map<std::string, std::string> HostUtil::AliasHosts;
 std::set<std::string> HostUtil::hostList;
 std::string HostUtil::FirstHost;
 bool HostUtil::WopiEnabled;
 std::set<std::string> HostUtil::AllowedWSOriginList;
+
+bool WopiHostList::Entry::matches(const std::string& host) const
+{
+    return RegexUtil::matchRegex(pattern, host);
+}
+
+void WopiHostList::add(const std::string& host, int port, bool allow)
+{
+    Entry entry;
+    entry.pattern = host;
+    entry.port = port;
+    entry.allow = allow;
+    _entries.push_back(std::move(entry));
+}
+
+void WopiHostList::allow(const std::string& host, int port)
+{
+    add(host, port, true);
+}
+
+void WopiHostList::deny(const std::string& host)
+{
+    add(host, AnyPort, false);
+}
+
+bool WopiHostList::match(const std::string& host, int port) const
+{
+    bool allowed = false;
+    for (const Entry& entry : _entries)
+    {
+        if (!entry.matches(host))
+            continue;
+        // A blocked host is blocked on every port.
+        if (!entry.allow)
+            return false;
+        if (port == AnyPort || entry.port == AnyPort || entry.port == port)
+            allowed = true;
+    }
+
+    return allowed;
+}
 
 void HostUtil::parseWopiHost(const Poco::Util::LayeredConfiguration& conf)
 {
@@ -47,26 +89,32 @@ void HostUtil::parseWopiHost(const Poco::Util::LayeredConfiguration& conf)
                 break;
             }
 
-            HostUtil::addWopiHost(conf.getString(path, ""),
-                                      conf.getBool(path + "[@allow]", false));
+            HostUtil::addWopiHost(conf.getString(path, ""), 0,
+                                  conf.getBool(path + "[@allow]", false));
         }
     }
 }
 
-void HostUtil::addWopiHost(const std::string& host, bool allow)
+void HostUtil::addWopiHost(const std::string& host, int port, bool allow)
 {
-    if (!host.empty())
+    if (host.empty())
+        return;
+
+    if (allow)
     {
-        if (allow)
-        {
-            LOG_INF("Adding trusted WOPI host: [" << host << "].");
-            WopiHosts.allow(host);
-        }
-        else
-        {
-            LOG_INF("Adding blocked WOPI host: [" << host << "].");
-            WopiHosts.deny(host);
-        }
+        LOG_INF("Adding trusted WOPI host: [" << host << "] on "
+                                              << (port ? "port " + std::to_string(port)
+                                                       : std::string("any port")));
+        WopiHosts.allow(host, port);
+    }
+    else
+    {
+        // A blocked host is blocked on every port, so that no entry allows it elsewhere.
+        if (port)
+            LOG_WRN("The blocked WOPI host [" << host << "] is blocked on every port, not only on "
+                                              << port);
+        LOG_INF("Adding blocked WOPI host: [" << host << "].");
+        WopiHosts.deny(host);
     }
 }
 
@@ -75,13 +123,20 @@ bool HostUtil::allowedWopiHost(const std::string& host)
     return WopiEnabled && WopiHosts.match(host);
 }
 
-bool HostUtil::allowedWopiHostWithoutCache(const std::string& host)
+bool HostUtil::allowedWopiHost(const std::string& host, int port)
 {
-    return WopiEnabled && WopiHosts.matchWithoutCache(host);
+    return WopiEnabled && WopiHosts.match(host, port);
 }
 
 std::string HostUtil::parseAlias(const std::string& aliasPattern)
 {
+    int port = 0;
+    return parseAlias(aliasPattern, port);
+}
+
+std::string HostUtil::parseAlias(const std::string& aliasPattern, int& port)
+{
+    port = 0;
     if (!RegexUtil::isRegexValid(aliasPattern))
     {
         return {};
@@ -89,8 +144,9 @@ std::string HostUtil::parseAlias(const std::string& aliasPattern)
 
     // check if it is plain uri, then convert to a strict regex for this uri if needed
     // Must be a full match.
+    // The group hostname captures the hostname, the group port the port without its colon.
     Poco::RegularExpression re(
-        "^(https?://)?(?<hostname>([a-z0-9\\-]+)(\\.[a-z0-9\\-]+)+)(:[0-9]{1,5})?(/[a-z0-9\\-&?_]*)*$",
+        "^(https?://)?(?<hostname>([a-z0-9\\-]+)(\\.[a-z0-9\\-]+)+)(:(?<port>[0-9]{1,5}))?(/[a-z0-9\\-&?_]*)*$",
         Poco::RegularExpression::RE_CASELESS);
 
     std::vector<Poco::RegularExpression::Match> matches;
@@ -99,11 +155,14 @@ std::string HostUtil::parseAlias(const std::string& aliasPattern)
         std::string hostname;
         for (const auto& match : matches)
         {
+            // A group that took no part in the match has no offset.
+            if (match.offset == std::string::npos)
+                continue;
+
             if (match.name == "hostname")
-            {
                 hostname = aliasPattern.substr(match.offset, match.length);
-                break;
-            }
+            else if (match.name == "port")
+                port = std::stoi(aliasPattern.substr(match.offset, match.length));
         }
 
         if (hostname.empty())
@@ -118,7 +177,17 @@ std::string HostUtil::parseAlias(const std::string& aliasPattern)
         return hostname;
     }
 
-    // this is a regex
+    // A regular expression. Digits after its only colon are a port, as in aliasname.*\.com:port;
+    // the colons of an IPv6 address are left alone.
+    static const std::regex portRe("^([^:]+):([0-9]{1,5})$");
+    std::smatch portMatches;
+    if (std::regex_match(aliasPattern, portMatches, portRe) &&
+        RegexUtil::isRegexValid(portMatches[1].str()))
+    {
+        port = std::stoi(portMatches[2].str());
+        return portMatches[1].str();
+    }
+
     return aliasPattern;
 }
 
@@ -181,7 +250,8 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
             CommandControl::LockManager::mapUnlockLink(realUri.getHost(), path);
 #endif
             HostUtil::hostList.insert(realUri.getHost());
-            HostUtil::addWopiHost(realUri.getHost(), allow);
+            // A port counts only when it was written.
+            HostUtil::addWopiHost(realUri.getHost(), realUri.getSpecifiedPort(), allow);
         }
         catch (const Poco::Exception& exc)
         {
@@ -213,7 +283,8 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
 
             for (std::string& aliasPattern : Util::splitStringToVector(aliasString, '|'))
             {
-                aliasPattern = parseAlias(aliasPattern);
+                int port = 0;
+                aliasPattern = parseAlias(aliasPattern, port);
                 if (aliasPattern.empty())
                 {
                     if (!warnedInvalidRegex)
@@ -227,7 +298,7 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
 #if ENABLE_FEATURE_LOCK
                 CommandControl::LockManager::mapUnlockLink(aliasPattern, path);
 #endif
-                HostUtil::addWopiHost(aliasPattern, allow);
+                HostUtil::addWopiHost(aliasPattern, port, allow);
             }
         }
         warnedInvalidRegex = true;
@@ -299,7 +370,7 @@ void HostUtil::setFirstHost(const Poco::URI& uri)
         if (FirstHost.empty())
         {
             FirstHost = uri.getAuthority();
-            addWopiHost(uri.getHost(), true);
+            addWopiHost(uri.getHost(), 0, true);
         }
     }
     else if(!FirstHost.empty() && FirstHost != uri.getAuthority())

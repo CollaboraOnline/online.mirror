@@ -47,6 +47,20 @@ void HostUtilTests::testParseAlias()
     LOK_ASSERT_EQUAL_STR("", HostUtil::parseAlias("test[0-9.local")); // invalid regex
 
     LOK_ASSERT_EQUAL_STR("https://aliasname[0-9]{1}:443", HostUtil::parseAlias("https://aliasname[0-9]{1}:443"));
+
+    // The port written after a host, plain or as a regular expression, is read out of it.
+    int port = -1;
+    LOK_ASSERT_EQUAL_STR("test12\\.local",
+                         HostUtil::parseAlias("https://test12.local:8080/path", port));
+    LOK_ASSERT_EQUAL(8080, port);
+    LOK_ASSERT_EQUAL_STR("test13\\.local", HostUtil::parseAlias("test13.local", port));
+    LOK_ASSERT_EQUAL(0, port);
+    LOK_ASSERT_EQUAL_STR("aliasname2.*\\.com",
+                         HostUtil::parseAlias("aliasname2.*\\.com:9443", port));
+    LOK_ASSERT_EQUAL(9443, port);
+    // The colons of an IPv6 address are not a port.
+    LOK_ASSERT_EQUAL_STR("2001:db8::1", HostUtil::parseAlias("2001:db8::1", port));
+    LOK_ASSERT_EQUAL(0, port);
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(HostUtilTests);
