@@ -277,7 +277,12 @@ function insertImage() {
 
 	if (mode === 'notebookbar') {
 		cy.cGet('#Insert-tab-label').click();
-		cy.cGet('#Insert-container .unoInsertGraphic').filter(':visible').click();
+		cy.cGet('#Insert-container').then(function($container) {
+			// A narrow window folds the Illustrations group, so open it first.
+			if ($container.find('[modelId="overflow-button-insert-illustrations"]:visible').length)
+				openOverflowGroup('overflow-button-insert-illustrations');
+		});
+		cy.cGet('.unoInsertGraphic').filter(':visible').click();
 	} else {
 		cy.cGet('#toolbar-up .unoInsertGraphic').filter(':visible').click();
 	}
@@ -626,6 +631,11 @@ function isWidgetButtonShown(win, modelId) {
 	return !!button && button.checkVisibility();
 }
 
+/// open the popup of a folded overflow group, which holds the buttons the group hides
+function openOverflowGroup(overflowId) {
+	getWidgetButton(overflowId).filter(':visible').click();
+}
+
 // A menu button of a notebookbar tab whose menu has several entries and no
 // state on any of them, so its popup opens with nothing to focus by id.
 // Returns { id, overflow } or null, read from the model the client built.
@@ -784,6 +794,7 @@ module.exports.getDropdown = getDropdown;
 module.exports.getOpenMenuEntries = getOpenMenuEntries;
 module.exports.getWidgetButton = getWidgetButton;
 module.exports.isWidgetButtonShown = isWidgetButtonShown;
+module.exports.openOverflowGroup = openOverflowGroup;
 module.exports.findStatelessMenuButton = findStatelessMenuButton;
 module.exports.getUndoCount = getUndoCount;
 module.exports.undoAll = undoAll;

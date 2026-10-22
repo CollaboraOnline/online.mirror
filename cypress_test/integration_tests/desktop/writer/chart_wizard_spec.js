@@ -23,7 +23,7 @@ describe(['tagdesktop', 'tagnextcloud', 'tagproxy'], 'Chart wizard', function() 
 	function insertChartFromSelection() {
 		// Insert a chart using the selection.
 		cy.cGet('.notebookbar #Insert-tab-label').click();
-		desktopHelper.getNbIconArrow('InsertGraphic', 'Insert').click();
+		desktopHelper.openOverflowGroup('overflow-button-insert-illustrations');
 		cy.cGet('#Insert-container .unoInsertObjectChart button').click();
 		// Chart insert wizard must popup.
 		cy.cGet('.jsdialog-container.lokdialog_container').should('exist');

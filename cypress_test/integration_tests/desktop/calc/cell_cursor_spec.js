@@ -77,14 +77,8 @@ describe(['tagdesktop', 'tagnextcloud', 'tagproxy'], 'Test jumping on large cell
 
 		// Find freeze panes button and click.
 		cy.cGet('#View-tab-label').click();
-		desktopHelper.getNbIconArrow('FreezePanes').click();
-		// There are two FreezePanes buttons, the first in the main
-		// toolbar we clicked to create the dropdown in which the
-		// second appears. We want to wait until that second one is
-		// available and click that one, not reclick the first.
-		desktopHelper.getNbIcon('FreezePanes')
-			.filter(':visible').filter(':not(.arrowbackground)')
-			.should('not.have.length', 1).last().click();
+		desktopHelper.openOverflowGroup('overflow-button-view-freeze');
+		desktopHelper.getNbIcon('FreezePanes').filter(':visible').click();
 		closeNotebookbarPopup();
 
 		// Scroll down.
@@ -112,7 +106,7 @@ describe(['tagdesktop', 'tagnextcloud', 'tagproxy'], 'Test jumping on large cell
 		// Put cell cursor somewhere else.
 		helper.typeIntoInputField(helper.addressInputSelector, 'B10');
 
-		desktopHelper.getNbIconArrow('AlignTop').click();
+		desktopHelper.openOverflowGroup('overflow-button-home-alignment');
 		desktopHelper.getNbIcon('WrapText').click();
 
 		closeNotebookbarPopup();
