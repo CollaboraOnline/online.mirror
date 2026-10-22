@@ -1877,7 +1877,7 @@ bool ClientRequestDispatcher::handleMediaRequest(const Poco::Net::HTTPRequest& r
     const std::string decoded = Uri::decode(request.getURI());
     Poco::URI requestUri(decoded);
     Poco::URI::QueryParameters params = requestUri.getQueryParameters();
-    std::string WOPISrc, serverId, viewId, tag, mime;
+    std::string WOPISrc, serverId, viewId, tag, mime, mediaKey;
     for (const auto& it : params)
     {
         if (it.first == "WOPISrc")
@@ -1890,6 +1890,8 @@ bool ClientRequestDispatcher::handleMediaRequest(const Poco::Net::HTTPRequest& r
             tag = it.second;
         else if (it.first == "MimeType")
             mime = it.second;
+        else if (it.first == "MediaKey")
+            mediaKey = it.second;
     }
 
     LOG_TRC_S("Media request for us: [" << serverId << "] with tag [" << tag << "] and viewId ["
@@ -1953,9 +1955,9 @@ bool ClientRequestDispatcher::handleMediaRequest(const Poco::Net::HTTPRequest& r
 
         docBroker->setupTransfer(
             disposition,
-            [docBroker, range = request.get("Range", "none"),
-             tag = std::move(tag)](const std::shared_ptr<Socket>& moveSocket)
-            { docBroker->handleMediaRequest(range, moveSocket, tag); });
+            [docBroker, range = request.get("Range", "none"), tag = std::move(tag),
+             mediaKey = std::move(mediaKey)](const std::shared_ptr<Socket>& moveSocket)
+            { docBroker->handleMediaRequest(range, moveSocket, tag, mediaKey); });
     }
     return false; // async
 }
