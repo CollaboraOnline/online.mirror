@@ -5101,6 +5101,8 @@ void DocumentBroker::handleMediaRequest(const std::string_view range,
                                         const std::shared_ptr<Socket>& socket,
                                         const std::string& tag)
 {
+    assertCorrectThread();
+
     LOG_DBG("handleMediaRequest: " << tag);
 
     auto streamSocket = std::static_pointer_cast<StreamSocket>(socket);
