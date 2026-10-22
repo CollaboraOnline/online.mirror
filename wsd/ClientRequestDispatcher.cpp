@@ -1653,8 +1653,12 @@ bool ClientRequestDispatcher::handleMediaRequest(const Poco::Net::HTTPRequest& r
             [docBroker, range = request.get("Range", "none"), tag = std::move(tag),
              mediaKey = std::move(mediaKey)](const std::shared_ptr<Socket>& moveSocket)
             { docBroker->handleMediaRequest(range, moveSocket, tag, mediaKey); });
+        return false; // async
     }
-    return false; // async
+
+    LOG_ERR_S("DocBroker with docKey [" << docKey << "] is not alive for media request");
+    HttpHelper::sendErrorAndShutdown(http::StatusCode::BadRequest, socket);
+    return true;
 }
 
 std::string ClientRequestDispatcher::getContentType(const std::string& fileName)

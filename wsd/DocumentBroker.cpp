@@ -4573,38 +4573,45 @@ void DocumentBroker::handleMediaRequest(const std::string_view range,
     if (it == _embeddedMedia.end())
     {
         LOG_ERR("Invalid media request in Doc [" << _docId << "] with tag [" << tag << ']');
+        HttpHelper::sendErrorAndShutdown(http::StatusCode::NotFound, streamSocket);
         return;
     }
 
     LOG_DBG("Media: " << it->second);
     Poco::JSON::Object::Ptr object;
+    std::string url;
     if (JsonUtil::parseJSON(it->second, object))
     {
         LOG_ASSERT(JsonUtil::getJSONValue<std::string>(object, "id") == tag);
-        const std::string url = JsonUtil::getJSONValue<std::string>(object, "url");
-        LOG_ASSERT(!url.empty());
-        if (Util::toLower(url).starts_with("file://"))
-        {
-            // For now, we only support file:// schemes.
-            // In the future, we may/should support http.
-            const std::string localPath = url.substr(sizeof("file:///") - 1);
+        url = JsonUtil::getJSONValue<std::string>(object, "url");
+    }
+
+    // For now, we only support file:// schemes.
+    // In the future, we may/should support http.
+    if (!Util::toLower(url).starts_with("file://"))
+    {
+        LOG_ERR("Media request in Doc [" << _docId << "] with tag [" << tag
+                                         << "] has no file to serve");
+        HttpHelper::sendErrorAndShutdown(http::StatusCode::NotFound, streamSocket);
+        return;
+    }
+
+    const std::string localPath = url.substr(sizeof("file:///") - 1);
 #if !MOBILEAPP
-            // We always extract media files in /tmp. Normally, we are in jail (chroot),
-            // and this would need to be accessed from WSD through the JailRoot path.
-            // But, when we have NoCapsForKit there is no jail, so the media file ends
-            // up in the host (AppImage) /tmp
-            const std::string path = COOLWSD::NoCapsForKit ? "/" + localPath :
-                FileUtil::buildLocalPathToJail(
-                    COOLWSD::EnableMountNamespaces, COOLWSD::ChildRoot + _jailId, localPath);
+    // We always extract media files in /tmp. Normally, we are in jail (chroot),
+    // and this would need to be accessed from WSD through the JailRoot path.
+    // But, when we have NoCapsForKit there is no jail, so the media file ends
+    // up in the host (AppImage) /tmp
+    const std::string path = COOLWSD::NoCapsForKit ? "/" + localPath :
+        FileUtil::buildLocalPathToJail(
+            COOLWSD::EnableMountNamespaces, COOLWSD::ChildRoot + _jailId, localPath);
 #else
-            const std::string path = getJailRoot() + "/" + localPath;
+    const std::string path = getJailRoot() + "/" + localPath;
 #endif
 
-            auto session = std::make_shared<http::server::Session>();
-            session->asyncUpload(path, "video/mp4", range);
-            streamSocket->setHandler(std::static_pointer_cast<ProtocolHandlerInterface>(session));
-        }
-    }
+    auto session = std::make_shared<http::server::Session>();
+    session->asyncUpload(path, "video/mp4", range);
+    streamSocket->setHandler(std::static_pointer_cast<ProtocolHandlerInterface>(session));
 }
 
 bool DocumentBroker::requestTileRendering(TileDesc& tile, bool forceKeyframe,
