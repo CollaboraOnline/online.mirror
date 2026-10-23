@@ -49,6 +49,12 @@ namespace FileUtil
     /// -> /chroot/tmp/cool-jailId/tmp/user/doc/childId
     std::string buildLocalPathToJail(bool usingMountNamespaces, std::string localJailRoot, std::string jailPath);
 
+    /// The local path to the existing file that jailPath names in the jail under localJailRoot,
+    /// mapped as buildLocalPathToJail maps it, or an empty string when there is no such file or
+    /// its real path, with every link followed, is outside the jail. Creates no directories.
+    std::string findFileInJail(bool usingMountNamespaces, std::string localJailRoot,
+                               std::string jailPath);
+
     // We work around some of the mess of using the same sources both on the server side and in unit
     // tests with conditional compilation based on BUILDING_TESTS.
 

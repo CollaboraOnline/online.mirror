@@ -2349,10 +2349,9 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
                 relative = relative.substr(1);
 
             // Rewrite file:// URLs to be visible to the outside world.
-            const Path path(FileUtil::buildLocalPathToJail(COOLWSD::EnableMountNamespaces,
-                                                           docBroker->getJailRoot(),
-                                                           std::move(relative)));
-            if (!path.toString().empty() && Poco::File(path).exists())
+            const Path path(FileUtil::findFileInJail(COOLWSD::EnableMountNamespaces,
+                                                     docBroker->getJailRoot(), relative));
+            if (!path.toString().empty())
             {
                 if (!isConvertTo)
                 {
@@ -2370,7 +2369,7 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
             else
             {
                 // Blank for failure.
-                LOG_DBG("SaveAs produced no output in '" << path.toString() << "', producing blank url.");
+                LOG_DBG("SaveAs produced no output in '" << relative << "', producing blank url.");
                 resultURL.clear();
             }
         }
