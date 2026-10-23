@@ -4757,7 +4757,7 @@ bool DocumentBroker::handleInput(const std::shared_ptr<Message>& message)
                 LOG_WRN("Empty download: [id: " << downloadid << ", url: " << url << ']');
 
             const auto it = _sessions.find(clientId);
-            if (it != _sessions.end())
+            if (!filePath.empty() && it != _sessions.end())
             {
                 std::ofstream ofs(filePath);
                 ofs << it->second->processSVGContent(svg);
