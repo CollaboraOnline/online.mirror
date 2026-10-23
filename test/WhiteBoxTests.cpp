@@ -26,6 +26,8 @@
 #include <test/SavedEnvironmentVariable.hpp>
 #include <test/lokassert.hpp>
 
+#include <Poco/Path.h>
+
 #include <cppunit/TestAssert.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -58,6 +60,7 @@ class WhiteBoxTests : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testClockAsString);
     CPPUNIT_TEST(testStat);
     CPPUNIT_TEST(testIsPlainFileName);
+    CPPUNIT_TEST(testBuildLocalPathToJail);
     CPPUNIT_TEST(testStringCompare);
     CPPUNIT_TEST(testSafeAtoi);
     CPPUNIT_TEST(testJsonUtilEscapeJSONValue);
@@ -86,6 +89,7 @@ class WhiteBoxTests : public CPPUNIT_NS::TestFixture
     void testClockAsString();
     void testStat();
     void testIsPlainFileName();
+    void testBuildLocalPathToJail();
     void testStringCompare();
     void testSafeAtoi();
     void testJsonUtilEscapeJSONValue();
@@ -961,6 +965,68 @@ void WhiteBoxTests::testIsPlainFileName()
     LOK_ASSERT(!FileUtil::isPlainFileName("file.odt/"));
     LOK_ASSERT(!FileUtil::isPlainFileName("file\nname.odt"));
     LOK_ASSERT(!FileUtil::isPlainFileName("file\x7fname.odt"));
+}
+
+namespace
+{
+/// The path buildLocalPathToJail gives, with each "//" made a single "/".
+std::string jailPath(bool usingMountNamespaces, const std::string& jailRoot,
+                     const std::string& path)
+{
+    return Poco::Path(FileUtil::buildLocalPathToJail(usingMountNamespaces, jailRoot, path))
+        .toString();
+}
+
+/// Removes the directory and everything in it when the test ends, whether it passes or not.
+class DirectoryCleanup
+{
+    const std::string _dir;
+
+public:
+    explicit DirectoryCleanup(std::string dir)
+        : _dir(std::move(dir))
+    {
+    }
+
+    ~DirectoryCleanup() { FileUtil::removeFile(_dir, /*recursive=*/true); }
+};
+} // namespace
+
+void WhiteBoxTests::testBuildLocalPathToJail()
+{
+    constexpr std::string_view testname = __func__;
+
+    const std::string dir = FileUtil::createRandomTmpDir();
+    DirectoryCleanup directoryCleanup(dir);
+    const std::string jailRoot = dir + "/jails/jailid";
+
+    LOK_ASSERT_EQUAL(jailRoot + "/user/docs/hello.odt",
+                     jailPath(false, jailRoot, "/user/docs/hello.odt"));
+    LOK_ASSERT_EQUAL(jailRoot + "/tmp/", jailPath(false, jailRoot, "/tmp/"));
+    LOK_ASSERT_EQUAL(jailRoot + "/user/hello.odt",
+                     jailPath(false, jailRoot, "user/./docs/../hello.odt"));
+
+    LOK_ASSERT_EQUAL(jailRoot + "/", jailPath(false, jailRoot, ""));
+    LOK_ASSERT_EQUAL(jailRoot + "/", jailPath(false, jailRoot, "/"));
+    LOK_ASSERT_EQUAL(jailRoot + "/user/", jailPath(false, jailRoot, "/user/docs/.."));
+    // A ".." after "//" removes the name before the "//".
+    LOK_ASSERT_EQUAL(jailRoot + "/hello.odt", jailPath(false, jailRoot, "/user//../hello.odt"));
+
+    // A path with a ".." above the jail root gives no path.
+    LOK_ASSERT_EQUAL(std::string(), jailPath(false, jailRoot, "../../hello.odt"));
+    LOK_ASSERT_EQUAL(std::string(), jailPath(false, jailRoot, "/user/../../user/hello.odt"));
+    LOK_ASSERT_EQUAL(std::string(), jailPath(false, jailRoot, "/.."));
+    LOK_ASSERT_EQUAL(std::string(), jailPath(false, jailRoot, "//.."));
+    LOK_ASSERT(!FileUtil::Stat(dir + "/hello.odt").exists());
+
+    // With mount namespaces, the jail's /tmp is where it is mounted from.
+    LOK_ASSERT_EQUAL(dir + "/jails/tmp/cool-jailid/hello.odt",
+                     jailPath(true, jailRoot, "/tmp/hello.odt"));
+    LOK_ASSERT_EQUAL(std::string(), jailPath(true, jailRoot, "../tmp/hello.odt"));
+    LOK_ASSERT_EQUAL(jailRoot + "/user/hello.odt",
+                     jailPath(true, jailRoot, "/user/hello.odt"));
+    LOK_ASSERT_EQUAL(jailRoot + "/user/hello.odt",
+                     jailPath(true, jailRoot, "/tmp/../user/hello.odt"));
 }
 
 void WhiteBoxTests::testStringCompare()

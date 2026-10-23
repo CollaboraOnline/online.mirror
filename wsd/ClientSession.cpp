@@ -2352,7 +2352,7 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
             const Path path(FileUtil::buildLocalPathToJail(COOLWSD::EnableMountNamespaces,
                                                            docBroker->getJailRoot(),
                                                            std::move(relative)));
-            if (Poco::File(path).exists())
+            if (!path.toString().empty() && Poco::File(path).exists())
             {
                 if (!isConvertTo)
                 {
