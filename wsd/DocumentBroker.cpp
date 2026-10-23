@@ -4744,9 +4744,9 @@ bool DocumentBroker::handleInput(const std::shared_ptr<Message>& message)
             LOG_CHECK_RET(!clientId.empty(), false);
 
             const std::string decoded = Uri::decode(url);
-            const std::string filePath(FileUtil::buildLocalPathToJail(COOLWSD::EnableMountNamespaces,
-                                                                      COOLWSD::ChildRoot + getJailId(),
-                                                                      JAILED_DOCUMENT_ROOT + decoded));
+            const std::string filePath(FileUtil::findFileInJail(COOLWSD::EnableMountNamespaces,
+                                                                COOLWSD::ChildRoot + getJailId(),
+                                                                JAILED_DOCUMENT_ROOT + decoded));
 
             std::ifstream ifs(filePath);
             const std::string svg((std::istreambuf_iterator<char>(ifs)),
@@ -6157,8 +6157,8 @@ std::string DocumentBroker::getAbsoluteMediaPath(std::string localPath)
     if (COOLWSD::NoCapsForKit)
         return "/" + localPath;
 
-    return FileUtil::buildLocalPathToJail(COOLWSD::EnableMountNamespaces,
-                                          COOLWSD::ChildRoot + _jailId, std::move(localPath));
+    return FileUtil::findFileInJail(COOLWSD::EnableMountNamespaces, COOLWSD::ChildRoot + _jailId,
+                                    std::move(localPath));
 #else // MOBILEAPP
     return getJailRoot() + "/" + localPath;
 #endif // MOBILEAPP
