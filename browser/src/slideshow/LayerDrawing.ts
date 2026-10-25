@@ -73,6 +73,8 @@ interface LayerInfo {
 	type?: 'bitmap' | 'placeholder' | 'animated';
 	content: LayerContentType;
 	isField?: boolean;
+	// The id of the video that the media shape in this layer plays.
+	videoId?: number;
 	// The id of the animated image that the graphic shape in this layer plays.
 	gifId?: number;
 }
@@ -81,6 +83,8 @@ interface LayerEntry {
 	type: 'bitmap' | 'placeholder' | 'animated';
 	content: LayerContentType;
 	isField?: boolean;
+	// The id of the video that the media shape in this layer plays.
+	videoId?: number;
 	// The id of the animated image that the graphic shape in this layer plays.
 	gifId?: number;
 }
@@ -111,6 +115,8 @@ class LayerDrawing {
 	private onSlideRenderingCompleteCallback: VoidFunction = null;
 	private layerRenderer: LayerRenderer;
 	private videos = new SlideVideos();
+	// The ids of the videos that were drawn with their layer in the current composition.
+	private videosDrawnWithLayer: Set<number> = new Set();
 	private gifRenderers: Map<string, Array<AnimatedContentRenderer>> = new Map();
 	private gifsDrawnWithLayer: Set<number> = new Set();
 	private isTransitionActive: boolean = false;
@@ -212,15 +218,29 @@ class LayerDrawing {
 	public composeLayers(slideHash: string): void {
 		if (this.isDisposed()) return;
 
+		this.videosDrawnWithLayer.clear();
 		this.gifsDrawnWithLayer.clear();
 		this.drawBackground(slideHash);
 		this.drawMasterPage(slideHash);
 		this.drawTextField(slideHash);
 		this.drawDrawPage(slideHash);
-		this.videos.render(slideHash, (shapeId) =>
-			this.shapeLook(slideHash, shapeId),
+		this.videos.render(
+			slideHash,
+			(shapeId) => this.shapeLook(slideHash, shapeId),
+			this.videosDrawnWithLayer,
 		);
 		this.drawGifs(slideHash);
+	}
+
+	private drawVideoWithLayer(slideHash: string, videoId: number) {
+		if (
+			this.videos.renderVideo(
+				slideHash,
+				videoId,
+				this.shapeLook(slideHash, videoId),
+			)
+		)
+			this.videosDrawnWithLayer.add(videoId);
 	}
 
 	private drawGifWithLayer(slideHash: string, gifId: number) {
@@ -663,6 +683,7 @@ class LayerDrawing {
 		const layerEntry: LayerEntry = {
 			type: info.type,
 			content: info.content,
+			videoId: info.videoId,
 			gifId: info.gifId,
 		};
 		if (info.type === 'bitmap') {
@@ -819,6 +840,7 @@ class LayerDrawing {
 	private drawDrawPageLayer(slideHash: string, layer: LayerEntry) {
 		if (layer.type === 'bitmap') {
 			this.drawBitmap(layer.content as ImageInfo);
+			if (layer.videoId) this.drawVideoWithLayer(slideHash, layer.videoId);
 			if (layer.gifId) this.drawGifWithLayer(slideHash, layer.gifId);
 		} else if (layer.type === 'animated') {
 			const content = layer.content as AnimatedShapeInfo;
