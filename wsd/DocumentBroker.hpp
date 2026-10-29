@@ -387,6 +387,13 @@ public:
 
     std::string getJailRoot() const;
 
+#if !MOBILEAPP
+    /// The local path of the existing file that the kit names by kitPath, or an empty string
+    /// when there is no such file in this document's jail. An unjailed kit names real paths,
+    /// which are then under the jail root.
+    std::string findFileInJail(std::string kitPath) const;
+#endif
+
     /// Loads and adds a new session. Returns the new number of sessions.
     std::size_t addSession(const std::shared_ptr<ClientSession>& session,
                            std::unique_ptr<WopiStorage::WOPIFileInfo> wopiFileInfo = nullptr);
