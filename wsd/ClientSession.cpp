@@ -2336,8 +2336,7 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
         // URI constructor implicitly decodes when it gets std::string as param
         Poco::URI resultURL(encodedURL);
 
-        // Prepend the jail path in the normal (non-nocaps) case
-        if (resultURL.getScheme() == "file" && !COOLWSD::NoCapsForKit)
+        if (resultURL.getScheme() == "file")
         {
             std::string relative;
             if (isConvertTo || isExportAs)
@@ -2345,12 +2344,8 @@ bool ClientSession::handleKitToClientMessage(const std::shared_ptr<Message>& pay
             else
                 relative = resultURL.getPath();
 
-            if (relative.size() > 0 && relative[0] == '/')
-                relative = relative.substr(1);
-
             // Rewrite file:// URLs to be visible to the outside world.
-            const Path path(FileUtil::findFileInJail(COOLWSD::EnableMountNamespaces,
-                                                     docBroker->getJailRoot(), relative));
+            const Path path(docBroker->findFileInJail(relative));
             if (!path.toString().empty())
             {
                 if (!isConvertTo)
