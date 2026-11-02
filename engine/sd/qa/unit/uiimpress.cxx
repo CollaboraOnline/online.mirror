@@ -628,6 +628,50 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testDocumentStructureApplyTemplate)
         CPPUNIT_ASSERT(pDoc->GetMasterSdPage(i, PageKind::Standard)->GetName() != aBeforeMaster);
 }
 
+CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testDocumentStructureIntentMasterBodyFrame)
+{
+    // A slide moved onto another master takes that master's style for its body text frame, not
+    // only for the paragraphs in it, so the frame settings match the ones the slide has after a
+    // save and reload. The slide moves from the default master to the body master of the
+    // bundled Mint template.
+    createSdImpressDoc();
+    auto pImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
+    CPPUNIT_ASSERT(pImpressDocument);
+
+    static constexpr OUString aJson = uR"json(
+{
+    "Transforms": {
+        "SlideCommands": [
+            {"ApplyTemplate": "Mint"},
+            {"ChangeLayoutByName": "AUTOLAYOUT_TITLE_CONTENT"},
+            {"SetText.0": "Source"},
+            {"SetText.1": "A quote"},
+            {"SetSlidePart": "body"}
+        ]
+    }
+}
+)json"_ustr;
+
+    dispatchCommand(mxComponent, u".uno:TransformDocumentStructure"_ustr,
+                    { comphelper::makePropertyValue(u"DataJson"_ustr, aJson) });
+
+    auto checkBodyFrame = [this]() {
+        SdDrawDocument* pDoc
+            = dynamic_cast<SdXImpressDocument*>(mxComponent.get())->GetDoc();
+        SdPage* pPage = pDoc->GetSdPage(0, PageKind::Standard);
+        CPPUNIT_ASSERT_EQUAL(u"Mint"_ustr,
+                             static_cast<SdPage&>(pPage->TRG_GetMasterPage()).GetName());
+        SdrObject* pBody = pPage->GetPresObj(PresObjKind::Outline);
+        CPPUNIT_ASSERT(pBody);
+        CPPUNIT_ASSERT(pBody->GetStyleSheet());
+        CPPUNIT_ASSERT_EQUAL(OUString(pPage->GetLayoutName() + " 1"),
+                             pBody->GetStyleSheet()->GetName());
+    };
+    checkBodyFrame();
+    saveAndReload(TestFilter::ODP);
+    checkBodyFrame();
+}
+
 CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testDesignMasterRoleFromName)
 {
     // A master's part is read from role keywords in its name, so a real
