@@ -272,15 +272,21 @@ namespace FileUtil
         nftw(path.c_str(), nftw_rmdir_cb, 128, FTW_DEPTH | FTW_PHYS);
     }
 
-    std::string realpath(const char* path)
+    std::optional<std::string> resolveRealpath(const char* path)
     {
         char* resolved = ::realpath(path, nullptr);
-        if (resolved)
-        {
-            std::string real = resolved;
-            free(resolved);
-            return real;
-        }
+        if (!resolved)
+            return std::nullopt;
+
+        std::string real = resolved;
+        free(resolved);
+        return real;
+    }
+
+    std::string realpath(const char* path)
+    {
+        if (std::optional<std::string> real = resolveRealpath(path))
+            return std::move(*real);
 
         LOG_SYS("Failed to get the realpath of [" << path << ']');
         return path;
@@ -500,10 +506,23 @@ namespace FileUtil
 
         // realpath follows every link, so the file is inside the jail only when its real path is
         // under the real path of the directory the jail maps to.
-        std::string realDir = realpath(localDir);
-        if (!realDir.ends_with('/'))
-            realDir += '/';
-        if (!realpath(localPath).starts_with(realDir))
+        const std::optional<std::string> realPath = resolveRealpath(localPath.c_str());
+        if (!realPath)
+        {
+            LOG_SYS("File [" << Anonymizer::anonymizeUrl(localPath) << "] does not resolve");
+            return std::string();
+        }
+
+        std::optional<std::string> realDir = resolveRealpath(localDir.c_str());
+        if (!realDir)
+        {
+            LOG_SYS("Jail directory [" << localDir << "] does not resolve");
+            return std::string();
+        }
+
+        if (!realDir->ends_with('/'))
+            *realDir += '/';
+        if (!realPath->starts_with(*realDir))
         {
             LOG_WRN("File [" << Anonymizer::anonymizeUrl(localPath) << "] is outside the jail");
             return std::string();

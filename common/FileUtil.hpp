@@ -15,6 +15,7 @@
 #include <chrono>
 #include <fcntl.h>
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <sys/stat.h>
 
@@ -143,8 +144,12 @@ namespace FileUtil
     /// Create a temporary directory in the root provided
     std::string createTmpDir(const std::string& dirName, std::string root = std::string());
 
-    /// Returns the realpath(3) of the provided path.
+    /// Returns the realpath(3) of the provided path, or the path itself when it does not resolve.
     std::string realpath(const char* path);
+
+    /// Returns the realpath(3) of the provided path, or nothing when it does not resolve.
+    std::optional<std::string> resolveRealpath(const char* path);
+
     inline std::string realpath(const std::string& path)
     {
         return realpath(path.c_str());
