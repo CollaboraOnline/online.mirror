@@ -3,7 +3,7 @@
  * window.L.CanvasTileLayer is a layer with canvas based rendering.
  */
 
-/* global app JSDialog CanvasSectionContainer GraphicSelection CanvasOverlay CursorHeaderSection $ _ CPolyUtil CPolygon Cursor UNOKey cool OtherViewCellCursorSection RenderManager SplitSection TextSelections CellSelectionMarkers URLPopUpSection CalcValidityDropDown DocumentBase CellCursorSection FormFieldButton TextCursorSection CStyleData CSelections CReferences OtherViewGraphicSelectionSection ShapeLockLabelSection ShapeLockCalloutSection CompareChangesLabelSection AnimatedGifManager ViewState RenderGeometrySection LocalCaret DropCaretSection CalcVectorManager */
+/* global app JSDialog CanvasSectionContainer GraphicSelection CanvasOverlay CursorHeaderSection $ _ CPolyUtil CPolygon Cursor UNOKey cool OtherViewCellCursorSection RenderManager SplitSection TextSelections CellSelectionMarkers URLPopUpSection CalcValidityDropDown DocumentBase CellCursorSection FormFieldButton TextCursorSection CStyleData CSelections CReferences OtherViewGraphicSelectionSection ShapeLockLabelSection ShapeLockCalloutSection CompareChangesLabelSection AnimatedGifManager VideoPosterManager ViewState RenderGeometrySection LocalCaret DropCaretSection CalcVectorManager */
 
 function clamp(num, min, max)
 {
@@ -4340,6 +4340,10 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
 		// Plays animated GIFs over the document.
 		if (!this._animatedGifManager)
 			this._animatedGifManager = new AnimatedGifManager(map);
+
+		// Gives the videos a preview image, which the engine cannot make itself.
+		if (!this._videoPosterManager)
+			this._videoPosterManager = new VideoPosterManager(map);
 
 		if (!this._viewState)
 			this._viewState = new ViewState(map);
