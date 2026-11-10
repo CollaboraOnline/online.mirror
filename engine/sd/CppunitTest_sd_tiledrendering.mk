@@ -29,6 +29,7 @@ $(eval $(call gb_CppunitTest_use_libraries,sd_tiledrendering, \
     subsequenttest \
     svl \
     svt \
+    avmedia \
     svxcore \
     sd \
     sdqahelper \
