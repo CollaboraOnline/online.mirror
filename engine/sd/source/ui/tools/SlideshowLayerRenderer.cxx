@@ -15,6 +15,7 @@
 #include <svx/sdr/contact/viewobjectcontact.hxx>
 #include <svx/sdr/contact/viewcontact.hxx>
 #include <svx/sdr/contact/objectcontact.hxx>
+#include <svx/svdograf.hxx>
 #include <svx/svdoutl.hxx>
 #include <svx/svdpagv.hxx>
 #include <svx/sdr/primitive2d/svx_primitivetypes2d.hxx>
@@ -434,6 +435,15 @@ private:
                || (mrRenderState.mbDateTimeEnabled && svType == u"DateTime");
     }
 
+    static bool isAnimatedGraphic(const SdrObject* pObject)
+    {
+        if (pObject->GetObjIdentifier() != SdrObjKind::Graphic)
+            return false;
+        const Graphic& rGraphic = static_cast<const SdrGrafObj*>(pObject)->GetGraphic();
+        return rGraphic.IsAnimated() && rGraphic.IsGfxLink()
+               && rGraphic.GetGfxLink().GetType() == GfxLinkType::NativeGif;
+    }
+
     SdrObject* getAnimatedAncestor(SdrObject* pObject) const
     {
         SdrObject* pAncestor = pObject;
@@ -608,6 +618,16 @@ public:
                 mpCurrentRenderPass->mpObject = pObject;
                 closeRenderPass();
             }
+        }
+        // An animated image in an animated group is drawn with its group.
+        else if (isAnimatedGraphic(pObject) && !getAnimatedAncestor(pObject))
+        {
+            closeRenderPass();
+            mpCurrentRenderPass->maObjectsAndParagraphs.emplace(pObject, std::deque<sal_Int32>());
+            mpCurrentRenderPass->meStage = eCurrentStage;
+            mpCurrentRenderPass->mpObject = pObject;
+            mpCurrentRenderPass->mbAnimatedGraphic = true;
+            closeRenderPass();
         }
         else
         {
@@ -1066,6 +1086,8 @@ void SlideshowLayerRenderer::writeJSON(std::string& rJsonMsg, RenderPass const& 
         else
         {
             aJsonWriter.put("type", "bitmap");
+            if (rRenderPass.mbAnimatedGraphic)
+                aJsonWriter.put("gifId", pObject->GetUniqueID());
             writeContentNode(aJsonWriter);
         }
     }

@@ -73,12 +73,16 @@ interface LayerInfo {
 	type?: 'bitmap' | 'placeholder' | 'animated';
 	content: LayerContentType;
 	isField?: boolean;
+	// The id of the animated image that the graphic shape in this layer plays.
+	gifId?: number;
 }
 
 interface LayerEntry {
 	type: 'bitmap' | 'placeholder' | 'animated';
 	content: LayerContentType;
 	isField?: boolean;
+	// The id of the animated image that the graphic shape in this layer plays.
+	gifId?: number;
 }
 
 class LayerDrawing {
@@ -108,6 +112,7 @@ class LayerDrawing {
 	private layerRenderer: LayerRenderer;
 	private videos = new SlideVideos();
 	private gifRenderers: Map<string, Array<AnimatedContentRenderer>> = new Map();
+	private gifsDrawnWithLayer: Set<number> = new Set();
 	private isTransitionActive: boolean = false;
 	private queuedLayers: any[] = [];
 	private isDecompressing: boolean = false;
@@ -207,14 +212,27 @@ class LayerDrawing {
 	public composeLayers(slideHash: string): void {
 		if (this.isDisposed()) return;
 
+		this.gifsDrawnWithLayer.clear();
 		this.drawBackground(slideHash);
 		this.drawMasterPage(slideHash);
 		this.drawTextField(slideHash);
 		this.drawDrawPage(slideHash);
 		this.videos.render(slideHash, (shapeId) =>
-			this.videoLook(slideHash, shapeId),
+			this.shapeLook(slideHash, shapeId),
 		);
 		this.drawGifs(slideHash);
+	}
+
+	private drawGifWithLayer(slideHash: string, gifId: number) {
+		const gifRenderers = this.gifRenderers.get(slideHash);
+		if (!gifRenderers) return;
+
+		for (const gifRenderer of gifRenderers) {
+			if (gifRenderer.infoId !== gifId) continue;
+			gifRenderer.render(this.shapeLook(slideHash, gifId));
+			this.gifsDrawnWithLayer.add(gifId);
+			return;
+		}
 	}
 
 	public pauseVideos(slideHash: string) {
@@ -268,7 +286,8 @@ class LayerDrawing {
 		if (!gifRenderers) return;
 
 		for (const gifRenderer of gifRenderers) {
-			gifRenderer.render();
+			if (this.gifsDrawnWithLayer.has(gifRenderer.infoId)) continue;
+			gifRenderer.render(this.shapeLook(slideHash, gifRenderer.infoId));
 		}
 	}
 
@@ -644,6 +663,7 @@ class LayerDrawing {
 		const layerEntry: LayerEntry = {
 			type: info.type,
 			content: info.content,
+			gifId: info.gifId,
 		};
 		if (info.type === 'bitmap') {
 			if (!this.checkAndAttachImageData(layerEntry.content as ImageInfo, img))
@@ -777,9 +797,10 @@ class LayerDrawing {
 		return true;
 	}
 
-	// How the video of the shape is drawn: in the state of the shape's
-	// animated element. Undefined where no animation targets the shape.
-	private videoLook(
+	// How the video or animated image of the shape is drawn: in the state of
+	// the shape's animated element. Undefined where no animation targets the
+	// shape.
+	private shapeLook(
 		slideHash: string,
 		shapeId: number,
 	): AnimatedContentLook | undefined {
@@ -798,6 +819,7 @@ class LayerDrawing {
 	private drawDrawPageLayer(slideHash: string, layer: LayerEntry) {
 		if (layer.type === 'bitmap') {
 			this.drawBitmap(layer.content as ImageInfo);
+			if (layer.gifId) this.drawGifWithLayer(slideHash, layer.gifId);
 		} else if (layer.type === 'animated') {
 			const content = layer.content as AnimatedShapeInfo;
 			if (content.type === 'bitmap') {
