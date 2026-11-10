@@ -6362,6 +6362,12 @@ void ChildSession::rememberEventsForInactiveUser(const COKitCallbackType type,
     {
         _stateRecorder.recordInvalidate(); // TODO remember the area, not just a bool ('true' invalidates everything)
     }
+    else if (type == COKitCallbackType::PRESENTATION_INFO)
+    {
+        // The presentation info is read from the document when it is sent, so the last change
+        // stands for all of them, and the user gets the info as it is when they are active again.
+        _stateRecorder.recordEvent(type, payload);
+    }
     else if (type == COKitCallbackType::INVALIDATE_VISIBLE_CURSOR ||
              type == COKitCallbackType::CURSOR_VISIBLE ||
              type == COKitCallbackType::TEXT_SELECTION ||
