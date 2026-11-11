@@ -75,6 +75,9 @@ namespace cool {
 		/// start up to but not including end. The page entry is at position
 		/// 0, and the master draws with it. Absent where the whole order is.
 		paintRange?: { start: number; end: number };
+		/// The positions in the paint order of the master that are drawn, from start up to but not
+		/// including end. Absent where the whole master is.
+		masterRange?: { start: number; end: number };
 		/// What to draw over an object, by object id. Each entry draws into the context given to
 		/// it, right after its object. Absent where nothing is.
 		drawOver?: Map<number, (context: CanvasRenderingContext2D) => void>;
