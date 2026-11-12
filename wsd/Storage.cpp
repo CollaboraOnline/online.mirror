@@ -103,6 +103,18 @@ std::string StorageBase::getJailPresetsPath() const
     return getLocalJailPath(_localStorePath, JAILED_CONFIG_ROOT);
 }
 
+int StorageBase::openFileUploading() const
+{
+    std::string jailPath =
+        Poco::Path(_jailPath, Poco::Path(_jailedFilePath).getFileName()).toString() +
+        TO_UPLOAD_SUFFIX + UPLOADING_SUFFIX;
+    if (jailPath.starts_with('/'))
+        jailPath.erase(0, 1);
+
+    return FileUtil::openFileInJail(COOLWSD::EnableMountNamespaces, _localStorePath,
+                                    std::move(jailPath));
+}
+
 #endif
 
 void StorageBase::initialize()

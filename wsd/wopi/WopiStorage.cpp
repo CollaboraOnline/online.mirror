@@ -832,6 +832,15 @@ std::string WopiStorage::downloadDocument(const Poco::URI& uriObject, const std:
         return Poco::Path(getJailPath(), getFileInfo().getFilename()).toString();
 }
 
+int WopiStorage::openFileToUpload(const std::string& saveAsPath, bool isSaveAs) const
+{
+    if (!isSaveAs)
+        return openFileUploading();
+
+    // The save-as file is where the kit's reply named it, after it was found in the jail.
+    return FileUtil::openRegularFile(saveAsPath);
+}
+
 std::size_t WopiStorage::uploadLocalFileToStorageAsync(
     const Authorization& auth, LockContext& lockCtx, const std::string& saveAsPath,
     const std::string& saveAsFilename, const bool isRename, const Attributes& attribs,
@@ -857,8 +866,9 @@ std::size_t WopiStorage::uploadLocalFileToStorageAsync(
     const std::string filePath(isSaveAs ? saveAsPath : getRootFilePathUploading());
     std::string filePathAnonym = Anonymizer::anonymizeUrl(filePath);
 
-    const FileUtil::Stat fileStat(filePath);
-    if (!fileStat.good())
+    const auto file =
+        std::make_shared<http::InputFile>(openFileToUpload(saveAsPath, isSaveAs));
+    if (file->size() < 0)
     {
         LOG_ERR("Cannot access file [" << filePathAnonym << "] to upload to wopi storage.");
         asyncUploadCallback(
@@ -867,7 +877,7 @@ std::size_t WopiStorage::uploadLocalFileToStorageAsync(
         return 0;
     }
 
-    const std::size_t size = (fileStat.good() ? fileStat.size() : 0);
+    const std::size_t size = file->size();
 
     Poco::URI uriObject(getUri());
     uriObject.setPath(isSaveAs || isRename ? uriObject.getPath()
@@ -945,7 +955,7 @@ std::size_t WopiStorage::uploadLocalFileToStorageAsync(
         httpRequest.setContentType("application/octet-stream");
         httpRequest.setContentLength(size);
 
-        httpRequest.setBodyFile(filePath);
+        httpRequest.setBodyFile(file);
 
         http::Session::FinishedCallback finishedCallback =
             [this, startTime, wopiLog,
