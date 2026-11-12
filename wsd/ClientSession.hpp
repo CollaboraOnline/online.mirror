@@ -548,6 +548,9 @@ public:
     void updateBrowserSettingsJSON(const std::string& json);
 #endif
 
+    /// Marks the view as one through which another document reads this one.
+    void setRemoteDocumentConnection() { _isRemoteDocumentConnection = true; }
+
 private:
     /// Puts the set clipboard content in clipFile where the kit can read it, and tells the kit to
     /// use it. False when it cannot be put there.
@@ -881,7 +884,8 @@ private:
     /// If Session is for convert-to
     bool _isConvertTo;
 
-    /// True for a headless connection, one whose load named a connection chain.
+    /// True for a view through which another document reads this one: a headless connection,
+    /// whose load names a connection chain, or the view of a preview.
     bool _isRemoteDocumentConnection;
 
     /// True after a reconnect, until the browser's next load has refreshed the view.
