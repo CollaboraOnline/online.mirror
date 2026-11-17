@@ -541,6 +541,7 @@ interface ComboBoxWidget extends WidgetJSON {
 	// entries which are values of the box but are not offered in its list
 	hiddenEntries?: Array<string | number>;
 	entrycompletion?: boolean;
+	entrycompletionmatchcase?: boolean;
 }
 
 interface TreeColumnJSON {
