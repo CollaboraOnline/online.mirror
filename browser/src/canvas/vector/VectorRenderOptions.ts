@@ -78,6 +78,9 @@ namespace cool {
 		/// The positions in the paint order of the master that are drawn, from start up to but not
 		/// including end. Absent where the whole master is.
 		masterRange?: { start: number; end: number };
+		/// The ids of the objects of the master that are left out of the render. Absent where
+		/// every master object the page shows is drawn.
+		hiddenMasterObjects?: ReadonlySet<number>;
 		/// What to draw over an object, by object id. Each entry draws into the context given to
 		/// it, right after its object. Absent where nothing is.
 		drawOver?: Map<number, (context: CanvasRenderingContext2D) => void>;

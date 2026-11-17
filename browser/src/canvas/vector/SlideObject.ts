@@ -324,7 +324,8 @@ namespace cool {
 		/// that has no path of its own.
 		path?: ObjectPathPolygon[];
 		/// What kind of object it is, as the drawing layer numbers the kinds: 2 a line, 24 a
-		/// connector, 25 a caption, 29 a measurement, 33 a custom shape, 35 a table.
+		/// connector, 25 a caption, 29 a measurement, 33 a custom shape, 34 a video or a sound,
+		/// 35 a table.
 		objectKind?: number;
 		/// True where the object is a diagram, which is a set of shapes the office lays out from
 		/// data it holds beside them.
