@@ -93,6 +93,7 @@ function _createEntryImage(
 		builder.options.cssClass,
 		parent,
 	) as HTMLImageElement;
+	app.LOUtil.preventDrag(img);
 	if (image) img.src = image;
 
 	if (hasText) {
