@@ -115,6 +115,12 @@ int StorageBase::openFileUploading() const
                                     std::move(jailPath));
 }
 
+int StorageBase::openLocalFileInJail(const std::string& localPath) const
+{
+    return FileUtil::openLocalFileInJail(COOLWSD::EnableMountNamespaces, _localStorePath,
+                                         localPath);
+}
+
 #endif
 
 void StorageBase::initialize()

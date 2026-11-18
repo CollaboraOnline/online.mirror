@@ -837,8 +837,7 @@ int WopiStorage::openFileToUpload(const std::string& saveAsPath, bool isSaveAs) 
     if (!isSaveAs)
         return openFileUploading();
 
-    // The save-as file is where the kit's reply named it, after it was found in the jail.
-    return FileUtil::openRegularFile(saveAsPath);
+    return openLocalFileInJail(saveAsPath);
 }
 
 std::size_t WopiStorage::uploadLocalFileToStorageAsync(
