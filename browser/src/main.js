@@ -184,7 +184,7 @@ var _codaUploadOnSave = function(fileBytes, tag, force) {
 	});
 };
 
-// Download the templates that the cloud account of this document lists. Only the Qt app stores
+// Download the files that the cloud account of this document lists. Only the Qt app stores
 // them, from its editor page in an account window.
 const _codaSyncAccountPresets = function() {
 	if (!window.ThisIsTheQtApp)
