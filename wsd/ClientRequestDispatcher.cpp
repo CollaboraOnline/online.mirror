@@ -2419,12 +2419,15 @@ bool ClientRequestDispatcher::handlePostRequest(const RequestDetails& requestDet
             http::Response response(http::StatusCode::OK);
             FileServerRequestHandler::hstsHeaders(response);
 
-            // Instruct browsers to download the file, not display it
-            // with the exception of SVG where we need the browser to
-            // actually show it.
-            response.setContentType(getContentType(fileName));
+            const std::string contentType = getContentType(fileName);
+            response.setContentType(contentType);
+            response.set("X-Content-Type-Options", "nosniff");
             if (serveAsAttachment)
                 response.set("Content-Disposition", "attachment; filename=\"" + fileName + '"');
+
+            // The slideshow is shown as an inline SVG with its own script.
+            if (serveAsAttachment || contentType != "image/svg+xml")
+                response.set("Content-Security-Policy", "sandbox");
 
             if (COOLWSD::WASMState != COOLWSD::WASMActivationState::Disabled)
             {
