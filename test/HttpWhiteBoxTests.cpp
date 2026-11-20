@@ -32,6 +32,7 @@ class HttpWhiteBoxTests : public CPPUNIT_NS::TestFixture
 
     CPPUNIT_TEST(testHeader);
     CPPUNIT_TEST(testHeaderFieldWithControlCharacter);
+    CPPUNIT_TEST(testResponseBodyKeepsContentType);
 
     CPPUNIT_TEST(testRequestParserValidComplete);
     CPPUNIT_TEST(testRequestParserValidIncomplete);
@@ -51,6 +52,7 @@ class HttpWhiteBoxTests : public CPPUNIT_NS::TestFixture
     void testStatusLineSerialize();
     void testHeader();
     void testHeaderFieldWithControlCharacter();
+    void testResponseBodyKeepsContentType();
     void testRequestParserValidComplete();
     void testRequestParserValidIncomplete();
     void testHeaderEndsAtFirstBlankLine();
@@ -473,6 +475,23 @@ PK)x";
         // is not a hex size.
         LOK_ASSERT_EQUAL(ClipboardData::isOwnFormat(stream), false);
     }
+}
+
+void HttpWhiteBoxTests::testResponseBodyKeepsContentType()
+{
+    constexpr std::string_view testname = __func__;
+
+    http::Response typed(http::StatusCode::OK);
+    typed.set("Content-Type", "application/json; charset=utf-8");
+    typed.setBody("{}");
+    LOK_ASSERT_EQUAL_STR("application/json; charset=utf-8", typed.header().getContentType());
+
+    typed.setBody("x", "text/plain");
+    LOK_ASSERT_EQUAL_STR("text/plain", typed.header().getContentType());
+
+    http::Response untyped(http::StatusCode::OK);
+    untyped.setBody("<p/>");
+    LOK_ASSERT_EQUAL_STR("text/html;charset=utf-8", untyped.header().getContentType());
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(HttpWhiteBoxTests);
