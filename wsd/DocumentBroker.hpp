@@ -1242,6 +1242,10 @@ private:
     /// Handles the completion of successful uploading to storage.
     void handleUploadToStorageSuccessful(const StorageBase::UploadResult& uploadResult);
 
+    /// Renames the file oldName in the jail to newName, a name in the same directory. Returns
+    /// true when it was renamed.
+    bool renameInJail(const std::string& oldName, const std::string& newName) const;
+
     /// Handles the completion of failed uploading to storage.
     void handleUploadToStorageFailed(const StorageBase::UploadResult& uploadResult);
 
