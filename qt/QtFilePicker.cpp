@@ -15,6 +15,37 @@
 #include <QStringList>
 #include <QUrl>
 
+QString caseInsensitiveNameFilter(const QString& filter)
+{
+    const qsizetype open = filter.lastIndexOf(QLatin1Char('('));
+    if (open < 0 || !filter.endsWith(QLatin1Char(')')))
+        return filter;
+
+    QString result = filter.left(open + 1);
+    bool inBrackets = false;
+    for (qsizetype i = open + 1; i < filter.size() - 1; ++i)
+    {
+        const QChar c = filter[i];
+        // A bracket expression that the pattern already has stays as it is.
+        if (c == QLatin1Char('['))
+            inBrackets = true;
+        else if (c == QLatin1Char(']'))
+            inBrackets = false;
+
+        if (!inBrackets && c.toLower() != c.toUpper())
+        {
+            result += QLatin1Char('[');
+            result += c.toLower();
+            result += c.toUpper();
+            result += QLatin1Char(']');
+        }
+        else
+            result += c;
+    }
+    result += QLatin1Char(')');
+    return result;
+}
+
 // The engine asks the user for a file. Convert the details on the calling thread, then
 // show a QFileDialog on the GUI thread and answer through the completion; the engine's
 // main loop keeps running while the dialog is open.
@@ -40,7 +71,7 @@ static void filePickerProviderPick(const char* pTitle, const COKitFilePickerFilt
         if (name.isEmpty())
             name = QObject::tr("Supported files");
 
-        nameFilters << name + " (" + wildcards + ")";
+        nameFilters << caseInsensitiveNameFilter(name + " (" + wildcards + ")");
     }
 
     QMetaObject::invokeMethod(
