@@ -261,12 +261,10 @@ private:
     /// Create an http::Request with the common headers.
     http::Request initHttpRequest(const Poco::URI& uri, const Authorization& auth) const;
 
-    /// Download the document from the given URI.
-    /// Does not add authorization tokens or any other logic.
-    /// hostChecked is true when the host of uriObject passed the WOPI host check.
+    /// Download the document from the given URI, connecting only to the addresses the WOPI host
+    /// list allows. Does not add authorization tokens or any other logic.
     std::string downloadDocument(const Poco::URI& uriObject, const std::string& uriAnonym,
-                                 const Authorization& auth, unsigned redirectLimit,
-                                 bool hostChecked);
+                                 const Authorization& auth, unsigned redirectLimit);
 
 private:
     /// A URl provided by the WOPI host to use for GetFile.

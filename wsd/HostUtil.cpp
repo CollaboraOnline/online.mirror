@@ -120,6 +120,19 @@ bool HostUtil::allowedWopiHost(const std::string& host, int port)
     return WopiEnabled && WopiHosts.match(host, port);
 }
 
+bool HostUtil::allowedWopiUrl(const std::string& url)
+{
+    try
+    {
+        const Poco::URI uri(url);
+        return allowedWopiHost(uri.getHost(), uri.getPort());
+    }
+    catch (const std::exception&)
+    {
+        return false;
+    }
+}
+
 void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
 {
     WopiEnabled = conf.getBool("storage.wopi[@allow]", false);
