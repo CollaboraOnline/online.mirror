@@ -222,6 +222,7 @@ const _codaReconnect = function() {
 		_codaReconnectDelay = 0;
 		if (map.isEditMode())
 			map._sendEditingStarted();
+		global.collab.resendRequests();
 	};
 
 	const retryLater = function(err) {
