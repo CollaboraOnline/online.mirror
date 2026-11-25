@@ -125,6 +125,8 @@ IMPL_LINK_NOARG(SdrObjEditView, ImpModifyHdl, LinkParamNone*, void)
     maTextEditUpdateTimer.SetTimeout(EDIT_UPDATEDATA_TIMEOUT);
     maTextEditUpdateTimer.Start();
 
+    OnTextEditModified();
+
     // A reader that draws the text of the edit from the model wants it as it is typed. The
     // timer above waits for a pause before it moves the model, which is the cadence the shapes
     // want and far too slow for the text itself.
@@ -1739,13 +1741,9 @@ bool SdrObjEditView::SdrBeginTextEdit(SdrObject* pObj_, SdrPageView* pPV, vcl::W
             mpTextEditOutliner->SetStatusEventHdl(
                 LINK(this, SdrObjEditView, ImpOutlinerStatusEventHdl));
 
-            // IASS: start listening to ModelChanges of TextEdit. A reader that
-            // draws from the model needs the same listening, its broadcast comes
-            // from the update timer this handler starts.
-            if (isInteractiveSlideShow()
-                || pTextObj->GetViewContact().hasMultipleViewObjectContacts()
-                || pTextObj->getSdrModelFromSdrObject().IsDrawnFromModel())
-                mpTextEditOutliner->SetModifyHdl(LINK(this, SdrObjEditView, ImpModifyHdl));
+            // IASS: start listening to ModelChanges of TextEdit. Each change of the
+            // text restarts the update timer, and the view learns of it.
+            mpTextEditOutliner->SetModifyHdl(LINK(this, SdrObjEditView, ImpModifyHdl));
 
             if (pTextObj->IsChainable())
             {
