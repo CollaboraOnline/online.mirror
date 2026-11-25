@@ -495,7 +495,7 @@ class Document: NSDocument {
             fileName = fileURL.lastPathComponent
         }
         else {
-            fileName = "Untitled"
+            fileName = NSLocalizedString("Untitled", comment: "File name of a document that has not been saved yet; it has to be valid as a file name")
         }
 
         try writeTemporaryCopy(data, named: fileName)
