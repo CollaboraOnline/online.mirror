@@ -296,7 +296,7 @@ void HostUtil::setFirstHost(const Poco::URI& uri)
         if (FirstHost.empty())
         {
             FirstHost = uri.getAuthority();
-            addWopiHost(uri.getHost(), 0, true);
+            addWopiHost(uri.getHost(), uri.getPort(), true);
         }
     }
     else if(!FirstHost.empty() && FirstHost != uri.getAuthority())
