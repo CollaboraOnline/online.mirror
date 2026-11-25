@@ -1373,7 +1373,7 @@ void SwView::afterCallbackRegistered()
     {
         std::shared_ptr<model::ColorSet> pThemeColors = pDocShell->GetThemeColors();
         std::set<Color> aDocumentColors = pDocShell->GetDocColors();
-        svx::theme::notifyKit(pThemeColors, aDocumentColors);
+        svx::theme::notifyKit(pThemeColors, aDocumentColors, this);
     }
 }
 
