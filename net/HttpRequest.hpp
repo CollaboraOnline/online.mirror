@@ -27,6 +27,7 @@
 #include <netdb.h>
 
 #include <Common.hpp>
+#include <common/Anonymizer.hpp>
 #include <common/StateEnum.hpp>
 #include <NetUtil.hpp>
 #include <net/Socket.hpp>
@@ -1883,8 +1884,9 @@ private:
             (timeout > std::chrono::microseconds::zero() && duration > timeout) ||
             SigUtil::getTerminationFlag())
         {
-            LOG_WRN("CheckTimeout: Timeout while requesting [" << _request.getVerb() << ' ' << _host
-                                                               << _request.getUrl() << "] after " << duration);
+            LOG_WRN("CheckTimeout: Timeout while requesting ["
+                    << _request.getVerb() << ' ' << _host
+                    << Anonymizer::hideAuthorization(_request.getUrl()) << "] after " << duration);
 
             // Flag that we timed out.
             _response->timeout();

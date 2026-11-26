@@ -33,6 +33,7 @@
 #include "DocumentBroker.hpp"
 #include "COOLWSD.hpp"
 #include "FileServer.hpp"
+#include <common/Anonymizer.hpp>
 #include <common/Common.hpp>
 #include <common/JsonUtil.hpp>
 #include <common/Log.hpp>
@@ -114,7 +115,8 @@ ClientSession::ClientSession(
         , _sentBrowserSetting(false)
 {
     const std::size_t curConnections = ++COOLWSD::NumConnections;
-    LOG_INF("ClientSession ctor [" << getName() << "] for URI: [" << _uriPublic.toString()
+    LOG_INF("ClientSession ctor [" << getName() << "] for URI: ["
+                                   << Anonymizer::anonymizeUrl(_uriPublic.toString())
                                    << "], current number of connections: " << curConnections);
 
     // populate with random values.

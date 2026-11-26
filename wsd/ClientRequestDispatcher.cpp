@@ -2171,7 +2171,7 @@ bool ClientRequestDispatcher::handleClientProxyRequest(const Poco::Net::HTTPRequ
     //FIXME: The DocumentURI includes the WOPISrc, which makes it potentially invalid URI.
     const std::string url = requestDetails.getLegacyDocumentURI();
 
-    LOG_INF("URL [" << url << "] for Proxy request.");
+    LOG_INF("URL [" << Anonymizer::anonymizeUrl(url) << "] for Proxy request.");
     auto uriPublic = RequestDetails::sanitizeURI(url);
     const auto docKey = RequestDetails::getDocKey(uriPublic);
     const std::string fileId = Uri::getFilenameFromURL(docKey);

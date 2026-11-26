@@ -36,7 +36,7 @@ void WopiProxy::handleRequest([[maybe_unused]] const std::shared_ptr<Terminating
         url = url.substr(6);
     }
 
-    LOG_INF("URL [" << url << "] for WS Request.");
+    LOG_INF("URL [" << Anonymizer::anonymizeUrl(url) << "] for WS Request.");
     const auto uriPublic = RequestDetails::sanitizeURI(url);
     const auto docKey = RequestDetails::getDocKey(uriPublic);
     const std::string fileId = Uri::getFilenameFromURL(docKey);

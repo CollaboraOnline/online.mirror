@@ -1125,7 +1125,8 @@ bool DocumentBroker::download(
     const StorageBase::FileInfo fileInfo = _storage->getFileInfo();
     if (!fileInfo.isValid())
     {
-        LOG_ERR("Invalid fileinfo for URI [" << uriPublic.toString() << ']');
+        LOG_ERR("Invalid fileinfo for URI [" << Anonymizer::anonymizeUrl(uriPublic.toString())
+                                             << ']');
         return false;
     }
 
@@ -3748,7 +3749,8 @@ DocumentBroker::addSessionInternal(const std::shared_ptr<ClientSession>& session
     }
     catch (const StorageSpaceLowException&)
     {
-        LOG_ERR("Out of storage while loading document with URI [" << session->getPublicUri().toString() << "].");
+        LOG_ERR("Out of storage while loading document with URI ["
+                << Anonymizer::anonymizeUrl(session->getPublicUri().toString()) << "].");
 
         // We use the same message as is sent when some of cool's own locations are full,
         // even if in this case it might be a totally different location (file system, or

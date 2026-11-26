@@ -13,6 +13,7 @@
 
 #include "RequestDetails.hpp"
 #include "Util.hpp"
+#include <common/Anonymizer.hpp>
 #include "common/Log.hpp"
 #if !MOBILEAPP
 #include <HostUtil.hpp>
@@ -318,7 +319,8 @@ std::string RequestDetails::getDocKey(const Poco::URI& uri)
 #endif
 
     std::string docKey = Uri::encode(newUri);
-    LOG_INF("DocKey from URI [" << uri.toString() << "] => [" << docKey << ']');
+    LOG_INF("DocKey from URI [" << Anonymizer::anonymizeUrl(uri.toString()) << "] => [" << docKey
+                                << ']');
     return docKey;
 }
 #endif // !defined(BUILDING_TESTS)
