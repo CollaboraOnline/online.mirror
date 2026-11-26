@@ -5900,6 +5900,11 @@ bool ChildSession::saveAs(const StringVector& tokens)
             filterOptions = "EmbedImages";
         }
 
+        // The local path of the target. On Windows the path of a file URL starts with a slash
+        // before the drive letter, which Poco::Path does not take, so the path is converted first.
+        const Poco::Path targetPath(
+            FileUtil::localPathOfFileUri(wopiURL.getHost(), wopiURL.getPath()));
+
         if (_docManager->isDocPasswordProtected() && _docManager->haveDocPassword())
         {
             if (_docManager->getDocPasswordType() == DocumentPasswordType::ToView)
@@ -5945,8 +5950,6 @@ bool ChildSession::saveAs(const StringVector& tokens)
 
         // The desktop apps give no filename token, so a failure names the file from the URL.
         std::string encodedTargetName;
-        const Poco::Path targetPath(
-            FileUtil::localPathOfFileUri(wopiURL.getHost(), wopiURL.getPath()));
         Poco::URI::encode(targetPath.getFileName(), "", encodedTargetName);
 
         success = getLOKitDocument()->saveAs(
@@ -5956,7 +5959,7 @@ bool ChildSession::saveAs(const StringVector& tokens)
         // A target without an extension gets the one of the document type and a second try. A
         // target that has one failed for another reason, such as the user cancelling a question
         // the save asked, and is not tried again.
-        if (!success && Poco::Path(url).getExtension().empty())
+        if (!success && targetPath.getExtension().empty())
         {
             bool retry = true;
             switch (getLOKitDocument()->getDocumentType())
