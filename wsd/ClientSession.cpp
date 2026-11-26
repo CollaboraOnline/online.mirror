@@ -5156,7 +5156,8 @@ void ClientSession::enqueueSendMessage(const std::shared_ptr<Message>& data)
     // so a slow or stalled client that makes messages pile up is visible in the logs.
     const std::size_t queueBytesAfter = _senderQueue.bytes();
     if (queueBytesBefore <= LargeSenderQueueBytes && queueBytesAfter > LargeSenderQueueBytes)
-        LOG_WRN("Send queue for session [" << getId() << "] of doc [" << getDocURL()
+        LOG_WRN("Send queue for session [" << getId() << "] of doc ["
+                << Anonymizer::hideAuthorization(getDocURL())
                 << "] has grown to " << queueBytesAfter
                 << " bytes; the client appears to be reading slowly.");
 
