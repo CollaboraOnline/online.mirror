@@ -963,6 +963,29 @@ bool allowedOrigin([[maybe_unused]] const T& request,
     return true;
 }
 #endif
+
+/// Writes a request and its headers for the log, with the credentials in them hidden.
+void writeRequest(std::ostream& os, const Poco::Net::HTTPRequest& request)
+{
+    os << request.getMethod() << request.getVersion() << ' '
+       << Anonymizer::hideAuthorization(request.getURI())
+       << ", length: " << request.getContentLength64()
+       << ", chunked: " << request.getChunkedTransferEncoding();
+
+    const char* delimiter = ", ";
+    for (const auto& header : request)
+    {
+        os << delimiter << header.first << ": ";
+        if (Util::iequal(header.first, "Authorization") ||
+            Util::iequal(header.first, "Proxy-Authorization"))
+            os << "<hidden>";
+        else if (Util::iequal(header.first, "Referer"))
+            os << Anonymizer::hideAuthorization(header.second);
+        else
+            os << header.second;
+        delimiter = " / ";
+    }
+}
 }
 
 #if !MOBILEAPP
@@ -1271,12 +1294,10 @@ ClientRequestDispatcher::MessageResult ClientRequestDispatcher::handleMessage(Po
     }
     catch (const BadRequestException& exc)
     {
-        LOG_ERR("Bad request: " << request.getMethod() << request.getVersion() << ' '
-                                << request.getURI() << ", length: " << request.getContentLength64()
-                                << ", chunked: " << request.getChunkedTransferEncoding()
-                                << ", closeConnection " << closeConnection << ", " << [&](auto& log)
-                { Util::joinPair(log, request, " / "); } << ", socket-data: ["
-                                << COOLProtocol::getAbbreviatedMessage(socket->getInBuffer())
+        LOG_ERR("Bad request: " << [&](auto& log) { writeRequest(log, request); }
+                                << ", closeConnection " << closeConnection << ", socket-data: ["
+                                << Anonymizer::hideAuthorization(
+                                       COOLProtocol::getAbbreviatedMessage(socket->getInBuffer()))
                                 << "]: " << exc.what());
 
         // Bad request.
@@ -1286,11 +1307,10 @@ ClientRequestDispatcher::MessageResult ClientRequestDispatcher::handleMessage(Po
     catch (const std::exception& exc)
     {
         LOG_ERR("Exception while processing incoming request: "
-                << request.getMethod() << request.getVersion() << ' ' << request.getURI()
-                << ", length: " << request.getContentLength64() << ", chunked: "
-                << request.getChunkedTransferEncoding() << ", closeConnection " << closeConnection
-                << ", " << [&](auto& log) { Util::joinPair(log, request, " / "); }
-                << ", socket-data: [" << COOLProtocol::getAbbreviatedMessage(socket->getInBuffer())
+                << [&](auto& log) { writeRequest(log, request); } << ", closeConnection "
+                << closeConnection << ", socket-data: ["
+                << Anonymizer::hideAuthorization(
+                       COOLProtocol::getAbbreviatedMessage(socket->getInBuffer()))
                 << "]: " << exc.what());
 
         // Bad request.
