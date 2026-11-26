@@ -130,6 +130,7 @@ interface ConfigData {
 	themes: ConfigItem[] | null;
 	extensions: ConfigItem[] | null;
 	spif: ConfigItem[] | null;
+	cloudproviders: ConfigItem[] | null;
 	serverprivateinfo: ConfigItem[] | null;
 }
 
@@ -228,8 +229,16 @@ interface SectionConfig {
 	uploadPath: string;
 	enabledFor?: string;
 	debugOnly?: boolean;
+	// The section takes only a cloud provider file: a file with the extension .json, of at most
+	// cloudProviderFileMaxBytes bytes, whose JSON text is an object with kind "cloudproviders".
+	cloudProviderFile?: boolean;
+	// The section holds one file at most.
+	singleFile?: boolean;
 	element: HTMLElement | null;
 }
+
+// The size of the largest cloud provider file that the desktop app stores.
+const cloudProviderFileMaxBytes = 524288;
 
 const initTranslationStr = () => {
 	const element = document.getElementById('initial-variables');
@@ -1369,6 +1378,8 @@ class SettingIframe {
 		themesUpload: () => this.settingConfigBasePath() + '/themes/',
 		extensionsUpload: () => this.settingConfigBasePath() + '/extensions/',
 		spifUpload: () => this.settingConfigBasePath() + '/spif/',
+		cloudProvidersUpload: () =>
+			this.settingConfigBasePath() + '/cloudproviders/',
 		serverPrivateSettingsUpload: () =>
 			this.settingConfigBasePath() + '/serverprivateinfo/',
 	};
@@ -1653,6 +1664,29 @@ class SettingIframe {
 		});
 	}
 
+	// The reason why the desktop app would refuse the file as a cloud provider file, or null.
+	private async cloudProviderFileError(file: File): Promise<string | null> {
+		const notJson = _(
+			'The file is not a JSON file. Please choose a .json file.',
+		);
+		if (!file.name.toLowerCase().endsWith('.json')) return notJson;
+		if (file.size > cloudProviderFileMaxBytes)
+			return _('The file is larger than 512 KB.');
+		let data: any;
+		try {
+			data = await this.validateJsonFile(file);
+		} catch (error) {
+			return notJson;
+		}
+		if (
+			typeof data !== 'object' ||
+			data === null ||
+			data.kind !== 'cloudproviders'
+		)
+			return _('The file is not a cloud provider list.');
+		return null;
+	}
+
 	private getConfigSections(): SectionConfig[] {
 		if (this._configSections) return this._configSections;
 
@@ -1728,6 +1762,23 @@ class SettingIframe {
 				uploadPath: this.PATH.spifUpload(),
 				element: null,
 			},
+			{
+				id: 'cloudproviders',
+				sectionTitle: _('Cloud providers'),
+				sectionDesc: _(
+					'Upload a file (.json) with the labels and logos of more cloud providers. The desktop app adds these providers to the ones that it already offers.',
+				),
+				listId: 'cloudprovidersList',
+				inputId: 'cloudprovidersFile',
+				buttonId: 'uploadCloudprovidersButton',
+				fileAccept: '.json',
+				buttonText: _('Upload Cloud Providers'),
+				uploadPath: this.PATH.cloudProvidersUpload(),
+				enabledFor: 'systemconfig',
+				cloudProviderFile: true,
+				singleFile: true,
+				element: null,
+			},
 		];
 
 		return this._configSections;
@@ -1777,7 +1828,11 @@ class SettingIframe {
 						} else {
 							let file = fileInput.files[0];
 
-							this.uploadFile(cfg.uploadPath, file);
+							const error = cfg.cloudProviderFile
+								? await this.cloudProviderFileError(file)
+								: null;
+							if (error) SettingIframe.showErrorModal(error);
+							else this.uploadFile(cfg.uploadPath, file);
 						}
 						fileInput.value = '';
 					}
@@ -6018,6 +6073,19 @@ class SettingIframe {
 			if (data.extensions)
 				this.populateList('extensionsList', data.extensions, '/extensions');
 			if (data.spif) this.populateList('spifList', data.spif, '/spif');
+			if (data.cloudproviders)
+				this.populateList(
+					'cloudprovidersList',
+					data.cloudproviders,
+					'/cloudproviders',
+				);
+			this.getConfigSections().forEach((cfg) => {
+				if (!cfg.singleFile) return;
+				const button = document.getElementById(cfg.buttonId);
+				if (button instanceof HTMLButtonElement)
+					button.disabled =
+						document.querySelector(`#${cfg.listId} li`) !== null;
+			});
 		}
 
 		var navItem = document.querySelector<HTMLElement>(
