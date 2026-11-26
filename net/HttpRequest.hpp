@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <common/Anonymizer.hpp>
 #include <common/Common.hpp>
 #include <common/Log.hpp>
 #include <common/StateEnum.hpp>
@@ -1594,7 +1595,8 @@ public:
         if (!socketPoll)
         {
             LOG_ERR("Cannot start new asyncRequest without a valid SocketPoll: "
-                    << req.getVerb() << ' ' << host() << ':' << port() << ' ' << req.getUrl());
+                    << req.getVerb() << ' ' << host() << ':' << port() << ' '
+                    << Anonymizer::hideAuthorization(req.getUrl()));
 
             if (_onConnectFail)
             {
@@ -2089,8 +2091,9 @@ private:
             (timeout > std::chrono::microseconds::zero() && duration > timeout) ||
             SigUtil::getTerminationFlag())
         {
-            LOG_WRN("CheckTimeout: Timeout while requesting [" << _request.getVerb() << ' ' << _host
-                                                               << _request.getUrl() << "] after " << duration);
+            LOG_WRN("CheckTimeout: Timeout while requesting ["
+                    << _request.getVerb() << ' ' << _host
+                    << Anonymizer::hideAuthorization(_request.getUrl()) << "] after " << duration);
 
             // Flag that we timed out.
             _response->timeout();
