@@ -818,6 +818,7 @@ COOL_JS_LST =\
 	src/control/jsdialog/Widget.ButtonBox.ts \
 	src/control/jsdialog/Widget.Checkbox.ts \
 	src/control/jsdialog/Widget.Calendar.js \
+	src/control/jsdialog/Widget.CardView.tsx \
 	src/control/jsdialog/Widget.Chip.ts \
 	src/control/jsdialog/Widget.ProgressDots.tsx \
 	src/control/jsdialog/Widget.ColorPickerButton.js \
@@ -1935,6 +1936,7 @@ pot:
 		src/control/jsdialog/Widget.RadioButton.ts \
 		src/control/jsdialog/Widget.PushButton.ts \
 		src/control/jsdialog/Widget.ProgressDots.tsx \
+		src/control/jsdialog/Widget.CardView.tsx \
 		src/control/jsdialog/Widget.Comment.ts \
 		src/control/jsdialog/Widget.SpinField.ts \
 		src/control/jsdialog/Widget.FixedTextControl.ts \
