@@ -14,6 +14,7 @@
 #include <Poco/Net/HTTPRequest.h>
 #include <Poco/URI.h>
 
+#include <common/Anonymizer.hpp>
 #include <common/StringVector.hpp>
 #include <common/Uri.hpp>
 #include <common/Util.hpp>
@@ -299,14 +300,14 @@ public:
     std::string toString() const
     {
         std::ostringstream oss;
-        oss << _uriString << ' ' << (_isGet?"G":"")
+        oss << Anonymizer::hideAuthorization(_uriString) << ' ' << (_isGet?"G":"")
             << (_isHead?"H":"") << (_isProxy?"Proxy":"")
             << (_isWebSocket?"WebSocket":"");
         oss << ", host: " << _hostUntrusted;
         oss << ", path: " << _pathSegs.size();
         for (std::size_t i = 0; i < _pathSegs.size(); ++i)
-            oss << "\n[" << i << "] '" << _pathSegs[i] << '\'';
-        oss << "\nfull URI: " << _uriString;
+            oss << "\n[" << i << "] '" << Anonymizer::hideAuthorization(_pathSegs[i]) << '\'';
+        oss << "\nfull URI: " << Anonymizer::hideAuthorization(_uriString);
         return oss.str();
     }
 };

@@ -979,7 +979,8 @@ void ClientRequestDispatcher::handleIncomingMessage(SocketDisposition& dispositi
     catch (const BadRequestException& ex)
     {
         LOG_ERR('#' << socket->getFD() << " bad request: ["
-                    << COOLProtocol::getAbbreviatedMessage(socket->getInBuffer())
+                    << Anonymizer::hideAuthorization(
+                           COOLProtocol::getAbbreviatedMessage(socket->getInBuffer()))
                     << "]: " << ex.what());
 
         // Bad request.
@@ -989,7 +990,8 @@ void ClientRequestDispatcher::handleIncomingMessage(SocketDisposition& dispositi
     catch (const std::exception& exc)
     {
         LOG_ERR('#' << socket->getFD() << " Exception while processing incoming request: ["
-                    << COOLProtocol::getAbbreviatedMessage(socket->getInBuffer())
+                    << Anonymizer::hideAuthorization(
+                           COOLProtocol::getAbbreviatedMessage(socket->getInBuffer()))
                     << "]: " << exc.what());
 
         // Bad request.
