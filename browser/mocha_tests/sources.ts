@@ -415,6 +415,7 @@
 /// <reference path="../src/control/jsdialog/Util.ButtonType.ts" />
 /// <reference path="../src/control/jsdialog/Util.Dropdown.ts" />
 /// <reference path="../src/control/jsdialog/Util.PopoutWindow.ts" />
+/// <reference path="../src/control/jsdialog/Util.FitListsToDialog.ts" />
 /// <reference path="../src/control/jsdialog/Util.FocusCycle.ts" />
 /// <reference path="../src/control/jsdialog/Util.ModalHelper.js" />
 /// <reference path="../src/control/jsdialog/Util.WindowId.ts" />
