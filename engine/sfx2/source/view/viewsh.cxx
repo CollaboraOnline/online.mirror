@@ -380,20 +380,24 @@ OUString selectionEventTypeToString(sal_Int16 nEventId)
     }
 }
 
-bool selectionHasToBeNotified(const uno::Reference<accessibility::XAccessibleContext>& xContext)
+bool selectionHasToBeNotified(const uno::Reference<accessibility::XAccessibleContext>& xContext,
+                              sal_Int16 nDocumentType)
 {
     sal_Int16 nRole = xContext->getAccessibleRole();
     return
         nRole == accessibility::AccessibleRole::GRAPHIC ||
         nRole == accessibility::AccessibleRole::EMBEDDED_OBJECT ||
         nRole == accessibility::AccessibleRole::SHAPE ||
-        nRole == accessibility::AccessibleRole::TEXT_FRAME;
+        nRole == accessibility::AccessibleRole::TEXT_FRAME ||
+        (nRole == accessibility::AccessibleRole::TABLE && isPresentation(nDocumentType));
 }
 
-bool hasToBeActiveForEditing(sal_Int16 nRole)
+// Whether text whose parent has the role nRole is edited inside a selected object, which the user
+// enters first: a shape, or the cell of a table on a slide.
+bool hasToBeActiveForEditing(sal_Int16 nRole, sal_Int16 nDocumentType)
 {
-    return
-        nRole == accessibility::AccessibleRole::SHAPE;
+    return nRole == accessibility::AccessibleRole::SHAPE
+           || (nRole == accessibility::AccessibleRole::TABLE_CELL && isPresentation(nDocumentType));
 }
 
 sal_Int16 getParentRole(const uno::Reference<accessibility::XAccessibleContext>& xContext)
@@ -2098,6 +2102,18 @@ public:
         const sal_Int64 nStateSet
     );
 
+    /// The number of children of xContext to attach to and to detach from, counted from the first
+    /// child: every cell of a table on a slide, and at most MAX_ATTACHABLE_CHILDREN children of
+    /// anything else.
+    /// @throws uno::RuntimeException
+    sal_Int64 getAttachableChildCount(
+        const uno::Reference<accessibility::XAccessibleContext>& xContext) const;
+
+    /// Attaches to each attachable child of xContext and to what is below it.
+    /// @throws lang::IndexOutOfBoundsException
+    /// @throws uno::RuntimeException
+    void attachChildren(const uno::Reference<accessibility::XAccessibleContext>& xContext);
+
     // Writer sends no CHILD event when the caret enters a paragraph whose accessible object
     // already exists, e.g. one kept alive by the accessible object of a shape in it.
     void attachContextParagraphs();
@@ -2596,7 +2612,12 @@ void KitDocumentFocusListener::notifySelectionChanged(const uno::Reference<acces
     if (xContext.is())
     {
         OUString sName = getSelectionName(xContext);
-        const uno::Reference<XAccessibleContext> xTable = getFloatingTable(xContext);
+        // a table on a slide is selected itself, a floating table through its frame
+        const uno::Reference<XAccessibleContext> xTable
+            = xContext->getAccessibleRole() == AccessibleRole::TABLE
+                      && isPresentation(m_nDocumentType)
+                  ? xContext
+                  : getFloatingTable(xContext);
 
         // check for text content and send it with some limitations:
         // no more than 10 paragraphs, no more than 1000 chars
@@ -2626,7 +2647,7 @@ void KitDocumentFocusListener::notifySelectionChanged(const uno::Reference<acces
             }
             else
             {
-                // the paragraphs of a floating table are in its cells
+                // the paragraphs of a table are in its cells
                 std::vector<uno::Reference<XAccessibleContext>> aTextParents;
                 if (xTable.is())
                 {
@@ -3035,7 +3056,9 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                     {
                         case AccessibleStateType::ACTIVE:
                         {
-                            if (!m_bIsEditingInSelection && hasToBeActiveForEditing(getParentRole(xContext)))
+                            if (!m_bIsEditingInSelection
+                                && hasToBeActiveForEditing(getParentRole(xContext),
+                                                           m_nDocumentType))
                             {
                                 m_bIsEditingInSelection = true;
                             }
@@ -3125,7 +3148,17 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                             }
                             else if (isPresentation(m_nDocumentType))
                             {
-                                updateAndNotifyParagraph(xAccText, false, "STATE_CHANGED: FOCUSED");
+                                // the cell that the edit moves to is reported even when its text
+                                // equals the text of the last one
+                                if (m_bIsEditingInSelection && m_xFocusedText != xAccText
+                                    && getParentRole(xContext) == AccessibleRole::TABLE_CELL)
+                                {
+                                    updateParagraphInfo(xAccText, true, "STATE_CHANGED: FOCUSED");
+                                    notifyFocusedParagraphChanged(true);
+                                }
+                                else
+                                    updateAndNotifyParagraph(xAccText, false,
+                                                             "STATE_CHANGED: FOCUSED");
                             }
                             aboutTextFormatting("KitDocumentFocusListener::notifyEvent: STATE_CHANGED: FOCUSED", xAccText);
 
@@ -3307,6 +3340,12 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                         onShapeSelectionChanged(xSelectedObject, sAction);
                         break;
                     }
+                    case AccessibleRole::TABLE:
+                    {
+                        if (isPresentation(m_nDocumentType))
+                            onShapeSelectionChanged(xSelectedObject, sAction);
+                        break;
+                    }
                     case AccessibleRole::TABLE_CELL:
                     {
                         notifySelectionChanged(xSelectedObject, sAction);
@@ -3359,7 +3398,13 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
             }
             case AccessibleEventId::INVALIDATE_ALL_CHILDREN:
             {
-                SAL_INFO("kit.a11y", "Invalidate all children called");
+                // New children, such as the cells of an inserted row, come with no CHILD event of
+                // their own, so attach to them here.
+                const uno::Reference<XAccessibleContext> xContext(aEvent.Source, uno::UNO_QUERY);
+                if (xContext.is() && !isDocument(xContext->getAccessibleRole())
+                    && !(xContext->getAccessibleStateSet()
+                         & AccessibleStateType::MANAGES_DESCENDANTS))
+                    attachChildren(xContext);
                 break;
             }
             default:
@@ -3483,23 +3528,13 @@ void KitDocumentFocusListener::attachRecursive(
         if (!(nStateSet & accessibility::AccessibleStateType::MANAGES_DESCENDANTS))
         {
             if ((nStateSet & accessibility::AccessibleStateType::SELECTED) &&
-                selectionHasToBeNotified(xContext))
+                selectionHasToBeNotified(xContext, m_nDocumentType))
             {
                 uno::Reference< accessibility::XAccessible > xAccObj(xContext, uno::UNO_QUERY);
                 onShapeSelectionChanged(xAccObj, u"create"_ustr);
             }
 
-            sal_Int64 nmax = xContext->getAccessibleChildCount();
-            if( nmax > MAX_ATTACHABLE_CHILDREN )
-                nmax = MAX_ATTACHABLE_CHILDREN;
-
-            for( sal_Int64 n = 0; n < nmax; n++ )
-            {
-                uno::Reference< accessibility::XAccessible > xChild( xContext->getAccessibleChild( n ) );
-
-                if( xChild.is() )
-                    attachRecursive(xChild);
-            }
+            attachChildren(xContext);
         }
         else
         {
@@ -3534,6 +3569,32 @@ void KitDocumentFocusListener::attachRecursive(
                 }
             }
         }
+    }
+}
+
+// The text edit can go into any cell of a table on a slide, and only the paragraph of that cell
+// reports it, so every cell is attached.
+sal_Int64 KitDocumentFocusListener::getAttachableChildCount(
+    const uno::Reference<accessibility::XAccessibleContext>& xContext) const
+{
+    const sal_Int64 nCount = xContext->getAccessibleChildCount();
+    if (xContext->getAccessibleRole() == accessibility::AccessibleRole::TABLE
+        && isPresentation(m_nDocumentType))
+        return nCount;
+    return std::min(nCount, MAX_ATTACHABLE_CHILDREN);
+}
+
+void KitDocumentFocusListener::attachChildren(
+    const uno::Reference<accessibility::XAccessibleContext>& xContext)
+{
+    const sal_Int64 nmax = getAttachableChildCount(xContext);
+
+    for( sal_Int64 n = 0; n < nmax; n++ )
+    {
+        uno::Reference< accessibility::XAccessible > xChild( xContext->getAccessibleChild( n ) );
+
+        if( xChild.is() )
+            attachRecursive(xChild);
     }
 }
 
@@ -3599,7 +3660,7 @@ void KitDocumentFocusListener::detachRecursive(
         xBroadcaster->removeAccessibleEventListener(static_cast< accessibility::XAccessibleEventListener *>(this));
 
         if ((nStateSet & accessibility::AccessibleStateType::SELECTED) &&
-            selectionHasToBeNotified(xContext))
+            selectionHasToBeNotified(xContext, m_nDocumentType))
         {
             uno::Reference< accessibility::XAccessible > xAccObj(xContext, uno::UNO_QUERY);
             onShapeSelectionChanged(xAccObj, u"delete"_ustr);
@@ -3607,9 +3668,7 @@ void KitDocumentFocusListener::detachRecursive(
 
         if (bForce || !(nStateSet & accessibility::AccessibleStateType::MANAGES_DESCENDANTS))
         {
-            sal_Int64 nmax = xContext->getAccessibleChildCount();
-            if (nmax > MAX_ATTACHABLE_CHILDREN)
-                nmax = MAX_ATTACHABLE_CHILDREN;
+            const sal_Int64 nmax = getAttachableChildCount(xContext);
             for (sal_Int64 n = 0; n < nmax; n++)
             {
                 uno::Reference< accessibility::XAccessible > xChild(xContext->getAccessibleChild(n));
