@@ -129,6 +129,7 @@
 /// <reference path="./VectorColors.test.ts" />
 /// <reference path="./MochaHarness.test.ts" />
 /// <reference path="./AIChatSidebar.test.ts" />
+/// <reference path="./AIChatInsertImage.test.ts" />
 /// <reference path="./NotebookbarTabs.test.ts" />
 /// <reference path="./DocPartChanged.test.ts" />
 /// <reference path="./CloudDialogs.test.ts" />
