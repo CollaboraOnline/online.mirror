@@ -906,6 +906,7 @@ COOL_JS_LST =\
 	src/control/backstage/CloudDialogs.tsx \
 	src/control/Control.BackstageView.ts \
 	src/control/DropFileOverlay.tsx \
+	src/control/CrashReportPrompt.ts \
 	src/control/AccessibilityNotice.tsx \
 	src/control/UnlockPopup.tsx \
 	src/control/onboarding/OnboardingStep.ts \
@@ -1824,6 +1825,7 @@ pot:
 		src/control/backstage/OpenView.tsx \
 		src/control/backstage/CloudDialogs.tsx \
 		src/control/DropFileOverlay.tsx \
+		src/control/CrashReportPrompt.ts \
 		src/control/AccessibilityNotice.tsx \
 		src/control/onboarding/OnboardingSteps.ts \
 		src/control/onboarding/Control.OnboardingTour.ts \
