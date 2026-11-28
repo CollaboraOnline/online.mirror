@@ -15,6 +15,7 @@
 
 #include <chrono>
 #include <mutex>
+#include <ostream>
 #include <string>
 #include <string_view>
 
@@ -128,6 +129,17 @@ public:
         std::lock_guard<std::mutex> lock(_mutex);
         return std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - _lastRotation);
+    }
+
+    /// Append the token state to os, each line starting with indent.
+    void dumpState(std::ostream& os, const std::string& indent = "\n  ") const
+    {
+        std::lock_guard<std::mutex> lock(_mutex);
+        os << indent << "current: " << Util::abbreviateToken(_tokens[0]);
+        os << indent << "previous: " << Util::abbreviateToken(_tokens[1]);
+        os << indent << "rotationInterval: " << _rotationInterval;
+        os << indent << "lastRotation: "
+           << Util::getTimeForLog(std::chrono::steady_clock::now(), _lastRotation);
     }
 };
 
