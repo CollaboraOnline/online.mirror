@@ -1156,6 +1156,18 @@ getslidesections
     Returns the slide sections for an Impress presentation as a JSON array.
     Response: slidesections: [{name, id, startIndex, slideCount}, ...]
 
+getslidecontenthashes
+
+    Returns the content hash of every slide of an Impress presentation, in
+    slide order.
+    Response: slidecontenthashes: {"slides":[{"guid":"<id>","hash":"<hash>"},...]}
+    <id> is the identifier of the slide and <hash> is 32 hexadecimal digits.
+    Two slides of the same content have the same hash. The hash covers the
+    shapes, the text, the notes, the transition and the animations of the
+    slide, its master page and the styles they name, and leaves out the name,
+    the position and the identifier of the slide. A document that cannot
+    report hashes lists no slide.
+
 removetextcontext id=<windowId> before=<before_position> after=<after_position> [sequence=<sequence>]
 
     This protocol is used to remove text context from a specified location in a document. It allows the deletion of multiple characters within a range by specifying the positions before and after the deletion.

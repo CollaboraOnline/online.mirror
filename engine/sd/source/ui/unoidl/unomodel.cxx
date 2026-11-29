@@ -4060,7 +4060,7 @@ bool SdXImpressDocument::supportsCommand(std::u16string_view rCommand)
 {
     if (svx::vector::isPartCommand(rCommand) || rCommand == u"ExtractDocumentStructure"
         || rCommand == u"GetDesignTemplates" || rCommand == u"GetDesignTemplateDesigns"
-        || rCommand == u"SecurityLabel")
+        || rCommand == u"SecurityLabel" || rCommand == u"SlideContentHashes")
         return true;
     return false;
 }
@@ -4134,6 +4134,22 @@ void SdXImpressDocument::getCommandValues(::tools::JsonWriter& rJsonWriter,
 
     std::map<OUString, OUString> aMap
         = KitHelper::parseCommandParameters(OUString::fromUtf8(rCommand));
+
+    if (o3tl::starts_with(rCommand, ".uno:SlideContentHashes"))
+    {
+        // The content hash of every slide, each with the identifier of its slide, in slide
+        // order. No slide is listed when the hashes could not be made.
+        auto aSlides = rJsonWriter.startArray("slides");
+        if (!mpDoc)
+            return;
+        for (const sd::SlideContentHash& rSlide : sd::ComputeSlideContentHashes(*mpDoc))
+        {
+            auto aSlide = rJsonWriter.startStruct();
+            rJsonWriter.put("guid", rSlide.maGuid);
+            rJsonWriter.put("hash", rSlide.maHash);
+        }
+        return;
+    }
 
     if (o3tl::starts_with(rCommand, ".uno:SecurityLabel"))
     {
