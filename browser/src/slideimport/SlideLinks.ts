@@ -345,7 +345,20 @@ class SlideLinks {
 		const remoteLink = this.remoteLink(link.source);
 		if (remoteLink && remoteLink.state === 'connected' && remoteLink.name)
 			return remoteLink.name;
-		return link.name || link.source;
+		return link.name || this.getSourceName(link.source);
+	}
+
+	// The name of the file a source is, as the user knows it: the name the
+	// storage reports for the source, then the name a presentation link
+	// recorded when the source was last read, then the file name at the end of
+	// the persistent link.
+	public getSourceName(source: string): string {
+		const remoteLink = this.remoteLink(source);
+		if (remoteLink && remoteLink.name) return remoteLink.name;
+		for (const link of this.links.values())
+			if (link.unit === 'presentation' && link.source === source && link.name)
+				return link.name;
+		return SlideImportSession.fileNameOfLink(source);
 	}
 
 	// The state of the remote link a link's source names, as the storage
@@ -493,7 +506,7 @@ class SlideLinks {
 							'Cannot update the section: {0} no longer holds its source section.',
 						)
 					: _('Cannot update the slide: {0} no longer holds its source slide.')
-				).replace('{0}', () => link.source),
+				).replace('{0}', () => this.getSourceName(link.source)),
 			);
 			return;
 		}
@@ -545,7 +558,7 @@ class SlideLinks {
 		this.map.uiManager.showConfirmModal(
 			'slidelink-update',
 			SlideLinks.replacedTitle(units),
-			SlideLinks.replacedMessage(units),
+			this.replacedMessage(units),
 			_('Update'),
 			() => {
 				// The list may have changed while the user was asked.
@@ -625,13 +638,12 @@ class SlideLinks {
 
 	// The question asked before a refresh replaces the slides of the given
 	// sections and presentations.
-	private static replacedMessage(units: SlideLink[]): string {
+	private replacedMessage(units: SlideLink[]): string {
 		const sections = units.filter((link) => link.unit === 'section').length;
 		const presentations = units.length - sections;
 		if (units.length === 1)
-			return SlideLinks.oneReplacedMessage(units[0]).replace(
-				'{0}',
-				() => units[0].source,
+			return SlideLinks.oneReplacedMessage(units[0]).replace('{0}', () =>
+				this.getSourceName(units[0].source),
 			);
 		if (presentations === 0)
 			return _(
@@ -884,19 +896,19 @@ class SlideLinks {
 		if (!remoteLink)
 			return _(
 				'{0} is not one of the documents this one is related to, so the server cannot read it.',
-			).replace('{0}', () => source);
+			).replace('{0}', () => this.getSourceName(source));
 		return SlideLinks.isReadable(remoteLink.state)
 			? ''
-			: SlideLinks.unreadableMessage(source, remoteLink.state);
+			: this.unreadableMessage(source, remoteLink.state);
 	}
 
 	// Why a source in the given state cannot be read, said to the user.
-	private static unreadableMessage(source: string, state: string): string {
+	private unreadableMessage(source: string, state: string): string {
 		const message =
 			state === 'noaccess'
 				? _('You do not have access to {0}, so its slides cannot be updated.')
 				: _('{0} could not be read.');
-		return message.replace('{0}', () => source);
+		return message.replace('{0}', () => this.getSourceName(source));
 	}
 
 	// A source writes its pages out over the live link this document holds to
@@ -934,7 +946,7 @@ class SlideLinks {
 		refresh: SlideLinkRefresh,
 		state: string,
 	): void {
-		this.say(SlideLinks.unreadableMessage(refresh.source, state));
+		this.say(this.unreadableMessage(refresh.source, state));
 		this.sendNext();
 	}
 
@@ -967,9 +979,8 @@ class SlideLinks {
 		if (guids !== null && guids.length === 0) {
 			this.running = null;
 			this.say(
-				_('The slides of {0} are up to date.').replace(
-					'{0}',
-					() => refresh.source,
+				_('The slides of {0} are up to date.').replace('{0}', () =>
+					this.getSourceName(refresh.source),
 				),
 			);
 			this.sendNext();
@@ -1140,10 +1151,10 @@ class SlideLinks {
 				missing
 					? _(
 							'Cannot update the slides of {0}: source lacks the matching slides',
-						).replace('{0}', () => refresh.source)
+						).replace('{0}', () => this.getSourceName(refresh.source))
 					: _(
 							'The slides of {0} could not be read into this presentation.',
-						).replace('{0}', () => refresh.source),
+						).replace('{0}', () => this.getSourceName(refresh.source)),
 			);
 			this.sendNext();
 			return;
@@ -1358,9 +1369,8 @@ class SlideLinks {
 		// date.
 		if (e.kind !== 'notlinked' || refresh.id === undefined)
 			this.say(
-				_('Updating the slides of {0} failed.').replace(
-					'{0}',
-					() => refresh.source,
+				_('Updating the slides of {0} failed.').replace('{0}', () =>
+					this.getSourceName(refresh.source),
 				),
 			);
 		this.sendNext();
@@ -1369,15 +1379,16 @@ class SlideLinks {
 	// What a refresh came to, said to the user. Substitutions take a
 	// function, which puts a name in as it is.
 	private report(source: string, count: number): void {
+		const name = this.getSourceName(source);
 		if (count === 0)
-			this.say(_('No slide of {0} was updated.').replace('{0}', () => source));
+			this.say(_('No slide of {0} was updated.').replace('{0}', () => name));
 		else if (count === 1)
-			this.say(_('1 slide updated from {0}.').replace('{0}', () => source));
+			this.say(_('1 slide updated from {0}.').replace('{0}', () => name));
 		else
 			this.say(
 				_('{0} slides updated from {1}.')
 					.replace('{0}', String(count))
-					.replace('{1}', () => source),
+					.replace('{1}', () => name),
 			);
 	}
 }
