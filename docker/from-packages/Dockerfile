@@ -37,8 +37,8 @@ ARG nobrand
 ENV LC_CTYPE C.UTF-8
 
 # Collabora apt signing keys (release for stable repos, snapshot for repos-snapshot)
-ADD --chmod=644 https://www.collaboraoffice.com/downloads/gpg/collaboraonline-release-keyring.gpg /usr/share/keyrings/
-ADD --chmod=644 https://www.collaboraoffice.com/downloads/gpg/collaboraonline-snapshot-keyring.gpg /usr/share/keyrings/
+ADD --chmod=644 https://pkgs.collaboraoffice.com/downloads/gpg/collaboraonline-release-keyring.gpg /usr/share/keyrings/
+ADD --chmod=644 https://pkgs.collaboraoffice.com/downloads/gpg/collaboraonline-snapshot-keyring.gpg /usr/share/keyrings/
 
 # Mount secret URL part (for type 'cool') securely
 RUN --mount=type=secret,id=secret_key \
@@ -47,7 +47,7 @@ RUN --mount=type=secret,id=secret_key \
 # Install dependencies of installer of Collabora Online
     apt-get -y install tzdata libcap2-bin ca-certificates libnss-wrapper libgssapi-krb5-2 && \
 # Setup Collabora repo
-    repourl="https://collaboraoffice.com/${repo:-repos}/CollaboraOnline/"; \
+    repourl="https://pkgs.collaboraoffice.com/${repo:-repos}/CollaboraOnline/"; \
     secret_key=$(cat /run/secrets/secret_key); \
     if [ "$type" = "cool" ] && [ -n ${secret_key+set} ]; then \
         echo "Based on the provided build arguments Collabora Online from customer repo will be used."; \
