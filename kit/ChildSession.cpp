@@ -1386,6 +1386,10 @@ void ChildSession::parseLoadCommand(const StringVector& tokens, std::string& par
         {
             _originalDocUrl = Uri::decode(value);
         }
+        else if (name == "recoveredfrom")
+        {
+            setRecoveredFrom(Uri::decode(value));
+        }
         else if (name == "verifyHost")
         {
             _disableVerifyHost = value == "false";

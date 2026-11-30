@@ -3241,6 +3241,11 @@ bool ClientSession::loadDocument(const char* /*buffer*/, int /*length*/,
             appendEncodedLoadToken(oss, "originaldocumenturl", getOriginalDocUrl());
         }
 
+        if (!getRecoveredFrom().empty())
+        {
+            appendEncodedLoadToken(oss, "recoveredfrom", getRecoveredFrom());
+        }
+
         if (ConfigUtil::getConfigValue<bool>("accessibility.enable", Util::isMobileApp()))
         {
             oss << " accessibilityState=" << getAccessibilityState();
