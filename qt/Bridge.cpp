@@ -1005,7 +1005,7 @@ void Bridge::saveDocumentAs()
 QVariant Bridge::cool(const QString& messageStr)
 {
     const std::string message = messageStr.toStdString();
-    LOG_TRC_NOFILE("From JS: cool: " << message);
+    LOG_TRC_NOFILE("From JS: cool: " << COOLProtocol::getAbbreviatedMessage(message));
 
     const StringVector tokens = StringVector::tokenize(message);
     if (tokens.empty())
