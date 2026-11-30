@@ -187,5 +187,5 @@ friends into paths).
 ## Pre-built download
 
 If you just want a **pre-built snapshot for Windows**, you can download it here:
-👉 https://www.collaboraoffice.com/downloads/Collabora-Office-Windows-Snapshot/
+👉 https://pkgs.collaboraoffice.com/downloads/Collabora-Office-Windows-Snapshot/
 <!-- build-doc-end -->
