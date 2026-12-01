@@ -941,6 +941,7 @@ public:
                 break;
             }
             LOK_ASSERT_EQUAL(std::string("r3"), msg->getValue<std::string>("requestId"));
+            LOK_ASSERT(msg->optValue<bool>("permanent", false));
 
             PHASE_TRANSITION(WaitForcedUploadURL);
             _collabWs->sendMessage(
@@ -972,6 +973,7 @@ public:
                 break;
             }
             LOK_ASSERT_EQUAL(std::string("r5"), msg->getValue<std::string>("requestId"));
+            LOK_ASSERT(msg->optValue<bool>("permanent", false));
 
             PHASE_TRANSITION(WaitBlankVersionRefused);
             _collabWs->sendMessage(
@@ -985,6 +987,7 @@ public:
                 break;
             }
             LOK_ASSERT_EQUAL(std::string("r6"), msg->getValue<std::string>("requestId"));
+            LOK_ASSERT(msg->optValue<bool>("permanent", false));
 
             PHASE_TRANSITION(Done);
             _collabWs->asyncShutdown();
@@ -1463,6 +1466,7 @@ public:
             LOK_ASSERT_EQUAL(
                 std::string("The host allows this user no writes"),
                 msg->getValue<std::string>("error"));
+            LOK_ASSERT(msg->optValue<bool>("permanent", false));
             TRANSITION_STATE(phase_, Phase::WaitSharedSettingsUnavailable);
             collabWs_->sendMessage(
                 R"({"type":"fetch","stream":"sharedSettings","requestId":"s1"})");
