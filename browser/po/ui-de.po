@@ -473,6 +473,8 @@ msgid ""
 "No WOPI host is allowed: alias_groups mode is \"groups\" but no group is "
 "defined"
 msgstr ""
+"Kein WOPI-Host ist zugelassen: Der Modus von alias_groups ist \"groups\", "
+"aber es ist keine Gruppe definiert"
 
 #: admin/src/AdminSocketServerAudit.js:56
 #: src/control/Control.ServerAuditDialog.ts:120
@@ -480,6 +482,8 @@ msgid ""
 "The alias_groups groups are ignored because the mode is \"first\", not "
 "\"groups\""
 msgstr ""
+"Die Gruppen von alias_groups werden ignoriert, da der Modus \"first\" und "
+"nicht \"groups\" ist"
 
 #: admin/src/AdminSocketServerAudit.js:61
 #: src/control/Control.ServerAuditDialog.ts:136
@@ -919,15 +923,15 @@ msgstr "Fehler beim Lesen der Datei"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1670
 msgid "The file is not a JSON file. Please choose a .json file."
-msgstr ""
+msgstr "Die Datei ist keine JSON-Datei. Bitte wählen Sie eine .json-Datei aus."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1674
 msgid "The file is larger than 512 KB."
-msgstr ""
+msgstr "Die Datei ist größer als 512 KB."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1686
 msgid "The file is not a cloud provider list."
-msgstr ""
+msgstr "Die Datei ist keine Liste von Cloud-Anbietern."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1696
 msgid "Autotext"
@@ -1020,17 +1024,20 @@ msgstr "Sicherheitsrichtlinie für Uploads"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1767
 msgid "Cloud providers"
-msgstr ""
+msgstr "Cloud-Anbieter"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1769
 msgid ""
 "Upload a file (.json) with the labels and logos of more cloud providers. "
 "The desktop app adds these providers to the ones that it already offers."
 msgstr ""
+"Laden Sie eine Datei (.json) mit den Bezeichnungen und Logos weiterer Cloud-"
+"Anbieter hoch. Die Desktop-App fügt diese Anbieter zu den bereits "
+"angebotenen hinzu."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1775
 msgid "Upload Cloud Providers"
-msgstr ""
+msgstr "Cloud-Anbieter hochladen"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1871
 msgid "Settings are only available to signed-in users."
@@ -1208,56 +1215,61 @@ msgstr ""
 #: src/control/Control.VersionHistory.js:29
 #: src/control/Control.VersionHistory.js:30
 msgid "Version History"
-msgstr ""
+msgstr "Versionsverlauf"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3469
 msgid ""
 "Copies of your documents are kept on this computer as you save, so you can "
 "go back to an earlier version."
 msgstr ""
+"Beim Speichern werden Kopien Ihrer Dokumente auf diesem Computer aufbewahrt, "
+"sodass Sie zu einer früheren Version zurückkehren können."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3479
 msgid "Keep versions of my documents"
-msgstr ""
+msgstr "Versionen meiner Dokumente aufbewahren"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3507
 msgid "Maximum versions per document"
-msgstr ""
+msgstr "Maximale Anzahl an Versionen pro Dokument"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3510
 msgid "Minutes between kept versions"
-msgstr ""
+msgstr "Minuten zwischen aufbewahrten Versionen"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3515
 msgid "Maximum document size to version (MB)"
-msgstr ""
+msgstr "Maximale Dokumentgröße für Versionen (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3522
 msgid "Maximum storage for versions (MB)"
-msgstr ""
+msgstr "Maximaler Speicherplatz für Versionen (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3534
 #: src/control/Control.VersionHistory.js:198
 msgid "in use for all documents."
-msgstr ""
+msgstr "für alle Dokumente belegt."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3542
 msgid "Delete all versions"
-msgstr ""
+msgstr "Alle Versionen löschen"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3543
 msgid "Delete all kept versions of all documents from this computer"
-msgstr ""
+msgstr "Alle aufbewahrten Versionen aller Dokumente von diesem Computer löschen"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3547
 msgid "Delete all kept versions of all documents from this computer?"
 msgstr ""
+"Alle aufbewahrten Versionen aller Dokumente von diesem Computer löschen?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3612
 msgid ""
 "The new storage limit is below the storage in use. At least %1 of kept "
 "versions will be deleted. Continue?"
 msgstr ""
+"Das neue Speicherlimit liegt unter dem belegten Speicherplatz. Mindestens %1 "
+"an aufbewahrten Versionen werden gelöscht. Fortfahren?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3637
 #: admin/src/integrator/AdminIntegratorSettings.ts:6037
@@ -1448,7 +1460,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5015
 msgid "Remote Sentence Checkers"
-msgstr ""
+msgstr "Grammatikprüfungen auf Servern"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5019
 msgid ""
@@ -1946,11 +1958,11 @@ msgstr "Nach unten"
 
 #: src/app/HandleGroups.ts:1642
 msgid "Relative"
-msgstr ""
+msgstr "Relativ"
 
 #: src/app/HandleGroups.ts:1650
 msgid "Horizontal Alignment"
-msgstr ""
+msgstr "Horizontale Ausrichtung"
 
 #: src/app/HandleGroups.ts:1655 src/app/HandleGroups.ts:1667
 msgid "Center"
@@ -1958,7 +1970,7 @@ msgstr "Mitte"
 
 #: src/app/HandleGroups.ts:1662
 msgid "Vertical Alignment"
-msgstr ""
+msgstr "Vertikale Ausrichtung"
 
 #: src/app/HandleGroups.ts:1666
 msgid "Top"
@@ -2058,7 +2070,7 @@ msgstr "Hintergrundvideo"
 
 #: src/control/VideoBackgroundDialog.ts:79
 msgid "All slides that use this master slide get this video."
-msgstr ""
+msgstr "Alle Folien, die diesen Folienmaster verwenden, erhalten dieses Video."
 
 #: src/control/VideoBackgroundDialog.ts:112
 msgid "Choose Your Own Video..."
@@ -2066,7 +2078,7 @@ msgstr "Wähle dein eigenes Video..."
 
 #: src/control/VideoBackgroundDialog.ts:118
 msgid "Apply"
-msgstr ""
+msgstr "Anwenden"
 
 #: src/canvas/sections/CommentListSection.ts:2311
 #: src/canvas/sections/CommentListSection.ts:2324
@@ -3466,78 +3478,89 @@ msgstr ""
 
 #: src/control/Control.AIFirstUseNotice.ts:76
 msgid "Using AI for the First Time"
-msgstr ""
+msgstr "KI zum ersten Mal verwenden"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Best
 #: src/control/Control.AIFirstUseNotice.ts:187
 msgid "Green ({0}): an open model on a self-hosted server"
-msgstr ""
+msgstr "Grün ({0}): ein offenes Modell auf einem selbst gehosteten Server"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Good
 #: src/control/Control.AIFirstUseNotice.ts:193
 msgid "Orange ({0}): an open model from an online service"
-msgstr ""
+msgstr "Orange ({0}): ein offenes Modell von einem Onlinedienst"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Poor
 #: src/control/Control.AIFirstUseNotice.ts:199
 msgid "Red ({0}): a closed model"
-msgstr ""
+msgstr "Rot ({0}): ein geschlossenes Modell"
 
 #. TRANSLATORS: {0} is the name of the rating, such as
 #. Unknown
 #: src/control/Control.AIFirstUseNotice.ts:206
 msgid "Gray ({0}): the model is not known"
-msgstr ""
+msgstr "Grau ({0}): das Modell ist nicht bekannt"
 
 #. TRANSLATORS: {0} is the name of the AI model, such as llama3.1
 #: src/control/Control.AIFirstUseNotice.ts:216
 msgid "What you type and the content you select are sent to the AI model {0}."
 msgstr ""
+"Ihre Eingaben und die ausgewählten Inhalte werden an das KI-Modell {0} "
+"gesendet."
 
 #: src/control/Control.AIFirstUseNotice.ts:221
 msgid "What you type and the content you select are sent to an AI model."
 msgstr ""
+"Ihre Eingaben und die ausgewählten Inhalte werden an ein KI-Modell gesendet."
 
 #: src/control/Control.AIFirstUseNotice.ts:230
 msgid ""
 "You are about to use an artificial intelligence (AI) feature for the first "
 "time."
 msgstr ""
+"Sie verwenden zum ersten Mal eine Funktion mit künstlicher Intelligenz (KI)."
 
 #: src/control/Control.AIFirstUseNotice.ts:232
 msgid "The AI Assistant is an AI system, not a person."
-msgstr ""
+msgstr "Der KI-Assistent ist ein KI-System, keine Person."
 
 #: src/control/Control.AIFirstUseNotice.ts:240
 msgid "Its answers can be wrong, so check them before you use them."
 msgstr ""
+"Seine Antworten können falsch sein, prüfen Sie sie daher, bevor Sie sie "
+"verwenden."
 
 #: src/control/Control.AIFirstUseNotice.ts:260
 msgid ""
 "The AI Assistant and every answer it writes are marked with a sparkle icon."
 msgstr ""
+"Der KI-Assistent und jede von ihm verfasste Antwort sind mit einem "
+"Funkelsymbol gekennzeichnet."
 
 #: src/control/Control.AIFirstUseNotice.ts:273
 msgid "In the AI Assistant, a colored dot rates the AI model in use:"
-msgstr ""
+msgstr "Im KI-Assistenten bewertet ein farbiger Punkt das verwendete KI-Modell:"
 
 #: src/control/Control.AIFirstUseNotice.ts:300
 msgid "If you do not want to use AI, select Turn Off AI Assistant."
 msgstr ""
+"Wenn Sie keine KI verwenden möchten, wählen Sie „KI-Assistent ausschalten“."
 
 #: src/control/Control.AIFirstUseNotice.ts:301
 msgid "You can turn it on again at any time in the AI Assistant tab."
 msgstr ""
+"Sie können ihn jederzeit in der Registerkarte „KI-Assistent“ wieder "
+"einschalten."
 
 #: src/control/Control.AIFirstUseNotice.ts:307
 #: src/control/Notebookbar.AIAssistantTab.ts:320
 #: src/control/Notebookbar.AIAssistantTab.ts:321
 msgid "Turn Off AI Assistant"
-msgstr ""
+msgstr "KI-Assistent ausschalten"
 
 #: src/control/Control.AIFirstUseNotice.ts:320
 msgid "Continue"
-msgstr ""
+msgstr "Fortfahren"
 
 #: src/control/Control.CleanupSidebar.ts:204
 msgid "Images stored with more detail than a slide can show"
@@ -3594,11 +3617,11 @@ msgstr "Zurückgelassene Bilder"
 
 #: src/control/Control.CleanupSidebar.ts:362
 msgid "%1 DPI, JPEG quality %2"
-msgstr ""
+msgstr "%1 dpi, JPEG-Qualität %2"
 
 #: src/control/Control.CleanupSidebar.ts:368
 msgid "%1, for sharing"
-msgstr ""
+msgstr "%1, zum Teilen"
 
 #: src/control/Control.CleanupSidebar.ts:379
 msgid "%1 can be cleaned up"
@@ -3753,9 +3776,8 @@ msgid "Image resolution"
 msgstr "Bildauflösung"
 
 #: src/control/Control.CleanupSidebar.ts:818
-#, fuzzy
 msgid "JPEG quality"
-msgstr "JPEG-Qualität (%)"
+msgstr "JPEG-Qualität"
 
 #: src/control/Control.CleanupSidebar.ts:843
 msgid "Prepare for sharing"
@@ -3775,7 +3797,7 @@ msgstr "Bereinigung stoppen"
 
 #: src/control/Control.CleanupSidebar.ts:939
 msgid "Scan"
-msgstr ""
+msgstr "Scannen"
 
 #: src/control/Control.CleanupSidebar.ts:975
 msgid "Fix all"
@@ -3792,6 +3814,8 @@ msgid ""
 "Scan to find what makes this presentation large, such as big images, hidden "
 "slides and unused master slides."
 msgstr ""
+"Scannen Sie, um herauszufinden, was diese Präsentation groß macht, z. B. "
+"große Bilder, ausgeblendete Folien und nicht verwendete Folienmaster."
 
 #: src/control/Control.CleanupSidebar.ts:1066
 msgid "saves %1"
@@ -3944,12 +3968,12 @@ msgid "Recent"
 msgstr "Aktuell"
 
 #: src/control/Control.BackstageView.ts:759
-#, fuzzy
 msgid ""
 "Close the windows and documents of this account before you change its "
 "address."
 msgstr ""
-"Schließe die Fenster und Dokumente dieses Account bevor du ihn entfernst."
+"Schließen Sie die Fenster und Dokumente dieses Kontos, bevor Sie seine "
+"Adresse ändern."
 
 #: src/control/Control.BackstageView.ts:806
 msgid "Close the windows and documents of this account before you remove it."
@@ -4103,7 +4127,7 @@ msgstr "Integrierte Vorlagen"
 
 #: src/control/backstage/TemplatesView.tsx:272
 msgid "From %1"
-msgstr ""
+msgstr "Von %1"
 
 #: src/control/backstage/TemplatesView.tsx:314
 #: src/control/backstage/MyTemplatesView.tsx:212
@@ -4345,57 +4369,65 @@ msgstr "Datei zum Öffnen ablegen"
 
 #: src/control/CrashReportPrompt.ts:50
 msgid "The app closed unexpectedly on %1."
-msgstr ""
+msgstr "Die App wurde am %1 unerwartet beendet."
 
 #: src/control/CrashReportPrompt.ts:56
 msgid ""
 "A crash report was saved. You can help to fix the problem by sending it to "
 "the developers, or save a copy and give it to your support contact."
 msgstr ""
+"Ein Absturzbericht wurde gespeichert. Sie können helfen, das Problem zu "
+"beheben, indem Sie ihn an die Entwickler senden, oder eine Kopie speichern "
+"und diese Ihrem Support-Ansprechpartner geben."
 
 #: src/control/CrashReportPrompt.ts:59
 msgid ""
 "A crash report was saved. You can help to fix the problem by saving a copy "
 "and giving it to your support contact."
 msgstr ""
+"Ein Absturzbericht wurde gespeichert. Sie können helfen, das Problem zu "
+"beheben, indem Sie eine Kopie speichern und diese Ihrem Support-"
+"Ansprechpartner geben."
 
 #: src/control/CrashReportPrompt.ts:64
 msgid "%1 closed unexpectedly"
-msgstr ""
+msgstr "%1 wurde unerwartet beendet"
 
 #: src/control/CrashReportPrompt.ts:76
 msgid "Do not ask again"
-msgstr ""
+msgstr "Nicht erneut fragen"
 
 #: src/control/CrashReportPrompt.ts:87
 msgid "Don't Send"
-msgstr ""
+msgstr "Nicht senden"
 
 #: src/control/CrashReportPrompt.ts:91
 msgid "Save a Copy..."
-msgstr ""
+msgstr "Kopie speichern ..."
 
 #: src/control/CrashReportPrompt.ts:128
 msgid "Crash report saved"
-msgstr ""
+msgstr "Absturzbericht gespeichert"
 
 #: src/control/CrashReportPrompt.ts:129
 msgid "The crash report was saved to %1."
-msgstr ""
+msgstr "Der Absturzbericht wurde unter %1 gespeichert."
 
 #: src/control/CrashReportPrompt.ts:145
 msgid "Crash report sent"
-msgstr ""
+msgstr "Absturzbericht gesendet"
 
 #: src/control/CrashReportPrompt.ts:147
 msgid ""
 "Thank you. If you contact your support about this crash, give them this "
 "crash ID:"
 msgstr ""
+"Vielen Dank. Wenn Sie sich wegen dieses Absturzes an Ihren Support wenden, "
+"geben Sie diese Absturz-ID an:"
 
 #: src/control/CrashReportPrompt.ts:155
 msgid "Crash report not sent"
-msgstr ""
+msgstr "Absturzbericht nicht gesendet"
 
 #: src/control/AccessibilityNotice.tsx:34
 #: src/control/AccessibilityNotice.tsx:64
@@ -4414,7 +4446,7 @@ msgstr "Verwerfen"
 
 #: src/control/onboarding/OnboardingSteps.ts:25
 msgid "Welcome to {productname}"
-msgstr ""
+msgstr "Willkommen bei {productname}"
 
 #: src/control/onboarding/OnboardingSteps.ts:32
 msgid "This short tour points out the parts of the screen you will use most."
@@ -4664,18 +4696,16 @@ msgstr "Herunterladen fehlgeschlagen"
 
 #: src/control/Control.VersionHistory.js:82
 #: src/control/Control.VersionHistory.js:251
-#, fuzzy
 msgid "Delete history"
-msgstr "Diesen Ton löschen"
+msgstr "Verlauf löschen"
 
 #: src/control/Control.VersionHistory.js:94
 msgid "Open a copy"
-msgstr ""
+msgstr "Eine Kopie öffnen"
 
 #: src/control/Control.VersionHistory.js:162
-#, fuzzy
 msgid "When"
-msgstr "Wann?"
+msgstr "Zeitpunkt"
 
 #: src/control/Control.VersionHistory.js:162
 #: src/control/Notebookbar.WriterTableTab.ts:209
@@ -4686,19 +4716,20 @@ msgstr "Größe"
 
 #: src/control/Control.VersionHistory.js:173
 msgid "No versions of this document have been kept yet."
-msgstr ""
+msgstr "Von diesem Dokument wurden noch keine Versionen aufbewahrt."
 
 #: src/control/Control.VersionHistory.js:191
 msgid "Versions are kept on this computer."
-msgstr ""
+msgstr "Versionen werden auf diesem Computer aufbewahrt."
 
 #: src/control/Control.VersionHistory.js:192
 msgid "Versions are not being kept."
-msgstr ""
+msgstr "Versionen werden nicht aufbewahrt."
 
 #: src/control/Control.VersionHistory.js:252
 msgid "Delete all kept versions of this document from this computer?"
 msgstr ""
+"Alle aufbewahrten Versionen dieses Dokuments von diesem Computer löschen?"
 
 #: src/control/Control.ESignature.ts:127
 msgid "Andorra"
@@ -5393,7 +5424,7 @@ msgstr "Bildschirmlesen"
 #: src/control/Control.Menubar.ts:850 src/control/Control.Menubar.ts:1179
 #: src/control/Control.NotebookbarWriter.js:543
 msgid "User Manual"
-msgstr ""
+msgstr "Benutzerhandbuch"
 
 #: src/control/Control.Menubar.ts:460 src/control/Control.Menubar.ts:679
 #: src/control/Control.Menubar.ts:851 src/control/Control.Menubar.ts:1180
@@ -5854,7 +5885,7 @@ msgstr "Ein Diagramm für die ausgewählten Daten vorschlagen."
 #: src/control/Notebookbar.AIAssistantTab.ts:258
 #: src/control/Notebookbar.AIAssistantTab.ts:259
 msgid "Turn On AI Assistant"
-msgstr ""
+msgstr "KI-Assistent einschalten"
 
 #: src/control/Notebookbar.CalcTableTab.ts:45
 #: src/control/Notebookbar.TableDesignTabBase.ts:54
@@ -6519,11 +6550,11 @@ msgstr "Mehr Funktionen"
 
 #: src/control/Control.NotebookbarCalc.js:2316
 msgid "Define Names"
-msgstr ""
+msgstr "Namen festlegen"
 
 #: src/control/Control.NotebookbarCalc.js:2355
 msgid "Define Range"
-msgstr ""
+msgstr "Bereich festlegen"
 
 #: src/control/Control.NotebookbarCalc.js:2496
 msgid "Filter"
@@ -7052,7 +7083,7 @@ msgstr[1] "Abschnitt „%1“ und dazugehörige %n Folien löschen?"
 
 #: src/control/Control.PartsPreview.js:2303
 msgid "Close Panel"
-msgstr ""
+msgstr "Bereich schließen"
 
 #: src/control/Control.PartsPreview.js:2312
 msgid "Collapse Presentation"
@@ -7064,7 +7095,7 @@ msgstr "Präsentation aufklappen"
 
 #: src/control/Control.PartsPreview.js:2319
 msgid "Open in Panel"
-msgstr ""
+msgstr "In Bereich öffnen"
 
 #: src/control/Control.PartsPreview.js:2327
 msgid "Update Presentation"
@@ -7106,9 +7137,8 @@ msgid "Could not open"
 msgstr "Konnte nicht geöffnet werden"
 
 #: src/control/Control.SlideImportPane.tsx:833
-#, fuzzy
 msgid "Closed"
-msgstr "Schließen"
+msgstr "Geschlossen"
 
 #: src/control/Control.SlideImportPane.tsx:839
 msgid "{0} changed"
@@ -7142,18 +7172,24 @@ msgid ""
 "This file is listed in the presentation. You do not have permission to open "
 "it."
 msgstr ""
+"Diese Datei ist in der Präsentation aufgeführt. Sie haben keine "
+"Berechtigung, sie zu öffnen."
 
 #: src/control/Control.SlideImportPane.tsx:908
 msgid ""
 "This file is listed in the presentation. Looking for it did not work this "
 "time."
 msgstr ""
+"Diese Datei ist in der Präsentation aufgeführt. Die Suche danach hat diesmal "
+"nicht funktioniert."
 
 #: src/control/Control.SlideImportPane.tsx:911
 msgid ""
 "This file is listed in the presentation, but it can't be found. Choose it "
 "again to import its slides."
 msgstr ""
+"Diese Datei ist in der Präsentation aufgeführt, kann aber nicht gefunden "
+"werden. Wählen Sie sie erneut aus, um ihre Folien zu importieren."
 
 #: src/control/Control.SlideImportPane.tsx:916
 msgid ""
@@ -7176,6 +7212,8 @@ msgid ""
 "Original file can't be found. Choose it again to keep your slides up to "
 "date."
 msgstr ""
+"Die Originaldatei kann nicht gefunden werden. Wählen Sie sie erneut aus, um "
+"Ihre Folien aktuell zu halten."
 
 #: src/control/Control.SlideImportPane.tsx:927
 msgid "This file is here. You do not have permission to open it."
@@ -7187,6 +7225,8 @@ msgid ""
 "Slides cannot be linked from this file: the link would lead back to this "
 "presentation."
 msgstr ""
+"Folien aus dieser Datei können nicht verlinkt werden: Der Link würde zurück "
+"zu dieser Präsentation führen."
 
 #: src/control/Control.SlideImportPane.tsx:933
 msgid "This file could not be read this time."
@@ -7197,6 +7237,8 @@ msgid ""
 "This file was closed after a time without use. Reload the slides to show "
 "them again."
 msgstr ""
+"Diese Datei wurde nach einer Zeit ohne Nutzung geschlossen. Laden Sie die "
+"Folien neu, um sie wieder anzuzeigen."
 
 #: src/control/Control.SlideImportPane.tsx:945
 msgid "Choose file…"
@@ -7245,7 +7287,7 @@ msgstr "{0} Folien einfügen"
 
 #: src/control/Control.SlideImportPane.tsx:1124
 msgid "How the section goes in"
-msgstr ""
+msgstr "Wie der Abschnitt eingefügt wird"
 
 #: src/control/Control.SlideImportPane.tsx:1129
 msgid "Insert as section \"{0}\""
@@ -7258,6 +7300,8 @@ msgstr "Als seperate Folien einfügen"
 #: src/control/Control.SlideImportPane.tsx:1141
 msgid "Linked to its section in {0}. Update Links brings in later changes."
 msgstr ""
+"Mit seinem Abschnitt in {0} verlinkt. „Links aktualisieren“ übernimmt "
+"spätere Änderungen."
 
 #: src/control/Control.SlideImportPane.tsx:1194
 msgid "{0} of {1}"
@@ -7331,19 +7375,20 @@ msgstr "Präsentationen, aus denen importiert werden soll"
 
 #: src/control/Control.SlideImportPane.tsx:1511
 msgid "Kept in this presentation because it is linked"
-msgstr ""
+msgstr "In dieser Präsentation behalten, da verlinkt"
 
 #: src/control/Control.SlideImportPane.tsx:1512
 msgid "Keep in this presentation"
-msgstr ""
+msgstr "In dieser Präsentation behalten"
 
 #: src/control/Control.SlideImportPane.tsx:1516
 msgid "Anyone who opens this presentation will find it under Slide sources."
 msgstr ""
+"Jeder, der diese Präsentation öffnet, findet sie unter „Quellen der Folien“."
 
 #: src/control/Control.SlideImportPane.tsx:1522
 msgid "Keep {0} in this presentation"
-msgstr ""
+msgstr "{0} in dieser Präsentation behalten"
 
 #: src/control/Control.SlideImportPane.tsx:1557
 msgid "{0} picked"
@@ -7513,10 +7558,14 @@ msgstr "Diese Folie ist nicht mit einer anderen Datei verlinkt."
 #: src/slideimport/SlideLinks.ts:509
 msgid "Cannot update the section: {0} no longer holds its source section."
 msgstr ""
+"Der Abschnitt kann nicht aktualisiert werden: {0} enthält seinen "
+"Quellabschnitt nicht mehr."
 
 #: src/slideimport/SlideLinks.ts:511
 msgid "Cannot update the slide: {0} no longer holds its source slide."
 msgstr ""
+"Die Folie kann nicht aktualisiert werden: {0} enthält ihre Quellfolie nicht "
+"mehr."
 
 #: src/slideimport/SlideLinks.ts:616
 msgid "Update links"
@@ -7535,18 +7584,27 @@ msgid ""
 "The linked presentation will hold the slides and sections that {0} holds "
 "now. Changes made to these slides in this presentation will be lost."
 msgstr ""
+"Die verlinkte Präsentation wird die Folien und Abschnitte enthalten, die {0} "
+"jetzt enthält. In dieser Präsentation vorgenommene Änderungen an diesen "
+"Folien gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:635
 msgid ""
 "The section will hold the slides that {0} keeps outside its sections now. "
 "Changes made to these slides in this presentation will be lost."
 msgstr ""
+"Der Abschnitt wird die Folien enthalten, die {0} jetzt außerhalb seiner "
+"Abschnitte enthält. In dieser Präsentation vorgenommene Änderungen an diesen "
+"Folien gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:638
 msgid ""
 "The section will hold the slides that its section in {0} holds now. Changes "
 "made to these slides in this presentation will be lost."
 msgstr ""
+"Der Abschnitt wird die Folien enthalten, die sein Abschnitt in {0} jetzt "
+"enthält. In dieser Präsentation vorgenommene Änderungen an diesen Folien "
+"gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:653
 msgid ""
@@ -7554,6 +7612,9 @@ msgid ""
 "files hold now. Changes made to these slides in this presentation will be "
 "lost."
 msgstr ""
+"{0} verlinkte Abschnitte werden die Folien enthalten, die ihre Abschnitte in "
+"den Quelldateien jetzt enthalten. In dieser Präsentation vorgenommene "
+"Änderungen an diesen Folien gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:657
 msgid ""
@@ -7561,6 +7622,9 @@ msgid ""
 "source files hold now. Changes made to these slides in this presentation "
 "will be lost."
 msgstr ""
+"{0} verlinkte Präsentationen werden die Folien und Abschnitte enthalten, die "
+"ihre Quelldateien jetzt enthalten. In dieser Präsentation vorgenommene "
+"Änderungen an diesen Folien gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:660
 msgid ""
@@ -7568,6 +7632,9 @@ msgid ""
 "source files hold now. Changes made to these slides in this presentation "
 "will be lost."
 msgstr ""
+"{0} verlinkte Abschnitte und Präsentationen werden die Folien enthalten, die "
+"ihre Quelldateien jetzt enthalten. In dieser Präsentation vorgenommene "
+"Änderungen an diesen Folien gehen verloren."
 
 #: src/slideimport/SlideLinks.ts:901
 msgid ""
@@ -7585,17 +7652,18 @@ msgstr "{0} konnte nicht gelesen werden."
 msgid ""
 "{0} was closed after a time without use. Run the update again to load it."
 msgstr ""
+"{0} wurde nach einer Zeit ohne Nutzung geschlossen. Führen Sie die "
+"Aktualisierung erneut aus, um die Datei zu laden."
 
 #: src/slideimport/SlideLinks.ts:917
-#, fuzzy
 msgid "You do not have access to {0}, so its slides cannot be updated."
 msgstr ""
-"Sie haben kein Zugriff auf {0}, sodass der Abschnitt nicht aktualisiert "
-"werden kann."
+"Sie haben keinen Zugriff auf {0}, daher können die zugehörigen Folien nicht "
+"aktualisiert werden."
 
 #: src/slideimport/SlideLinks.ts:990
 msgid "The slides of {0} are up to date."
-msgstr ""
+msgstr "Die Folien von {0} sind auf dem neuesten Stand."
 
 #: src/slideimport/SlideLinks.ts:1166
 msgid "Cannot update the slides of {0}: source lacks the matching slides"
@@ -7698,6 +7766,8 @@ msgstr "Schnelle Kit-Jail-Bind-Montage aktiviert"
 #: src/control/Control.ServerAuditDialog.ts:160
 msgid "Fast kit jail setup with landlock, nothing to copy or mount"
 msgstr ""
+"Schnelle Kit-Jail-Einrichtung mit Landlock, nichts zu kopieren oder "
+"einzuhängen"
 
 #: src/control/Control.ServerAuditDialog.ts:173
 msgid "Poorly performing proxying of all network requests."
@@ -7983,11 +8053,11 @@ msgstr "Neuen Namen eingeben"
 
 #: src/control/Control.UIManager.ts:1529
 msgid "The AI Assistant is turned off."
-msgstr ""
+msgstr "Der KI-Assistent ist ausgeschaltet."
 
 #: src/control/Control.UIManager.ts:1531
 msgid "You can turn it on again in the AI Assistant tab."
-msgstr ""
+msgstr "Sie können ihn in der Registerkarte „KI-Assistent“ wieder einschalten."
 
 #: src/control/Control.UIManager.ts:2101
 msgid "Hide Menu"
@@ -8286,26 +8356,28 @@ msgstr "Das Dokument konnte nicht gesperrt werden."
 #: src/control/Permission.js:182
 msgid "A local copy is edited by: {0}. Choose how you'd like to continue:"
 msgstr ""
+"Eine lokale Kopie wird bearbeitet von: {0}. Wählen Sie aus, wie Sie "
+"fortfahren möchten:"
 
 #: src/control/Permission.js:193 src/control/Permission.js:291
 msgid "A local copy of this document is edited by: {0}"
-msgstr ""
+msgstr "Eine lokale Kopie dieses Dokuments wird bearbeitet von: {0}"
 
 #: src/control/Permission.js:195
 msgid "Join"
-msgstr ""
+msgstr "Teilnehmen"
 
 #: src/control/Permission.js:206
 msgid "Edited in a local copy"
-msgstr ""
+msgstr "In einer lokalen Kopie bearbeitet"
 
 #: src/control/Permission.js:212
 msgid "Keep viewing"
-msgstr ""
+msgstr "Weiterhin ansehen"
 
 #: src/control/Permission.js:213
 msgid "Their changes show once they save"
-msgstr ""
+msgstr "Deren Änderungen erscheinen, sobald sie speichern"
 
 #: src/control/Permission.js:221 src/control/Permission.js:679
 msgid "Join collaborative editing"
@@ -8318,11 +8390,11 @@ msgstr "Zusammen in Echtzeit bearbeiten"
 
 #: src/control/Permission.js:242
 msgid "Waiting for {0} to save and edit together..."
-msgstr ""
+msgstr "Warten auf {0} zum Speichern und gemeinsamen Bearbeiten ..."
 
 #: src/control/Permission.js:319
 msgid "Nobody edits a local copy any more"
-msgstr ""
+msgstr "Niemand bearbeitet mehr eine lokale Kopie"
 
 #: src/control/Permission.js:387 src/app/Socket.ts:2798
 msgid "Wrong password provided. Please try again."
@@ -8387,27 +8459,34 @@ msgid ""
 "\"%FILENAME\" could not be written. The file may be read-only or in use by "
 "another program. You can save your changes to a different file."
 msgstr ""
+"„%FILENAME“ konnte nicht geschrieben werden. Die Datei ist möglicherweise "
+"schreibgeschützt oder wird von einem anderen Programm verwendet. Sie können "
+"Ihre Änderungen in einer anderen Datei speichern."
 
 #: src/control/Permission.js:963
 msgid ""
 "\"%FILENAME\" could not be saved to the server. Your changes are kept on "
 "this computer, and you can save them to a different file."
 msgstr ""
+"„%FILENAME“ konnte nicht auf dem Server gespeichert werden. Ihre Änderungen "
+"bleiben auf diesem Computer erhalten, und Sie können sie in einer anderen "
+"Datei speichern."
 
 #: src/control/Permission.js:971
 msgid "Cannot Save Document"
 msgstr "Dokument kann nicht gespeichert werden"
 
 #: src/control/Permission.js:1004
-#, fuzzy
 msgid "Save Changes?"
-msgstr "Änderungen speichern"
+msgstr "Änderungen speichern?"
 
 #: src/control/Permission.js:1005
 msgid ""
 "Save changes to \"%1\" before closing? If you don't save, your changes will "
 "be permanently lost."
 msgstr ""
+"Änderungen an „%1“ vor dem Schließen speichern? Wenn Sie nicht speichern, "
+"gehen Ihre Änderungen endgültig verloren."
 
 #: src/control/Permission.js:1034
 msgid "{0} wants to edit together"
@@ -9459,6 +9538,9 @@ msgid ""
 "This file cannot be written, so the document opened read-only. Use Save As "
 "to keep your changes in a new file."
 msgstr ""
+"Diese Datei kann nicht geschrieben werden, daher wurde das Dokument "
+"schreibgeschützt geöffnet. Verwenden Sie „Speichern als“, um Ihre Änderungen "
+"in einer neuen Datei zu behalten."
 
 #: src/app/Socket.ts:2425
 msgid "Document is getting migrated"
@@ -9469,6 +9551,9 @@ msgid ""
 "Waiting for %USERS to decide which version of this document to keep. The "
 "document opens here once they decide."
 msgstr ""
+"Warten auf die Entscheidung von %USERS, welche Version dieses Dokuments "
+"behalten wird. Das Dokument wird hier geöffnet, sobald die Entscheidung "
+"gefallen ist."
 
 #: src/app/Socket.ts:2790
 msgid "Document requires password to view."
@@ -9873,19 +9958,19 @@ msgstr "Endnote"
 
 #: src/layer/marker/A11yTextInput.js:432
 msgid "Out of header"
-msgstr ""
+msgstr "Kopfzeile verlassen"
 
 #: src/layer/marker/A11yTextInput.js:434
 msgid "Out of footer"
-msgstr ""
+msgstr "Fußzeile verlassen"
 
 #: src/layer/marker/A11yTextInput.js:436
 msgid "Out of footnote"
-msgstr ""
+msgstr "Fußnote verlassen"
 
 #: src/layer/marker/A11yTextInput.js:438
 msgid "Out of endnote"
-msgstr ""
+msgstr "Endnote verlassen"
 
 #: src/layer/marker/A11yTextInput.js:1237
 msgid "Out of table"

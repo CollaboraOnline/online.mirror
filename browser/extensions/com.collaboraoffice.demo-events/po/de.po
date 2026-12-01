@@ -25,6 +25,10 @@ msgid ""
 "click around to change the selection, or add, edit or remove a comment in "
 "the sidebar."
 msgstr ""
+"Zähler, die anhand der cool.document.on*-Ereignisse geführt werden. Ändern "
+"Sie das Dokument, klicken Sie herum, um die Auswahl zu ändern, oder fügen "
+"Sie in der Seitenleiste einen Kommentar hinzu, bearbeiten oder entfernen Sie "
+"ihn."
 
 #: manifest.json:name
 msgid "Events demo"

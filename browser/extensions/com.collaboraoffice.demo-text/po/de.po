@@ -30,11 +30,11 @@ msgstr "Absätze einfärben"
 
 #: index.html:23
 msgid "Greeting:"
-msgstr ""
+msgstr "Begrüßung:"
 
 #: index.html:35
 msgid "Paragraph number (1-based):"
-msgstr ""
+msgstr "Absatznummer (ab 1):"
 
 #: index.html:69
 msgid "Pick a color"
@@ -42,19 +42,19 @@ msgstr "Farbe auswählen"
 
 #: index.html:42
 msgid "Pick paragraph color..."
-msgstr ""
+msgstr "Absatzfarbe auswählen ..."
 
 #: index.html:37
 msgid "Read Nth paragraph"
-msgstr ""
+msgstr "N-ten Absatz lesen"
 
 #: manifest.json:name
 msgid "Text demo"
-msgstr ""
+msgstr "Textdemo"
 
 #: index.html:84
 msgid "applying %1 (%2)..."
-msgstr ""
+msgstr "%1 (%2) wird angewendet ..."
 
 #: picker.html:31
 msgid "black"

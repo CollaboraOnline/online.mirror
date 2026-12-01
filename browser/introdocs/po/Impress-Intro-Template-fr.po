@@ -14,7 +14,7 @@ msgstr ""
 
 #. content.xml (slide 'page1')
 msgid "👋 Introduction"
-msgstr ""
+msgstr "👋 Introduction"
 
 #. content.xml (slide 'page1')
 msgid ""
@@ -24,49 +24,57 @@ msgid ""
 "introduction template will help you get started and explore some of the main"
 " features of the product.</5>"
 msgstr ""
+"<1>L'application de </1><2>présentation</2><3> de Collabora Office est un </"
+"3><4>outil</4><5> qui vous permet de créer, modifier et présenter des "
+"diaporamas en toute simplicité. Vous pouvez travailler seul sur un document "
+"ou en équipe, de façon collaborative. Ce modèle d'introduction vous aidera à "
+"démarrer et à découvrir quelques-unes des principales fonctionnalités du "
+"produit.</5>"
 
 #. content.xml (slide 'page1'); styles.xml (master page
 #. 'Introduction_20_slide')
 msgid "Next Chapter: 🖼 Slides & Layouts"
-msgstr ""
+msgstr "Chapitre suivant : 🖼 Diapos et mises en page"
 
 #. content.xml (slide 'page1')
 msgid "Here's what you'll discover"
-msgstr ""
+msgstr "Voici ce que vous allez découvrir"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page2')
 msgid "🖼 Slides & Layouts"
-msgstr ""
+msgstr "🖼 Diapos et mises en page"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page3')
 msgid "🎨 Design & Master Slides"
-msgstr ""
+msgstr "🎨 Design et diapos maîtresses"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page4')
 msgid "✏️ Style & Visual"
-msgstr ""
+msgstr "✏️ Style et éléments visuels"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page5')
 msgid "🎬 Slide Transitions"
-msgstr ""
+msgstr "🎬 Transitions entre diapos"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page6')
 msgid "🎤 Presenting"
-msgstr ""
+msgstr "🎤 Présenter"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page7')
 msgid "🤝 Productivity & Collaboration"
-msgstr ""
+msgstr "🤝 Productivité et collaboration"
 
 #. content.xml (slide 'page2')
 msgid "Every presentation is a sequence of slides."
-msgstr ""
+msgstr "Toute présentation est une suite de diapos."
 
 #. content.xml (slide 'page2')
 msgid ""
 "<1>Use the </1><2>Slide navigation</2><3> on the left to reorder them by "
 "dragging, or remove ones you don’t need.</3>"
 msgstr ""
+"<1>Dans le </1><2>volet Diapo</2><3> à gauche, faites glisser les diapos "
+"pour les réorganiser ou supprimez celles dont vous n'avez pas besoin.</3>"
 
 #. content.xml (slide 'page2')
 msgid ""
@@ -74,41 +82,48 @@ msgid ""
 "arrangement of placeholders for titles, text, and images. Pick the layout "
 "that fits the slide’s purpose.</3>"
 msgstr ""
+"<1>Chaque diapo peut utiliser une </1><2>mise en page différente </2><3>– "
+"une disposition prédéfinie d'espaces réservés pour les titres, le texte et "
+"les images. Choisissez la mise en page adaptée à l'objectif de la diapo.</3>"
 
 #. content.xml (slide 'page2'); content.xml (slide 'page3'); content.xml
 #. (slide 'page4'); content.xml (slide 'page5'); content.xml (slide 'page6');
 #. styles.xml (master page 'Content_20_slide'); styles.xml (master page
 #. 'Default')
 msgid "<1>➜</1><2>Try it:</2>"
-msgstr ""
+msgstr "<1>➜</1><2>Essayez :</2>"
 
 #. content.xml (slide 'page2')
 msgid "Add a new slide clicking “New” in Notebook bar."
 msgstr ""
+"Ajoutez une nouvelle diapo en cliquant sur « Nouveau » dans la barre "
+"d'onglets."
 
 #. content.xml (slide 'page2')
 msgid "Choose a layout for it from the layout chooser."
-msgstr ""
+msgstr "Choisissez-lui une mise en page dans le sélecteur de mises en page."
 
 #. content.xml (slide 'page2')
 msgid "Start editing your slide."
-msgstr ""
+msgstr "Commencez à modifier votre diapo."
 
 #. content.xml (slide 'page2'); content.xml (slide 'page3'); content.xml
 #. (slide 'page4'); content.xml (slide 'page5'); styles.xml (master page
 #. 'Content_20_slide'); styles.xml (master page 'Default')
 msgid "Useful tip"
-msgstr ""
+msgstr "Astuce"
 
 #. content.xml (slide 'page2')
 msgid ""
 "When you’re unsure which layout to pick, start with “Title, Content” – it "
 "works for almost any slide."
 msgstr ""
+"Si vous ne savez pas quelle mise en page choisir, commencez par « Titre, "
+"Contenu » : elle convient à presque toutes les diapos."
 
 #. content.xml (slide 'page2')
 msgid "Next Chapter: 🎨 Design & Master Slides"
-msgstr ""
+msgstr "Chapitre suivant : 🎨 Design et diapos maîtresses"
 
 #. content.xml (slide 'page3')
 msgid ""
@@ -120,22 +135,37 @@ msgid ""
 "it up automatically. When you need to rebrand or tweak the design later, you"
 " change the master, not 30 slides.</7>"
 msgstr ""
+"<1>Une </1><2>diapo maîtresse</2><3> est le modèle qui sous-tend chaque "
+"diapo. Elle définit les couleurs, les polices, l'arrière-plan et "
+"l'emplacement des titres et des pieds de page. </3><4>Modifiez</4><5> </5><6>"
+"la diapo maîtresse, et toutes les diapos sont mises à jour en même temps. </"
+"6><7>Les diapos maîtresses sont donc le moyen le plus rapide de garder une "
+"présentation cohérente. Définissez l'apparence une seule fois (polices, "
+"couleurs, logo, pied de page) et chaque nouvelle diapo la reprend "
+"automatiquement. Si vous devez plus tard changer d'identité visuelle ou "
+"retoucher le design, vous modifiez la diapo maîtresse, pas 30 diapos.</7>"
 
 #. content.xml (slide 'page3')
 msgid "Open the View tab in the Notebook bar."
-msgstr ""
+msgstr "Ouvrez l'onglet Affichage dans la barre d'onglets."
 
 #. content.xml (slide 'page3')
 msgid "Click “Master View” and edit your master design."
 msgstr ""
+"Cliquez sur « Vue principale » et modifiez le design de votre diapo "
+"maîtresse."
 
 #. content.xml (slide 'page3')
 msgid "Once your master design is ready, click \"Close Master View\"."
 msgstr ""
+"Une fois le design de votre diapo maîtresse terminé, cliquez sur « Fermer le "
+"mode maître »."
 
 #. content.xml (slide 'page3')
 msgid "Now your master is set and ready to use across all slides."
 msgstr ""
+"Votre diapo maîtresse est maintenant définie et prête à être utilisée pour "
+"toutes les diapos."
 
 #. content.xml (slide 'page3')
 msgid ""
@@ -143,10 +173,13 @@ msgid ""
 "apply it just to that slide. The rest of your deck stays on the original "
 "master."
 msgstr ""
+"Si une seule diapo doit avoir une apparence différente, créez une deuxième "
+"diapo maîtresse et appliquez-la uniquement à cette diapo. Le reste de votre "
+"présentation conserve la diapo maîtresse d'origine."
 
 #. content.xml (slide 'page3')
 msgid "Next Chapter: ✏️ Style & Visual"
-msgstr ""
+msgstr "Chapitre suivant : ✏️ Style et éléments visuels"
 
 #. content.xml (slide 'page4')
 msgid ""
@@ -155,33 +188,48 @@ msgid ""
 "colours guide the reader through your message. Second, </3><4>add visual "
 "elements</4><5> – images, shapes, icons, charts – to support your story.</5>"
 msgstr ""
+"<1>Il existe deux façons de mettre une diapo en valeur. D'abord, </1><2>"
+"mettez votre texte en forme</2><3> pour lui donner structure et relief : "
+"polices, tailles, graisses et couleurs guident le lecteur à travers votre "
+"message. Ensuite, </3><4>ajoutez des éléments visuels</4><5> (images, "
+"formes, icônes, diagrammes) pour appuyer votre propos.</5>"
 
 #. content.xml (slide 'page4')
 msgid ""
 "In the Notebook bar, open the Insert tab and add an object, image, table, or"
 " any other element that supports your content."
 msgstr ""
+"Dans la barre d'onglets, ouvrez l'onglet Insérer et ajoutez un objet, une "
+"image, un tableau ou tout autre élément qui appuie votre contenu."
 
 #. content.xml (slide 'page4')
 msgid ""
 "Click on it to select it, then resize and reposition it to fit your layout."
 msgstr ""
+"Cliquez dessus pour le sélectionner, puis redimensionnez-le et déplacez-le "
+"pour l'adapter à votre mise en page."
 
 #. content.xml (slide 'page4')
 msgid ""
 "For editable objects like shapes or images, a contextual tab appears in the "
 "Notebook bar with all the available actions."
 msgstr ""
+"Pour les objets modifiables comme les formes ou les images, un onglet "
+"contextuel apparaît dans la barre d'onglets avec toutes les actions "
+"disponibles."
 
 #. content.xml (slide 'page4')
 msgid ""
 "Less is more. One strong visual, a clear headline, and a few well-formatted "
 "lines will always beat a slide packed with text and decorations."
 msgstr ""
+"Moins, c'est mieux. Un visuel fort, un titre clair et quelques lignes bien "
+"mises en forme valent toujours mieux qu'une diapo surchargée de texte et de "
+"décorations."
 
 #. content.xml (slide 'page4')
 msgid "Next Chapter: 🎬 Slide Transitions"
-msgstr ""
+msgstr "Chapitre suivant : 🎬 Transitions entre diapos"
 
 #. content.xml (slide 'page5')
 msgid ""
@@ -189,34 +237,45 @@ msgid ""
 "during your slide show. The right transition makes your deck feel polished "
 "and professional, while the wrong one distracts from your message.</3>"
 msgstr ""
+"<1>Une </1><2>transition</2><3> détermine la façon dont on passe d'une diapo "
+"à la suivante pendant le diaporama. Une transition bien choisie donne à "
+"votre présentation un aspect soigné et professionnel, alors qu'une "
+"transition mal choisie détourne l'attention de votre message.</3>"
 
 #. content.xml (slide 'page5')
 msgid "Click Transition tab in Notebook bar."
-msgstr ""
+msgstr "Cliquez sur l'onglet Transition dans la barre d'onglets."
 
 #. content.xml (slide 'page5')
 msgid "Pick a transition style you would like to use."
-msgstr ""
+msgstr "Choisissez le style de transition que vous souhaitez utiliser."
 
 #. content.xml (slide 'page5')
 msgid ""
 "Adjust other properties – set the duration, pick a variant, or choose "
 "timing."
 msgstr ""
+"Ajustez les autres propriétés : définissez la durée, choisissez une variante "
+"ou réglez le minutage."
 
 #. content.xml (slide 'page5')
 msgid "Click \"Apply to All Slides\" to use the same transition across your deck."
 msgstr ""
+"Cliquez sur « Appliquer à toutes les diapos » pour utiliser la même "
+"transition dans toute la présentation."
 
 #. content.xml (slide 'page5')
 msgid ""
 "Use one transition across your whole deck to keep things consistent. Save a "
 "different transition for the slides you really want to stand out."
 msgstr ""
+"Utilisez une seule transition dans toute la présentation pour qu'elle reste "
+"cohérente. Réservez une transition différente aux diapos que vous voulez "
+"vraiment mettre en valeur."
 
 #. content.xml (slide 'page5')
 msgid "Next Chapter: 🎤 Presenting"
-msgstr ""
+msgstr "Chapitre suivant : 🎤 Présenter"
 
 #. content.xml (slide 'page6')
 msgid ""
@@ -225,26 +284,32 @@ msgid ""
 "next one coming up, a timer, and your speaker notes, while your audience "
 "sees only the slide.</3>"
 msgstr ""
+"<1>Lorsque vous êtes prêt à présenter, lancez le diaporama : la </1><2>"
+"console du présentateur</2><3> s'ouvre. Vous y voyez la diapo en cours, la "
+"suivante, un minuteur et vos notes de présentateur, tandis que votre public "
+"ne voit que la diapo.</3>"
 
 #. content.xml (slide 'page6')
 msgid "Switch to the View tab in the Notebook bar and open “Notes view”."
 msgstr ""
+"Passez à l'onglet Affichage dans la barre d'onglets et ouvrez « Voir les "
+"notes »."
 
 #. content.xml (slide 'page6')
 msgid "Add a speaker note to your slides."
-msgstr ""
+msgstr "Ajoutez une note de présentateur à vos diapos."
 
 #. content.xml (slide 'page6')
 msgid "When you're ready to present, open the Slide Show tab."
-msgstr ""
+msgstr "Lorsque vous êtes prêt à présenter, ouvrez l'onglet Diaporama."
 
 #. content.xml (slide 'page6')
 msgid "Pick a slide show option to start presenting."
-msgstr ""
+msgstr "Choisissez une option de diaporama pour commencer la présentation."
 
 #. content.xml (slide 'page6')
 msgid "Next Chapter: 🤝 Productivity & Collaboration"
-msgstr ""
+msgstr "Chapitre suivant : 🤝 Productivité et collaboration"
 
 #. content.xml (slide 'page7')
 msgid ""
@@ -252,10 +317,13 @@ msgid ""
 "</3><4>collaborate with others</4><5>, making it easier to work together and"
 " share your decks.</5>"
 msgstr ""
+"<1>Un ensemble de fonctionnalités vous aide à </1><2>rester productif</2><3> "
+"et à </3><4>collaborer avec d'autres personnes</4><5>, pour travailler "
+"ensemble et partager vos présentations plus facilement.</5>"
 
 #. content.xml (slide 'page7')
 msgid "📤 Document sharing"
-msgstr ""
+msgstr "📤 Partage de documents"
 
 #. content.xml (slide 'page7')
 msgid ""
@@ -263,50 +331,58 @@ msgid ""
 "presentation at once. Click the </1><2>Share button</2><3> in the top right "
 "to share your document with your colleagues.</3>"
 msgstr ""
+"<1>Travaillez ensemble en temps réel. Plusieurs personnes peuvent modifier "
+"la même présentation en même temps. Cliquez sur le </1><2>bouton Partager</2>"
+"<3> en haut à droite pour partager votre document avec vos collègues.</3>"
 
 #. content.xml (slide 'page7')
 msgid "⌨️ Shortcuts"
-msgstr ""
+msgstr "⌨️ Raccourcis"
 
 #. content.xml (slide 'page7')
 msgid ""
 "<1>Keyboard shortcuts speed up your workflow. Find the full list under Help "
 "tab in </1><2>Keyboard shortcuts</2>"
 msgstr ""
+"<1>Les raccourcis clavier accélèrent votre travail. Vous en trouverez la "
+"liste complète dans l'onglet Aide, sous </1><2>Raccourcis clavier</2>"
 
 #. content.xml (slide 'page7')
 msgid "▶️ Video tutorials"
-msgstr ""
+msgstr "▶️ Tutoriels vidéo"
 
 #. content.xml (slide 'page7')
 msgid ""
 "Want to keep learning? Short video introductions cover additional features "
 "and help you build on what you’ve learned."
 msgstr ""
+"Vous voulez continuer à apprendre ? De courtes vidéos de présentation "
+"abordent d'autres fonctionnalités et vous aident à approfondir ce que vous "
+"avez appris."
 
 #. content.xml (slide 'page7')
 msgid "Check out video tutorials."
-msgstr ""
+msgstr "Découvrez les tutoriels vidéo."
 
 #. styles.xml (master page 'Content_20_slide'); styles.xml (master page
 #. 'Default')
 msgid "Title"
-msgstr ""
+msgstr "Titre"
 
 #. styles.xml (master page 'Content_20_slide'); styles.xml (master page
 #. 'Default'); styles.xml (master page 'Introduction_20_slide')
 msgid "Text"
-msgstr ""
+msgstr "Texte"
 
 #. styles.xml (master page 'Content_20_slide'); styles.xml (master page
 #. 'Default'); styles.xml (master page 'Introduction_20_slide')
 msgid "Next Chapter: name of next chapter"
-msgstr ""
+msgstr "Chapitre suivant : nom du chapitre suivant"
 
 #. styles.xml (master page 'Introduction_20_slide')
 msgid "👋Introduction"
-msgstr ""
+msgstr "👋Introduction"
 
 #. styles.xml (master page 'Introduction_20_slide')
 msgid "Text title"
-msgstr ""
+msgstr "Titre du texte"
