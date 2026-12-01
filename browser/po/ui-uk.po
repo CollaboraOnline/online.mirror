@@ -1091,7 +1091,6 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(Попередження: Для перемикання необхідно увімкнути доступність сервера)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "Вигляд панелі блокнота"
 
@@ -1100,7 +1099,6 @@ msgstr "Вигляд панелі блокнота"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Компактний вигляд"
 
@@ -2512,7 +2510,6 @@ msgstr "Відправити повідомлення"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
 msgstr "Встановити тон"
 
@@ -2626,7 +2623,6 @@ msgid "Delete tone"
 msgstr "Видалити тон"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
 msgstr "Видалити цей тон"
 
@@ -5105,7 +5101,6 @@ msgstr "Поширити..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Подивитись історію змін"
 
@@ -5119,7 +5114,6 @@ msgstr "Звантажити як"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Закрити документ"
 
@@ -5151,7 +5145,6 @@ msgstr "Порівняти Зміни"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Скинути масштаб"
 
@@ -5194,7 +5187,6 @@ msgstr "Інвертувати Тло"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Список стилів"
 
@@ -5220,7 +5212,6 @@ msgid "Smart Picker"
 msgstr "Розумний Оглядач"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Напрямок тексту"
 
@@ -5305,7 +5296,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Комбінації клавіш"
 
@@ -5318,7 +5308,6 @@ msgstr "Форум"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Повідомити про проблему"
 
@@ -5340,7 +5329,6 @@ msgstr "Надіслати Відгук"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Остання зміна"
 
@@ -5410,12 +5398,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Повноекранна презентація"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Показати поточний слайд"
 
@@ -5432,9 +5418,8 @@ msgstr "Показати у вікні"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
-msgstr "Активний Аркуш"
+msgstr "Активний аркуш"
 
 #: src/control/Control.Menubar.ts:945
 #: src/control/Control.NotebookbarCalc.js:1613
@@ -5538,12 +5523,10 @@ msgid "Page Setup"
 msgstr "Параметри сторінки"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Визначте ділянку для друку"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Вилучити ділянку для друку"
 
@@ -5562,12 +5545,10 @@ msgid "Menu"
 msgstr "Меню"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Використати компактний вигляд"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Застосувати подання вкладками"
 
@@ -5818,7 +5799,6 @@ msgid "Animation"
 msgstr "Анімація"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Застосовані анімації"
 
@@ -5871,7 +5851,6 @@ msgid "Duration"
 msgstr "Тривалість"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "При клацанні миші"
 
@@ -5885,7 +5864,6 @@ msgid "Apply to All Slides"
 msgstr "Застосувати до Всіх Слайдів"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "Таблиця змісту"
 
@@ -6097,7 +6075,6 @@ msgstr "Експортувати як"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Переглянути історію"
 
@@ -6317,7 +6294,6 @@ msgstr "Масштаб"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Режим читання"
 
@@ -7665,13 +7641,11 @@ msgstr "Прокрутити до першого аркуша"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Прокрутити вліво"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Прокрутити вправо"
 
@@ -9210,24 +9184,20 @@ msgid "Open Styles Sidebar"
 msgstr "Відкрити Бічну Панель Стилів"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "Прокрутіть вгору"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "Прокрутіть вниз"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
 msgstr "Більше опцій"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "Більше опцій для {1}"
 

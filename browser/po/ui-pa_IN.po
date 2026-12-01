@@ -5001,7 +5001,6 @@ msgstr "...ਸਾਂਝਾ ਕਰੋ"
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "ਸੁਧਾਈ ਅਤੀਤ ਵੇਖੋ"
 
@@ -5015,7 +5014,6 @@ msgstr "ਇੰਝ ਡਾਊਨਲੋਡ ਕਰੋ"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "ਦਸਤਾਵੇਜ਼ ਬੰਦ ਕਰੋ"
 
@@ -5047,7 +5045,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "ਜ਼ੂਮ ਮੁੜ-ਸੈੱਟ ਕਰੋ"
 
@@ -5115,7 +5112,6 @@ msgid "Smart Picker"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "ਲਿਖਤ ਦੀ ਦਿਸ਼ਾ"
 
@@ -5201,7 +5197,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ"
 
@@ -5235,7 +5230,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "ਆਖਰੀ ਸੋਧ"
 
@@ -5306,7 +5300,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "ਪੂਰੀ ਸਕਰੀਨ ਉੱਤੇ ਪੇਸ਼ਕਾਰੀ"
 

@@ -3156,7 +3156,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Ergänzungen sind mit farbigen unterstrichenen Zeichen gekennzeichnet."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
 "Alle Änderungen sind mit einem vertikalen Balken am rechten Rand "
@@ -3175,7 +3174,6 @@ msgstr ""
 "ändert."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "

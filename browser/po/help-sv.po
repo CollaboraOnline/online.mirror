@@ -3127,10 +3127,9 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Tillägg är markerade med färgade understrukna tecken."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
-"Alla ändrade rader är markerade med ett vertikalt streck i vänstermarginalen."
+"Alla ändringar markeras med ett vertikalt streck i den högra marginalen."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3145,19 +3144,17 @@ msgstr ""
 "dokumentet."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"För att dölja ändringarna, välj <span class=\"ui\">Granska</span>→<span "
-"class=\"ui\">Visa ändringar</span>→<span class=\"ui\">Dolda</span>, och "
-"<span class=\"ui\">Inline</span> för att visa dem igen. Var uppmärksam på "
-"att om funktionen för ändringsspårning är aktiverad men dold, så registreras "
-"ändringar fortfarande – vilket kan innebära att oönskad text av misstag "
-"lämnas kvar i dokumentet."
+"För att visa eller dölja spårändringar väljer du <span class=\"ui\">Granska</"
+"span> → <span class=\"ui\">Visa ändringar</span> → <span class=\"ui\">Visa</"
+"span>. Tänk på att om spårändringar är aktiverade men dolda, registrerar du "
+"fortfarande ändringar och kan oavsiktligt lämna oönskad text tillgänglig i "
+"dokumentet."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

@@ -3089,7 +3089,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Mae ychwanegiadau wedi'u marcio â nodau wedi'u tanlinellu lliw."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Mae pob newid wedi'i farcio â bar fertigol yn yr ymyl dde."
 

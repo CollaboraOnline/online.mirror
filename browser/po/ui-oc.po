@@ -5007,7 +5007,6 @@ msgstr "Partejar..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Veire l'istoric de las revisions"
 
@@ -5021,7 +5020,6 @@ msgstr "Telecargar jos"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Tampar lo document"
 
@@ -5053,7 +5051,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Reïnicializar lo zoom"
 
@@ -5121,7 +5118,6 @@ msgid "Smart Picker"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Orientacion del tèxte"
 
@@ -5208,7 +5204,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Acorchis de clavièr"
 
@@ -5221,7 +5216,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Senhalar un problèma"
 
@@ -5243,7 +5237,6 @@ msgstr "Enviar comentaris"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Darrièra modificacion"
 
@@ -5313,12 +5306,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Presentacion ecran complet"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Presentar la diapo activa"
 
@@ -5997,7 +5988,6 @@ msgstr "Exportar coma"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Veire l'istoric"
 

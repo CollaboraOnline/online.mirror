@@ -3013,7 +3013,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Pridané časti sú zobrazené farebnými podčiarknutými znakmi."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Všetky zmeny sú označené zvislým pruhom na okraji."
 

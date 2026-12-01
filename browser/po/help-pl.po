@@ -3134,10 +3134,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Dodatki są zaznaczone kolorowymi podkreślonymi znakami."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr ""
-"Wszystkie zmienione linie zaznaczone są pionową kreską na lewym marginesie."
+msgstr "Wszystkie zmiany są zaznaczone pionowym paskiem na prawym marginesie."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3150,18 +3148,17 @@ msgid ""
 msgstr "Kolor zmian w dokumencie zależy od użytkownika, który ich dokonał."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Aby ukryć zmiany, wybierz <span class=\"ui\">Recenzja</span> → <span "
-"class=\"ui\">Wyświetl zmiany</span> → <span class=\"ui\">Ukryte</span> i "
-"<span class=\"ui\">Wbudowane</span>, aby wyświetlić je ponownie. Pamiętaj, "
-"że jeśli śledzenie zmian jest włączone, ale ukryte, nadal rejestrujesz "
-"zmiany i możesz przypadkowo pozostawić w dokumencie niechciany tekst."
+"Aby wyświetlić lub ukryć śledzone zmiany, wybierz <span class=\"ui\">"
+"Recenzja</span> → <span class=\"ui\">Wyświetl zmiany</span> → <span "
+"class=\"ui\">Pokaż</span>. Pamiętaj, że jeśli śledzenie zmian jest włączone, "
+"ale ukryte, zmiany są nadal rejestrowane i możesz nieumyślnie pozostawić w "
+"dokumencie niechciany tekst."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

@@ -5052,7 +5052,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Serriñ ar restr"
 

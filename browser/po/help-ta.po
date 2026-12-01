@@ -3060,7 +3060,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "சேர்த்தல் வண்ணமயமான அடிக்கோடிட்ட எழுத்துக்களால் குறிக்கப்பட்டுள்ளது."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
 "அனைத்து மாற்றங்களும் சரியான விளிம்பில் செங்குத்து பட்டியுடன் குறிக்கப்பட்டுள்ளன."

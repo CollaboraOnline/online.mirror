@@ -5937,7 +5937,6 @@ msgstr "Ékspor Jadi"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Tingali sajarah"
 

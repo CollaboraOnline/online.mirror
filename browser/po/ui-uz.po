@@ -5000,7 +5000,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Tarixni qaytadan ko‘rish"
 
@@ -5014,7 +5013,6 @@ msgstr "Yuklab olish"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Hujatni yopish"
 
@@ -5046,7 +5044,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Masshtabni tiklash"
 
@@ -5114,7 +5111,6 @@ msgid "Smart Picker"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Matn joylashuvi"
 
@@ -5200,7 +5196,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Tugmalar birikmasi"
 
@@ -5304,7 +5299,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "To‘liq ekranda namoyish etish"
 

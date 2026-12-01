@@ -5007,7 +5007,6 @@ msgstr "साझा गर्नुहोस्..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "पुनरावलोकन इतिहास गर्नुहोस्"
 
@@ -5021,7 +5020,6 @@ msgstr "मा डाउनलोड"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "कागजात बन्द गर्नुहोस्"
 
@@ -5053,7 +5051,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "जुम रिसेट गर्नुहोस्"
 
@@ -5121,7 +5118,6 @@ msgid "Smart Picker"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "पाठ अभिमूखिकरण"
 
@@ -5207,7 +5203,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "कुञ्जीपाटी सर्टकट"
 
@@ -5241,7 +5236,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "अन्तिम संशोधन"
 
@@ -5312,7 +5306,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "पूरा स्क्रिन प्रस्तुति"
 

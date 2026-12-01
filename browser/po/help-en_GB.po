@@ -3102,9 +3102,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Additions are marked with coloured underlined characters."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr "All changed lines are marked with a vertical bar in the left margin."
+msgstr "All changes are marked with a vertical bar in the right margin."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3119,18 +3118,16 @@ msgstr ""
 "document."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"To hide the changes choose <span class=\"ui\">Review</span> → <span "
-"class=\"ui\">View Changes</span> → <span class=\"ui\">Hidden</span>, and "
-"<span class=\"ui\">Inline</span> to show them again. Beware that if track "
-"changes are enabled but hidden, you still record changes and may "
-"inadvertently leave unwanted text available in the document."
+"To display or hide track changes choose <span class=\"ui\">Review</span> → "
+"<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
+"Beware that if track changes are enabled but hidden, you still record "
+"changes and may inadvertently leave unwanted text available in the document."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

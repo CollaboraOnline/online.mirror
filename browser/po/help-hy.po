@@ -3159,7 +3159,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Հավելումները նշված են գունավոր ընդգծված նիշերով։"
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Բոլոր փոփոխությունները նշված են աջ եզրագծում գտնվող ուղղահայաց շերտով։"
 
@@ -3178,19 +3177,18 @@ msgstr ""
 "օգտատիրոջից։"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Փոփոխությունները թաքցնելու համար ընտրեք <span class=\"ui\">Դիտել</span> → "
-"<span class=\"ui\">Դիտել փոփոխությունները</span> → <span class=\"ui\">"
-"Թաքցված</span>, և <span class=\"ui\">Ներդրված</span>՝ դրանք կրկին "
-"ցուցադրելու համար: Զգույշ եղեք, որ եթե փոփոխությունների հետևումը միացված է, "
-"բայց թաքցված, դուք դեռ գրանցում եք փոփոխությունները և կարող եք պատահաբար "
-"փաստաթղթում թողնել անցանկալի տեքստ:"
+"Փոփոխություններին հետևելը ցուցադրելու կամ թաքցնելու համար ընտրեք <span "
+"class=\"ui\">Վերանայել</span> → <span class=\"ui\">Դիտել փոփոխությունները</"
+"span> → <span class=\"ui\">Ցուցադրել</span>։ Զգույշ եղեք, որ եթե "
+"փոփոխությունների հետևման գործառույթը միացված է, բայց թաքցված, դուք դեռ "
+"գրանցում եք փոփոխությունները և կարող եք պատահաբար փաստաթղթում թողնել "
+"անցանկալի տեքստ:"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

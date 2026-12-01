@@ -3179,11 +3179,9 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Toevoegingen zijn gemarkeerd met gekleurde, onderstreepte tekens."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
-"Alle gewijzigde regels zijn gemarkeerd met een verticale balk in de linker "
-"kantlijn."
+"Alle wijzigingen zijn gemarkeerd met een verticale balk in de rechtermarge."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3199,19 +3197,17 @@ msgstr ""
 "gebruiker die het document wijzigt."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Om de wijzigingen te verbergen, kiest u <span class=\"ui\">Beoordelen</span> "
-"→ <span class=\"ui\">Wijzigingen weergeven</span> → <span class=\"ui\">"
-"Verborgen</span>, en <span class=\"ui\">Inline</span> om ze opnieuw weer te "
-"geven. Houd er rekening mee dat als het bijhouden van wijzigingen is "
-"ingeschakeld maar verborgen, u nog steeds wijzigingen registreert en "
-"onbedoeld ongewenste tekst in het document kunt achterlaten."
+"Kies <span class=\"ui\">Beoordelen</span> → <span class=\"ui\">Wijzigingen "
+"bijhouden</span> → <span class=\"ui\">Weergeven</span> om wijzigingen weer "
+"te geven of te verbergen. Let op dat wanneer wijzigingen bijhouden is "
+"ingeschakeld maar verborgen, u nog steeds wijzigingen vastlegt en onbedoeld "
+"ongewenste tekst in het document achterlaat."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

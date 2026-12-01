@@ -3121,7 +3121,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Texto adicionado é marcado com caracteres coloridos sublinhados."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
 "Todas as alterações são marcados com uma barra vertical na margem esquerda."
@@ -3140,19 +3139,17 @@ msgstr ""
 "documento."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Para ocultar as alterações escolha <span class=\"ui\">Revisão</span> → <span "
-"class=\"ui\">Ver alterações</span> → <span class=\"ui\">Ocultas</span>, e "
-"<span class=\"ui\">Na linha</span> para mostrar novamente. Cuidado que, se "
-"as alterações na faixa estiverem ativadas, mas ocultas, você ainda registra "
-"alterações e pode, inadvertidamente, deixar texto indesejado disponível no "
-"documento."
+"Para exibir ou ocultar alterações de faixa, escolha <span class=\"ui\">"
+"Review</span> → <span class=\"ui\">View Changes</span> → <span class=\"ui\">"
+"Show</span>. Cuidado que, se as alterações de faixa estiverem ativadas, mas "
+"ocultas, você ainda registra alterações e pode, inadvertidamente, deixar "
+"texto indesejado disponível no documento."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

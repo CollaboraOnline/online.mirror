@@ -1074,7 +1074,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Kompaktne vaade"
 
@@ -5011,7 +5010,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Sulge dokument"
 
@@ -5085,7 +5083,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Stiilide loend"
 
@@ -5297,7 +5294,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Täisekraanil esitlus"
 
@@ -5445,7 +5441,6 @@ msgid "Menu"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Kasuta kompaktset vaadet"
 

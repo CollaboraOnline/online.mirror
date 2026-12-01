@@ -5019,7 +5019,6 @@ msgstr "Baxar como"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Zarrar el documentu"
 
@@ -5093,7 +5092,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Llista d'estilos"
 
@@ -5119,7 +5117,6 @@ msgid "Smart Picker"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Orientación del testu"
 
@@ -5204,7 +5201,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Atayos de tecláu"
 
@@ -5238,7 +5234,6 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Cabera modificación"
 
@@ -5308,12 +5303,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Presentación a pantalla completa"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Presentar la diapositiva actual"
 
@@ -5708,7 +5701,6 @@ msgid "Animation"
 msgstr "Animación"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Animaciones aplicaes"
 

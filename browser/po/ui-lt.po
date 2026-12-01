@@ -1093,7 +1093,6 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(Įspėjimas: norint perjungti, serverio prieinamumas turi būti įjungtas)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "Užrašinės juostos vaizdas"
 
@@ -1102,7 +1101,6 @@ msgstr "Užrašinės juostos vaizdas"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Kompaktiškas vaizdas"
 
@@ -2515,7 +2513,6 @@ msgstr "Siųsti žinutę"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
 msgstr "Nustatyti toną"
 
@@ -2629,7 +2626,6 @@ msgid "Delete tone"
 msgstr "Ištrinti toną"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
 msgstr "Ištrinti šį toną"
 
@@ -5130,7 +5126,6 @@ msgstr "Dalintis..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Žr. pataisymų istoriją"
 
@@ -5144,7 +5139,6 @@ msgstr "Atsisiųsti šiuo formatu"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Užverti dokumentą"
 
@@ -5176,7 +5170,6 @@ msgstr "Palyginti pakeitimus"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Atstatyti mastelį"
 
@@ -5219,7 +5212,6 @@ msgstr "Apversti foną"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Stilių sąrašas"
 
@@ -5245,7 +5237,6 @@ msgid "Smart Picker"
 msgstr "Išmanusis parinkėjas"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Teksto orientacija"
 
@@ -5330,7 +5321,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Spartieji klavišai"
 
@@ -5343,7 +5333,6 @@ msgstr "Forumas"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Pranešti apie problemą"
 
@@ -5365,7 +5354,6 @@ msgstr "Siųsti atsiliepimą"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Paskutiniai pakeitimai"
 
@@ -5435,12 +5423,10 @@ msgstr "Atnaujinti susietas skaidres..."
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Visaekranė pateiktis"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Rodyti dabartinę skaidrę"
 
@@ -5457,9 +5443,8 @@ msgstr "Pateikti lange"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
-msgstr "Aktyvus Lapas"
+msgstr "Aktyvus lapas"
 
 #: src/control/Control.Menubar.ts:945
 #: src/control/Control.NotebookbarCalc.js:1613
@@ -5563,12 +5548,10 @@ msgid "Page Setup"
 msgstr "Puslapio nustatymai"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Nurodykite spausdinimo sritį"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Pašalinti spausdinimo sritį"
 
@@ -5587,12 +5570,10 @@ msgid "Menu"
 msgstr "Meniu"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Naudoti kompaktišką vaizdą"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Naudoti skirtukų rodinį"
 
@@ -5843,7 +5824,6 @@ msgid "Animation"
 msgstr "Animacija"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Taikomosios animacijos"
 
@@ -5896,7 +5876,6 @@ msgid "Duration"
 msgstr "Trukmė"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "Paspaudus pelę"
 
@@ -5910,7 +5889,6 @@ msgid "Apply to All Slides"
 msgstr "Pritaikyti visoms skaidrėms"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "Turinys"
 
@@ -6121,14 +6099,12 @@ msgstr "Eksportuoti kaip"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Istorijos peržiūra"
 
 #: src/control/Control.NotebookbarCalc.js:382
 #: src/control/Control.NotebookbarImpress.js:447
 #: src/control/Control.NotebookbarWriter.js:426
-#, fuzzy
 msgid "Security label"
 msgstr "Saugos etiketė"
 
@@ -6343,7 +6319,6 @@ msgstr "Mastelio keitimas"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Skaitymo režimas"
 
@@ -7708,13 +7683,11 @@ msgstr "Slinkti iki pirmo lapo"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Slinkti kairėn"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Slinkti dešinėn"
 
@@ -9254,24 +9227,20 @@ msgid "Open Styles Sidebar"
 msgstr "Atidaryti stilių šoninę juostą"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "Slinkti aukštyn"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "Slinkti žemyn"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
 msgstr "Daugiau variantų"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "Daugiau variantų {1}"
 

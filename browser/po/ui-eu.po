@@ -1116,7 +1116,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Ikuspegi trinkoa"
 
@@ -5083,7 +5082,6 @@ msgstr "Partekatu..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Ikusi berrikuspenen historia"
 
@@ -5097,7 +5095,6 @@ msgstr "Deskargatu honela"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Itxi dokumentua"
 
@@ -5129,7 +5126,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Berrezarri zooma"
 
@@ -5172,7 +5168,6 @@ msgstr "Alderantzikatu atzeko planoa"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Estilo-zerrenda"
 
@@ -5198,7 +5193,6 @@ msgid "Smart Picker"
 msgstr "Selektore adimenduna"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Testu-orientazioa"
 
@@ -5283,7 +5277,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Laster-teklak"
 
@@ -5296,7 +5289,6 @@ msgstr "Foroa"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Jakinarazi akatsa"
 
@@ -5318,7 +5310,6 @@ msgstr "Bidali iruzkinak"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Azken aldaketa"
 
@@ -5388,12 +5379,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Pantaila osoko aurkezpena"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Aurkeztu uneko diapositiba"
 
@@ -5410,9 +5399,8 @@ msgstr "Aurkeztu leihoan"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
-msgstr "Orri aktiboa"
+msgstr "Fitxa aktiboa"
 
 #: src/control/Control.Menubar.ts:945
 #: src/control/Control.NotebookbarCalc.js:1613
@@ -5516,12 +5504,10 @@ msgid "Page Setup"
 msgstr "Orrialde-konfigurazioa"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Definitu inprimatzeko eremua"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Kendu inprimatzeko eremua"
 
@@ -5540,12 +5526,10 @@ msgid "Menu"
 msgstr "Menua"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Erabili ikuspegi trinkoa"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Erabili fitxen ikuspegia"
 
@@ -6072,7 +6056,6 @@ msgstr "Esportatu honela"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Ikusi historia"
 
@@ -6290,7 +6273,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Irakurtzeko modua"
 
@@ -7640,13 +7622,11 @@ msgstr "Korritu lehen orrira"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Korritu ezkerrera"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Korritu eskuinera"
 
@@ -9190,12 +9170,10 @@ msgid "Open Styles Sidebar"
 msgstr ""
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "Korritu gora"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "Korritu behera"
 

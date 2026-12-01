@@ -3106,7 +3106,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Papildymai pažymėti spalvotais pabrauktais simboliais."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Visi pakeitimai pažymėti vertikaliu brūkšniu dešinėje paraštėje."
 
@@ -3122,19 +3121,17 @@ msgstr ""
 "Pakeitimams priskirta spalva priklauso nuo dokumentą pakeitusio vartotojo."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Norėdami paslėpti pakeitimus, pasirinkite <span class=\"ui\">Peržiūrėti</"
-"span> → <span class=\"ui\">Peržiūrėti pakeitimus</span> → <span class=\"ui\">"
-"Paslėptas</span>, o norėdami juos vėl rodyti, pasirinkite <span class=\"ui\">"
-"Įterptas</span>. Atminkite, kad jei pakeitimų sekimas įjungtas, bet "
-"paslėptas, vis tiek įrašysite pakeitimus ir netyčia galite palikti "
-"nepageidaujamo teksto."
+"Norėdami rodyti arba slėpti sekimo pakeitimus, pasirinkite <span "
+"class=\"ui\">Peržiūrėti</span> → <span class=\"ui\">Peržiūrėti pakeitimus</"
+"span> → <span class=\"ui\">Rodyti</span>. Atminkite, kad jei sekimo "
+"pakeitimai įjungti, bet paslėpti, vis tiek įrašysite pakeitimus ir galite "
+"netyčia dokumente palikti nepageidaujamo teksto."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

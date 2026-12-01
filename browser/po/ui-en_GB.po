@@ -1093,18 +1093,16 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(Warning: Server accessibility must be enabled to toggle)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
-msgstr "Notebookbar View"
+msgstr "Notebookbar view"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2975
 #: src/control/Control.NotebookbarCalc.js:1699
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
-msgstr "Compact View"
+msgstr "Compact view"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3090
 msgid "Something went wrong while uploading the file. Please try again."
@@ -2520,9 +2518,8 @@ msgstr "Send message"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
-msgstr "Set Tone"
+msgstr "Set tone"
 
 #: src/control/Control.AIChatSidebar.ts:1097
 msgid "Set tone of voice"
@@ -2633,9 +2630,8 @@ msgid "Delete tone"
 msgstr "Delete tone"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
-msgstr "Delete history"
+msgstr "Delete this tone"
 
 #: src/control/Control.AIChatSidebar.ts:1533
 msgid "Save voice"
@@ -5115,9 +5111,8 @@ msgstr "Share..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
-msgstr "See Revision History"
+msgstr "See revision history"
 
 #: src/control/Control.Menubar.ts:142 src/control/Control.Menubar.ts:489
 #: src/control/Control.Menubar.ts:705 src/control/Control.Menubar.ts:879
@@ -5129,9 +5124,8 @@ msgstr "Download as"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
-msgstr "Close Document"
+msgstr "Close document"
 
 #: src/control/Control.Menubar.ts:154 src/control/Control.Menubar.ts:504
 #: src/control/Control.Menubar.ts:715 src/control/Control.Menubar.ts:894
@@ -5161,9 +5155,8 @@ msgstr "Compare Changes"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
-msgstr "Reset Zoom"
+msgstr "Reset zoom"
 
 #: src/control/Control.Menubar.ts:192
 msgid "Fit to Screen"
@@ -5204,9 +5197,8 @@ msgstr "Invert Background"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
-msgstr "Style List"
+msgstr "Style list"
 
 #: src/control/Control.Menubar.ts:212 src/control/Control.Menubar.ts:552
 #: src/control/Control.Menubar.ts:750 src/control/Control.Menubar.ts:953
@@ -5230,9 +5222,8 @@ msgid "Smart Picker"
 msgstr "Smart Picker"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
-msgstr "Text Orientation"
+msgstr "Text orientation"
 
 #: src/control/Control.Menubar.ts:362
 #: src/control/Notebookbar.WriterReferencesTab.ts:25
@@ -5315,9 +5306,8 @@ msgstr "Show Tour"
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
-msgstr "Keyboard Shortcuts"
+msgstr "Keyboard shortcuts"
 
 #: src/control/Control.Menubar.ts:464 src/control/Control.Menubar.ts:683
 #: src/control/Control.Menubar.ts:855 src/control/Control.Menubar.ts:1184
@@ -5328,9 +5318,8 @@ msgstr "Forum"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
-msgstr "Report an Issue"
+msgstr "Report an issue"
 
 #: src/control/Control.Menubar.ts:466 src/control/Control.Menubar.ts:685
 #: src/control/Control.Menubar.ts:857 src/control/Control.Menubar.ts:1186
@@ -5350,9 +5339,8 @@ msgstr "Send Feedback"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
-msgstr "Last Modification"
+msgstr "Last modification"
 
 #: src/control/Control.Menubar.ts:486 src/control/Control.Menubar.ts:701
 msgid "Save Comments"
@@ -5420,14 +5408,12 @@ msgstr "Update Linked Slides..."
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
-msgstr "Full-screen Presentation"
+msgstr "Full-screen presentation"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
-msgstr "Present Current Slide"
+msgstr "Present current slide"
 
 #: src/control/Control.Menubar.ts:659
 #: src/control/Control.NotebookbarImpress.js:621
@@ -5442,9 +5428,8 @@ msgstr "Present in Window"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
-msgstr "Active Sheet"
+msgstr "Active sheet"
 
 #: src/control/Control.Menubar.ts:945
 #: src/control/Control.NotebookbarCalc.js:1613
@@ -5548,14 +5533,12 @@ msgid "Page Setup"
 msgstr "Page Setup"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
-msgstr "Define Print Area"
+msgstr "Define print area"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
-msgstr "Remove Print Area"
+msgstr "Remove print area"
 
 #: src/control/Control.Menubar.ts:1735 src/control/Control.StatusBar.js:775
 msgid "Reset to Default Language"
@@ -5572,14 +5555,12 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
-msgstr "Use Compact View"
+msgstr "Use Compact view"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
-msgstr "Use Tabbed View"
+msgstr "Use Tabbed view"
 
 #: src/control/Control.Menubar.ts:2626
 msgid "Insert Shape"
@@ -5824,9 +5805,8 @@ msgid "Animation"
 msgstr "Animation"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
-msgstr "Applied Animations"
+msgstr "Applied animations"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:59
 msgid "Move Up"
@@ -5877,9 +5857,8 @@ msgid "Duration"
 msgstr "Duration"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
-msgstr "On Mouse Click"
+msgstr "On mouse click"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:125
 #: src/control/HRuler.ts:338
@@ -5891,9 +5870,8 @@ msgid "Apply to All Slides"
 msgstr "Apply to All Slides"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
-msgstr "Table of Contents"
+msgstr "Table of content"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:95
 msgid "Footnote/Endnote"
@@ -6102,16 +6080,14 @@ msgstr "Export As"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
-msgstr "See History"
+msgstr "See history"
 
 #: src/control/Control.NotebookbarCalc.js:382
 #: src/control/Control.NotebookbarImpress.js:447
 #: src/control/Control.NotebookbarWriter.js:426
-#, fuzzy
 msgid "Security label"
-msgstr "Security Label"
+msgstr "Security label"
 
 #: src/control/Control.NotebookbarCalc.js:409
 #: src/control/Control.NotebookbarDraw.js:403
@@ -6323,9 +6299,8 @@ msgstr "Zoom"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
-msgstr "Read Mode"
+msgstr "Read mode"
 
 #: src/control/Control.NotebookbarCalc.js:1712
 #: src/control/Control.NotebookbarDraw.js:553
@@ -7685,15 +7660,13 @@ msgstr "Scroll to the first sheet"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
-msgstr "Scroll Left"
+msgstr "Scroll left"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
-msgstr "Scroll Right"
+msgstr "Scroll right"
 
 #: src/control/Control.SheetsBar.js:74
 msgid "Scroll to the last sheet"
@@ -9234,26 +9207,22 @@ msgid "Open Styles Sidebar"
 msgstr "Open Styles Sidebar"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
-msgstr "Scroll Up"
+msgstr "Scroll up"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
-msgstr "Scroll Down"
+msgstr "Scroll down"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
-msgstr "More Options"
+msgstr "More options"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
-msgstr "More Options for {1}"
+msgstr "More options for {1}"
 
 #: src/control/jsdialog/Widget.PushButton.ts:19
 msgid "Select range"

@@ -3181,9 +3181,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Tá breiseanna marcáilte le carachtair béilte daite."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr "Tá gach líne a athraíodh marcáilte le barra ingearach sa imeall clé."
+msgstr "Tá na hathruithe go léir marcáilte le barra ingearach san imeall ceart."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3198,20 +3197,18 @@ msgstr ""
 "an doiciméad."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Chun na hathruithe a cheilt, roghnaigh <span class=\"ui\">Athbhreithniú</"
-"span> → <span class=\"ui\">Féach ar Athruithe</span> → <span class=\"ui\">"
-"Ceilte</span>; roghnaigh <span class=\"ui\">Sa téacs</span> chun iad a "
-"thaispeáint arís. Bí ar an eolas, má tá rianú athruithe cumasaithe ach iad a "
-"bheith ceilte, go leanfar de thaifeadadh athruithe, rud a d’fhéadfadh a "
-"bheith ina chúis le téacs nach dteastaíonn a fhágáil sa doiciméad gan "
-"chuimhneamh."
+"Chun athruithe rianaithe a thaispeáint nó a cheilt, roghnaigh <span "
+"class=\"ui\">Athbhreithniú</span> → <span class=\"ui\">Féach ar Athruithe</"
+"span> → <span class=\"ui\">Taispeáin</span>. Bí ar an eolas, má tá athruithe "
+"rianaithe cumasaithe ach i bhfolach, go ndéanfar na hathruithe a thaifeadadh "
+"mar sin féin; d’fhéadfadh sé tarlú, dá bhrí sin, go bhfágfaí téacs nach "
+"dteastaíonn sa doiciméad gan chuimhneamh."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

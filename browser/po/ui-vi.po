@@ -1073,7 +1073,6 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(Cảnh báo: Phải bật khả năng truy cập máy chủ để chuyển đổi)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "Chế độ xem Notebookbar"
 
@@ -1082,7 +1081,6 @@ msgstr "Chế độ xem Notebookbar"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Chế độ xem nhỏ gọn"
 
@@ -5025,7 +5023,6 @@ msgstr "Chia sẻ..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Xem lịch sử chỉnh sửa"
 
@@ -5039,7 +5036,6 @@ msgstr "Tải xuống như"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Đóng tài liệu"
 
@@ -5071,7 +5067,6 @@ msgstr "So sánh các thay đổi"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Đặt lại thu phóng"
 
@@ -5114,9 +5109,8 @@ msgstr "Đảo ngược nền"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
-msgstr "Danh sách phong cách"
+msgstr "Danh sách kiểu dáng"
 
 #: src/control/Control.Menubar.ts:212 src/control/Control.Menubar.ts:552
 #: src/control/Control.Menubar.ts:750 src/control/Control.Menubar.ts:953
@@ -5140,7 +5134,6 @@ msgid "Smart Picker"
 msgstr "Bộ chọn thông minh"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Hướng văn bản"
 
@@ -5225,7 +5218,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Các phím tắt bàn phím"
 
@@ -5238,7 +5230,6 @@ msgstr "Diễn đàn"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Báo cáo một vấn đề"
 
@@ -5260,7 +5251,6 @@ msgstr "Gửi phản hồi"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Lần chỉnh sửa cuối"
 
@@ -5330,12 +5320,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Trình chiếu toàn màn hình"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Trình chiếu trang hiện tại"
 
@@ -5352,7 +5340,6 @@ msgstr "Thuyết trình trong cửa sổ"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
 msgstr "Trang tính đang hoạt động"
 
@@ -5458,12 +5445,10 @@ msgid "Page Setup"
 msgstr "Thiết lập trang"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Xác định vùng in"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Xóa vùng in"
 
@@ -5482,12 +5467,10 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Sử dụng chế độ xem Thu gọn"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Sử dụng chế độ xem theo thẻ"
 
@@ -5735,7 +5718,6 @@ msgid "Animation"
 msgstr "Ảnh động"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Ảnh động được áp dụng"
 
@@ -5788,7 +5770,6 @@ msgid "Duration"
 msgstr "Thời lượng"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "Khi nhấp chuột"
 
@@ -5802,7 +5783,6 @@ msgid "Apply to All Slides"
 msgstr "Áp dụng cho tất cả các trang trình chiếu"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "Mục lục"
 
@@ -6014,7 +5994,6 @@ msgstr "Xuất dưới dạng"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Xem lịch sử"
 
@@ -6232,7 +6211,6 @@ msgstr "Phóng"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Chế độ đọc"
 
@@ -7569,13 +7547,11 @@ msgstr "Di chuyển đến trang tính đầu tiên"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Di chuyển sang trái"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Di chuyển sang phải"
 
@@ -9128,7 +9104,6 @@ msgstr ""
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "Tùy chọn khác cho {1}"
 

@@ -1099,7 +1099,6 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(Upozornění: Pro přepnutí musí být povoleno zpřístupnění serveru)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "Zobrazení lišty karet"
 
@@ -1108,7 +1107,6 @@ msgstr "Zobrazení lišty karet"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Kompaktní zobrazení"
 
@@ -2535,7 +2533,6 @@ msgstr "Odeslat zprávu"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
 msgstr "Nastavit tón"
 
@@ -2649,7 +2646,6 @@ msgid "Delete tone"
 msgstr "Odstranit tón"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
 msgstr "Odstranit tento tón"
 
@@ -5166,7 +5162,6 @@ msgstr "Sdílet…"
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Zobrazit historii revizí"
 
@@ -5180,7 +5175,6 @@ msgstr "Stáhnout jako"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Zavřít dokument"
 
@@ -5212,7 +5206,6 @@ msgstr "Porovnat změny"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Obnovit přiblížení"
 
@@ -5255,7 +5248,6 @@ msgstr "Invertovat pozadí"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Seznam stylů"
 
@@ -5281,7 +5273,6 @@ msgid "Smart Picker"
 msgstr "Chytrý výběr"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Orientace textu"
 
@@ -5366,7 +5357,6 @@ msgstr "Zobrazit průvodce"
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
@@ -5379,7 +5369,6 @@ msgstr "Fórum"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Nahlásit chybu"
 
@@ -5401,7 +5390,6 @@ msgstr "Odeslat zpětnou vazbu"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Poslední změna"
 
@@ -5471,12 +5459,10 @@ msgstr "Aktualizovat propojené snímky…"
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Prezentace na celou obrazovku"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Prezentovat aktuální snímek"
 
@@ -5493,7 +5479,6 @@ msgstr "Prezentovat v okně"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
 msgstr "Aktivní list"
 
@@ -5599,12 +5584,10 @@ msgid "Page Setup"
 msgstr "Nastavení stránky"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Definovat oblast tisku"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Odstranit oblast tisku"
 
@@ -5623,12 +5606,10 @@ msgid "Menu"
 msgstr "Nabídka"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Použít kompaktní zobrazení"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Použít zobrazení karet"
 
@@ -5876,7 +5857,6 @@ msgid "Animation"
 msgstr "Animace"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Použité animace"
 
@@ -5929,7 +5909,6 @@ msgid "Duration"
 msgstr "Doba trvání"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "Při kliknutí myší"
 
@@ -5943,7 +5922,6 @@ msgid "Apply to All Slides"
 msgstr "Použít na všechny obrazovky"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "Obsah"
 
@@ -6154,14 +6132,12 @@ msgstr "Exportovat jako"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Zobrazit historii"
 
 #: src/control/Control.NotebookbarCalc.js:382
 #: src/control/Control.NotebookbarImpress.js:447
 #: src/control/Control.NotebookbarWriter.js:426
-#, fuzzy
 msgid "Security label"
 msgstr "Bezpečnostní štítek"
 
@@ -6375,7 +6351,6 @@ msgstr "Přiblížení"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Režim čtení"
 
@@ -6781,7 +6756,6 @@ msgid "View Changes"
 msgstr "Zobrazit změny"
 
 #: src/control/Control.NotebookbarWriter.js:2749
-#, fuzzy
 msgid "Element categories"
 msgstr "Kategorie prvků"
 
@@ -7756,13 +7730,11 @@ msgstr "Posunout na první list"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Posunout doleva"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Posunout doprava"
 
@@ -9304,24 +9276,20 @@ msgid "Open Styles Sidebar"
 msgstr "Otevřít postranní lištu Styly"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "Posunout nahoru"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "Posunout dolů"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
 msgstr "Další možnosti"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "Další možnosti pro {1}"
 

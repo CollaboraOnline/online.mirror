@@ -1102,7 +1102,6 @@ msgstr ""
 "aktiveras)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "Vy med verktygsrader typ Notebook"
 
@@ -1111,7 +1110,6 @@ msgstr "Vy med verktygsrader typ Notebook"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Kompakt vy"
 
@@ -2540,9 +2538,8 @@ msgstr "Skicka iväg meddelandet"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
-msgstr "Ställ in ton"
+msgstr "Ange tonalitet"
 
 #: src/control/Control.AIChatSidebar.ts:1097
 msgid "Set tone of voice"
@@ -2653,9 +2650,8 @@ msgid "Delete tone"
 msgstr "Ta bort tonalitet"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
-msgstr "Ta bort historik"
+msgstr "Ta bort denna tonalitet"
 
 #: src/control/Control.AIChatSidebar.ts:1533
 msgid "Save voice"
@@ -5140,7 +5136,6 @@ msgstr "Dela ..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Se revisionshistorik"
 
@@ -5154,7 +5149,6 @@ msgstr "Ladda ner som"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Stäng dokument"
 
@@ -5186,7 +5180,6 @@ msgstr "Jämför ändringar"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Återställ zoomning"
 
@@ -5229,7 +5222,6 @@ msgstr "Invertera bakgrund"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
 msgstr "Stillista"
 
@@ -5255,7 +5247,6 @@ msgid "Smart Picker"
 msgstr "Smart väljare"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Textriktning"
 
@@ -5340,7 +5331,6 @@ msgstr "Visa rundtur"
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
@@ -5353,7 +5343,6 @@ msgstr "Forum"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "Rapportera ett problem"
 
@@ -5375,7 +5364,6 @@ msgstr "Skicka synpunkter"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "Senaste ändring"
 
@@ -5445,12 +5433,10 @@ msgstr "Uppdatera länkade bilder..."
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Fullskärmspresentation"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Presentera den aktuella bilden"
 
@@ -5467,7 +5453,6 @@ msgstr "Presentera i fönster"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
 msgstr "Aktivt blad"
 
@@ -5573,12 +5558,10 @@ msgid "Page Setup"
 msgstr "Utskriftsformat"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Definiera utskriftsområde"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Ta bort utskriftsområdet"
 
@@ -5597,12 +5580,10 @@ msgid "Menu"
 msgstr "Meny"
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Använd kompakt vy"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Använd flikvy"
 
@@ -5850,7 +5831,6 @@ msgid "Animation"
 msgstr "Animation"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Tillämpade animeringar"
 
@@ -5903,7 +5883,6 @@ msgid "Duration"
 msgstr "Varaktighet"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "Vid musklick"
 
@@ -5917,7 +5896,6 @@ msgid "Apply to All Slides"
 msgstr "Tillämpa på alla bilder"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "Innehållsförteckning"
 
@@ -6128,14 +6106,12 @@ msgstr "Exportera som"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "Se historik"
 
 #: src/control/Control.NotebookbarCalc.js:382
 #: src/control/Control.NotebookbarImpress.js:447
 #: src/control/Control.NotebookbarWriter.js:426
-#, fuzzy
 msgid "Security label"
 msgstr "Säkerhetsetikett"
 
@@ -6349,7 +6325,6 @@ msgstr "Zoom"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Läsläge"
 
@@ -6755,7 +6730,6 @@ msgid "View Changes"
 msgstr "Visa ändringar"
 
 #: src/control/Control.NotebookbarWriter.js:2749
-#, fuzzy
 msgid "Element categories"
 msgstr "Elementkategorier"
 
@@ -7725,13 +7699,11 @@ msgstr "Bläddra till det första bladet"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Bläddra höger"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Bläddra vänster"
 
@@ -9278,24 +9250,20 @@ msgid "Open Styles Sidebar"
 msgstr "Öppna stilpanelen"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "Scrolla uppåt"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "Scrolla nedåt"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
 msgstr "Fler alternativ"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "Fler inställningar för {1}"
 

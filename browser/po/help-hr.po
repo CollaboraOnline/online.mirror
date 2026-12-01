@@ -3046,7 +3046,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Dodani tekst je označen obojanim podcrtanim znakovima."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Sve promjene su označene okomitom crtom u desnoj margini."
 
@@ -3061,7 +3060,6 @@ msgid ""
 msgstr "Promjenama dodijeljena boja ovisi o korisniku koji mijenja dokument."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "

@@ -2935,7 +2935,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "ການເພີ່ມຈະຖືກໝາຍດ້ວຍຕົວອັກສອນຂີດກ້ອງທີ່ມີສີ."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "ການປ່ຽນແປງທັງໝົດຈະຖືກໝາຍດ້ວຍແຖບຕັ້ງຢູ່ໃນຂອບຂວາ."
 

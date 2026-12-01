@@ -3135,7 +3135,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "El text afegit es marca amb caràcters subratllats de colors."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Tots els canvis es marquen amb una barra vertical al marge dret."
 

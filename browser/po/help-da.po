@@ -3106,9 +3106,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Tilføjelser markeres med farvede, understregede tegn."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr "Alle ændrede linjer er markeret med en lodret streg i venstre margen."
+msgstr "Alle ændringer markeres med en lodret streg i højre margen."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."

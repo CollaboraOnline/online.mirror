@@ -3058,7 +3058,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "O texto adicionado é marcado com caracteres coloridos sublinhados."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr ""
 "Todas as alterações são marcadas com uma barra vertical na margem esquerda."

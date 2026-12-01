@@ -2909,7 +2909,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "添加内容以彩色下划线字符标记。"
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "所有更改均以右侧边距中的竖线标记。"
 

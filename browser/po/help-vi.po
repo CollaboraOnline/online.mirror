@@ -3025,7 +3025,6 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Các bổ sung được đánh dấu bằng các ký tự gạch chân màu."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
 msgstr "Tất cả các thay đổi được đánh dấu bằng một thanh dọc ở lề phải."
 

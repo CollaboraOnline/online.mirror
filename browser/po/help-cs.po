@@ -3108,9 +3108,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "Přidané části jsou představovány barevnými podtrženými znaky."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr "Všechny změněné řádky jsou v levém okraji označeny svislým pruhem."
+msgstr "Všechny změny jsou označeny svislým pruhem na pravém okraji."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3124,18 +3123,17 @@ msgstr ""
 "Barvy přiřazené ke změnám závisí na tom, který uživatel dokument změnil."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"Chcete-li změny skrýt, zvolte <span class=\"ui\">Revize</span> → <span "
-"class=\"ui\">Zobrazit změny</span> → <span class=\"ui\">Skryté</span>. "
-"Chcete-li je znovu zobrazit, zvolte <span class=\"ui\">Vložené</span>. Mějte "
-"na paměti, že je-li sledování změn zapnuto, ale změny jsou skryté, stále je "
-"zaznamenáváte a můžete v dokumentu nechtěně ponechat nežádoucí text."
+"Chcete-li sledované změny zobrazit nebo skrýt, zvolte <span class=\"ui\">"
+"Revize</span> → <span class=\"ui\">Zobrazit změny</span> → <span "
+"class=\"ui\">Zobrazit</span>. Mějte na paměti, že je-li sledování změn "
+"zapnuto, ale změny jsou skryté, stále je zaznamenáváte a můžete v dokumentu "
+"nechtěně ponechat nežádoucí text."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

@@ -1077,7 +1077,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "Taskant takussimt"
 
@@ -5027,7 +5026,6 @@ msgstr "Bḍu..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "Wali amazray n usenqed"
 
@@ -5041,7 +5039,6 @@ msgstr "Zdem-d am"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "Mdel isemli"
 
@@ -5073,7 +5070,6 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "Ales awennez n usemɣer"
 
@@ -5116,9 +5112,8 @@ msgstr "Tti agilal"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
-msgstr "Aɣanib n tebdart"
+msgstr "Tabdart n uɣanib"
 
 #: src/control/Control.Menubar.ts:212 src/control/Control.Menubar.ts:552
 #: src/control/Control.Menubar.ts:750 src/control/Control.Menubar.ts:953
@@ -5142,7 +5137,6 @@ msgid "Smart Picker"
 msgstr "Amefran amegzu"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "Taɣda n weḍris"
 
@@ -5227,7 +5221,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "Inegzumen n unasiw"
 
@@ -5330,12 +5323,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "Tihawt n ugdil ačuran"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "Smahi tigri tamirant"
 
@@ -5458,12 +5449,10 @@ msgid "Page Setup"
 msgstr "Tawila n usebtar"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "Sbadu tamnaḍt n usiggez"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "Kkes tamnaḍt n usiggez"
 
@@ -5482,12 +5471,10 @@ msgid "Menu"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "Seqdec taskant takussimt"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "Seqdec taskant s yiccaren"
 
@@ -5736,7 +5723,6 @@ msgid "Animation"
 msgstr "Merru"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "Merru yettwasnesen"
 
@@ -6232,7 +6218,6 @@ msgstr "Semɣeṛ"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "Askar n tɣuri"
 
@@ -7574,13 +7559,11 @@ msgstr "Drurem arma d tiferkit tamezwarut"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "Drurem ɣer zelmaḍ"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "Drurem ɣer uyeffus"
 

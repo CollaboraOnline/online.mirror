@@ -3157,9 +3157,8 @@ msgid "Additions are marked with colored underlined characters."
 msgstr "A beszúrások színes aláhúzott karakterekkel vannak jelölve."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:772-7
-#, fuzzy
 msgid "All changes are marked with a vertical bar in the right margin."
-msgstr "Minden módosított sort függőleges vonal jelöl a bal margón."
+msgstr "Minden módosítás függőleges vonallal van jelölve a jobb margón."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ul.li:773-7
 msgid "Changes are displayed as comment in the right of the document area."
@@ -3174,19 +3173,18 @@ msgstr ""
 "A módosításokhoz rendelt szín a dokumentumot módosító felhasználótól függ."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:777-5
-#, fuzzy
 msgid ""
 "To display or hide track changes choose <span class=\"ui\">Review</span> → "
 "<span class=\"ui\">View Changes</span> → <span class=\"ui\">Show</span>. "
 "Beware that if track changes are enabled but hidden, you still record "
 "changes and may inadvertently leave unwanted text available in the document."
 msgstr ""
-"A változások elrejtéséhez válassza a <span class=\"ui\">Véleményezés</span> "
-"→ <span class=\"ui\">Változások megtekintése</span> → <span class=\"ui\">"
-"Rejtett</span> menüpontot, újbóli megjelenítésükhöz pedig a <span "
-"class=\"ui\">Soron belül</span> menüpontot. Ne feledje, hogy ha a változások "
-"követése be van kapcsolva, de el van rejtve, a módosítások továbbra is "
-"rögzítődnek, és véletlenül nem kívánt szöveg maradhat a dokumentumban."
+"A követett változások megjelenítéséhez vagy elrejtéséhez válassza a <span "
+"class=\"ui\">Véleményezés</span> → <span class=\"ui\">Változások "
+"megtekintése</span> → <span class=\"ui\">Megjelenítés</span> menüpontot. Ne "
+"feledje, hogy ha a változások követése be van kapcsolva, de el van rejtve, a "
+"módosítások továbbra is rögzítődnek, és véletlenül nem kívánt szöveg "
+"maradhat elérhető a dokumentumban."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:778-5
 msgid ""

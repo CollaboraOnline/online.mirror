@@ -1078,7 +1078,6 @@ msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr "(எச்சரிக்கை: சேவையக அணுகல் மாற்றுவதற்கு இயக்கப்பட வேண்டும்)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2968
-#, fuzzy
 msgid "Notebookbar view"
 msgstr "நோட்புக் பார் காட்சி"
 
@@ -1087,7 +1086,6 @@ msgstr "நோட்புக் பார் காட்சி"
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
 #: src/control/Control.NotebookbarWriter.js:1874
-#, fuzzy
 msgid "Compact view"
 msgstr "சிறிய பார்வை"
 
@@ -2499,7 +2497,6 @@ msgstr "செய்தி அனுப்பு"
 
 #: src/control/Control.AIChatSidebar.ts:1073
 #: src/control/Control.AIChatSidebar.ts:1086
-#, fuzzy
 msgid "Set tone"
 msgstr "தொனியை அமைக்கவும்"
 
@@ -2613,7 +2610,6 @@ msgid "Delete tone"
 msgstr "தொனியை நீக்கு"
 
 #: src/control/Control.AIChatSidebar.ts:1520
-#, fuzzy
 msgid "Delete this tone"
 msgstr "இந்த தொனியை நீக்கு"
 
@@ -5079,7 +5075,6 @@ msgstr "பங்கு ..."
 #: src/control/Control.Menubar.ts:704 src/control/Control.Menubar.ts:878
 #: src/control/Control.Menubar.ts:1203 src/control/Control.Menubar.ts:1258
 #: src/control/Control.Menubar.ts:1316 src/control/Control.Menubar.ts:1365
-#, fuzzy
 msgid "See revision history"
 msgstr "திருத்த வரலாற்றைக் காண்க"
 
@@ -5093,7 +5088,6 @@ msgstr "இவ்வாறு பதிவிறக்கு"
 #: src/control/Control.Menubar.ts:149 src/control/Control.Menubar.ts:499
 #: src/control/Control.Menubar.ts:710 src/control/Control.Menubar.ts:889
 #: src/control/Control.Toolbar.js:1286
-#, fuzzy
 msgid "Close document"
 msgstr "ஆவணத்தை மூடு"
 
@@ -5125,7 +5119,6 @@ msgstr "மாற்றங்களை ஒப்பிடுக"
 #: src/control/Control.NotebookbarDraw.js:474
 #: src/control/Control.NotebookbarImpress.js:670
 #: src/control/Control.StatusBar.js:319
-#, fuzzy
 msgid "Reset zoom"
 msgstr "பெரிதாக்கு மீட்டமைக்கவும்"
 
@@ -5168,9 +5161,8 @@ msgstr "தலைகீழ் பின்னணி"
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
 #: src/control/Control.NotebookbarCalc.js:3017
 #: src/control/Control.NotebookbarWriter.js:1212
-#, fuzzy
 msgid "Style list"
-msgstr "உடை பட்டியல்"
+msgstr "நடை பட்டியல்"
 
 #: src/control/Control.Menubar.ts:212 src/control/Control.Menubar.ts:552
 #: src/control/Control.Menubar.ts:750 src/control/Control.Menubar.ts:953
@@ -5194,7 +5186,6 @@ msgid "Smart Picker"
 msgstr "அறிவுள்ள பிக்கர்"
 
 #: src/control/Control.Menubar.ts:291
-#, fuzzy
 msgid "Text orientation"
 msgstr "உரை நோக்குநிலை"
 
@@ -5279,7 +5270,6 @@ msgstr ""
 #: src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:681
 #: src/control/Control.Menubar.ts:853 src/control/Control.Menubar.ts:1182
 #: src/control/Control.NotebookbarWriter.js:556
-#, fuzzy
 msgid "Keyboard shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
@@ -5292,7 +5282,6 @@ msgstr "மன்றம்"
 #: src/control/Control.Menubar.ts:465 src/control/Control.Menubar.ts:684
 #: src/control/Control.Menubar.ts:856 src/control/Control.Menubar.ts:1185
 #: src/control/Control.NotebookbarWriter.js:581
-#, fuzzy
 msgid "Report an issue"
 msgstr "ஒரு சிக்கலைப் புகாரளிக்கவும்"
 
@@ -5314,7 +5303,6 @@ msgstr "கருத்துக்களை அனுப்பவும்"
 
 #: src/control/Control.Menubar.ts:473 src/control/Control.Menubar.ts:692
 #: src/control/Control.Menubar.ts:864 src/control/Control.Menubar.ts:1193
-#, fuzzy
 msgid "Last modification"
 msgstr "கடைசி மாற்றம்"
 
@@ -5384,12 +5372,10 @@ msgstr ""
 
 #: src/control/Control.Menubar.ts:656 src/control/Control.Menubar.ts:1302
 #: src/control/Control.PresentationBar.js:144
-#, fuzzy
 msgid "Fullscreen presentation"
 msgstr "முழுத்திரை வழங்கல்"
 
 #: src/control/Control.Menubar.ts:657
-#, fuzzy
 msgid "Present current slide"
 msgstr "இப்போதைய தற்போதைய ச்லைடு"
 
@@ -5406,7 +5392,6 @@ msgstr "சாளரத்தில் உள்ளது"
 
 #: src/control/Control.Menubar.ts:886
 #: src/control/jsdialog/Definitions.Menu.ts:1604
-#, fuzzy
 msgid "Active sheet"
 msgstr "செயலில் தாள்"
 
@@ -5512,12 +5497,10 @@ msgid "Page Setup"
 msgstr "பக்கம் அமைப்பு"
 
 #: src/control/Control.Menubar.ts:1368
-#, fuzzy
 msgid "Define print area"
 msgstr "அச்சு பகுதியை வரையறுக்கவும்"
 
 #: src/control/Control.Menubar.ts:1369
-#, fuzzy
 msgid "Remove print area"
 msgstr "அச்சு பகுதியை அகற்று"
 
@@ -5536,12 +5519,10 @@ msgid "Menu"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:2336
-#, fuzzy
 msgid "Use Compact view"
 msgstr "சிறிய பார்வையைப் பயன்படுத்தவும்"
 
 #: src/control/Control.Menubar.ts:2338
-#, fuzzy
 msgid "Use Tabbed view"
 msgstr "தாவல் பார்வையைப் பயன்படுத்தவும்"
 
@@ -5793,7 +5774,6 @@ msgid "Animation"
 msgstr "அனிமேசன்"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:41
-#, fuzzy
 msgid "Applied animations"
 msgstr "பயன்பாட்டு அனிமேசன்கள்"
 
@@ -5846,7 +5826,6 @@ msgid "Duration"
 msgstr "கால அளவு"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
-#, fuzzy
 msgid "On mouse click"
 msgstr "சுட்டியில் சொடுக்கு செய்யவும்"
 
@@ -5860,7 +5839,6 @@ msgid "Apply to All Slides"
 msgstr "அனைத்து ச்லைடுகளுக்கும் விண்ணப்பிக்கவும்"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:41
-#, fuzzy
 msgid "Table of content"
 msgstr "உள்ளடக்க அட்டவணை"
 
@@ -6072,7 +6050,6 @@ msgstr "ஏற்றுமதி"
 #: src/control/Control.NotebookbarImpress.js:350
 #: src/control/Control.NotebookbarWriter.js:280
 #: src/control/Control.NotebookbarWriter.js:329
-#, fuzzy
 msgid "See history"
 msgstr "வரலாற்றைக் காண்க"
 
@@ -6292,7 +6269,6 @@ msgstr "பெரிதாக்கு"
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
 #: src/control/Control.NotebookbarWriter.js:1834
-#, fuzzy
 msgid "Read mode"
 msgstr "பயன்முறையைப் படியுங்கள்"
 
@@ -7638,13 +7614,11 @@ msgstr "முதல் தாளில் உருட்டவும்"
 
 #: src/control/Control.SheetsBar.js:58
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll left"
 msgstr "உருள் இடது"
 
 #: src/control/Control.SheetsBar.js:66
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll right"
 msgstr "வலதுபுறம் உருட்டவும்"
 
@@ -9182,24 +9156,20 @@ msgid "Open Styles Sidebar"
 msgstr "நடைகள் பக்கப்பட்டியைத் திறக்கவும்"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:265
-#, fuzzy
 msgid "Scroll up"
 msgstr "மேலே உருட்டவும்"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:275
-#, fuzzy
 msgid "Scroll down"
 msgstr "கீழே உருட்டவும்"
 
 #: src/control/jsdialog/Widget.NotebookbarIconView.ts:285
-#, fuzzy
 msgid "More options"
 msgstr "மேலும் விருப்பங்கள்"
 
 #: src/control/jsdialog/Widget.OverflowGroup.ts:63
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:145
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:205
-#, fuzzy
 msgid "More options for {1}"
 msgstr "{1}க்கான கூடுதல் விருப்பங்கள்"
 
