@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-text\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:23+0000\n"
+"POT-Creation-Date: 2026-12-01 19:54+0000\n"
 "PO-Revision-Date: 2026-11-21 19:16+0000\n"
 "Last-Translator: Valdemar <valdemar1st@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/collabora-online/"
@@ -16,7 +16,7 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: index.html:73
+#: index.html:95
 msgid "%1 (%2) applied"
 msgstr "%1 (%2) применено"
 
@@ -36,7 +36,7 @@ msgstr "Приветствие:"
 msgid "Paragraph number (1-based):"
 msgstr "Номер абзаца (с 1):"
 
-#: index.html:55
+#: index.html:69
 msgid "Pick a color"
 msgstr "Выберите цвет"
 
@@ -52,7 +52,7 @@ msgstr "Прочитать N-й абзац"
 msgid "Text demo"
 msgstr "Демонстрация текста"
 
-#: index.html:70
+#: index.html:84
 msgid "applying %1 (%2)..."
 msgstr "применение %1 (%2)..."
 
@@ -64,7 +64,7 @@ msgstr "чёрный"
 msgid "blue"
 msgstr "синий"
 
-#: index.html:60
+#: index.html:74
 msgid "cancelled"
 msgstr "отменено"
 

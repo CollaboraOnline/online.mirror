@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-wordcloud\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:23+0000\n"
+"POT-Creation-Date: 2026-12-01 19:54+0000\n"
 "PO-Revision-Date: 2026-11-21 19:16+0000\n"
 "Last-Translator: Valdemar <valdemar1st@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/collabora-online/"
@@ -44,7 +44,7 @@ msgstr "Весь документ"
 msgid "Word cloud"
 msgstr "Облако слов"
 
-#: index.html:167
+#: index.html:173
 msgid "document is empty"
 msgstr "документ пуст"
 
@@ -52,14 +52,14 @@ msgstr "документ пуст"
 msgid "gathering text..."
 msgstr "сбор текста..."
 
-#: index.html:197
+#: index.html:225
 msgid "inserted %1 word"
 msgid_plural "inserted %1 words"
 msgstr[0] "вставлено %1 слово"
 msgstr[1] "вставлено %1 слова"
 msgstr[2] "вставлено %1 слов"
 
-#: index.html:187
+#: index.html:193
 msgid "inserting %1 / %2 words..."
 msgstr "вставка %1 / %2 слов..."
 
@@ -67,14 +67,14 @@ msgstr "вставка %1 / %2 слов..."
 msgid "no cloud yet"
 msgstr "облака пока нет"
 
-#: index.html:166
+#: index.html:172
 msgid "no text selected"
 msgstr "текст не выделен"
 
-#: index.html:174
+#: index.html:180
 msgid "no words left after filtering"
 msgstr "после фильтрации не осталось слов"
 
-#: index.html:181
+#: index.html:187
 msgid "nothing fit on the canvas"
 msgstr "ничего не поместилось на холсте"

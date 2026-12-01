@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-wordcloud\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:23+0000\n"
+"POT-Creation-Date: 2026-12-01 19:54+0000\n"
 "PO-Revision-Date: 2026-11-23 14:28+0000\n"
 "Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Nynorsk <https://hosted.weblate.org/projects/"
@@ -43,7 +43,7 @@ msgstr "Heile dokumentet"
 msgid "Word cloud"
 msgstr "Ordsky"
 
-#: index.html:167
+#: index.html:173
 msgid "document is empty"
 msgstr "dokumentet er tomt"
 
@@ -51,13 +51,13 @@ msgstr "dokumentet er tomt"
 msgid "gathering text..."
 msgstr "samlar tekst …"
 
-#: index.html:197
+#: index.html:225
 msgid "inserted %1 word"
 msgid_plural "inserted %1 words"
 msgstr[0] "sette inn %1 ord"
 msgstr[1] "sette inn %1 ord"
 
-#: index.html:187
+#: index.html:193
 msgid "inserting %1 / %2 words..."
 msgstr "set inn %1 / %2 ord …"
 
@@ -65,14 +65,14 @@ msgstr "set inn %1 / %2 ord …"
 msgid "no cloud yet"
 msgstr "inga ordsky enno"
 
-#: index.html:166
+#: index.html:172
 msgid "no text selected"
 msgstr "ingen tekst er merkt"
 
-#: index.html:174
+#: index.html:180
 msgid "no words left after filtering"
 msgstr "ingen ord er att etter filtreringa"
 
-#: index.html:181
+#: index.html:187
 msgid "nothing fit on the canvas"
 msgstr "ingenting fekk plass på teikneflata"

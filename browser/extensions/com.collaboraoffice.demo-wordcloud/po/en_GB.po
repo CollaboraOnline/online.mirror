@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-wordcloud\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:23+0000\n"
+"POT-Creation-Date: 2026-12-01 19:54+0000\n"
 "PO-Revision-Date: 2026-11-28 07:21+0000\n"
 "Last-Translator: Rob Pearson <rob.dunedin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
@@ -43,7 +43,7 @@ msgstr "Whole document"
 msgid "Word cloud"
 msgstr "Word cloud"
 
-#: index.html:167
+#: index.html:173
 msgid "document is empty"
 msgstr "document is empty"
 
@@ -51,13 +51,13 @@ msgstr "document is empty"
 msgid "gathering text..."
 msgstr "gathering text..."
 
-#: index.html:197
+#: index.html:225
 msgid "inserted %1 word"
 msgid_plural "inserted %1 words"
 msgstr[0] "inserted %1 word"
 msgstr[1] "inserted %1 words"
 
-#: index.html:187
+#: index.html:193
 msgid "inserting %1 / %2 words..."
 msgstr "inserting %1 / %2 words..."
 
@@ -65,14 +65,14 @@ msgstr "inserting %1 / %2 words..."
 msgid "no cloud yet"
 msgstr "no cloud yet"
 
-#: index.html:166
+#: index.html:172
 msgid "no text selected"
 msgstr "no text selected"
 
-#: index.html:174
+#: index.html:180
 msgid "no words left after filtering"
 msgstr "no words left after filtering"
 
-#: index.html:181
+#: index.html:187
 msgid "nothing fit on the canvas"
 msgstr "nothing fit on the canvas"

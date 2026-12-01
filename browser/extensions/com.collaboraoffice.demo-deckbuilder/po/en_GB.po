@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-deckbuilder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:23+0000\n"
+"POT-Creation-Date: 2026-12-01 19:54+0000\n"
 "PO-Revision-Date: 2026-11-25 10:44+0000\n"
 "Last-Translator: Rob Pearson <rob.dunedin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
@@ -27,7 +27,7 @@ msgstr "Choose a theme"
 msgid "Choose theme..."
 msgstr "Choose theme..."
 
-#: index.html:225 themes.html:24
+#: index.html:283 themes.html:24
 msgid "Daylight"
 msgstr "Daylight"
 
@@ -61,7 +61,7 @@ msgstr "Plum"
 msgid "Sand"
 msgstr "Sand"
 
-#: index.html:211
+#: index.html:269
 msgid "built %1 slide, now %2 in total"
 msgid_plural "built %1 slides, now %2 in total"
 msgstr[0] "built %1 slide, now %2 in total"
