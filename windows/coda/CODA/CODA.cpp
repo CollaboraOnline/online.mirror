@@ -6936,14 +6936,9 @@ static void showLoginDialog(const LoginRequest& request)
     response->put_Password(password);
 }
 
-static void openAccountWindow(const std::string& url)
+// onReady gets the window before its web view loads.
+static void makeAccountWindow(const std::string& origin, const std::function<void(DocumentTab&)>& onReady)
 {
-    if (!isValidURI(url))
-    {
-        LOG_WRN("Can't open a window, invalid address: " << url);
-        return;
-    }
-
     int width, height;
     defaultWindowSize(width, height);
     WindowState& window = createAppWindow(Util::string_to_wide_string(APP_NAME),
@@ -6951,12 +6946,12 @@ static void openAccountWindow(const std::string& url)
                                           width, height);
     DocumentTab& account = createTab(window, {}, DocumentMode::CLOUD_ACCOUNT);
     account.hasContent = true;
-    account.accountOrigin = originOf(Poco::URI(url));
+    account.accountOrigin = origin;
     activateTab(window, account.tabId);
 
     const int accountTabId = account.tabId;
     withWebView2Environment(
-        [accountTabId, url](ICoreWebView2Environment* env)
+        [accountTabId, onReady](ICoreWebView2Environment* env)
         {
             DocumentTab* tab = findTab(accountTabId);
             if (!tab)
@@ -6968,7 +6963,7 @@ static void openAccountWindow(const std::string& url)
             env->CreateCoreWebView2Controller(
                 tab->hWnd,
                 Microsoft::WRL::Callback<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler>(
-                    [accountTabId, url](HRESULT, ICoreWebView2Controller* controller) -> HRESULT
+                    [accountTabId, onReady](HRESULT, ICoreWebView2Controller* controller) -> HRESULT
                     {
                         DocumentTab* account = findTab(accountTabId);
                         WindowState* window = account ? findWindow(account->hWnd) : nullptr;
@@ -7094,11 +7089,27 @@ static void openAccountWindow(const std::string& url)
                                 })
                                 .Get());
 
-                        account->webView->Navigate(Util::string_to_wide_string(url).c_str());
+                        onReady(*account);
                         return S_OK;
                     })
                     .Get());
         });
+}
+
+static void openAccountWindow(const std::string& url)
+{
+    if (!isValidURI(url))
+    {
+        LOG_WRN("Can't open an account window: the address is not valid");
+        return;
+    }
+
+    const auto load = [url](DocumentTab& account)
+    {
+        account.webView->Navigate(Util::string_to_wide_string(url).c_str());
+    };
+
+    makeAccountWindow(originOf(Poco::URI(url)), load);
 }
 
 namespace
