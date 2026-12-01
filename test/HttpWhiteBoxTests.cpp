@@ -37,6 +37,8 @@ class HttpWhiteBoxTests : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testRequestParserValidIncomplete);
     CPPUNIT_TEST(testHeaderEndsAtFirstBlankLine);
     CPPUNIT_TEST(testRequestParserShortLineBeforeBlankLine);
+    CPPUNIT_TEST(testRequestParserBareLineBreakInHeader);
+    CPPUNIT_TEST(testRequestParserNoHeaderFields);
     CPPUNIT_TEST(testClipboardIsOwnFormat);
 
     CPPUNIT_TEST_SUITE_END();
@@ -51,6 +53,8 @@ class HttpWhiteBoxTests : public CPPUNIT_NS::TestFixture
     void testRequestParserValidIncomplete();
     void testHeaderEndsAtFirstBlankLine();
     void testRequestParserShortLineBeforeBlankLine();
+    void testRequestParserBareLineBreakInHeader();
+    void testRequestParserNoHeaderFields();
     void testClipboardIsOwnFormat();
 };
 
@@ -357,6 +361,46 @@ void HttpWhiteBoxTests::testRequestParserShortLineBeforeBlankLine()
                                  readInSteps(req, data, step));
         LOK_ASSERT_EQUAL_STR("localhost.com", req.get("Host"));
         LOK_ASSERT_EQUAL(1UL, req.header().size());
+    }
+}
+
+void HttpWhiteBoxTests::testRequestParserBareLineBreakInHeader()
+{
+    constexpr auto testname = __func__;
+
+    // A line that starts with a bare LF or a bare CR is not a valid header line, and the request
+    // is an error as soon as that line arrives.
+    for (const std::string data :
+         { "GET /path HTTP/1.1\r\nHost: localhost.com\n\n", "GET /path HTTP/1.1\n\n",
+           "GET /path HTTP/1.1\r\nA: b\r\n\rX", "GET /path HTTP/1.1\r\n\rX" })
+    {
+        for (const std::size_t step : { 1, 2, 3, 7, 1024 })
+        {
+            http::Request req;
+            LOK_ASSERT_EQUAL_MESSAGE('[' << data << "] step " << step, static_cast<int64_t>(-1),
+                                     readInSteps(req, data, step));
+        }
+    }
+}
+
+void HttpWhiteBoxTests::testRequestParserNoHeaderFields()
+{
+    constexpr auto testname = __func__;
+
+    // A request line followed directly by the blank line is a complete request.
+    for (const std::string version : { "HTTP/1.0", "HTTP/1.1" })
+    {
+        const std::string data = "GET /path/to/data " + version + "\r\n\r\n";
+
+        for (const std::size_t step : { 1, 2, 3, 7, 1024 })
+        {
+            http::Request req;
+            LOK_ASSERT_EQUAL_MESSAGE(version << " step " << step,
+                                     static_cast<int64_t>(data.size()),
+                                     readInSteps(req, data, step));
+            LOK_ASSERT_EQUAL_STR("/path/to/data", req.getUrl());
+            LOK_ASSERT_EQUAL(0UL, req.header().size());
+        }
     }
 }
 
