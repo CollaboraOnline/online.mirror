@@ -16,6 +16,7 @@
 
 #include <cassert>
 #include <cstddef>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -274,6 +275,13 @@ Poco::JSON::Object::Ptr makePropertyValue(const std::string& type, const T& val)
     obj->set("type", type);
     obj->set("value", val);
     return obj;
+}
+
+inline std::string jsonToString(const Poco::JSON::Object::Ptr& json)
+{
+    std::ostringstream jsonStream;
+    json->stringify(jsonStream);
+    return jsonStream.str();
 }
 
 } // end namespace JsonUtil

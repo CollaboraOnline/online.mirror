@@ -48,6 +48,10 @@ class ConvertToBroker : public StatelessBatchBroker
     const std::string _format;
     const std::string _sOptions;
     const std::string _lang;
+    /// The PDF version of a PDF export, such as "PDF/A-2b", or empty for the default.
+    std::string _pdfVersion;
+    /// True when each sheet of a spreadsheet is exported as one page.
+    bool _fullSheetPreview = false;
 
 public:
     /// Construct DocumentBroker with URI and docKey
@@ -58,6 +62,9 @@ public:
 
     /// _lang accessors
     const std::string& getLang() { return _lang; }
+
+    void setPdfVersion(const std::string& pdfVersion) { _pdfVersion = pdfVersion; }
+    void setFullSheetPreview(bool fullSheetPreview) { _fullSheetPreview = fullSheetPreview; }
 
     /// Move socket to this broker for response & do conversion
     bool startConversion(SocketDisposition& disposition, const std::string& id);

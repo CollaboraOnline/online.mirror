@@ -1890,15 +1890,11 @@ bool ClientRequestDispatcher::handlePostRequest(const RequestDetails& requestDet
                 options = form.get("options");
             }
 
-            const bool fullSheetPreview =
-                (form.has("FullSheetPreview") && form.get("FullSheetPreview") == "true");
-            if (fullSheetPreview && format == "pdf" && isSpreadsheet(fromPath))
-            {
-                //FIXME: We shouldn't have "true" as having the option already implies that
-                // we want it enabled (i.e. we shouldn't set the option if we don't want it).
-                options = ",FullSheetPreview=trueFULLSHEETPREVEND";
-            }
-            const std::string pdfVer = (form.has("PDFVer") ? form.get("PDFVer") : "");
+            const bool fullSheetPreview = form.has("FullSheetPreview") &&
+                                          form.get("FullSheetPreview") == "true" &&
+                                          format == "pdf" && isSpreadsheet(fromPath);
+
+            const std::string pdfVer = (form.has("PDFVer") ? form.get("PDFVer") : std::string());
             if (!pdfVer.empty())
             {
                 if (strcasecmp(pdfVer.c_str(), "PDF/A-1b") &&
@@ -1913,7 +1909,6 @@ bool ClientRequestDispatcher::handlePostRequest(const RequestDetails& requestDet
                     socket->ignoreInput();
                     return true;
                 }
-                options += ",PDFVer=" + pdfVer + "PDFVEREND";
             }
 
             std::string lang = (form.has("lang") ? form.get("lang") : std::string());
@@ -1935,6 +1930,8 @@ bool ClientRequestDispatcher::handlePostRequest(const RequestDetails& requestDet
             auto docBroker = getConvertToBrokerImplementation(
                 requestDetails[1], fromPath, uriPublic, docKey, format, options, lang, target,
                 filter, encodedTransformJSON);
+            docBroker->setPdfVersion(pdfVer);
+            docBroker->setFullSheetPreview(fullSheetPreview);
             handler.takeFile();
 
             cleanupDocBrokers();

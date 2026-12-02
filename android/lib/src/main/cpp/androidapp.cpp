@@ -357,14 +357,16 @@ extern "C"
 JNIEXPORT void JNICALL
 Java_org_libreoffice_androidlib_LOActivity_saveAs(JNIEnv *env, jobject,
                                                   jstring fileUri_, jstring format_,
-                                                  jstring options_) {
+                                                  jstring options_, jboolean takeOwnership) {
     const char *fileUri = env->GetStringUTFChars(fileUri_, 0);
     const char *format = env->GetStringUTFChars(format_, 0);
     const char *options = nullptr;
     if (options_ != nullptr)
         options = env->GetStringUTFChars(options_, 0);
 
-    getLOKDocumentForAndroidOnly()->saveAs(fileUri, format, options);
+    getLOKDocumentForAndroidOnly()->saveAs(
+        fileUri, format, options,
+        takeOwnership ? R"({"TakeOwnership":{"type":"boolean","value":"true"}})" : nullptr);
 
     env->ReleaseStringUTFChars(fileUri_, fileUri);
     env->ReleaseStringUTFChars(format_, format);

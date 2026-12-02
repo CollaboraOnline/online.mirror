@@ -704,7 +704,7 @@ public class LOActivity extends AppCompatActivity {
                     OutputStream outputStream = null;
                     try {
                         final File tempFile = File.createTempFile("LibreOffice", "." + format, this.getCacheDir());
-                        LOActivity.this.saveAs(tempFile.toURI().toString(), format, requestCopy ? "TakeOwnership" : null);
+                        LOActivity.this.saveAs(tempFile.toURI().toString(), format, null, requestCopy);
 
                         inputStream = new FileInputStream(tempFile);
                         try {
@@ -1358,7 +1358,7 @@ public class LOActivity extends AppCompatActivity {
             public void run() {
                 Log.v(TAG, "saving svg for slideshow by " + Thread.currentThread().getName());
                 final String slideShowFileUri = new File(LOActivity.this.getCacheDir(), "slideShow.svg").toURI().toString();
-                LOActivity.this.saveAs(slideShowFileUri, "svg", null);
+                LOActivity.this.saveAs(slideShowFileUri, "svg", null, false);
                 LOActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -1380,7 +1380,7 @@ public class LOActivity extends AppCompatActivity {
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
     }
 
-    public native void saveAs(String fileUri, String format, String options);
+    public native void saveAs(String fileUri, String format, String options, boolean takeOwnership);
 
     public native boolean getClipboardContent(LokClipboardData aData);
 
