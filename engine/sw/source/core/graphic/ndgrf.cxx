@@ -62,6 +62,15 @@
 
 using namespace com::sun::star;
 
+namespace {
+
+// Whether doc refuses link updates (also when it has no shell, as for a clipboard document):
+bool linkUpdatesRefused(SwDoc const & doc) {
+    return doc.getIDocumentLinksAdministration().GetLinkManager().LinkUpdatesRefused();
+}
+
+}
+
 SwGrfNode::SwGrfNode(
         const SwNode & rWhere,
         const OUString& rGrfName,
@@ -204,8 +213,11 @@ bool SwGrfNode::ReRead(
                 {
                     //TODO refLink->setInputStream(getInputStream());
                     SwDocShell* pDocSh = GetDoc().GetDocShell();
-                    if (!pDocSh || pDocSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
+                    if ((!pDocSh || pDocSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
+                        && !linkUpdatesRefused(GetDoc()))
+                    {
                         mxLink->SwapIn();
+                    }
                 }
             }
             onGraphicChanged();
@@ -245,8 +257,11 @@ bool SwGrfNode::ReRead(
                 if ( bNewGrf )
                 {
                     SwDocShell* pDocSh = GetDoc().GetDocShell();
-                    if (!pDocSh || pDocSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
+                    if ((!pDocSh || pDocSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
+                        && !linkUpdatesRefused(GetDoc()))
+                    {
                         mxLink->SwapIn();
+                    }
                 }
             }
         }
@@ -438,6 +453,9 @@ bool SwGrfNode::SwapIn(bool bWaitForData)
     SwDocShell* pSh = GetDoc().GetDocShell();
     if (pSh && !pSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
         return false;
+    if (linkUpdatesRefused(GetDoc())) {
+        return false;
+    }
 
     bool bRet = false;
     mbInSwapIn = true;
@@ -858,6 +876,9 @@ void SwGrfNode::TriggerAsyncRetrieveInputStream()
     SwDocShell* pSh = GetDoc().GetDocShell();
     if (pSh && !pSh->getEmbeddedObjectContainer().getUserAllowsLinkUpdate())
         return;
+    if (linkUpdatesRefused(GetDoc())) {
+        return;
+    }
 
     if (mpThreadConsumer != nullptr)
         return;
