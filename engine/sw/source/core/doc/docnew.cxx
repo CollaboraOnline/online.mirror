@@ -684,6 +684,9 @@ OUString SwDoc::GetLinkReferer() const
 
 bool SwDoc::AllowAccessLink() const
 {
+    if (getIDocumentLinksAdministration().GetLinkManager().LinkUpdatesRefused()) {
+        return false;
+    }
     return !SvtSecurityOptions::isUntrustedReferer(GetLinkReferer());
 }
 
