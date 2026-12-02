@@ -298,6 +298,7 @@ const Util::UnorderedStringMap<std::string> DefAppConfig = {
     { "watermark.opacity", "0.2" },
     { "watermark.text", "" },
     { "welcome.enable", "false" },
+    { "welcome.onboarding.enable", "true" },
     { "zotero.enable", "true" },
 };
 
