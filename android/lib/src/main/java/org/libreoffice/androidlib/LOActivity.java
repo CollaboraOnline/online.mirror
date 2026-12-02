@@ -760,7 +760,7 @@ public class LOActivity extends AppCompatActivity {
                     OutputStream outputStream = null;
                     try {
                         final File tempFile = File.createTempFile("LibreOffice", "." + format, this.getCacheDir());
-                        LOActivity.this.saveAs(tempFile.toURI().toString(), format, requestCopy ? "TakeOwnership" : null);
+                        LOActivity.this.saveAs(tempFile.toURI().toString(), format, null, requestCopy);
 
                         inputStream = new FileInputStream(tempFile);
                         try {
@@ -1371,7 +1371,7 @@ public class LOActivity extends AppCompatActivity {
         intent.putExtra(LO_ACTION_DATA, data);
     }
 
-    public native void saveAs(String fileUri, String format, String options);
+    public native void saveAs(String fileUri, String format, String options, boolean takeOwnership);
 
     public native boolean getClipboardContent(LokClipboardData aData);
 

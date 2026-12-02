@@ -236,8 +236,12 @@ void ConvertToBroker::setLoaded()
     Poco::URI::encode(toJailURL, "", encodedTo);
 
     // Convert it to the requested format.
-    const std::string saveAsCmd =
-        "saveas url=" + encodedTo + " format=" + _format + " options=" + _options;
+    std::string saveAsCmd = "saveas url=" + encodedTo + " format=" + _format;
+    if (!_pdfVersion.empty())
+        saveAsCmd += " pdfver=" + _pdfVersion;
+    if (_fullSheetPreview)
+        saveAsCmd += " fullsheetpreview=true";
+    saveAsCmd += " options=" + _options;
 
     // Send the save request ...
     std::vector<char> saveasRequest(saveAsCmd.begin(), saveAsCmd.end());
