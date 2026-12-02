@@ -341,10 +341,17 @@ function clickSlideShowNav(win, buttonSelector) {
 		errorMsg: 'slideshow nav button "' + buttonSelector + '" never reachable' });
 }
 
+// Starts the slideshow inside the document window with the Present button of the Slide Show tab.
+function presentInWindow() {
+	cy.cGet('.notebookbar #slide-view select').select('Window');
+	cy.cGet('.notebookbar #slide-view select option:selected').should('have.text', 'Window');
+	cy.cGet('.notebookbar #slide-presentation-button').click();
+}
+
 function startPresentToAll() {
 	cy.cGet('.notebookbar #slide-presentation-follow-me-input').check();
 	cy.cGet('.notebookbar #slide-presentation-follow-me-input').should('be.checked');
-	cy.cGet('.notebookbar #slide-presentation-in-window').click();
+	presentInWindow();
 }
 
 // The slide frame at the given position in the slide pane. The frame ids
@@ -384,6 +391,7 @@ module.exports.getSlideShowContent = getSlideShowContent;
 module.exports.getSlideShowCanvas = getSlideShowCanvas;
 module.exports.waitForSlideShowIdle = waitForSlideShowIdle;
 module.exports.clickSlideShowNav = clickSlideShowNav;
+module.exports.presentInWindow = presentInWindow;
 module.exports.startPresentToAll = startPresentToAll;
 module.exports.slideFrameAt = slideFrameAt;
 module.exports.fireDragEvent = fireDragEvent;
