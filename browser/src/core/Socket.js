@@ -1469,14 +1469,11 @@ app.definitions.Socket = L.Class.extend({
 				var accessToken = this._getParameterByName(url, 'access_token');
 				var accessTokenTtl = this._getParameterByName(url, 'access_token_ttl');
 
-				if (accessToken !== undefined) {
+				if (accessToken !== '') {
 					if (accessTokenTtl === undefined) {
 						accessTokenTtl = 0;
 					}
 					this._map.options.docParams = { 'access_token': accessToken, 'access_token_ttl': accessTokenTtl };
-				}
-				else {
-					this._map.options.docParams = {};
 				}
 
 				// if this is save-as, we need to load the document with edit permission
