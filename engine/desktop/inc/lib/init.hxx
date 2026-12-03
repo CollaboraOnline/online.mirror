@@ -13,6 +13,7 @@
 #include <unordered_map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <set>
 #include <string>
 #include <string_view>
@@ -29,6 +30,7 @@
 #include <com/sun/star/beans/PropertyValue.hpp>
 #include <com/sun/star/lang/XComponent.hpp>
 #include <tools/gen.hxx>
+#include <tools/hostfilter.hxx>
 #include <sfx2/kit/callback.hxx>
 #include <sfx2/kit/helper.hxx>
 #include <vcl/idle.hxx>
@@ -472,6 +474,9 @@ namespace desktop {
                              int nAt, int nX, int nY, bool bOrtho) override;
         void cropObject(unsigned long long nObjectId, int nUpperLeftX, int nUpperLeftY,
                         int nLowerRightX, int nLowerRightY) override;
+
+    private:
+        std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
     };
 
     struct DESKTOP_DLLPUBLIC COKitImpl : public COKit
