@@ -78,6 +78,7 @@
 #include <ftnidx.hxx>
 #include <fldbas.hxx>
 #include <docary.hxx>
+#include <numrule.hxx>
 #include <swerror.h>
 #include <cmdid.h>
 #include <strings.hrc>
@@ -1273,6 +1274,10 @@ void SwDocShell::PerformLinkUpdate()
         = GetDoc()->getIDocumentLinksAdministration().GetLinkManager();
     registerDeferredFormImageLinks(GetDeferredFormControlImages(), rLinkMgr);
     ClearDeferredFormControlImages();
+    // The links of the list styles follow the pictures that their levels have now:
+    for (SwNumRule * rule: GetDoc()->GetNumRuleTable()) {
+        rule->RegisterGrfLinks(*GetDoc());
+    }
     rLinkMgr.UpdateAllLinks(false,
                             GetMedium() ? GetMedium()->GetName() : OUString());
 }
