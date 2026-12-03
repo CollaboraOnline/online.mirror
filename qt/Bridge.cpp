@@ -24,6 +24,7 @@
 #include <net/FakeSocket.hpp>
 #include <common/FailurePage.hpp>
 #include <common/FileUtil.hpp>
+#include <common/HyperlinkPolicy.hpp>
 #include <common/Log.hpp>
 #include <common/MobileApp.hpp>
 #include <common/Protocol.hpp>
@@ -125,6 +126,24 @@ namespace
 
     std::mutex BridgeRegistryMutex;
     std::map<unsigned, Bridge*> BridgeRegistry;
+
+    void openHyperlink(const std::string& address)
+    {
+        const HyperlinkPolicy::LinkDecision decision = HyperlinkPolicy::decide(address);
+        const QString target = QString::fromStdString(decision.target);
+        switch (decision.action)
+        {
+            case HyperlinkPolicy::LinkAction::Refuse:
+                break;
+            case HyperlinkPolicy::LinkAction::Open:
+                QDesktopServices::openUrl(target.startsWith('/') ? QUrl::fromLocalFile(target)
+                                                                 : QUrl(target));
+                break;
+            case HyperlinkPolicy::LinkAction::Reveal:
+                QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(target).absolutePath()));
+                break;
+        }
+    }
 } // namespace
 
 void coda::registerBridge(unsigned appDocId, Bridge* bridge)
@@ -1703,10 +1722,7 @@ QVariant Bridge::cool(const QString& messageStr)
                            });
     }
     else if (tokens.equals(0, "HYPERLINK"))
-    {
-        QString qurl = QString::fromStdString(tokens.substrFromToken(1));
-        QDesktopServices::openUrl(QUrl::fromUserInput(qurl));
-    }
+        openHyperlink(tokens.substrFromToken(1));
     else if (tokens.equals(0, "opendoc"))
     {
         // e.g. "opendoc file=file%3A%2F%2F%2Fhome%2F...something.odt draft=true"
