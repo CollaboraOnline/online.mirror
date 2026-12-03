@@ -1628,7 +1628,7 @@ class Socket {
 				let accessTokenTtl = this._getParameterByName(url, 'access_token_ttl');
 				const noAuthHeader = this._getParameterByName(url, 'no_auth_header');
 
-				if (accessToken !== undefined) {
+				if (accessToken !== '') {
 					if (accessTokenTtl === '') {
 						accessTokenTtl = '0';
 					}
@@ -1639,8 +1639,6 @@ class Socket {
 					if (noAuthHeader == '1' || noAuthHeader == 'true') {
 						this._map.options.docParams.no_auth_header = noAuthHeader;
 					}
-				} else {
-					this._map.options.docParams = {};
 				}
 
 				// if this is save-as, we need to load the document with

@@ -3149,6 +3149,21 @@ void DocumentBroker::uploadToStorageInternal(const std::shared_ptr<ClientSession
     _storageManager.setSizeAsUploaded(size);
 }
 
+namespace
+{
+std::string withoutAccessToken(const std::string& url)
+{
+    Poco::URI uri(url);
+    Poco::URI::QueryParameters queryParams = uri.getQueryParameters();
+    queryParams.erase(std::remove_if(queryParams.begin(), queryParams.end(),
+                                     [](const std::pair<std::string, std::string>& pair)
+                                     { return pair.first == "access_token"; }),
+                      queryParams.end());
+    uri.setQueryParameters(queryParams);
+    return uri.toString();
+}
+} // namespace
+
 void DocumentBroker::handleUploadToStorageSuccessful(const StorageBase::UploadResult& uploadResult)
 {
     assert(_uploadRequest && "Expected to have a valid UploadRequest instance");
@@ -3240,17 +3255,7 @@ void DocumentBroker::handleUploadToStorageSuccessful(const StorageBase::UploadRe
 
         // encode the name
         const std::string& filename = uploadResult.getSaveAsName();
-        auto uri = Poco::URI(uploadResult.getSaveAsUrl());
-
-        // Remove the access_token, which belongs to the renaming user.
-        Poco::URI::QueryParameters queryParams = uri.getQueryParameters();
-        queryParams.erase(std::remove_if(queryParams.begin(), queryParams.end(),
-                                         [](const std::pair<std::string, std::string>& pair)
-                                         { return pair.first == "access_token"; }),
-                          queryParams.end());
-        uri.setQueryParameters(queryParams);
-
-        const std::string url = uri.toString();
+        const std::string url = withoutAccessToken(uploadResult.getSaveAsUrl());
         std::string encodedName = Uri::encode(filename);
         const std::string filenameAnonym = COOLWSD::anonymizeUrl(filename);
         std::ostringstream oss;
@@ -3286,8 +3291,12 @@ void DocumentBroker::handleUploadToStorageSuccessful(const StorageBase::UploadRe
             if (!strcasecmp(fileExtension.c_str(), ".csv") ||
                 !strcasecmp(fileExtension.c_str(), ".txt"))
             {
-                broadcastMessageToOthers(
-                    "warn: " + oss.str() + " username=" + session->getUserName(), session);
+                std::ostringstream warning;
+                warning << "warn: " << (_uploadRequest->isExport() ? "exportas:" : "saveas:")
+                        << " url=" << withoutAccessToken(url)
+                        << " filename=" << encodedName << " xfilename=" << filenameAnonym
+                        << " username=" << session->getUserName();
+                broadcastMessageToOthers(warning.str(), session);
             }
         }
         else
