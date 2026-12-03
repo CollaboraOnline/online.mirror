@@ -329,6 +329,10 @@ void IconView::DumpEntryAndSiblings(tools::JsonWriter& rJsonWriter, SvTreeListEn
             {
                 rJsonWriter.put("width", i.getWidth());
                 rJsonWriter.put("height", i.getHeight());
+                // Send checksum to allow client to detect if the image alone changes.
+                rJsonWriter.put(
+                    "imagechecksum",
+                    OUString::number(pBmpItem->GetBitmap1().GetBitmap().GetChecksum(), 16));
 
                 // The client draws a command's icon itself.
                 const OUString* pId = static_cast<const OUString*>(pEntry->GetUserData());
