@@ -1838,7 +1838,8 @@ private:
             });
         };
 
-        net::asyncConnect(_host, _port, isSecure(), shared_from_this(), pushConnectCompleteToPoll);
+        net::asyncConnect(_host, _port, isSecure(), shared_from_this(), pushConnectCompleteToPoll,
+                          _addressFilter);
     }
 
     void asyncConnect(const std::weak_ptr<SocketPoll>& poll)
