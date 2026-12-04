@@ -315,6 +315,7 @@ DocumentBroker::DocumentBroker(ChildType type, const std::string& uri, const Poc
     , _stop(false)
     , _documentChangedInStorage(false)
     , _documentChangedInStorageByCollab(false)
+    , _forceUploadAfterSave(false)
     , _lastUploadDefinitelyFailed(false)
     , _lastResortUpload(false)
     , _lastResortUploadFailed(false)
@@ -3707,6 +3708,7 @@ void DocumentBroker::handleSaveResponse(const std::shared_ptr<ClientSession>& se
             session->sendTextFrameAndLogError(
                 COOLProtocol::buildErrorFrame("storage", "savefailed", saveResult.text));
         broadcastSaveResult(false, "Could not save the document");
+        _forceUploadAfterSave = false;
     }
 
     checkAndUploadToStorage(session, /*justSaved=*/upToDate);
@@ -3836,7 +3838,12 @@ void DocumentBroker::checkAndUploadToStorage(const std::shared_ptr<ClientSession
         }
     }
 
-    if (needToUploadState != NeedToUpload::No)
+    if (_forceUploadAfterSave && justSaved)
+    {
+        _forceUploadAfterSave = false;
+        uploadToStorage(session, /*force=*/true);
+    }
+    else if (needToUploadState != NeedToUpload::No)
     {
         uploadToStorage(session, /*force=*/false);
     }
@@ -3888,6 +3895,25 @@ void DocumentBroker::uploadToStorage(const std::shared_ptr<ClientSession>& sessi
                 << _storageManager.timeSinceLastUploadResponse()
                 << " since. Min time between uploads: " << _storageManager.minTimeBetweenUploads());
     }
+}
+
+void DocumentBroker::saveAndForceUploadToStorage(const std::shared_ptr<ClientSession>& session)
+{
+    ASSERT_CORRECT_THREAD();
+
+    // A save that is already running writes the file to upload.
+    const bool canSave = session->isWritable() && session->isEditable();
+    if (canSave &&
+        (_docState.activity() == DocumentState::Activity::Save ||
+         sendUnoSave(session, /*dontTerminateEdit=*/true, /*dontSaveIfUnmodified=*/false)))
+    {
+        LOG_DBG("Will upload docKey [" << _docKey << "] with force after saving");
+        _forceUploadAfterSave = true;
+        return;
+    }
+
+    LOG_DBG("Cannot save docKey [" << _docKey << "], uploading the last saved file with force");
+    uploadToStorage(session, /*force=*/true);
 }
 
 void DocumentBroker::uploadAsToStorage(const std::shared_ptr<ClientSession>& session,
@@ -8729,6 +8755,7 @@ void DocumentBroker::dumpState(std::ostream& os)
     os << "\n  needToUpload: " << name(needToUploadToStorage());
     os << "\n  documentChangedInStorage: " << _documentChangedInStorage;
     os << "\n  documentChangedInStorageByCollab: " << _documentChangedInStorageByCollab;
+    os << "\n  forceUploadAfterSave: " << _forceUploadAfterSave;
     os << "\n  lastUploadDefinitelyFailed: " << _lastUploadDefinitelyFailed;
     os << "\n  refusedUpload: " << isRefusedUpload();
     os << "\n  lastResortUpload: " << _lastResortUpload;
