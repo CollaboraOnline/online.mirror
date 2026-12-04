@@ -720,6 +720,9 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
 		else if (textMsg.startsWith('getchildid:')) {
 			this._onGetChildIdMsg(textMsg);
 		}
+		else if (textMsg.startsWith('clipboardhascontents:')) {
+			this._map._clip.receiveClipboardHasContents(textMsg === 'clipboardhascontents: true');
+		}
 		else if (textMsg.startsWith('filepicker:')) {
 			this._map.fire('filepicker', JSON.parse(textMsg.substring('filepicker:'.length + 1)));
 		}
