@@ -70,6 +70,11 @@ final class CloudAccountWindow: NSWindowController, NSWindowDelegate, WKNavigati
     // A page opened this window empty, and it has no address yet.
     private var openedEmpty = false
 
+    // "Signing in" and a busy bar cover the page from a login until the first page loads.
+    private var loginCover: NSView?
+    private var loginBusy: NSProgressIndicator?
+    private static let loginBusyWidth: CGFloat = 200
+
     // The logins of the page's requests, asked one at a time. The first one is being asked.
     private var waitingLogins: [(URLProtectionSpace, (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)] = []
 
@@ -1042,14 +1047,20 @@ final class CloudAccountWindow: NSWindowController, NSWindowDelegate, WKNavigati
         openedEmpty = false
     }
 
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        removeLoginCover()
+    }
+
     func webView(
         _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
         withError error: Error)
     {
+        removeLoginCover()
         reportFailedLoad(error)
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        removeLoginCover()
         reportFailedLoad(error)
     }
 
@@ -1111,6 +1122,11 @@ final class CloudAccountWindow: NSWindowController, NSWindowDelegate, WKNavigati
             COWrapper.LOG_ERR("A login was not asked: the account window has no window")
             answerLogin(.cancelAuthenticationChallenge, nil)
             return
+        }
+
+        // The first page stays empty until the login is done, so the window says what it waits for.
+        if !hasShownPage {
+            coverPage(signingInTo: space.host)
         }
 
         let format = NSLocalizedString(
@@ -1185,6 +1201,14 @@ final class CloudAccountWindow: NSWindowController, NSWindowDelegate, WKNavigati
             nextAnswer(disposition, credential)
         }
 
+        // After a login for the first page, the cover stays until that page's load ends.
+        let isLoadingAfterLogin = disposition == .useCredential && !hasShownPage && webView.isLoading
+        if isLoadingAfterLogin {
+            loginBusy?.isHidden = false
+        } else {
+            removeLoginCover()
+        }
+
         let isCancelled = disposition == .cancelAuthenticationChallenge
         if isCancelled && !hasShownPage {
             closeAfterCancelledSignIn()
@@ -1194,6 +1218,60 @@ final class CloudAccountWindow: NSWindowController, NSWindowDelegate, WKNavigati
         if let (next, _) = waitingLogins.first {
             askLogin(next)
         }
+    }
+
+    private func coverPage(signingInTo host: String) {
+        if loginCover != nil {
+            loginBusy?.isHidden = true
+            return
+        }
+
+        guard let content = window?.contentView else {
+            COWrapper.LOG_ERR("The login cover was not shown: the account window has no content")
+            return
+        }
+
+        let waiting = String(format: NSLocalizedString("Signing in to %@...", comment: "Shown over a cloud account window while it waits for a login; %@ is the server's host name"), host)
+        let text = NSTextField(labelWithString: waiting)
+        let busy = NSProgressIndicator()
+        busy.style = .bar
+        busy.isIndeterminate = true
+        busy.isHidden = true
+        busy.startAnimation(nil)
+        busy.widthAnchor.constraint(equalToConstant: Self.loginBusyWidth).isActive = true
+
+        // A hidden bar keeps its space, so the text does not move when the bar shows.
+        let lines = NSStackView(views: [text, busy])
+        lines.orientation = .vertical
+        lines.detachesHiddenViews = false
+
+        let cover = NSBox()
+        cover.boxType = .custom
+        cover.borderWidth = 0
+        cover.fillColor = .windowBackgroundColor
+        cover.contentView = NSView()
+        cover.contentView?.addSubview(lines)
+        cover.translatesAutoresizingMaskIntoConstraints = false
+        lines.translatesAutoresizingMaskIntoConstraints = false
+        content.addSubview(cover)
+
+        NSLayoutConstraint.activate([
+            cover.leadingAnchor.constraint(equalTo: webView.leadingAnchor),
+            cover.trailingAnchor.constraint(equalTo: webView.trailingAnchor),
+            cover.topAnchor.constraint(equalTo: webView.topAnchor),
+            cover.bottomAnchor.constraint(equalTo: webView.bottomAnchor),
+            lines.centerXAnchor.constraint(equalTo: cover.centerXAnchor),
+            lines.centerYAnchor.constraint(equalTo: cover.centerYAnchor),
+        ])
+
+        loginCover = cover
+        loginBusy = busy
+    }
+
+    private func removeLoginCover() {
+        loginCover?.removeFromSuperview()
+        loginCover = nil
+        loginBusy = nil
     }
 
     // The window would stay empty, so it closes. Only a window that no page opened says why.
