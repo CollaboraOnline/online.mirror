@@ -1109,18 +1109,6 @@ bool SdrEditView::IsUndoEnabled() const
     return GetModel().IsUndoEnabled();
 }
 
-void SdrEditView::EndTextEditAllViews() const
-{
-    GetModel().ForAllListeners(
-        [](SfxListener* pListener)
-        {
-            SdrObjEditView* pView = dynamic_cast<SdrObjEditView*>(pListener);
-            if (pView && pView->IsTextEdit())
-                pView->SdrEndTextEdit();
-            return false;
-        });
-}
-
 void SdrEditView::EndTextEditOfMarkedObjectsInAllViews() const
 {
     const SdrMarkList& rMarkList = GetMarkedObjectList();
