@@ -316,6 +316,7 @@ DocumentBroker::DocumentBroker(ChildType type, const std::string& uri, const Poc
     , _documentChangedInStorage(false)
     , _documentChangedInStorageByCollab(false)
     , _forceUploadAfterSave(false)
+    , _forceUploadOfSavedFile(false)
     , _lastUploadDefinitelyFailed(false)
     , _lastResortUpload(false)
     , _lastResortUploadFailed(false)
@@ -3709,6 +3710,7 @@ void DocumentBroker::handleSaveResponse(const std::shared_ptr<ClientSession>& se
                 COOLProtocol::buildErrorFrame("storage", "savefailed", saveResult.text));
         broadcastSaveResult(false, "Could not save the document");
         _forceUploadAfterSave = false;
+        _forceUploadOfSavedFile = false;
     }
 
     checkAndUploadToStorage(session, /*justSaved=*/upToDate);
@@ -3795,6 +3797,8 @@ void DocumentBroker::checkAndUploadToStorage(const std::shared_ptr<ClientSession
             {
                 LOG_TRC("Deferring upload: CheckFileInfo in flight during "
                         "Activity::SyncFileTimestamp");
+                if (justSaved && _forceUploadAfterSave)
+                    _forceUploadOfSavedFile = true;
                 return;
             }
             endActivity();
@@ -3838,9 +3842,10 @@ void DocumentBroker::checkAndUploadToStorage(const std::shared_ptr<ClientSession
         }
     }
 
-    if (_forceUploadAfterSave && justSaved)
+    if (_forceUploadAfterSave && (justSaved || _forceUploadOfSavedFile))
     {
         _forceUploadAfterSave = false;
+        _forceUploadOfSavedFile = false;
         uploadToStorage(session, /*force=*/true);
     }
     else if (needToUploadState != NeedToUpload::No)
@@ -4624,6 +4629,9 @@ void DocumentBroker::handleUploadToStorageFailed(const StorageBase::UploadResult
 void DocumentBroker::handleDocumentConflict(std::string details)
 {
     _documentChangedInStorage = true;
+    // The user answers this conflict again.
+    _forceUploadAfterSave = false;
+    _forceUploadOfSavedFile = false;
 
     // Do not reload the document ("close: documentconflict") if there are
     // any changes in the loaded document, either saved or unsaved. Only the
@@ -8756,6 +8764,7 @@ void DocumentBroker::dumpState(std::ostream& os)
     os << "\n  documentChangedInStorage: " << _documentChangedInStorage;
     os << "\n  documentChangedInStorageByCollab: " << _documentChangedInStorageByCollab;
     os << "\n  forceUploadAfterSave: " << _forceUploadAfterSave;
+    os << "\n  forceUploadOfSavedFile: " << _forceUploadOfSavedFile;
     os << "\n  lastUploadDefinitelyFailed: " << _lastUploadDefinitelyFailed;
     os << "\n  refusedUpload: " << isRefusedUpload();
     os << "\n  lastResortUpload: " << _lastResortUpload;
