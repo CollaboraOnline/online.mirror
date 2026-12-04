@@ -34,6 +34,7 @@
 + (bool)isAllowedFromEditorFrame:(NSString *_Nonnull)message NS_SWIFT_NAME(isAllowedFromEditorFrame(_:));
 + (bool)isWithinSite:(NSString *_Nonnull)from to:(NSString *_Nonnull)to NS_SWIFT_NAME(isWithinSite(_:to:));
 + (bool)isEmptyAddress:(NSString *_Nonnull)url NS_SWIFT_NAME(isEmptyAddress(_:));
++ (bool)isSignInRequest:(NSString *_Nonnull)url accountOrigin:(NSString *_Nonnull)accountOrigin NS_SWIFT_NAME(isSignInRequest(_:accountOrigin:));
 + (bool)isPlainExtension:(NSString *_Nonnull)fileExtension NS_SWIFT_NAME(isPlainExtension(_:));
 // What a link in a document opens: nil when it is refused, a web or mail address, or the path of a
 // local file. reveal is set when that file is to be shown in Finder, not opened.
