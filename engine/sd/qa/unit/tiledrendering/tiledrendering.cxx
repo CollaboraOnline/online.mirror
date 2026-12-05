@@ -1155,6 +1155,41 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testEmptyGraphicBulletParagraphClick)
     CPPUNIT_ASSERT_EQUAL(sal_Int32(1), rEditView.GetSelection().start.nPara);
 }
 
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testClientOpensURLFieldCtrlClickedInTextEdit) {
+    // Given a text being edited, with a URL field at the start of its first paragraph:
+    SdXImpressDocument * const document = createDoc("empty-paragraph-click.odp");
+    SdTestViewCallback callback;
+    sd::ViewShell * const viewShell = document->GetDocShell()->GetViewShell();
+    SdrView * const view = viewShell->GetView();
+    view->MarkObj(viewShell->GetActualPage()->GetObj(0), view->GetSdrPageView());
+    document->postKeyEvent(COKitKeyEventType::DOWN, 0, KEY_RETURN);
+    document->postKeyEvent(COKitKeyEventType::UP, 0, KEY_RETURN);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(view->IsTextEdit());
+    OutlinerView * const outlinerView = view->GetTextEditOutlinerView();
+    CPPUNIT_ASSERT(outlinerView);
+    outlinerView->SetSelection(ESelection(0, 0, 0, 4));
+    outlinerView->InsertField(SvxFieldItem(
+        SvxURLField(u"https://cool.example/page.odp"_ustr, u"link"_ustr, SvxURLFormat::Repr),
+        EE_FEATURE_FIELD));
+
+    // When Ctrl+clicking the field:
+    EditView const & editView = outlinerView->GetEditView();
+    ::tools::Rectangle const bounds = editView.getEditEngine().GetCharacterBounds(EPaM(0, 0));
+    Point const position(
+        Point(bounds.Left() + 1, bounds.Center().Y()) + editView.GetOutputArea().TopLeft()
+        - editView.GetVisArea().TopLeft());
+    auto const field = o3tl::convert(position, o3tl::Length::mm100, o3tl::Length::twip);
+    document->postMouseEvent(
+        COKitMouseEventType::BUTTONDOWN, field.X(), field.Y(), 1, MOUSE_LEFT, KEY_MOD1);
+    document->postMouseEvent(
+        COKitMouseEventType::BUTTONUP, field.X(), field.Y(), 1, MOUSE_LEFT, KEY_MOD1);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the client is told to open the URL:
+    CPPUNIT_ASSERT_EQUAL("https://cool.example/page.odp"_ostr, callback.m_aHyperlinkClicked);
+}
+
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testCursorVisibility_MultiView)
 {
     // Create the first view.
