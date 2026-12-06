@@ -142,6 +142,9 @@ private:
     /// Content of the file.
     std::string _fileContent;
 
+    /// The body of the last PutFile request.
+    std::string _uploadedDocument;
+
     /// The filename. TODO: Support multiple ones.
     std::string _filename;
 
@@ -220,6 +223,9 @@ protected:
     bool _dontSendJSONOnPutFile;
 
     const std::string& getFileContent() const { return _fileContent; }
+
+    /// The body of the last PutFile request, also when the host refused it.
+    const std::string& getUploadedDocument() const { return _uploadedDocument; }
 
     /// Sets the file content to a given value and update the last file modified time
     void setFileContent(const std::string& fileContent)
@@ -715,16 +721,18 @@ protected:
             TST_LOG_SAFE("FakeWOPIHost: Forced document upload");
         }
 
+        const std::streamsize size = request.getContentLength();
+        std::vector<char> buffer(size);
+        message.read(buffer.data(), size);
+        _uploadedDocument = Util::toString(buffer);
+
         std::unique_ptr<http::Response> response = assertPutFileRequest(request);
         if (!response || response->statusLine().statusCategory() ==
                              http::StatusLine::StatusCodeClass::Successful)
         {
-            const std::streamsize size = request.getContentLength();
             TST_LOG_SAFE("FakeWOPIHost: Writing document contents in storage (" << size
                                                                                  << "bytes)");
-            std::vector<char> buffer(size);
-            message.read(buffer.data(), size);
-            setFileContent(Util::toString(buffer));
+            setFileContent(_uploadedDocument);
         }
 
         const Poco::URI uriReq(request.getURI());
