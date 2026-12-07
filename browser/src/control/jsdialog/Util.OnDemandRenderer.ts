@@ -16,6 +16,17 @@
 
 declare var JSDialog: any;
 
+function availableTreeViewWidth(placeholder: Element): number {
+	const list = placeholder.closest('.ui-treeview') as HTMLElement;
+	if (!list) return 0;
+
+	const listLeft =
+		list.getBoundingClientRect().left + list.clientLeft - list.scrollLeft;
+	const offset = placeholder.getBoundingClientRect().left - listLeft;
+	const paddingEnd = parseFloat(getComputedStyle(list).paddingInlineEnd) || 0;
+	return Math.max(Math.floor(list.clientWidth - paddingEnd - offset), 0);
+}
+
 function onDemandRenderer(
 	builder: JSBuilder,
 	controlId: string,
@@ -51,15 +62,18 @@ function onDemandRenderer(
 			var onIntersection = (entries: any) => {
 				entries.forEach((entry: any) => {
 					if (entry.isIntersecting) {
+						const dpi = Math.floor(100 * window.devicePixelRatio);
+						const maxWidth = availableTreeViewWidth(placeholder);
 						builder.callback(
 							controlType,
 							'render_entry',
 							{ id: controlId },
 							entryId +
 								';' +
-								Math.floor(100 * window.devicePixelRatio) +
+								dpi +
 								';' +
-								Math.floor(100 * window.devicePixelRatio),
+								dpi +
+								(maxWidth > 0 ? ';' + maxWidth : ''),
 							builder,
 						);
 					}

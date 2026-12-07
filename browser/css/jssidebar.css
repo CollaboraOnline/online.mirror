@@ -321,6 +321,20 @@ button#button2.ui-pushbutton.jsdialog.sidebar {
 	width: 100%;
 }
 
+.sidebar#CustomAnimationsPanel #custom_animation_list {
+	overflow-x: auto;
+}
+
+/* Entries waiting for their rendered image do not widen the list. */
+.sidebar#CustomAnimationsPanel #custom_animation_list .ui-treeview-cell-text-content:not(img):not(:empty) {
+	display: inline-block;
+	vertical-align: top;
+	max-width: 200px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 .sidebar#ChartTypePanel #stack:not(.hidden) + #grid6 {
 	display: block !important;
 }
