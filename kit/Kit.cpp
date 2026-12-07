@@ -5104,7 +5104,10 @@ void lokit_main(
         assert(coKit);
         MobileKit = coKit.get();
 
-        COOLWSD::LOKitVersion = coKit->getVersionInfo();
+        // Each document has its own thread running this, so set the version only once, while
+        // the threads of other documents may be reading it.
+        static std::once_flag versionOnce;
+        std::call_once(versionOnce, [] { COOLWSD::LOKitVersion = coKit->getVersionInfo(); });
 
         // Dummies
         const std::string jailId = "jailid";
