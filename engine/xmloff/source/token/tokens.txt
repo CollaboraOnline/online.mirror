@@ -3370,6 +3370,7 @@ colors
 quickstyle
 horizontal-rule
 guid
+content-hash
 date-utc
 source-modified-time
 source-content-hash

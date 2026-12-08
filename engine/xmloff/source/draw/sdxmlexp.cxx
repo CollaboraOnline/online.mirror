@@ -1713,7 +1713,8 @@ void SdXMLExport::ExportContent_()
             if( !sNavigationOrder.isEmpty() )
                 AddAttribute ( XML_NAMESPACE_DRAW, XML_NAV_ORDER, sNavigationOrder );
 
-            ImpWritePageGuidAttribute( xDrawPage );
+            ImpWritePageExtensionAttribute( xDrawPage, u"Guid"_ustr, XML_GUID );
+            ImpWritePageExtensionAttribute( xDrawPage, u"ContentHash"_ustr, XML_CONTENT_HASH );
 
             rtl::Reference< xmloff::AnimationsExporter >  xAnimationsExporter;
             uno::Reference< css::animations::XAnimationNodeSupplier > xAnimNodeSupplier;
@@ -1788,7 +1789,7 @@ void SdXMLExport::ExportContent_()
 
                         ImplExportHeaderFooterDeclAttributes( maDrawNotesPagesHeaderFooterSettings[nPageInd] );
 
-                        ImpWritePageGuidAttribute( xNotesPage );
+                        ImpWritePageExtensionAttribute( xNotesPage, u"Guid"_ustr, XML_GUID );
 
                         // write presentation notes
                         SvXMLElementExport aPSY(*this, XML_NAMESPACE_PRESENTATION, XML_NOTES, true, true);
@@ -2411,7 +2412,7 @@ void SdXMLExport::ExportMasterStyles_()
 
                 ImplExportHeaderFooterDeclAttributes( maHandoutPageHeaderFooterSettings );
 
-                ImpWritePageGuidAttribute( xHandoutPage );
+                ImpWritePageExtensionAttribute( xHandoutPage, u"Guid"_ustr, XML_GUID );
 
                 // write masterpage
                 SvXMLElementExport aMPG(*this, XML_NAMESPACE_STYLE, XML_HANDOUT_MASTER, true, true);
@@ -2455,7 +2456,7 @@ void SdXMLExport::ExportMasterStyles_()
                 AddAttribute(XML_NAMESPACE_DRAW, XML_STYLE_NAME,
                         maMasterPagesStyleNames[nMPageId]);
 
-            ImpWritePageGuidAttribute( xMasterPage );
+            ImpWritePageExtensionAttribute( xMasterPage, u"Guid"_ustr, XML_GUID );
 
             // write masterpage
             SvXMLElementExport aMPG(*this, XML_NAMESPACE_STYLE, XML_MASTER_PAGE, true, true);
@@ -2486,7 +2487,7 @@ void SdXMLExport::ExportMasterStyles_()
                             AddAttribute(XML_NAMESPACE_STYLE, XML_PAGE_LAYOUT_NAME, sString);
                         }
 
-                        ImpWritePageGuidAttribute( xNotesPage );
+                        ImpWritePageExtensionAttribute( xNotesPage, u"Guid"_ustr, XML_GUID );
 
                         // write presentation notes
                         SvXMLElementExport aPSY(*this, XML_NAMESPACE_PRESENTATION, XML_NOTES, true, true);
@@ -2504,9 +2505,11 @@ void SdXMLExport::ExportMasterStyles_()
     }
 }
 
-void SdXMLExport::ImpWritePageGuidAttribute( const Reference< XDrawPage >& xPage )
+void SdXMLExport::ImpWritePageExtensionAttribute( const Reference< XDrawPage >& xPage,
+                                                  const OUString& rProperty,
+                                                  XMLTokenEnum eAttribute )
 {
-    // The identifier is a Collabora extension of the format, so it only lands in extended ODF.
+    // The attribute is a Collabora extension of the format, so it only lands in extended ODF.
     if( (getSaneDefaultVersion() & SvtSaveOptions::ODFSVER_EXTENDED) == 0 )
         return;
 
@@ -2517,17 +2520,18 @@ void SdXMLExport::ImpWritePageGuidAttribute( const Reference< XDrawPage >& xPage
             return;
 
         Reference< beans::XPropertySetInfo > xInfo( xProps->getPropertySetInfo() );
-        if( !xInfo.is() || !xInfo->hasPropertyByName( u"Guid"_ustr ) )
+        if( !xInfo.is() || !xInfo->hasPropertyByName( rProperty ) )
             return;
 
-        OUString sGuid;
-        xProps->getPropertyValue( u"Guid"_ustr ) >>= sGuid;
-        if( !sGuid.isEmpty() )
-            AddAttribute( XML_NAMESPACE_CO_EXT, XML_GUID, sGuid );
+        OUString sValue;
+        xProps->getPropertyValue( rProperty ) >>= sValue;
+        if( !sValue.isEmpty() )
+            AddAttribute( XML_NAMESPACE_CO_EXT, eAttribute, sValue );
     }
     catch( const Exception& )
     {
-        TOOLS_WARN_EXCEPTION("xmloff.draw", "while exporting the globally unique identifier of the page");
+        TOOLS_WARN_EXCEPTION("xmloff.draw",
+                             "while exporting the property " << rProperty << " of the page");
     }
 }
 
