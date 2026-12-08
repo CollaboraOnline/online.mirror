@@ -394,6 +394,7 @@ void SdPage::lateInit(const SdPage& rSrcPage)
     maCreatedPageName.clear();
     maFileName = rSrcPage.maFileName;
     maBookmarkName = rSrcPage.maBookmarkName;
+    maContentHash = rSrcPage.maContentHash;
     mbScaleObjects = rSrcPage.mbScaleObjects;
     meCharSet = rSrcPage.meCharSet;
     mnPaperBin = rSrcPage.mnPaperBin;
@@ -702,6 +703,9 @@ void SdPage::dumpAsXml(xmlTextWriterPtr pWriter) const
     }
     if (pPageKind)
         (void)xmlTextWriterWriteAttribute(pWriter, BAD_CAST("mePageKind"), BAD_CAST(pPageKind));
+
+    (void)xmlTextWriterWriteAttribute(pWriter, BAD_CAST("maContentHash"),
+                                      BAD_CAST(maContentHash.toUtf8().getStr()));
 
     FmFormPage::dumpAsXml(pWriter);
     (void)xmlTextWriterEndElement(pWriter);
