@@ -324,6 +324,19 @@ window.L.Map.include({
 	},
 
 	sendUnoCommand: function (command, json, force) {
+		const signingCommands = [
+			'.uno:Signature',
+			'.uno:MacroSignature',
+			'.uno:SignSignatureLine',
+		];
+		const isSigning = signingCommands.includes(command.split('?')[0]);
+		// The engine refuses to sign a remote document with the user's certificates.
+		if (isSigning && window.collab.isLocalEdit()) {
+			const message = _('Document signing is disabled for remote documents.');
+			this.uiManager.showSnackbar(message, _('OK'), () => {});
+			return;
+		}
+
 		// A localized Save shortcut sends the command without passing save().
 		if (command === '.uno:Save' && this._isDraft)
 			command = '.uno:SaveAs';
