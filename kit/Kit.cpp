@@ -880,6 +880,7 @@ Document::Document(const std::shared_ptr<COKit>& loKit, const std::string& jailI
     , _mobileAppDocId(mobileAppDocId)
     , _duringLoad(0)
     , _bgSavesOngoing(0)
+    , _slideContentHashesStale(false)
     , _slideExportInChild(false)
 {
     LOG_INF("Document ctor for [" << _docKey <<
@@ -1871,7 +1872,10 @@ bool Document::forkToSave(const std::function<void()>& childSave, int viewId,
         // now we have a socket to the child: childSocket
 
         if (purpose == BackgroundForkPurpose::Save)
+        {
             forceDocUnmodifiedForBgSave(viewId);
+            _slideContentHashesStale = true;
+        }
 
         auto bgSaveChild = std::make_shared<BgSaveParentWebSocketHandler>(
             "bgsv_kit_ws", pid, shared_from_this(),
@@ -3503,6 +3507,7 @@ void Document::dumpState(std::ostream& oss)
         << "\n\tbgSaveProc: " << _isBgSaveProcess << "\n\tbgSaveDisabled: " << _isBgSaveDisabled;
     if (!_isBgSaveProcess)
         oss << "\n\tbgSavesOnging: "<< _bgSavesOngoing;
+    oss << "\n\tslideContentHashesStale: " << _slideContentHashesStale;
     oss << "\n\tslideExportInChild: " << _slideExportInChild
         << "\n\twaitingSlideExports: " << _waitingSlideExports.size();
 

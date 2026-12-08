@@ -29,6 +29,7 @@
 #include <functional>
 #include <map>
 #include <string>
+#include <utility>
 
 #if MOBILEAPP
 
@@ -551,6 +552,13 @@ public:
     /// wait for it in the order they came.
     void queueSlideExport(const std::shared_ptr<ChildSession>& session, const std::string& pages);
 
+    /// Whether the slides of the document hold the content hashes of an earlier save than the
+    /// last one. Asking marks them as up to date.
+    bool takeSlideContentHashesStale()
+    {
+        return std::exchange(_slideContentHashesStale, false);
+    }
+
     /// Are we currently performing a load ?
     bool isLoadOngoing() const { return _duringLoad > 0; }
 
@@ -690,6 +698,10 @@ private:
     const unsigned _mobileAppDocId;
     int _duringLoad;
     int _bgSavesOngoing;
+    /// True when the document was saved in a forked child since the content hashes of its
+    /// slides were last made. The child wrote the hashes of that save into the file, and the
+    /// slides of this process still hold the hashes of the save before it.
+    bool _slideContentHashesStale;
 
     /// A slide export that waits for its turn: the session it answers, and the pages it writes.
     struct WaitingSlideExport

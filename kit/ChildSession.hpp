@@ -392,6 +392,9 @@ private:
     bool proxyReturn(char const * buffer, int length);
     bool getSlideSections();
     bool getSlideContentHashes();
+    /// Has the content hash of every slide made anew when the document was saved in a forked
+    /// child since the hashes were last made.
+    void refreshSlideContentHashes();
 
     void rememberEventsForInactiveUser(COKitCallbackType type, const std::string& payload);
     /// Keeps a .uno:TextEditLocked state change for a user who is away, when it is one that user
