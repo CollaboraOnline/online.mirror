@@ -240,12 +240,9 @@ msgstr ""
 
 #. Title of the page shown instead of a document that could not be opened from a server
 msgid "Cannot open remote document"
-msgstr ""
+msgstr "Não é possível abrir o documento remoto"
 
 #. The button that hides the notice that says why the server's own editor is shown
-#, fuzzy
-#| msgctxt "DVo-aG-piG.title"
-#| msgid "Close"
 msgid "Close"
 msgstr "Fechar"
 
@@ -324,4 +321,4 @@ msgstr ""
 
 #. Stands in for the address of a server that has none, in the message that a document could not be opened from it
 msgid "the Collabora Online server"
-msgstr ""
+msgstr "o servidor Collabora Online"

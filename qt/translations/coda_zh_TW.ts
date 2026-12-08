@@ -161,7 +161,7 @@
     </message>
     <message>
         <source>Text Document</source>
-        <translation type="unfinished"></translation>
+        <translation>文字文件</translation>
     </message>
     <message>
         <source>Spreadsheet</source>

@@ -153,7 +153,7 @@ msgstr ""
 
 msgctxt "kIP-vf-haE.title"
 msgid "Show Sidebar"
-msgstr ""
+msgstr "顯示側邊欄"
 
 msgctxt "oas-Oc-fiZ.title"
 msgid "Open Recent"
@@ -237,7 +237,7 @@ msgstr ""
 
 #. Title of the page shown instead of a document that could not be opened from a server
 msgid "Cannot open remote document"
-msgstr ""
+msgstr "無法開啟遠端文件"
 
 #. The button that hides the notice that says why the server's own editor is shown
 msgid "Close"
@@ -315,4 +315,4 @@ msgstr ""
 
 #. Stands in for the address of a server that has none, in the message that a document could not be opened from it
 msgid "the Collabora Online server"
-msgstr ""
+msgstr "Collabora Online 伺服器"

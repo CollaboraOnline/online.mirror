@@ -5,43 +5,43 @@
     <name>QObject</name>
     <message>
         <source>ODF text document (.odt)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF 文書ドキュメント (.odt)</translation>
     </message>
     <message>
         <source>Rich Text (.rtf)</source>
-        <translation type="unfinished"></translation>
+        <translation>リッチテキスト (.rtf)</translation>
     </message>
     <message>
         <source>Word Document (.docx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Word 文書 (.docx)</translation>
     </message>
     <message>
         <source>Word 2003 Document (.doc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Word 2003 文書 (.doc)</translation>
     </message>
     <message>
         <source>ODF spreadsheet (.ods)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF 表計算 (.ods)</translation>
     </message>
     <message>
         <source>Excel Spreadsheet (.xlsx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Excel 表計算 (.xlsx)</translation>
     </message>
     <message>
         <source>Excel 2003 Spreadsheet (.xls)</source>
-        <translation type="unfinished"></translation>
+        <translation>Excel 2003 表計算 (.xls)</translation>
     </message>
     <message>
         <source>ODF presentation (.odp)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF プレゼンテーション (.odp)</translation>
     </message>
     <message>
         <source>PowerPoint Presentation (.pptx)</source>
-        <translation type="unfinished"></translation>
+        <translation>PowerPoint プレゼンテーション (.ppt)</translation>
     </message>
     <message>
         <source>PowerPoint 2003 Presentation (.ppt)</source>
-        <translation type="unfinished"></translation>
+        <translation>PowerPoint 2003 プレゼンテーション (.ppt)</translation>
     </message>
     <message>
         <source>ODF drawing (.odg)</source>
@@ -113,7 +113,7 @@
     </message>
     <message>
         <source>Export As</source>
-        <translation type="unfinished"></translation>
+        <translation>形式を指定してエクスポート</translation>
     </message>
     <message>
         <source>Export Error</source>

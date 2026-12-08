@@ -5,43 +5,43 @@
     <name>QObject</name>
     <message>
         <source>ODF text document (.odt)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF мәтіндік құжаты (.odt)</translation>
     </message>
     <message>
         <source>Rich Text (.rtf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Форматталған мәтін (.rtf)</translation>
     </message>
     <message>
         <source>Word Document (.docx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Word құжаты (.docx)</translation>
     </message>
     <message>
         <source>Word 2003 Document (.doc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Word 2003 құжаты (.doc)</translation>
     </message>
     <message>
         <source>ODF spreadsheet (.ods)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF эл. кестесі (.ods)</translation>
     </message>
     <message>
         <source>Excel Spreadsheet (.xlsx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Excel кестесі (.xlsx)</translation>
     </message>
     <message>
         <source>Excel 2003 Spreadsheet (.xls)</source>
-        <translation type="unfinished"></translation>
+        <translation>Excel 2003 кестесі (.xls)</translation>
     </message>
     <message>
         <source>ODF presentation (.odp)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF презентациясы (.odp)</translation>
     </message>
     <message>
         <source>PowerPoint Presentation (.pptx)</source>
-        <translation type="unfinished"></translation>
+        <translation>PowerPoint презентациясы (.pptx)</translation>
     </message>
     <message>
         <source>PowerPoint 2003 Presentation (.ppt)</source>
-        <translation type="unfinished"></translation>
+        <translation>PowerPoint 2003 презентациясы (.ppt)</translation>
     </message>
     <message>
         <source>ODF drawing (.odg)</source>
@@ -113,7 +113,7 @@
     </message>
     <message>
         <source>Export As</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорттау ретінде</translation>
     </message>
     <message>
         <source>Export Error</source>

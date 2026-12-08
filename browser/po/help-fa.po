@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:54+0200\n"
+"POT-Creation-Date: 2026-12-08 21:12+0200\n"
 "PO-Revision-Date: 2026-10-04 12:51+0000\n"
 "Last-Translator: HM <goodlinuxuser@chmail.ir>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/collabora-online/"
@@ -16,7 +16,7 @@ msgstr ""
 
 #: html/cool-help.html%2Bdiv.h1:10-5
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "میانبرهای صفحه کلید"
 
 #: html/cool-help.html%2Bdiv.div.h2:12-9
 msgid "General Keyboard Shortcuts"

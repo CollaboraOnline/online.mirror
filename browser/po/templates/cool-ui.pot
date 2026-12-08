@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:54+0100\n"
+"POT-Creation-Date: 2026-12-08 21:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,7 +116,7 @@ msgid "PID"
 msgstr ""
 
 #: admin/admin.strings.js:37 admin/src/AdminClusterOverview.js:352
-#: src/control/Control.BackstageView.ts:1360
+#: src/control/Control.BackstageView.ts:1364
 #: src/control/backstage/TemplatesView.tsx:181
 msgid "Document"
 msgstr ""
@@ -166,20 +166,21 @@ msgid "Network Graph"
 msgstr ""
 
 #: admin/admin.strings.js:49
-#: admin/src/integrator/AdminIntegratorSettings.ts:2439
-#: admin/src/integrator/AdminIntegratorSettings.ts:6436
+#: admin/src/integrator/AdminIntegratorSettings.ts:2450
+#: admin/src/integrator/AdminIntegratorSettings.ts:6447
 #: admin/src/integrator/WordBook.ts:394 admin/src/integrator/Xcu.ts:684
 #: src/canvas/sections/CommentListSection.ts:972
 #: src/canvas/sections/CommentSection.ts:207
 #: src/canvas/sections/CommentSection.ts:760
 #: src/canvas/sections/CommentSection.ts:1938
-#: src/control/Control.BackstageView.ts:210
+#: src/control/Control.BackstageView.ts:214
 #: src/control/Control.Notebookbar.js:886
 #: src/control/Control.NotebookbarBuilder.js:213
 #: src/control/Control.NotebookbarBuilder.js:627
 #: src/control/Control.NotebookbarDraw.js:29
 #: src/control/Control.NotebookbarDraw.js:196
-#: src/control/Control.NotebookbarImpress.js:30 src/control/Permission.js:1011
+#: src/control/Control.NotebookbarImpress.js:30 src/control/Permission.js:992
+#: src/control/Permission.js:1044 src/control/Permission.js:1184
 #: src/map/handler/Map.Settings.ts:245
 msgid "Save"
 msgstr ""
@@ -246,8 +247,8 @@ msgid "Channel Filter:"
 msgstr ""
 
 #: admin/admin.strings.js:65
-#: admin/src/integrator/AdminIntegratorSettings.ts:5125
-#: admin/src/integrator/AdminIntegratorSettings.ts:5156
+#: admin/src/integrator/AdminIntegratorSettings.ts:5136
+#: admin/src/integrator/AdminIntegratorSettings.ts:5167
 #: src/app/TableStylesService.ts:284 src/app/TableStylesService.ts:516
 #: src/control/VideoBackgroundDialog.ts:88
 #: src/control/Control.CleanupSidebar.ts:1158
@@ -270,10 +271,10 @@ msgstr ""
 #: src/control/backstage/CloudDialogs.tsx:318
 #: src/control/Control.VersionHistory.js:88
 #: src/control/Control.MobileWizardWindow.js:244
-#: src/control/Control.UIManager.ts:3544 src/control/Control.Zotero.js:191
-#: src/control/jsdialog/Widget.SidebarContainers.tsx:71 src/app/Socket.ts:1039
-#: src/app/Socket.ts:2564 src/app/Socket.ts:2966 src/app/Socket.ts:2977
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.div.button:52-8
+#: src/control/Control.UIManager.ts:3546 src/control/Control.Zotero.js:191
+#: src/control/jsdialog/Widget.SidebarContainers.tsx:71 src/app/Socket.ts:1037
+#: src/app/Socket.ts:2649 src/app/Socket.ts:3051 src/app/Socket.ts:3062
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.div.button:48-8
 msgid "Close"
 msgstr ""
 
@@ -289,12 +290,12 @@ msgstr ""
 msgid "License"
 msgstr ""
 
-#: admin/admin.strings.js:72 src/control/Control.BackstageView.ts:284
+#: admin/admin.strings.js:72 src/control/Control.BackstageView.ts:288
 #: src/control/Control.Menubar.ts:471 src/control/Control.Menubar.ts:690
 #: src/control/Control.Menubar.ts:862 src/control/Control.Menubar.ts:1191
 #: src/control/Control.Menubar.ts:1248 src/control/Control.Menubar.ts:1305
 #: src/control/Control.Menubar.ts:1355 src/control/Control.Menubar.ts:1422
-#: src/control/Control.NotebookbarWriter.js:691
+#: src/control/Control.NotebookbarWriter.js:679
 msgid "About"
 msgstr ""
 
@@ -330,7 +331,7 @@ msgstr ""
 #: admin/src/AdminClusterOverview.js:560 admin/src/AdminSocketBase.js:63
 #: admin/src/AdminSocketBase.js:74 admin/src/AdminSocketOverview.js:108
 #: admin/src/AdminSocketOverview.js:434 admin/src/AdminSocketSettings.js:47
-#: admin/src/integrator/AdminIntegratorSettings.ts:6579 src/app/Debug.ts:2059
+#: admin/src/integrator/AdminIntegratorSettings.ts:6590 src/app/Debug.ts:2094
 #: src/canvas/sections/CommentListSection.ts:2313
 #: src/control/Control.AboutDialog.ts:259
 #: src/control/Control.AlertDialog.js:68
@@ -347,16 +348,16 @@ msgstr ""
 #: src/control/Control.Tabs.js:724 src/control/Control.Tabs.js:733
 #: src/control/Control.Tabs.js:772 src/control/Control.Tabs.js:776
 #: src/control/Control.Zotero.js:365 src/control/Control.Zotero.js:411
-#: src/control/Parts.js:663 src/control/Permission.js:138
-#: src/control/Permission.js:148 src/control/Permission.js:409
-#: src/control/Toolbar.js:835 src/app/Socket.ts:1105 src/app/Socket.ts:2012
-#: src/app/Socket.ts:2181 src/app/Socket.ts:2877 src/app/Socket.ts:2892
-#: src/app/Socket.ts:3023 src/main.js:149 src/main.js:152 src/main.js:510
-#: src/map/Clipboard.js:1628 src/map/handler/Map.Feedback.js:103
-#: src/map/handler/Map.SlideShow.js:60 src/map/handler/Map.SlideShow.js:177
-#: src/map/handler/Map.SlideShow.js:305 src/map/handler/Map.SlideShow.js:316
-#: src/map/handler/Map.WOPI.js:940 src/map/handler/Map.WOPI.js:1057
-#: src/slideshow/SlideShowPresenter.ts:1456
+#: src/control/Parts.js:684 src/control/Permission.js:138
+#: src/control/Permission.js:148 src/control/Permission.js:412
+#: src/control/Toolbar.js:336 src/control/Toolbar.js:848
+#: src/app/Socket.ts:1103 src/app/Socket.ts:2051 src/app/Socket.ts:2236
+#: src/app/Socket.ts:2962 src/app/Socket.ts:2977 src/app/Socket.ts:3108
+#: src/main.js:149 src/main.js:152 src/main.js:775 src/map/Clipboard.js:1683
+#: src/map/handler/Map.Feedback.js:103 src/map/handler/Map.SlideShow.js:60
+#: src/map/handler/Map.SlideShow.js:177 src/map/handler/Map.SlideShow.js:305
+#: src/map/handler/Map.SlideShow.js:316 src/map/handler/Map.WOPI.js:940
+#: src/map/handler/Map.WOPI.js:1057 src/slideshow/SlideShowPresenter.ts:1456
 #: src/slideshow/SlideShowPresenter.ts:1471
 #: src/slideshow/SlideShowPresenter.ts:1486
 #: src/slideshow/SlideShowPresenter.ts:1512
@@ -387,13 +388,13 @@ msgstr ""
 #: src/control/Control.VersionHistory.js:254
 #: src/control/Control.LanguageDialog.js:114
 #: src/control/Control.MobileTopBar.ts:43
-#: src/control/Control.UIManager.ts:2970 src/control/Control.UIManager.ts:3065
-#: src/control/Control.UIManager.ts:3231 src/control/Control.UIManager.ts:3323
-#: src/control/Control.UIManager.ts:3508 src/control/Control.Zotero.js:360
-#: src/control/Parts.js:658 src/control/Permission.js:879
-#: src/control/Permission.js:944 src/control/Permission.js:1009
-#: src/app/Socket.ts:1943 src/map/handler/Map.Settings.ts:240
-#: src/control/Control.Extension.ts:2105
+#: src/control/Control.UIManager.ts:2972 src/control/Control.UIManager.ts:3067
+#: src/control/Control.UIManager.ts:3233 src/control/Control.UIManager.ts:3325
+#: src/control/Control.UIManager.ts:3510 src/control/Control.Zotero.js:360
+#: src/control/Parts.js:679 src/control/Permission.js:939
+#: src/control/Permission.js:1042 src/control/Permission.js:1111
+#: src/control/Permission.js:1182 src/app/Socket.ts:1982
+#: src/map/handler/Map.Settings.ts:240 src/control/Control.Extension.ts:2105
 msgid "Cancel"
 msgstr ""
 
@@ -487,7 +488,7 @@ msgid ""
 msgstr ""
 
 #: admin/src/AdminSocketServerAudit.js:105
-#: admin/src/integrator/AdminIntegratorSettings.ts:6567
+#: admin/src/integrator/AdminIntegratorSettings.ts:6578
 #: src/control/Control.AIChatSidebar.ts:3970 src/map/handler/Map.WOPI.js:940
 msgid "Error"
 msgstr ""
@@ -500,111 +501,111 @@ msgstr ""
 msgid "Are you sure you want to shut down the server?"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:486
+#: admin/src/integrator/AdminIntegratorSettings.ts:497
 msgid "Shared Config URL is missing in initial variables."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:490
+#: admin/src/integrator/AdminIntegratorSettings.ts:501
 msgid "Access token is missing in initial variables."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:583
+#: admin/src/integrator/AdminIntegratorSettings.ts:594
 msgid ""
 "Something went wrong while fetching setting file. Please try to refresh the "
 "page."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:731
+#: admin/src/integrator/AdminIntegratorSettings.ts:742
 msgid "Invalid request"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:732
+#: admin/src/integrator/AdminIntegratorSettings.ts:743
 #: src/control/Control.AIChatSidebar.ts:2240
 msgid "Invalid API key"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:733
+#: admin/src/integrator/AdminIntegratorSettings.ts:744
 #: src/control/Control.AIChatSidebar.ts:2241
 msgid "API key lacks permissions"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:736
+#: admin/src/integrator/AdminIntegratorSettings.ts:747
 msgid ""
 "This AI host is not in the server's allowed AI host list "
 "(ai.allowed_hosts). Ask your administrator to permit it."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:738
+#: admin/src/integrator/AdminIntegratorSettings.ts:749
 #: src/control/Control.AIChatSidebar.ts:2245
 msgid "Rate limited - please wait a moment and retry"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:739
+#: admin/src/integrator/AdminIntegratorSettings.ts:750
 #: src/control/Control.AIChatSidebar.ts:2246
 msgid "API server error - try again later"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:740
+#: admin/src/integrator/AdminIntegratorSettings.ts:751
 #: src/control/Control.AIChatSidebar.ts:2247
 msgid "Service temporarily unavailable"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:813
+#: admin/src/integrator/AdminIntegratorSettings.ts:824
 msgid "Signature Certificate"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:814
+#: admin/src/integrator/AdminIntegratorSettings.ts:825
 msgid "Signature Key"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:815
+#: admin/src/integrator/AdminIntegratorSettings.ts:826
 msgid "Signature CA"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:816
-#: admin/src/integrator/AdminIntegratorSettings.ts:820
-#: admin/src/integrator/AdminIntegratorSettings.ts:5354
+#: admin/src/integrator/AdminIntegratorSettings.ts:827
+#: admin/src/integrator/AdminIntegratorSettings.ts:831
+#: admin/src/integrator/AdminIntegratorSettings.ts:5365
 msgid "Provider"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:817
-#: admin/src/integrator/AdminIntegratorSettings.ts:821
-#: admin/src/integrator/AdminIntegratorSettings.ts:5089
-#: admin/src/integrator/AdminIntegratorSettings.ts:5450
+#: admin/src/integrator/AdminIntegratorSettings.ts:828
+#: admin/src/integrator/AdminIntegratorSettings.ts:832
+#: admin/src/integrator/AdminIntegratorSettings.ts:5100
+#: admin/src/integrator/AdminIntegratorSettings.ts:5461
 msgid "API key"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:818
-#: admin/src/integrator/AdminIntegratorSettings.ts:823
+#: admin/src/integrator/AdminIntegratorSettings.ts:829
+#: admin/src/integrator/AdminIntegratorSettings.ts:834
 msgid "Model"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:819
-#: admin/src/integrator/AdminIntegratorSettings.ts:822
+#: admin/src/integrator/AdminIntegratorSettings.ts:830
+#: admin/src/integrator/AdminIntegratorSettings.ts:833
 msgid "Base URL"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:824
+#: admin/src/integrator/AdminIntegratorSettings.ts:835
 msgid "Image size"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:825
+#: admin/src/integrator/AdminIntegratorSettings.ts:836
 msgid "Request timeout"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:828
+#: admin/src/integrator/AdminIntegratorSettings.ts:839
 msgid "Client ID"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:829
+#: admin/src/integrator/AdminIntegratorSettings.ts:840
 msgid "Secret"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:832
+#: admin/src/integrator/AdminIntegratorSettings.ts:843
 msgid "In-document Screen Reader"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:833
+#: admin/src/integrator/AdminIntegratorSettings.ts:844
 #: src/control/Control.Menubar.ts:200 src/control/Control.Menubar.ts:539
 #: src/control/Control.Menubar.ts:742 src/control/Control.Menubar.ts:937
 #: src/control/Control.Menubar.ts:1232 src/control/Control.Menubar.ts:1276
@@ -612,337 +613,337 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1740
 #: src/control/Control.NotebookbarDraw.js:601
 #: src/control/Control.NotebookbarImpress.js:826
-#: src/control/Control.NotebookbarWriter.js:1956
+#: src/control/Control.NotebookbarWriter.js:1933
 msgid "Dark Mode"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:834
+#: admin/src/integrator/AdminIntegratorSettings.ts:845
 msgid "Automatic Spell Checking"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:835
+#: admin/src/integrator/AdminIntegratorSettings.ts:846
 msgid "Use this server's zoom settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:836
+#: admin/src/integrator/AdminIntegratorSettings.ts:847
 msgid "Smart Zoom"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:837
+#: admin/src/integrator/AdminIntegratorSettings.ts:848
 msgid "Default Zoom"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:838
+#: admin/src/integrator/AdminIntegratorSettings.ts:849
 msgid "Smooth scrolling"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:839
+#: admin/src/integrator/AdminIntegratorSettings.ts:850
 msgid "Compact layout"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:840
+#: admin/src/integrator/AdminIntegratorSettings.ts:851
 msgid "Show status bar"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:841
+#: admin/src/integrator/AdminIntegratorSettings.ts:852
 #: src/control/Control.Menubar.ts:197 src/control/Control.Menubar.ts:531
 msgid "Show Ruler"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:842
+#: admin/src/integrator/AdminIntegratorSettings.ts:853
 msgid "Show Formatting Marks"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:843
-#: src/control/Control.NotebookbarWriter.js:2502
-#: src/control/Control.NotebookbarWriter.js:2518
+#: admin/src/integrator/AdminIntegratorSettings.ts:854
+#: src/control/Control.NotebookbarWriter.js:2479
+#: src/control/Control.NotebookbarWriter.js:2495
 #: src/control/jsdialog/Widget.HTMLContent.ts:52
 msgid "Show Comments"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:844
+#: admin/src/integrator/AdminIntegratorSettings.ts:855
 msgid "Accessibility Checker"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:845
+#: admin/src/integrator/AdminIntegratorSettings.ts:856
 #: src/control/Control.NavigatorPanel.ts:47
 #: src/control/Control.NavigatorPanel.ts:328
 msgid "Navigator"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:846
+#: admin/src/integrator/AdminIntegratorSettings.ts:857
 msgid "Show Sidebar"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:847
+#: admin/src/integrator/AdminIntegratorSettings.ts:858
 msgid "Custom Animation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:850
+#: admin/src/integrator/AdminIntegratorSettings.ts:861
 msgid "Style List"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:853
+#: admin/src/integrator/AdminIntegratorSettings.ts:864
 #: src/control/Control.NotebookbarCalc.js:1231
 #: src/control/Control.NotebookbarDraw.js:560
 #: src/control/Control.NotebookbarImpress.js:784
 msgid "Grid"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:854
-#: src/control/Control.BackstageView.ts:226
+#: admin/src/integrator/AdminIntegratorSettings.ts:865
+#: src/control/Control.BackstageView.ts:230
 msgid "Print"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:855
+#: admin/src/integrator/AdminIntegratorSettings.ts:866
 #: src/control/backstage/CloudProviderKinds.ts:65
 #: src/control/backstage/CloudProviderKinds.ts:160
 msgid "Other"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:856
+#: admin/src/integrator/AdminIntegratorSettings.ts:867
 #: src/control/Control.NotebookbarImpress.js:796
 msgid "Show Grid"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:857
+#: admin/src/integrator/AdminIntegratorSettings.ts:868
 msgid "Snap to grid"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:858
+#: admin/src/integrator/AdminIntegratorSettings.ts:869
 msgid "Synchronize axes"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:859
+#: admin/src/integrator/AdminIntegratorSettings.ts:870
 msgid "Empty Pages"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:860
+#: admin/src/integrator/AdminIntegratorSettings.ts:871
 msgid "Force Breaks"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:861
+#: admin/src/integrator/AdminIntegratorSettings.ts:872
 #: src/control/Control.Menubar.ts:887 src/control/Control.TopToolbar.js:191
 #: src/control/jsdialog/Definitions.Menu.ts:1605
 msgid "All Sheets"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:862
+#: admin/src/integrator/AdminIntegratorSettings.ts:873
 msgid "Content"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:863
+#: admin/src/integrator/AdminIntegratorSettings.ts:874
 msgid "Display"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:864
+#: admin/src/integrator/AdminIntegratorSettings.ts:875
 msgid "Show Boundaries"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:865
-#: src/control/Control.BackstageView.ts:1356
+#: admin/src/integrator/AdminIntegratorSettings.ts:876
+#: src/control/Control.BackstageView.ts:1360
 #: src/control/backstage/TemplatesView.tsx:184
 msgid "Drawing"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:866
+#: admin/src/integrator/AdminIntegratorSettings.ts:877
 #: src/control/Control.NotebookbarDraw.js:1284
 #: src/control/Control.NotebookbarDraw.js:1565
-#: src/control/Control.NotebookbarWriter.js:1346
+#: src/control/Control.NotebookbarWriter.js:1334
 msgid "Page"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:867
+#: admin/src/integrator/AdminIntegratorSettings.ts:878
 msgid "Fit to page"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:868
+#: admin/src/integrator/AdminIntegratorSettings.ts:879
 msgid "Tile pages"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:869
+#: admin/src/integrator/AdminIntegratorSettings.ts:880
 msgid "Booklet"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:870
+#: admin/src/integrator/AdminIntegratorSettings.ts:881
 msgid "Booklet front"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:871
+#: admin/src/integrator/AdminIntegratorSettings.ts:882
 msgid "Booklet back"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:872
+#: admin/src/integrator/AdminIntegratorSettings.ts:883
 msgid "Page name"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:873
+#: admin/src/integrator/AdminIntegratorSettings.ts:884
 #: src/control/Control.NotebookbarCalc.js:862
-#: src/control/Control.NotebookbarWriter.js:1749
+#: src/control/Control.NotebookbarWriter.js:1737
 #: src/control/Control.Zotero.js:1154 src/control/Control.Zotero.js:1615
 #: src/layer/marker/TextInput.js:531
 msgid "Date"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:874
+#: admin/src/integrator/AdminIntegratorSettings.ts:885
 #: src/control/Control.NotebookbarCalc.js:863
 msgid "Time"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:875
+#: admin/src/integrator/AdminIntegratorSettings.ts:886
 msgid "Hidden pages"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:876
+#: admin/src/integrator/AdminIntegratorSettings.ts:887
 msgid "From printer setup"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:877
-#: src/control/Control.BackstageView.ts:1355
+#: admin/src/integrator/AdminIntegratorSettings.ts:888
+#: src/control/Control.BackstageView.ts:1359
 #: src/control/backstage/TemplatesView.tsx:183
 msgid "Presentation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:878
+#: admin/src/integrator/AdminIntegratorSettings.ts:889
 #: src/control/Control.StatusBar.js:313 src/control/Control.StatusBar.js:314
 #: src/control/Control.Zotero.js:1342 src/slideshow/PresenterConsole.js:36
 msgid "Notes"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:879
+#: admin/src/integrator/AdminIntegratorSettings.ts:890
 msgid "Handouts"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:880
+#: admin/src/integrator/AdminIntegratorSettings.ts:891
 #: src/control/Control.NavigatorPanel.ts:225
 #: src/control/Control.TopToolbar.js:601
 msgid "Outline"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:881
+#: admin/src/integrator/AdminIntegratorSettings.ts:892
 msgid "Handout horizontal"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:882
+#: admin/src/integrator/AdminIntegratorSettings.ts:893
 #: src/control/Control.CleanupSidebar.ts:216
 msgid "Images"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:883
+#: admin/src/integrator/AdminIntegratorSettings.ts:894
 msgid "Controls"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:884
+#: admin/src/integrator/AdminIntegratorSettings.ts:895
 msgid "Background"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:885
+#: admin/src/integrator/AdminIntegratorSettings.ts:896
 msgid "Print Black"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:886
+#: admin/src/integrator/AdminIntegratorSettings.ts:897
 msgid "Hidden text"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:887
+#: admin/src/integrator/AdminIntegratorSettings.ts:898
 msgid "Placeholders"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:888
+#: admin/src/integrator/AdminIntegratorSettings.ts:899
 msgid "Left pages"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:889
+#: admin/src/integrator/AdminIntegratorSettings.ts:900
 msgid "Right pages"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:890
+#: admin/src/integrator/AdminIntegratorSettings.ts:901
 msgid "Brochure"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:891
+#: admin/src/integrator/AdminIntegratorSettings.ts:902
 msgid "Brochure Right to Left"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:901
+#: admin/src/integrator/AdminIntegratorSettings.ts:912
 msgid "English"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:902
+#: admin/src/integrator/AdminIntegratorSettings.ts:913
 msgid "Hungarian"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:903
+#: admin/src/integrator/AdminIntegratorSettings.ts:914
 msgid "Portuguese (Brazil)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:904
+#: admin/src/integrator/AdminIntegratorSettings.ts:915
 msgid "Russian"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1657
+#: admin/src/integrator/AdminIntegratorSettings.ts:1668
 msgid "Invalid JSON file"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1661
+#: admin/src/integrator/AdminIntegratorSettings.ts:1672
 msgid "Error reading file"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1670
+#: admin/src/integrator/AdminIntegratorSettings.ts:1681
 msgid "The file is not a JSON file. Please choose a .json file."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1674
+#: admin/src/integrator/AdminIntegratorSettings.ts:1685
 msgid "The file is larger than 512 KB."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1686
+#: admin/src/integrator/AdminIntegratorSettings.ts:1697
 msgid "The file is not a cloud provider list."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1696
+#: admin/src/integrator/AdminIntegratorSettings.ts:1707
 msgid "Autotext"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1698
+#: admin/src/integrator/AdminIntegratorSettings.ts:1709
 msgid ""
 "Upload reusable text snippets (.bau). To insert the text in your document, "
 "type the shortcut for an AutoText entry and press F3."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1704
+#: admin/src/integrator/AdminIntegratorSettings.ts:1715
 msgid "Upload Autotext"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1710
+#: admin/src/integrator/AdminIntegratorSettings.ts:1721
 msgid "Custom dictionaries"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1712
+#: admin/src/integrator/AdminIntegratorSettings.ts:1723
 msgid ""
 "Add or edit words in a spell check dictionary. Words in your wordbook "
 "(.dic) will be available for spelling checks."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1718
+#: admin/src/integrator/AdminIntegratorSettings.ts:1729
 msgid "Upload Wordbook"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1724
+#: admin/src/integrator/AdminIntegratorSettings.ts:1735
 msgid "Document themes"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1726
+#: admin/src/integrator/AdminIntegratorSettings.ts:1737
 msgid ""
 "Upload custom document themes (.theme). These define color palettes "
 "available under Format > Theme."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1732
+#: admin/src/integrator/AdminIntegratorSettings.ts:1743
 msgid "Upload Theme"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1738
+#: admin/src/integrator/AdminIntegratorSettings.ts:1749
 #: src/control/Control.Menubar.ts:457 src/control/Control.Menubar.ts:676
 #: src/control/Control.Menubar.ts:848 src/control/Control.Menubar.ts:1177
 #: src/control/Control.NotebookbarCalc.js:115
@@ -952,129 +953,129 @@ msgstr ""
 msgid "Extensions"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1740
+#: admin/src/integrator/AdminIntegratorSettings.ts:1751
 msgid ""
 "Upload a packaged extension as a .zip; its contents (manifest.json, ...) "
 "are unpacked on the server."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1746
+#: admin/src/integrator/AdminIntegratorSettings.ts:1757
 msgid "Upload Extension"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1753
+#: admin/src/integrator/AdminIntegratorSettings.ts:1764
 msgid "Security policies"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1755
+#: admin/src/integrator/AdminIntegratorSettings.ts:1766
 msgid ""
 "Upload SPIF security policies (.xml). These define the classifications and "
 "categories available when applying a security label to a document."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1761
+#: admin/src/integrator/AdminIntegratorSettings.ts:1772
 msgid "Upload Security Policy"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1767
+#: admin/src/integrator/AdminIntegratorSettings.ts:1778
 msgid "Cloud providers"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1769
+#: admin/src/integrator/AdminIntegratorSettings.ts:1780
 msgid ""
 "Upload a file (.json) with the labels and logos of more cloud providers. "
 "The desktop app adds these providers to the ones that it already offers."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1775
+#: admin/src/integrator/AdminIntegratorSettings.ts:1786
 msgid "Upload Cloud Providers"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1871
+#: admin/src/integrator/AdminIntegratorSettings.ts:1882
 msgid "Settings are only available to signed-in users."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:1880
+#: admin/src/integrator/AdminIntegratorSettings.ts:1891
 msgid "Something went wrong. Please try to refresh the page."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2069
+#: admin/src/integrator/AdminIntegratorSettings.ts:2080
 msgid ""
 "Something went wrong while fetching wordbook. Please try to refresh the "
 "page."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2083
-#: admin/src/integrator/AdminIntegratorSettings.ts:5790
+#: admin/src/integrator/AdminIntegratorSettings.ts:2094
+#: admin/src/integrator/AdminIntegratorSettings.ts:5801
 msgid "Interface Settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2085
+#: admin/src/integrator/AdminIntegratorSettings.ts:2096
 msgid "Set default interface preferences."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2161
-#: admin/src/integrator/AdminIntegratorSettings.ts:5795
+#: admin/src/integrator/AdminIntegratorSettings.ts:2172
+#: admin/src/integrator/AdminIntegratorSettings.ts:5806
 msgid "Zoom Behaviour"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2330
+#: admin/src/integrator/AdminIntegratorSettings.ts:2341
 msgid ""
 "When on, text documents open at the zoom this server chooses. Turn it off "
 "to choose the zoom yourself."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2336
+#: admin/src/integrator/AdminIntegratorSettings.ts:2347
 msgid ""
 "When on, Writer fits the document to the viewport width on open. When off, "
 "the document opens at the Default Zoom level set below."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2389
+#: admin/src/integrator/AdminIntegratorSettings.ts:2400
 #: admin/src/integrator/Xcu.ts:624
 msgid "No settings available for {0}"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2401
+#: admin/src/integrator/AdminIntegratorSettings.ts:2412
 msgid "Select a tab to browser settings."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2418
+#: admin/src/integrator/AdminIntegratorSettings.ts:2429
 #: admin/src/integrator/Xcu.ts:646
 msgid "Reset to default Document settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2422
+#: admin/src/integrator/AdminIntegratorSettings.ts:2433
 #: admin/src/integrator/Xcu.ts:661
 msgid "Are you sure you want to reset Document settings?"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2440
+#: admin/src/integrator/AdminIntegratorSettings.ts:2451
 #: admin/src/integrator/Xcu.ts:676
 msgid "Save Document settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2726
+#: admin/src/integrator/AdminIntegratorSettings.ts:2737
 msgid "(Warning: Server accessibility must be enabled to toggle)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2968
+#: admin/src/integrator/AdminIntegratorSettings.ts:2979
 msgid "Notebookbar view"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:2975
+#: admin/src/integrator/AdminIntegratorSettings.ts:2986
 #: src/control/Control.NotebookbarCalc.js:1699
 #: src/control/Control.NotebookbarDraw.js:514
 #: src/control/Control.NotebookbarImpress.js:710
-#: src/control/Control.NotebookbarWriter.js:1874
+#: src/control/Control.NotebookbarWriter.js:1862
 msgid "Compact view"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3090
+#: admin/src/integrator/AdminIntegratorSettings.ts:3101
 msgid "Something went wrong while uploading the file. Please try again."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3166
+#: admin/src/integrator/AdminIntegratorSettings.ts:3177
 #: src/app/HandleGroups.ts:1675 src/canvas/sections/CommentSection.ts:1847
 #: src/canvas/sections/CommentSection.ts:1852
 #: src/control/Control.AIChatSidebar.ts:1620
@@ -1087,134 +1088,134 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3177
+#: admin/src/integrator/AdminIntegratorSettings.ts:3188
 msgid ""
 "Something went wrong while deleting the file. Please try refreshing the "
 "page."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3192
-#: src/control/Control.BackstageView.ts:1372 src/control/Permission.js:319
+#: admin/src/integrator/AdminIntegratorSettings.ts:3203
+#: src/control/Control.BackstageView.ts:1376 src/control/Permission.js:322
 msgid "Edit"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3225
-#: admin/src/integrator/AdminIntegratorSettings.ts:5775
+#: admin/src/integrator/AdminIntegratorSettings.ts:3236
+#: admin/src/integrator/AdminIntegratorSettings.ts:5786
 msgid "Accessibility"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3232
+#: admin/src/integrator/AdminIntegratorSettings.ts:3243
 msgid "User interface zoom"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3237
+#: admin/src/integrator/AdminIntegratorSettings.ts:3248
 msgid "Magnify the whole window, including the document and the menus."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3243
+#: admin/src/integrator/AdminIntegratorSettings.ts:3254
 msgid "As per system"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3278
+#: admin/src/integrator/AdminIntegratorSettings.ts:3289
 msgid ""
 "To use Zotero specify your API key here. You can create your API key in "
 "your "
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3287
+#: admin/src/integrator/AdminIntegratorSettings.ts:3298
 msgid "Zotero account API settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3312
+#: admin/src/integrator/AdminIntegratorSettings.ts:3323
 msgid "Zotero Settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3381
-#: admin/src/integrator/AdminIntegratorSettings.ts:3409
+#: admin/src/integrator/AdminIntegratorSettings.ts:3392
+#: admin/src/integrator/AdminIntegratorSettings.ts:3420
 msgid "Electronic Signature"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3384
+#: admin/src/integrator/AdminIntegratorSettings.ts:3395
 msgid ""
 "Credentials for the electronic signature service. They are shared by "
 "everyone on this server."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3465
-#: admin/src/integrator/AdminIntegratorSettings.ts:6057
-#: src/control/Control.BackstageView.ts:242
+#: admin/src/integrator/AdminIntegratorSettings.ts:3476
+#: admin/src/integrator/AdminIntegratorSettings.ts:6068
+#: src/control/Control.BackstageView.ts:246
 #: src/control/Control.VersionHistory.js:29
 #: src/control/Control.VersionHistory.js:30
 msgid "Version History"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3469
+#: admin/src/integrator/AdminIntegratorSettings.ts:3480
 msgid ""
 "Copies of your documents are kept on this computer as you save, so you can "
 "go back to an earlier version."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3479
+#: admin/src/integrator/AdminIntegratorSettings.ts:3490
 msgid "Keep versions of my documents"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3507
+#: admin/src/integrator/AdminIntegratorSettings.ts:3518
 msgid "Maximum versions per document"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3510
+#: admin/src/integrator/AdminIntegratorSettings.ts:3521
 msgid "Minutes between kept versions"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3515
+#: admin/src/integrator/AdminIntegratorSettings.ts:3526
 msgid "Maximum document size to version (MB)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3522
+#: admin/src/integrator/AdminIntegratorSettings.ts:3533
 msgid "Maximum storage for versions (MB)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3534
+#: admin/src/integrator/AdminIntegratorSettings.ts:3545
 #: src/control/Control.VersionHistory.js:198
 msgid "in use for all documents."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3542
+#: admin/src/integrator/AdminIntegratorSettings.ts:3553
 msgid "Delete all versions"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3543
+#: admin/src/integrator/AdminIntegratorSettings.ts:3554
 msgid "Delete all kept versions of all documents from this computer"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3547
+#: admin/src/integrator/AdminIntegratorSettings.ts:3558
 msgid "Delete all kept versions of all documents from this computer?"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3612
+#: admin/src/integrator/AdminIntegratorSettings.ts:3623
 msgid ""
 "The new storage limit is below the storage in use. At least %1 of kept "
 "versions will be deleted. Continue?"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3637
-#: admin/src/integrator/AdminIntegratorSettings.ts:6037
+#: admin/src/integrator/AdminIntegratorSettings.ts:3648
+#: admin/src/integrator/AdminIntegratorSettings.ts:6048
 msgid "Document Signing"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3641
+#: admin/src/integrator/AdminIntegratorSettings.ts:3652
 msgid ""
 "To use document signing, specify your signing certificate, key and CA chain "
 "here."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3662
+#: admin/src/integrator/AdminIntegratorSettings.ts:3673
 msgid "Document Signing Settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3704
-#: admin/src/integrator/AdminIntegratorSettings.ts:3736
-#: admin/src/integrator/AdminIntegratorSettings.ts:5931
+#: admin/src/integrator/AdminIntegratorSettings.ts:3715
+#: admin/src/integrator/AdminIntegratorSettings.ts:3747
+#: admin/src/integrator/AdminIntegratorSettings.ts:5942
 #: src/control/Control.AIChatSidebar.ts:730 src/control/Control.Menubar.ts:250
 #: src/control/Control.Menubar.ts:566 src/control/Control.Menubar.ts:759
 #: src/control/Control.Menubar.ts:969
@@ -1224,371 +1225,371 @@ msgstr ""
 msgid "AI Assistant"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3713
-#: admin/src/integrator/AdminIntegratorSettings.ts:5523
-#: admin/src/integrator/AdminIntegratorSettings.ts:6412
+#: admin/src/integrator/AdminIntegratorSettings.ts:3724
+#: admin/src/integrator/AdminIntegratorSettings.ts:5534
+#: admin/src/integrator/AdminIntegratorSettings.ts:6423
 msgid "Reset"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3717
+#: admin/src/integrator/AdminIntegratorSettings.ts:3728
 msgid "Use the AI provider set on the server"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3767
+#: admin/src/integrator/AdminIntegratorSettings.ts:3778
 msgid "Providers"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3770
+#: admin/src/integrator/AdminIntegratorSettings.ts:3781
 msgid "Managed by your admin"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3776
+#: admin/src/integrator/AdminIntegratorSettings.ts:3787
 msgid "No providers added yet"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3782
+#: admin/src/integrator/AdminIntegratorSettings.ts:3793
 msgid ""
 "Add a provider to start using AI for text generation, image generation, or "
 "both. Your administrator's provider is filled in for you."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3790
+#: admin/src/integrator/AdminIntegratorSettings.ts:3801
 msgid "Add provider..."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3810
+#: admin/src/integrator/AdminIntegratorSettings.ts:3821
 msgid "Choose the AI provider to use for text and image generation."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3812
+#: admin/src/integrator/AdminIntegratorSettings.ts:3823
 msgid ""
 "Use your own AI provider instead of the one set up by your administrator. "
 "This applies only to you."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3967
+#: admin/src/integrator/AdminIntegratorSettings.ts:3978
 msgid "seconds"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3976
+#: admin/src/integrator/AdminIntegratorSettings.ts:3987
 msgid "Text generation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:3986
+#: admin/src/integrator/AdminIntegratorSettings.ts:3997
 #: src/control/Control.NotebookbarCalc.js:1048
 #: src/control/jsdialog/Definitions.Menu.ts:2425
 msgid "Default"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4017
-#: admin/src/integrator/AdminIntegratorSettings.ts:4116
+#: admin/src/integrator/AdminIntegratorSettings.ts:4028
+#: admin/src/integrator/AdminIntegratorSettings.ts:4127
 msgid "e.g."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4028
-#: admin/src/integrator/AdminIntegratorSettings.ts:4214
-#: admin/src/integrator/AdminIntegratorSettings.ts:4432
+#: admin/src/integrator/AdminIntegratorSettings.ts:4039
+#: admin/src/integrator/AdminIntegratorSettings.ts:4225
+#: admin/src/integrator/AdminIntegratorSettings.ts:4443
 msgid "Leave empty if your server does not require one"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4049
+#: admin/src/integrator/AdminIntegratorSettings.ts:4060
 msgid ""
 "To edit documents, pick a model with tool calling, e.g. gpt-4o or llama3.1. "
 "Models without it (e.g. base llama3, gemma) can still chat but cannot use "
 "document tools."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4068
+#: admin/src/integrator/AdminIntegratorSettings.ts:4079
 msgid "Image generation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4076
+#: admin/src/integrator/AdminIntegratorSettings.ts:4087
 msgid "Same as text provider"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4431
+#: admin/src/integrator/AdminIntegratorSettings.ts:4442
 msgid "Required for this provider"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4524
+#: admin/src/integrator/AdminIntegratorSettings.ts:4535
 msgid "Enter an API key for this provider to list its models."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4540
-#: admin/src/integrator/AdminIntegratorSettings.ts:4662
+#: admin/src/integrator/AdminIntegratorSettings.ts:4551
+#: admin/src/integrator/AdminIntegratorSettings.ts:4673
 msgid "Fetching models..."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4587
-#: admin/src/integrator/AdminIntegratorSettings.ts:4602
-#: admin/src/integrator/AdminIntegratorSettings.ts:4704
-#: admin/src/integrator/AdminIntegratorSettings.ts:4718
+#: admin/src/integrator/AdminIntegratorSettings.ts:4598
+#: admin/src/integrator/AdminIntegratorSettings.ts:4613
+#: admin/src/integrator/AdminIntegratorSettings.ts:4715
+#: admin/src/integrator/AdminIntegratorSettings.ts:4729
 msgid "No models found"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4612
-#: admin/src/integrator/AdminIntegratorSettings.ts:4728
+#: admin/src/integrator/AdminIntegratorSettings.ts:4623
+#: admin/src/integrator/AdminIntegratorSettings.ts:4739
 msgid "Connected"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4618
-#: admin/src/integrator/AdminIntegratorSettings.ts:4734
+#: admin/src/integrator/AdminIntegratorSettings.ts:4629
+#: admin/src/integrator/AdminIntegratorSettings.ts:4745
 msgid "Failed to fetch models"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4632
+#: admin/src/integrator/AdminIntegratorSettings.ts:4643
 msgid "Invalid provider configuration"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4769
+#: admin/src/integrator/AdminIntegratorSettings.ts:4780
 msgid "None (disable image generation)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4786
+#: admin/src/integrator/AdminIntegratorSettings.ts:4797
 msgid "Fetch models to select"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4837
+#: admin/src/integrator/AdminIntegratorSettings.ts:4848
 #: src/control/Control.AIChatSidebar.ts:2243
 msgid "API quota exceeded - check your plan and billing details"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4842
+#: admin/src/integrator/AdminIntegratorSettings.ts:4853
 msgid "Could not fetch models (HTTP {0}). Check the provider URL and API key."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4964
+#: admin/src/integrator/AdminIntegratorSettings.ts:4975
 msgid "Lightproof Sentence Checker"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:4967
+#: admin/src/integrator/AdminIntegratorSettings.ts:4978
 msgid "Choose what the sentence checker looks for as you type."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5015
+#: admin/src/integrator/AdminIntegratorSettings.ts:5026
 msgid "Remote Sentence Checkers"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5019
+#: admin/src/integrator/AdminIntegratorSettings.ts:5030
 msgid ""
 "Checkers that run on a server. The text of the document is sent there to be "
 "checked."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5054
-#: admin/src/integrator/AdminIntegratorSettings.ts:5404
+#: admin/src/integrator/AdminIntegratorSettings.ts:5065
+#: admin/src/integrator/AdminIntegratorSettings.ts:5415
 msgid "Enabled"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5066
-#: admin/src/integrator/AdminIntegratorSettings.ts:5441
+#: admin/src/integrator/AdminIntegratorSettings.ts:5077
+#: admin/src/integrator/AdminIntegratorSettings.ts:5452
 #: src/control/backstage/CloudDialogs.tsx:173
 msgid "Server URL"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5078
+#: admin/src/integrator/AdminIntegratorSettings.ts:5089
 msgid "Username"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5100
-#: admin/src/integrator/AdminIntegratorSettings.ts:5460
+#: admin/src/integrator/AdminIntegratorSettings.ts:5111
+#: admin/src/integrator/AdminIntegratorSettings.ts:5471
 msgid "Verify the server certificate"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5108
+#: admin/src/integrator/AdminIntegratorSettings.ts:5119
 msgid "Enabled on this server for: {0}"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5123
+#: admin/src/integrator/AdminIntegratorSettings.ts:5134
 msgid "Checking level"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5126
+#: admin/src/integrator/AdminIntegratorSettings.ts:5137
 msgid "Single words"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5127
+#: admin/src/integrator/AdminIntegratorSettings.ts:5138
 msgid "Spelling"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5128
+#: admin/src/integrator/AdminIntegratorSettings.ts:5139
 msgid "Spelling and grammar"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5138
+#: admin/src/integrator/AdminIntegratorSettings.ts:5149
 msgid "German spelling"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5140
+#: admin/src/integrator/AdminIntegratorSettings.ts:5151
 msgid "Duden recommendation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5141
+#: admin/src/integrator/AdminIntegratorSettings.ts:5152
 msgid "Conservative"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5142
+#: admin/src/integrator/AdminIntegratorSettings.ts:5153
 msgid "Progressive"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5143
+#: admin/src/integrator/AdminIntegratorSettings.ts:5154
 msgid "Tolerant"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5144
+#: admin/src/integrator/AdminIntegratorSettings.ts:5155
 msgid "Press agencies"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5154
+#: admin/src/integrator/AdminIntegratorSettings.ts:5165
 msgid "Explanations"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5157
+#: admin/src/integrator/AdminIntegratorSettings.ts:5168
 #: src/control/Control.AIChatSidebar.ts:167
 msgid "Short"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5158
+#: admin/src/integrator/AdminIntegratorSettings.ts:5169
 msgid "Long"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5159
+#: admin/src/integrator/AdminIntegratorSettings.ts:5170
 msgid "Long, with an example"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5169
+#: admin/src/integrator/AdminIntegratorSettings.ts:5180
 msgid "Correction profiles"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5179
+#: admin/src/integrator/AdminIntegratorSettings.ts:5190
 msgid "Dictionaries"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5186
+#: admin/src/integrator/AdminIntegratorSettings.ts:5197
 msgid "Foreign words with a German equivalent"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5187
+#: admin/src/integrator/AdminIntegratorSettings.ts:5198
 msgid "Archaic words"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5188
+#: admin/src/integrator/AdminIntegratorSettings.ts:5199
 msgid "Regional words"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5189
+#: admin/src/integrator/AdminIntegratorSettings.ts:5200
 msgid "Colloquial and vulgar words"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5190
+#: admin/src/integrator/AdminIntegratorSettings.ts:5201
 msgid "Filler words"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5191
+#: admin/src/integrator/AdminIntegratorSettings.ts:5202
 msgid "Offensive wording"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5192
+#: admin/src/integrator/AdminIntegratorSettings.ts:5203
 msgid "Gender-inclusive wording"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5193
+#: admin/src/integrator/AdminIntegratorSettings.ts:5204
 msgid "Complex sentences"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5215
+#: admin/src/integrator/AdminIntegratorSettings.ts:5226
 msgid "Style checks (German only)"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5339
+#: admin/src/integrator/AdminIntegratorSettings.ts:5350
 msgid "Translation"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5343
+#: admin/src/integrator/AdminIntegratorSettings.ts:5354
 msgid ""
 "Machine translation of the document text with the Translate command. The "
 "text is sent to the provider to be translated."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5356
+#: admin/src/integrator/AdminIntegratorSettings.ts:5367
 msgid "The first one that is set up"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5378
+#: admin/src/integrator/AdminIntegratorSettings.ts:5389
 msgid "Translating with {0}."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5379
+#: admin/src/integrator/AdminIntegratorSettings.ts:5390
 msgid "No provider is set up: the Translate command is not offered."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5419
+#: admin/src/integrator/AdminIntegratorSettings.ts:5430
 msgid "API URL"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5428
+#: admin/src/integrator/AdminIntegratorSettings.ts:5439
 msgid "Authentication key"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5470
+#: admin/src/integrator/AdminIntegratorSettings.ts:5481
 msgid "Set up on this server."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5471
+#: admin/src/integrator/AdminIntegratorSettings.ts:5482
 msgid "Enabled on this server, but not set up."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5528
+#: admin/src/integrator/AdminIntegratorSettings.ts:5539
 msgid "Use the default settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5529
+#: admin/src/integrator/AdminIntegratorSettings.ts:5540
 msgid "Use the settings set on the server"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5537
+#: admin/src/integrator/AdminIntegratorSettings.ts:5548
 msgid "Your own settings are dropped when you save."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5591
-#: admin/src/integrator/AdminIntegratorSettings.ts:6282
+#: admin/src/integrator/AdminIntegratorSettings.ts:5602
+#: admin/src/integrator/AdminIntegratorSettings.ts:6293
 msgid "Enter {0}"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5716
+#: admin/src/integrator/AdminIntegratorSettings.ts:5727
 msgid ""
 "This document is using the document settings it was opened with. What you "
 "change here applies to the next document you open."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5719
+#: admin/src/integrator/AdminIntegratorSettings.ts:5730
 msgid ""
 "This document is open in more than one window, so what you change here "
 "applies to the next document you open rather than this one."
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:5830
+#: admin/src/integrator/AdminIntegratorSettings.ts:5841
 #: admin/src/integrator/Xcu.ts:580
 msgid "Document Settings"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:6106
+#: admin/src/integrator/AdminIntegratorSettings.ts:6117
 msgid "Upload Xcu"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:6350
+#: admin/src/integrator/AdminIntegratorSettings.ts:6361
 msgid "Delete {0}"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:6413
+#: admin/src/integrator/AdminIntegratorSettings.ts:6424
 msgid "Reset to default {0}"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:6417
+#: admin/src/integrator/AdminIntegratorSettings.ts:6428
 msgid "Are you sure you want to reset {0}?"
 msgstr ""
 
-#: admin/src/integrator/AdminIntegratorSettings.ts:6437
+#: admin/src/integrator/AdminIntegratorSettings.ts:6448
 msgid "Save {0}"
 msgstr ""
 
@@ -1696,17 +1697,17 @@ msgstr ""
 msgid " s"
 msgstr ""
 
-#: js/global.js:2353
+#: js/global.js:2357
 msgid ""
 "The system is currently adjusting resources. Please wait a moment while we "
 "retry your request..."
 msgstr ""
 
-#: js/global.js:2355
+#: js/global.js:2359
 msgid "The document is being migrated to a new server. Retrying shortly..."
 msgstr ""
 
-#: js/global.js:2357
+#: js/global.js:2361
 msgid "Failed to get RouteToken from controller"
 msgstr ""
 
@@ -1718,7 +1719,7 @@ msgstr ""
 msgid "Ctrl+Shift+Alt+D to exit"
 msgstr ""
 
-#: src/app/Debug.ts:2052
+#: src/app/Debug.ts:2087
 msgid "Event handling has been delayed for an unexpectedly long time: {0}ms"
 msgstr ""
 
@@ -1984,8 +1985,8 @@ msgid ""
 msgstr ""
 
 #: src/canvas/sections/CommentListSection.ts:2326
-#: src/control/Permission.js:881 src/control/Styles.js:39
-#: src/app/Socket.ts:1947
+#: src/control/Permission.js:941 src/control/Styles.js:39
+#: src/app/Socket.ts:1986
 msgid "Overwrite"
 msgstr ""
 
@@ -2046,8 +2047,8 @@ msgstr ""
 
 #: src/canvas/sections/CommentSection.ts:1347
 #: src/control/jsdialog/Widget.Comment.ts:177
-#: src/layer/marker/TextInput.js:495 src/layer/tile/CanvasTileLayer.js:4012
-#: src/layer/tile/CanvasTileLayer.js:4023
+#: src/layer/marker/TextInput.js:495 src/layer/tile/CanvasTileLayer.js:4015
+#: src/layer/tile/CanvasTileLayer.js:4026
 msgid "Comment"
 msgstr ""
 
@@ -2215,7 +2216,7 @@ msgid "Automatic color"
 msgstr ""
 
 #: src/control/Control.AboutDialog.ts:88 src/control/backstage/Sidebar.tsx:130
-#: src/control/jsdialog/Widget.TreeView.ts:922
+#: src/control/jsdialog/Widget.TreeView.ts:993
 msgid "(opens in new tab)"
 msgstr ""
 
@@ -2414,7 +2415,7 @@ msgstr ""
 #: src/control/Control.NotebookbarImpress.js:96
 #: src/control/Control.NotebookbarImpress.js:2307
 #: src/control/Control.NotebookbarWriter.js:81
-#: src/control/Control.NotebookbarWriter.js:1089 src/control/Styles.js:38
+#: src/control/Control.NotebookbarWriter.js:1077 src/control/Styles.js:38
 msgid "Insert"
 msgstr ""
 
@@ -3123,7 +3124,7 @@ msgstr ""
 #: src/control/Control.AIChatSidebar.ts:3969
 #: src/control/Control.FormulaBarJSDialog.js:116
 #: src/control/Control.NotebookbarWriter.js:155
-#: src/control/Control.NotebookbarWriter.js:1689
+#: src/control/Control.NotebookbarWriter.js:1677
 #: src/layer/marker/TextInput.js:544
 msgid "Formula"
 msgstr ""
@@ -3379,7 +3380,7 @@ msgid "Cropped images"
 msgstr ""
 
 #: src/control/Control.CleanupSidebar.ts:236
-#: src/control/Control.BackstageView.ts:1355
+#: src/control/Control.BackstageView.ts:1359
 #: src/control/Control.NavigatorPanel.ts:204
 #: src/control/Control.NotebookbarImpress.js:1573
 #: src/control/Control.PartsPreview.js:188
@@ -3554,7 +3555,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/control/Control.CleanupSidebar.ts:772
-#: src/control/Control.BackstageView.ts:277 src/control/Control.Menubar.ts:146
+#: src/control/Control.BackstageView.ts:281 src/control/Control.Menubar.ts:146
 #: src/control/Control.Menubar.ts:493 src/control/Control.Menubar.ts:708
 #: src/control/Control.Menubar.ts:883
 #: src/control/Control.NotebookbarCalc.js:443
@@ -3665,7 +3666,7 @@ msgid ""
 "administrator."
 msgstr ""
 
-#: src/control/Control.AlertDialog.js:100 src/map/Clipboard.js:1629
+#: src/control/Control.AlertDialog.js:100 src/map/Clipboard.js:1684
 msgid "Don’t show this again"
 msgstr ""
 
@@ -3677,8 +3678,8 @@ msgstr ""
 msgid "The server encountered a {0} error while parsing the {1} command."
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:163
-#: src/control/Control.BackstageView.ts:344
+#: src/control/Control.BackstageView.ts:167
+#: src/control/Control.BackstageView.ts:348
 #: src/control/Control.NotebookbarCalc.js:35
 #: src/control/Control.NotebookbarDraw.js:69
 #: src/control/Control.NotebookbarImpress.js:89
@@ -3686,20 +3687,20 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:171
-#: src/control/Control.BackstageView.ts:845
+#: src/control/Control.BackstageView.ts:175
+#: src/control/Control.BackstageView.ts:849
 #: src/control/Control.NotebookbarImpress.js:963
 #: src/control/Control.NotebookbarImpress.js:1580
 msgid "New"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:179
+#: src/control/Control.BackstageView.ts:183
 #: src/control/backstage/OpenView.tsx:42
 msgid "Open"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:194
-#: src/control/Control.Notebookbar.js:1297
+#: src/control/Control.BackstageView.ts:198
+#: src/control/Control.Notebookbar.js:1299
 #: src/control/Control.NotebookbarCalc.js:230
 #: src/control/Control.NotebookbarCalc.js:264
 #: src/control/Control.NotebookbarDraw.js:242
@@ -3713,99 +3714,99 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:202
+#: src/control/Control.BackstageView.ts:206
 msgid "Info"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:218
+#: src/control/Control.BackstageView.ts:222
 #: src/control/Control.NotebookbarCalc.js:193
 #: src/control/Control.NotebookbarCalc.js:334
 #: src/control/Control.NotebookbarImpress.js:254
 #: src/control/Control.NotebookbarImpress.js:399
 #: src/control/Control.NotebookbarWriter.js:233
-#: src/control/Control.NotebookbarWriter.js:378 src/control/Permission.js:955
+#: src/control/Control.NotebookbarWriter.js:378 src/control/Permission.js:1122
 msgid "Save As"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:234
+#: src/control/Control.BackstageView.ts:238
 msgid "Export"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:250
+#: src/control/Control.BackstageView.ts:254
 msgid "Sign"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:270
+#: src/control/Control.BackstageView.ts:274
 msgid "Quit"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:345
+#: src/control/Control.BackstageView.ts:349
 msgid "Start something new, or continue where you left off."
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:378
+#: src/control/Control.BackstageView.ts:382
 #: src/control/jsdialog/Widget.ColorPicker.ts:484
 msgid "Recent"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:759
+#: src/control/Control.BackstageView.ts:763
 msgid ""
 "Close the windows and documents of this account before you change its "
 "address."
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:806
+#: src/control/Control.BackstageView.ts:810
 msgid "Close the windows and documents of this account before you remove it."
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:960
+#: src/control/Control.BackstageView.ts:964
 msgid "Template removed from favorites"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:961
+#: src/control/Control.BackstageView.ts:965
 msgid "Template added to favorites"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1297
+#: src/control/Control.BackstageView.ts:1301
 msgid "Document Info"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1298
+#: src/control/Control.BackstageView.ts:1302
 msgid "View document properties and information"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1320
+#: src/control/Control.BackstageView.ts:1324
 msgid "Export Document"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1321
+#: src/control/Control.BackstageView.ts:1325
 msgid "export your documents in different formats"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1353
+#: src/control/Control.BackstageView.ts:1357
 msgid "Text Document"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1353
-#: src/control/Control.BackstageView.ts:1356
+#: src/control/Control.BackstageView.ts:1357
+#: src/control/Control.BackstageView.ts:1360
 #: src/control/Control.PartsPreview.js:188
 msgid "Pages"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1354
+#: src/control/Control.BackstageView.ts:1358
 #: src/control/backstage/TemplatesView.tsx:182
 msgid "Spreadsheet"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1354 src/control/Control.Tabs.js:218
+#: src/control/Control.BackstageView.ts:1358 src/control/Control.Tabs.js:218
 msgid "Sheets"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1361
+#: src/control/Control.BackstageView.ts:1365
 msgid "Parts"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1365
+#: src/control/Control.BackstageView.ts:1369
 #: src/control/backstage/TemplatesView.tsx:212
 #: src/control/backstage/MyTemplatesView.tsx:221
 #: src/control/backstage/CloudDialogs.tsx:168
@@ -3813,35 +3814,35 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1371
+#: src/control/Control.BackstageView.ts:1375
 msgid "Mode"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1372
+#: src/control/Control.BackstageView.ts:1376
 msgid "View Only"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1379
+#: src/control/Control.BackstageView.ts:1383
 msgid "File Name"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1487
+#: src/control/Control.BackstageView.ts:1491
 msgid "Blank Spreadsheet"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1491
+#: src/control/Control.BackstageView.ts:1495
 msgid "Blank Presentation"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1495
+#: src/control/Control.BackstageView.ts:1499
 msgid "Blank Drawing"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1500
+#: src/control/Control.BackstageView.ts:1504
 msgid "Blank Document"
 msgstr ""
 
-#: src/control/Control.BackstageView.ts:1649
+#: src/control/Control.BackstageView.ts:1657
 msgid "Untitled"
 msgstr ""
 
@@ -3869,7 +3870,7 @@ msgstr ""
 #: src/control/backstage/MyTemplatesView.tsx:220
 #: src/control/backstage/MyTemplatesView.tsx:355
 #: src/control/backstage/MyTemplatesView.tsx:436
-#: src/control/jsdialog/Widget.TreeView.ts:447
+#: src/control/jsdialog/Widget.TreeView.ts:490
 msgid "Name"
 msgstr ""
 
@@ -3949,7 +3950,7 @@ msgstr ""
 
 #: src/control/backstage/MyTemplatesView.tsx:155
 #: src/control/backstage/MyTemplatesView.tsx:156
-#: src/control/onboarding/Control.OnboardingTour.ts:251
+#: src/control/onboarding/Control.OnboardingTour.ts:254
 msgid "Back"
 msgstr ""
 
@@ -4017,7 +4018,7 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1128
 #: src/control/Control.NotebookbarDraw.js:1255
 #: src/control/Control.NotebookbarImpress.js:1453
-#: src/control/Control.NotebookbarWriter.js:1164
+#: src/control/Control.NotebookbarWriter.js:1152
 msgid "Replace"
 msgstr ""
 
@@ -4047,7 +4048,7 @@ msgstr ""
 #: src/control/Control.NotebookbarImpress.js:461
 #: src/control/Control.NotebookbarWriter.js:414
 #: src/control/Control.NotebookbarWriter.js:440
-#: src/control/Control.NotebookbarWriter.js:1757
+#: src/control/Control.NotebookbarWriter.js:1745
 msgid "Properties"
 msgstr ""
 
@@ -4205,8 +4206,8 @@ msgid "Accessibility statement"
 msgstr ""
 
 #: src/control/AccessibilityNotice.tsx:50
-#: src/control/jsdialog/Util.SnackbarController.ts:182
 #: src/control/jsdialog/Util.SnackbarController.ts:187
+#: src/control/jsdialog/Util.SnackbarController.ts:192
 msgid "Dismiss"
 msgstr ""
 
@@ -4317,16 +4318,16 @@ msgstr ""
 msgid "You can walk through this tour again from the Help menu."
 msgstr ""
 
-#: src/control/onboarding/Control.OnboardingTour.ts:245
+#: src/control/onboarding/Control.OnboardingTour.ts:248
 #: src/slideshow/engine/SlideShowHandler.ts:116
 msgid "Skip"
 msgstr ""
 
-#: src/control/onboarding/Control.OnboardingTour.ts:258
+#: src/control/onboarding/Control.OnboardingTour.ts:261
 msgid "Done"
 msgstr ""
 
-#: src/control/onboarding/Control.OnboardingTour.ts:258
+#: src/control/onboarding/Control.OnboardingTour.ts:261
 #: src/control/Control.Zotero.js:270 src/control/Control.Zotero.js:469
 #: src/slideshow/engine/SlideShowHandler.ts:115
 #: src/slideshow/PresenterConsole.js:34
@@ -4347,7 +4348,7 @@ msgstr ""
 msgid "A document name cannot contain a slash or a backslash."
 msgstr ""
 
-#: src/control/Control.DocumentNameInput.js:52 src/app/Socket.ts:2719
+#: src/control/Control.DocumentNameInput.js:52 src/app/Socket.ts:2804
 msgid "Please enter a valid document name."
 msgstr ""
 
@@ -4414,7 +4415,7 @@ msgstr ""
 #: src/control/Control.DownloadProgress.js:87
 #: src/control/Control.DownloadProgress.js:112
 #: src/control/Control.PartsPreview.js:771
-#: src/control/jsdialog/Widget.FormulabarEdit.js:461 src/map/Clipboard.js:1690
+#: src/control/jsdialog/Widget.FormulabarEdit.js:461 src/map/Clipboard.js:1747
 msgid "Copy"
 msgstr ""
 
@@ -4451,7 +4452,7 @@ msgstr ""
 #: src/control/Control.VersionHistory.js:162
 #: src/control/Notebookbar.WriterTableTab.ts:209
 #: src/control/Control.NotebookbarCalc.js:1199
-#: src/control/Control.NotebookbarWriter.js:1994
+#: src/control/Control.NotebookbarWriter.js:1971
 msgid "Size"
 msgstr ""
 
@@ -4817,7 +4818,7 @@ msgstr ""
 msgid "Idle document - please tap to reload and resume editing"
 msgstr ""
 
-#: src/control/Control.JSDialog.js:508
+#: src/control/Control.JSDialog.js:523
 msgid "Close dialog"
 msgstr ""
 
@@ -4877,10 +4878,10 @@ msgstr ""
 
 #: src/control/Control.JSDialogBuilder.js:1314
 #: src/control/Control.NotebookbarCalc.js:1027
-#: src/control/Control.NotebookbarCalc.js:2990
+#: src/control/Control.NotebookbarCalc.js:2979
 #: src/control/Control.NotebookbarDraw.js:1893
 #: src/control/Control.NotebookbarImpress.js:1474
-#: src/control/Control.NotebookbarWriter.js:1185
+#: src/control/Control.NotebookbarWriter.js:1173
 msgid "Style"
 msgstr ""
 
@@ -4893,7 +4894,7 @@ msgid "Dialog dropdown"
 msgstr ""
 
 #: src/control/Control.JSDialogBuilder.js:1784
-#: src/control/Control.NotebookbarWriter.js:1733
+#: src/control/Control.NotebookbarWriter.js:1721
 msgid "Dropdown"
 msgstr ""
 
@@ -5034,7 +5035,7 @@ msgid "Toggle UI Mode"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:196
-#: src/control/Control.NotebookbarWriter.js:1887
+#: src/control/Control.NotebookbarWriter.js:1869
 #: src/control/Control.StatusBar.js:304 src/control/Control.StatusBar.js:305
 msgid "Multi Page View"
 msgstr ""
@@ -5056,13 +5057,13 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1748
 #: src/control/Control.NotebookbarDraw.js:609
 #: src/control/Control.NotebookbarImpress.js:834
-#: src/control/Control.NotebookbarWriter.js:1964
+#: src/control/Control.NotebookbarWriter.js:1941
 msgid "Invert Background"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:203 src/control/Control.Menubar.ts:941
-#: src/control/Control.NotebookbarCalc.js:3017
-#: src/control/Control.NotebookbarWriter.js:1212
+#: src/control/Control.NotebookbarCalc.js:3006
+#: src/control/Control.NotebookbarWriter.js:1200
 msgid "Style list"
 msgstr ""
 
@@ -5083,7 +5084,7 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1996
 #: src/control/Control.NotebookbarDraw.js:1724
 #: src/control/Control.NotebookbarImpress.js:1782
-#: src/control/Control.NotebookbarWriter.js:1469
+#: src/control/Control.NotebookbarWriter.js:1457
 msgid "Smart Picker"
 msgstr ""
 
@@ -5153,7 +5154,7 @@ msgid "Insert Date"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:441 src/control/Control.Menubar.ts:1237
-#: src/control/Control.NotebookbarWriter.js:645
+#: src/control/Control.NotebookbarWriter.js:638
 msgid "Screen Reading"
 msgstr ""
 
@@ -5385,16 +5386,16 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:1244
 #: src/control/Control.NotebookbarImpress.js:1429
 #: src/control/Control.NotebookbarImpress.js:1442
-#: src/control/Control.NotebookbarWriter.js:1140
-#: src/control/Control.NotebookbarWriter.js:1153
-#: src/control/Control.Zotero.js:220 src/control/Toolbar.js:620
-#: src/control/Toolbar.js:621 src/control/Toolbar.js:666
+#: src/control/Control.NotebookbarWriter.js:1128
+#: src/control/Control.NotebookbarWriter.js:1141
+#: src/control/Control.Zotero.js:220 src/control/Toolbar.js:633
+#: src/control/Toolbar.js:634 src/control/Toolbar.js:679
 msgid "Search"
 msgstr ""
 
 #: src/control/Control.Menubar.ts:1239
 #: src/control/Control.NotebookbarCalc.js:1182
-#: src/control/Control.NotebookbarWriter.js:1977
+#: src/control/Control.NotebookbarWriter.js:1954
 msgid "Page Setup"
 msgstr ""
 
@@ -5490,8 +5491,8 @@ msgid "Find and Replace"
 msgstr ""
 
 #: src/control/Control.NavigatorPanel.ts:658
-#: src/control/jsdialog/Widget.Combobox.js:498
-#: src/control/jsdialog/Widget.TreeView.ts:2717
+#: src/control/jsdialog/Widget.Combobox.js:501
+#: src/control/jsdialog/Widget.TreeView.ts:2788
 msgid "Search..."
 msgstr ""
 
@@ -5755,7 +5756,7 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:1631
 #: src/control/Control.NotebookbarImpress.js:129
 #: src/control/Control.NotebookbarImpress.js:1685
-#: src/control/Control.NotebookbarWriter.js:1369
+#: src/control/Control.NotebookbarWriter.js:1357
 msgid "Table"
 msgstr ""
 
@@ -5794,8 +5795,8 @@ msgid "Protect"
 msgstr ""
 
 #: src/control/Notebookbar.WriterTableTab.ts:602
-#: src/control/Control.NotebookbarWriter.js:3096
-#: src/control/Control.NotebookbarWriter.js:3475
+#: src/control/Control.NotebookbarWriter.js:3073
+#: src/control/Control.NotebookbarWriter.js:3452
 msgid "Caption"
 msgstr ""
 
@@ -5804,7 +5805,7 @@ msgid "Animations"
 msgstr ""
 
 #: src/control/Control.Notebookbar.js:665
-#: src/control/Control.NotebookbarWriter.js:3170
+#: src/control/Control.NotebookbarWriter.js:3147
 msgid "Fill Color (Transparent Pictures Only)"
 msgstr ""
 
@@ -5897,7 +5898,7 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:115
 #: src/control/Control.NotebookbarImpress.js:143
 #: src/control/Control.NotebookbarWriter.js:121
-#: src/control/Control.NotebookbarWriter.js:1741
+#: src/control/Control.NotebookbarWriter.js:1729
 #: src/layer/marker/TextInput.js:533
 msgid "Picture"
 msgstr ""
@@ -5919,7 +5920,7 @@ msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:107
 #: src/control/Control.NotebookbarCalc.js:1909
-#: src/control/Control.NotebookbarCalc.js:3078
+#: src/control/Control.NotebookbarCalc.js:3067
 msgid "Sparkline"
 msgstr ""
 
@@ -5965,14 +5966,14 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:479
 #: src/control/Control.NotebookbarDraw.js:666
 #: src/control/Control.NotebookbarImpress.js:887
-#: src/control/Control.NotebookbarWriter.js:729
+#: src/control/Control.NotebookbarWriter.js:717
 msgid "Clipboard"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:507
 #: src/control/Control.NotebookbarDraw.js:693
 #: src/control/Control.NotebookbarImpress.js:914
-#: src/control/Control.NotebookbarWriter.js:756
+#: src/control/Control.NotebookbarWriter.js:744
 #: src/control/Control.TopToolbar.js:200
 msgid "Clone Formatting (double click to keep active)"
 msgstr ""
@@ -5985,7 +5986,7 @@ msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:544
 #: src/control/Control.NotebookbarDraw.js:730
-#: src/control/Control.NotebookbarWriter.js:794
+#: src/control/Control.NotebookbarWriter.js:782
 msgid "Font"
 msgstr ""
 
@@ -6027,7 +6028,7 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:2242
 #: src/control/Control.NotebookbarDraw.js:1807
 #: src/control/Control.NotebookbarImpress.js:1892
-#: src/control/Control.NotebookbarWriter.js:1618
+#: src/control/Control.NotebookbarWriter.js:1606
 msgid "Text"
 msgstr ""
 
@@ -6056,12 +6057,12 @@ msgid "Bad"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1104
-#: src/control/PermissionMode.ts:507
+#: src/control/PermissionMode.ts:508
 msgid "Editing"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1192
-#: src/control/Control.NotebookbarWriter.js:1987
+#: src/control/Control.NotebookbarWriter.js:1964
 msgid "Margin"
 msgstr ""
 
@@ -6098,28 +6099,28 @@ msgid "Delete Columns"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1362
-#: src/control/Control.NotebookbarCalc.js:3230
-#: src/control/Control.NotebookbarCalc.js:3567
+#: src/control/Control.NotebookbarCalc.js:3219
+#: src/control/Control.NotebookbarCalc.js:3556
 #: src/control/Control.NotebookbarDraw.js:1358
 #: src/control/Control.NotebookbarImpress.js:2539
 #: src/control/Control.NotebookbarImpress.js:2717
 #: src/control/Control.NotebookbarImpress.js:3099
-#: src/control/Control.NotebookbarWriter.js:2218
-#: src/control/Control.NotebookbarWriter.js:2913
-#: src/control/Control.NotebookbarWriter.js:3283
+#: src/control/Control.NotebookbarWriter.js:2195
+#: src/control/Control.NotebookbarWriter.js:2890
+#: src/control/Control.NotebookbarWriter.js:3260
 msgid "Align"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1432
-#: src/control/Control.NotebookbarCalc.js:3297
-#: src/control/Control.NotebookbarCalc.js:3634
+#: src/control/Control.NotebookbarCalc.js:3286
+#: src/control/Control.NotebookbarCalc.js:3623
 #: src/control/Control.NotebookbarDraw.js:1506
 #: src/control/Control.NotebookbarImpress.js:2606
 #: src/control/Control.NotebookbarImpress.js:2865
 #: src/control/Control.NotebookbarImpress.js:3247
-#: src/control/Control.NotebookbarWriter.js:2289
-#: src/control/Control.NotebookbarWriter.js:2984
-#: src/control/Control.NotebookbarWriter.js:3354
+#: src/control/Control.NotebookbarWriter.js:2266
+#: src/control/Control.NotebookbarWriter.js:2961
+#: src/control/Control.NotebookbarWriter.js:3331
 msgid "Arrange"
 msgstr ""
 
@@ -6154,7 +6155,7 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1638
 #: src/control/Control.NotebookbarDraw.js:453
 #: src/control/Control.NotebookbarImpress.js:656
-#: src/control/Control.NotebookbarWriter.js:1772
+#: src/control/Control.NotebookbarWriter.js:1760
 #: src/control/Control.StatusBar.js:161
 msgid "Zoom"
 msgstr ""
@@ -6162,32 +6163,32 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:1645
 #: src/control/Control.NotebookbarDraw.js:460
 #: src/control/Control.NotebookbarImpress.js:533
-#: src/control/Control.NotebookbarWriter.js:1834
+#: src/control/Control.NotebookbarWriter.js:1822
 msgid "Read mode"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1712
 #: src/control/Control.NotebookbarDraw.js:553
 #: src/control/Control.NotebookbarImpress.js:749
-#: src/control/Control.NotebookbarWriter.js:1899
+#: src/control/Control.NotebookbarWriter.js:1876
 msgid "Collapse Tabs"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1725
 #: src/control/Control.NotebookbarDraw.js:541
 #: src/control/Control.NotebookbarImpress.js:737
-#: src/control/Control.NotebookbarWriter.js:1934
+#: src/control/Control.NotebookbarWriter.js:1911
 msgid "Status Bar"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:1789
 #: src/control/Control.NotebookbarCalc.js:2572
-#: src/control/Control.NotebookbarCalc.js:3350
-#: src/control/Control.NotebookbarCalc.js:3687
+#: src/control/Control.NotebookbarCalc.js:3339
+#: src/control/Control.NotebookbarCalc.js:3676
 #: src/control/Control.NotebookbarImpress.js:2918
 #: src/control/Control.NotebookbarImpress.js:3300
-#: src/control/Control.NotebookbarWriter.js:3041
-#: src/control/Control.NotebookbarWriter.js:3411
+#: src/control/Control.NotebookbarWriter.js:3018
+#: src/control/Control.NotebookbarWriter.js:3388
 msgid "Group"
 msgstr ""
 
@@ -6217,7 +6218,7 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:1611
 #: src/control/Control.NotebookbarImpress.js:1340
 #: src/control/Control.NotebookbarImpress.js:1638
-#: src/control/Control.NotebookbarWriter.js:1377
+#: src/control/Control.NotebookbarWriter.js:1365
 msgid "Illustrations"
 msgstr ""
 
@@ -6226,14 +6227,14 @@ msgstr ""
 #: src/control/Control.NotebookbarDraw.js:1662
 #: src/control/Control.NotebookbarImpress.js:1354
 #: src/control/Control.NotebookbarImpress.js:1716
-#: src/control/Control.NotebookbarWriter.js:1422
+#: src/control/Control.NotebookbarWriter.js:1410
 msgid "Shapes"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:2004
 #: src/control/Control.NotebookbarDraw.js:1732
 #: src/control/Control.NotebookbarImpress.js:1803
-#: src/control/Control.NotebookbarWriter.js:1490
+#: src/control/Control.NotebookbarWriter.js:1478
 msgid "Assistant"
 msgstr ""
 
@@ -6291,7 +6292,7 @@ msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:2761
 #: src/control/Control.NotebookbarImpress.js:2170
-#: src/control/Control.NotebookbarWriter.js:2425
+#: src/control/Control.NotebookbarWriter.js:2402
 msgid "Auto Spell Check"
 msgstr ""
 
@@ -6302,38 +6303,38 @@ msgid "Comments"
 msgstr ""
 
 #: src/control/Control.NotebookbarCalc.js:2846
-#: src/control/Control.NotebookbarWriter.js:2573
+#: src/control/Control.NotebookbarWriter.js:2550
 msgid "Tracking"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:2946
+#: src/control/Control.NotebookbarCalc.js:2935
 msgid "Comment on Change"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:2957
+#: src/control/Control.NotebookbarCalc.js:2946
 msgid "Protection"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:3027
+#: src/control/Control.NotebookbarCalc.js:3016
 msgid "Format Cells"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:3087
+#: src/control/Control.NotebookbarCalc.js:3076
 #: src/control/Control.NotebookbarImpress.js:2012
 msgid "Themes"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:3163
-#: src/control/Control.NotebookbarCalc.js:3500
-#: src/control/Control.NotebookbarWriter.js:2120
-#: src/control/Control.NotebookbarWriter.js:2846
-#: src/control/Control.NotebookbarWriter.js:3216
+#: src/control/Control.NotebookbarCalc.js:3152
+#: src/control/Control.NotebookbarCalc.js:3489
+#: src/control/Control.NotebookbarWriter.js:2097
+#: src/control/Control.NotebookbarWriter.js:2823
+#: src/control/Control.NotebookbarWriter.js:3193
 msgid "Wrap"
 msgstr ""
 
-#: src/control/Control.NotebookbarCalc.js:3411
+#: src/control/Control.NotebookbarCalc.js:3400
 #: src/control/Control.NotebookbarImpress.js:3002
-#: src/control/Control.NotebookbarWriter.js:3118
+#: src/control/Control.NotebookbarWriter.js:3095
 msgid "Image Controls"
 msgstr ""
 
@@ -6349,20 +6350,20 @@ msgstr ""
 
 #: src/control/Control.NotebookbarDraw.js:528
 #: src/control/Control.NotebookbarImpress.js:724
-#: src/control/Control.NotebookbarWriter.js:1921
+#: src/control/Control.NotebookbarWriter.js:1898
 msgid "Ruler"
 msgstr ""
 
 #: src/control/Control.NotebookbarDraw.js:694
 #: src/control/Control.NotebookbarImpress.js:915
-#: src/control/Control.NotebookbarWriter.js:757
+#: src/control/Control.NotebookbarWriter.js:745
 #: src/control/Control.TopToolbar.js:200
 msgid "Clone Formatting is active (click again or press Esc to exit)"
 msgstr ""
 
 #: src/control/Control.NotebookbarDraw.js:958
 #: src/control/Control.NotebookbarImpress.js:1146
-#: src/control/Control.NotebookbarWriter.js:939
+#: src/control/Control.NotebookbarWriter.js:927
 msgid "Paragraph"
 msgstr ""
 
@@ -6512,65 +6513,65 @@ msgstr ""
 msgid "Lets a screen reader follow the cursor and read the document"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:667
+#: src/control/Control.NotebookbarWriter.js:655
 msgid "Validate Sidebar"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:674
+#: src/control/Control.NotebookbarWriter.js:662
 msgid "Validate Dialog"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1068
+#: src/control/Control.NotebookbarWriter.js:1056
 #: src/control/Control.Zotero.js:829
 msgid "Styles"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1222
+#: src/control/Control.NotebookbarWriter.js:1210
 msgid "Lists/Bullets"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1510
+#: src/control/Control.NotebookbarWriter.js:1498
 msgid "Header & Footer"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1579
+#: src/control/Control.NotebookbarWriter.js:1567
 msgid "Section"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1664
+#: src/control/Control.NotebookbarWriter.js:1652
 #: src/control/jsdialog/Widget.EmojiPicker.ts:182
 msgid "Symbols"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1717
+#: src/control/Control.NotebookbarWriter.js:1705
 msgid "Rich Text"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1725
+#: src/control/Control.NotebookbarWriter.js:1713
 msgid "Checkbox"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:1786
+#: src/control/Control.NotebookbarWriter.js:1774
 msgid "Page Width"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:2400
+#: src/control/Control.NotebookbarWriter.js:2377
 msgid "Spellcheck"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:2413
+#: src/control/Control.NotebookbarWriter.js:2390
 msgid "Spelling Options"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:2587
+#: src/control/Control.NotebookbarWriter.js:2564
 msgid "View Changes"
 msgstr ""
 
-#: src/control/Control.NotebookbarWriter.js:2749
+#: src/control/Control.NotebookbarWriter.js:2726
 msgid "Element categories"
 msgstr ""
 
-#: src/control/Control.ContextToolbar.ts:186
+#: src/control/Control.ContextToolbar.ts:187
 msgid "Switch to Editing"
 msgstr ""
 
@@ -6584,7 +6585,7 @@ msgstr ""
 
 #: src/control/Control.PartsPreview.js:702
 #: src/control/Control.PartsPreview.js:780
-#: src/control/jsdialog/Widget.FormulabarEdit.js:462 src/map/Clipboard.js:1690
+#: src/control/jsdialog/Widget.FormulabarEdit.js:462 src/map/Clipboard.js:1747
 msgid "Paste"
 msgstr ""
 
@@ -7226,16 +7227,16 @@ msgstr ""
 msgid "Collapse all linked presentations"
 msgstr ""
 
-#: src/slideimport/SlideImportSession.ts:375
+#: src/slideimport/SlideImportSession.ts:378
 msgid "The slides of the source could not be read."
 msgstr ""
 
-#: src/slideimport/SlideImportSession.ts:429
-#: src/slideimport/SlideImportSession.ts:436
+#: src/slideimport/SlideImportSession.ts:432
+#: src/slideimport/SlideImportSession.ts:439
 msgid "Inserting the slides failed."
 msgstr ""
 
-#: src/slideimport/SlideImportSession.ts:445
+#: src/slideimport/SlideImportSession.ts:448
 msgid "Importing slides failed."
 msgstr ""
 
@@ -7710,37 +7711,37 @@ msgstr ""
 msgid "Show Menu"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:2768
+#: src/control/Control.UIManager.ts:2770
 msgid ""
 "An embedded script uses the legacy com.sun.star UNO API, which may be "
 "removed in future releases."
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3298
+#: src/control/Control.UIManager.ts:3300
 msgid "Confirm password"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3344
+#: src/control/Control.UIManager.ts:3346
 msgid "The confirmation does not match the password"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3566
+#: src/control/Control.UIManager.ts:3568
 msgid "Copy error details"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3613
+#: src/control/Control.UIManager.ts:3615
 msgid "Show technical details"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3627
+#: src/control/Control.UIManager.ts:3629
 msgid "Technical Details:"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3631
+#: src/control/Control.UIManager.ts:3633
 msgid "Error details copied to clipboard"
 msgstr ""
 
-#: src/control/Control.UIManager.ts:3641
+#: src/control/Control.UIManager.ts:3643
 msgid "Failed to copy error details"
 msgstr ""
 
@@ -7798,7 +7799,7 @@ msgid ""
 "API. It may cause some problems while editing citations or bibliography."
 msgstr ""
 
-#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3188
+#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3273
 msgid "Loading..."
 msgstr ""
 
@@ -7964,7 +7965,7 @@ msgstr ""
 msgid "%1 - linked presentation"
 msgstr ""
 
-#: src/control/Parts.js:636 src/control/Parts.js:640
+#: src/control/Parts.js:657 src/control/Parts.js:661
 msgid "Show sheets"
 msgstr ""
 
@@ -7984,186 +7985,200 @@ msgstr ""
 msgid "The document could not be locked."
 msgstr ""
 
-#: src/control/Permission.js:182
+#: src/control/Permission.js:185
 msgid "A local copy is edited by: {0}. Choose how you'd like to continue:"
 msgstr ""
 
-#: src/control/Permission.js:193 src/control/Permission.js:291
+#: src/control/Permission.js:196 src/control/Permission.js:294
 msgid "A local copy of this document is edited by: {0}"
 msgstr ""
 
-#: src/control/Permission.js:195
+#: src/control/Permission.js:198
 msgid "Join"
 msgstr ""
 
-#: src/control/Permission.js:206
+#: src/control/Permission.js:209
 msgid "Edited in a local copy"
 msgstr ""
 
-#: src/control/Permission.js:212
+#: src/control/Permission.js:215
 msgid "Keep viewing"
 msgstr ""
 
-#: src/control/Permission.js:213
+#: src/control/Permission.js:216
 msgid "Their changes show once they save"
 msgstr ""
 
-#: src/control/Permission.js:221 src/control/Permission.js:679
+#: src/control/Permission.js:224 src/control/Permission.js:684
 msgid "Join collaborative editing"
 msgstr ""
 
-#: src/control/Permission.js:222 src/control/Permission.js:647
-#: src/control/Permission.js:680
+#: src/control/Permission.js:225 src/control/Permission.js:652
+#: src/control/Permission.js:685
 msgid "Edit together in real-time"
 msgstr ""
 
-#: src/control/Permission.js:242
+#: src/control/Permission.js:245
 msgid "Waiting for {0} to save and edit together..."
 msgstr ""
 
-#: src/control/Permission.js:319
+#: src/control/Permission.js:322
 msgid "Nobody edits a local copy any more"
 msgstr ""
 
-#: src/control/Permission.js:387 src/app/Socket.ts:2798
+#: src/control/Permission.js:390 src/app/Socket.ts:2877
 msgid "Wrong password provided. Please try again."
 msgstr ""
 
-#: src/control/Permission.js:388
+#: src/control/Permission.js:391
 msgid "Document requires a password to edit."
 msgstr ""
 
-#: src/control/Permission.js:639
+#: src/control/Permission.js:644
 msgid "Edit locally"
 msgstr ""
 
-#: src/control/Permission.js:640
+#: src/control/Permission.js:645
 msgid "Changes sync when you save"
 msgstr ""
 
-#: src/control/Permission.js:646
+#: src/control/Permission.js:651
 msgid "Collaborative editing"
 msgstr ""
 
-#: src/control/Permission.js:670
+#: src/control/Permission.js:675
 msgid "Keep viewing local copy"
 msgstr ""
 
-#: src/control/Permission.js:671
+#: src/control/Permission.js:676
 msgid "Continue with your version"
 msgstr ""
 
-#: src/control/Permission.js:705
+#: src/control/Permission.js:710
 msgid "Waiting for changes to be saved..."
 msgstr ""
 
-#: src/control/Permission.js:880 src/control/Permission.js:1010
-#: src/app/Socket.ts:1946
+#: src/control/Permission.js:940 src/control/Permission.js:1043
+#: src/control/Permission.js:1183 src/app/Socket.ts:1985
 msgid "Discard"
 msgstr ""
 
-#: src/control/Permission.js:882 src/app/Socket.ts:1964
+#: src/control/Permission.js:942 src/app/Socket.ts:2003
 msgid "Save to new file"
 msgstr ""
 
-#: src/control/Permission.js:907 src/app/Socket.ts:1977
+#: src/control/Permission.js:967 src/app/Socket.ts:2016
 msgid "Document has been changed"
 msgstr ""
 
-#: src/control/Permission.js:908 src/app/Socket.ts:1979
+#: src/control/Permission.js:968 src/app/Socket.ts:2018
 msgid ""
 "Document has been changed in storage. What would you like to do with your "
 "unsaved changes?"
 msgstr ""
 
-#: src/control/Permission.js:952
+#: src/control/Permission.js:977
+msgid "Document recovered after a crash. Save to keep the recovered changes."
+msgstr ""
+
+#: src/control/Permission.js:1069
+msgid "Document has been recovered"
+msgstr ""
+
+#: src/control/Permission.js:1070
+msgid ""
+"Document was recovered after a crash. What would you like to do with the "
+"recovered changes?"
+msgstr ""
+
+#: src/control/Permission.js:1119
 msgid "Close without saving"
 msgstr ""
 
-#: src/control/Permission.js:958
+#: src/control/Permission.js:1125
 msgid ""
 "\"%FILENAME\" could not be written. The file may be read-only or in use by "
 "another program. You can save your changes to a different file."
 msgstr ""
 
-#: src/control/Permission.js:963
+#: src/control/Permission.js:1130
 msgid ""
 "\"%FILENAME\" could not be saved to the server. Your changes are kept on "
 "this computer, and you can save them to a different file."
 msgstr ""
 
-#: src/control/Permission.js:971
+#: src/control/Permission.js:1138
 msgid "Cannot Save Document"
 msgstr ""
 
-#: src/control/Permission.js:1004
+#: src/control/Permission.js:1177
 msgid "Save Changes?"
 msgstr ""
 
-#: src/control/Permission.js:1005
+#: src/control/Permission.js:1178
 msgid ""
 "Save changes to \"%1\" before closing? If you don't save, your changes will "
 "be permanently lost."
 msgstr ""
 
-#: src/control/Permission.js:1034
+#: src/control/Permission.js:1207
 msgid "{0} wants to edit together"
 msgstr ""
 
-#: src/control/Permission.js:1035 src/control/Permission.js:1058
-#: src/control/Permission.js:1074
+#: src/control/Permission.js:1208 src/control/Permission.js:1243
+#: src/control/Permission.js:1259
 msgid "Choose how you'd like to continue:"
 msgstr ""
 
-#: src/control/Permission.js:1046 src/control/Permission.js:1100
+#: src/control/Permission.js:1219 src/control/Permission.js:1291
 msgid "How would you like to edit?"
 msgstr ""
 
-#: src/control/Permission.js:1047
+#: src/control/Permission.js:1220
 msgid ""
 "Other users are editing this document. Choose how you'd like to continue:"
 msgstr ""
 
-#: src/control/Permission.js:1056
+#: src/control/Permission.js:1241
 msgid "opened this document"
 msgstr ""
 
-#: src/control/Permission.js:1057
+#: src/control/Permission.js:1242
 msgid "{0} opened this document"
 msgstr ""
 
-#: src/control/Permission.js:1068
+#: src/control/Permission.js:1253
 msgid "started editing"
 msgstr ""
 
-#: src/control/Permission.js:1069
+#: src/control/Permission.js:1254
 msgid "{0} started editing"
 msgstr ""
 
-#: src/control/Permission.js:1079
+#: src/control/Permission.js:1264
 msgid ""
 "Someone else is now editing this document. Choose how you'd like to "
 "continue:"
 msgstr ""
 
-#: src/control/Permission.js:1101
+#: src/control/Permission.js:1292
 msgid ""
 "Other users are viewing this document. Choose how you'd like to continue:"
 msgstr ""
 
-#: src/control/Permission.js:1119
+#: src/control/Permission.js:1310
 msgid "Save as ODF format"
 msgstr ""
 
-#: src/control/Permission.js:1120
+#: src/control/Permission.js:1311
 msgid "Continue editing"
 msgstr ""
 
-#: src/control/Permission.js:1120
+#: src/control/Permission.js:1311
 msgid "Continue read only"
 msgstr ""
 
-#: src/control/Permission.js:1133
+#: src/control/Permission.js:1324
 msgid ""
 "This document may contain formatting or content that cannot be saved in the "
 "current file format."
@@ -8284,7 +8299,7 @@ msgid "Downloading..."
 msgstr ""
 
 #: src/control/Toolbar.js:234 src/control/jsdialog/Widget.HTMLContent.ts:251
-#: src/main.js:175
+#: src/main.js:308
 msgid "Saving..."
 msgstr ""
 
@@ -8292,7 +8307,11 @@ msgstr ""
 msgid "Renaming..."
 msgstr ""
 
-#: src/control/Toolbar.js:928
+#: src/control/Toolbar.js:335
+msgid "Document signing is disabled for remote documents."
+msgstr ""
+
+#: src/control/Toolbar.js:941
 msgid "Unable to share"
 msgstr ""
 
@@ -8326,12 +8345,12 @@ msgstr ""
 msgid "Review Mode"
 msgstr ""
 
-#: src/control/PermissionMode.ts:310 src/control/PermissionMode.ts:510
-#: src/control/PermissionMode.ts:516 src/control/PermissionMode.ts:522
+#: src/control/PermissionMode.ts:310 src/control/PermissionMode.ts:511
+#: src/control/PermissionMode.ts:517 src/control/PermissionMode.ts:523
 msgid "Viewing"
 msgstr ""
 
-#: src/control/PermissionMode.ts:506
+#: src/control/PermissionMode.ts:507
 msgid "Reviewing"
 msgstr ""
 
@@ -8811,7 +8830,7 @@ msgstr ""
 msgid "Open list"
 msgstr ""
 
-#: src/control/jsdialog/Widget.Combobox.js:499
+#: src/control/jsdialog/Widget.Combobox.js:502
 msgid "Filter entries"
 msgstr ""
 
@@ -8849,7 +8868,7 @@ msgstr ""
 msgid "Another user is editing"
 msgstr ""
 
-#: src/control/jsdialog/Widget.FormulabarEdit.js:460 src/map/Clipboard.js:1690
+#: src/control/jsdialog/Widget.FormulabarEdit.js:460 src/map/Clipboard.js:1747
 msgid "Cut"
 msgstr ""
 
@@ -9047,23 +9066,23 @@ msgstr ""
 msgid "Decrement value"
 msgstr ""
 
-#: src/control/jsdialog/Widget.TreeView.ts:1841
+#: src/control/jsdialog/Widget.TreeView.ts:1912
 msgid "Cell value"
 msgstr ""
 
-#: src/control/jsdialog/Widget.TreeView.ts:1845
+#: src/control/jsdialog/Widget.TreeView.ts:1916
 msgid "row %1"
 msgstr ""
 
-#: src/control/jsdialog/Widget.TreeView.ts:1854
+#: src/control/jsdialog/Widget.TreeView.ts:1925
 msgid "%1, %2"
 msgstr ""
 
-#: src/control/jsdialog/Widget.TreeView.ts:2658
+#: src/control/jsdialog/Widget.TreeView.ts:2729
 msgid "Headings and objects that you add to the document will appear here"
 msgstr ""
 
-#: src/control/jsdialog/Widget.TreeView.ts:2715
+#: src/control/jsdialog/Widget.TreeView.ts:2786
 msgid "Search items"
 msgstr ""
 
@@ -9071,133 +9090,144 @@ msgstr ""
 msgid "Oops, there is a problem connecting to {productname}: "
 msgstr ""
 
-#: src/app/Socket.ts:676
+#: src/app/Socket.ts:674
 msgid ""
 "Well, this is embarrassing, we cannot connect to your document. Please try "
 "again."
 msgstr ""
 
-#: src/app/Socket.ts:711
+#: src/app/Socket.ts:709
 msgid "The connection to the document has been lost."
 msgstr ""
 
-#: src/app/Socket.ts:712
+#: src/app/Socket.ts:710
 msgid "The server has been disconnected."
 msgstr ""
 
-#: src/app/Socket.ts:747
+#: src/app/Socket.ts:745
 msgid "Reconnecting..."
 msgstr ""
 
-#: src/app/Socket.ts:1102
+#: src/app/Socket.ts:1100
 msgid "Exported to storage"
 msgstr ""
 
-#: src/app/Socket.ts:1103
+#: src/app/Socket.ts:1101
 msgid "Successfully exported: "
 msgstr ""
 
-#: src/app/Socket.ts:1249
+#: src/app/Socket.ts:1247
 msgid "This document has links to external content."
 msgstr ""
 
-#: src/app/Socket.ts:1250
+#: src/app/Socket.ts:1248
 msgid "Allow"
 msgstr ""
 
-#: src/app/Socket.ts:2139
+#: src/app/Socket.ts:2084
+msgid ""
+"A copy was saved as {filename}. This window still shows the remote document."
+msgstr ""
+
+#: src/app/Socket.ts:2194
 msgid "Server is now reachable. We have to refresh the page now."
 msgstr ""
 
-#: src/app/Socket.ts:2142
+#: src/app/Socket.ts:2197
 msgid "Server is now reachable..."
 msgstr ""
 
-#: src/app/Socket.ts:2150
+#: src/app/Socket.ts:2205
 msgid "RELOAD"
 msgstr ""
 
-#: src/app/Socket.ts:2178
+#: src/app/Socket.ts:2233
 msgid "Cluster configuration warning"
 msgstr ""
 
-#: src/app/Socket.ts:2187
+#: src/app/Socket.ts:2242
 msgid "Wrong server, reconnecting..."
 msgstr ""
 
-#: src/app/Socket.ts:2209
+#: src/app/Socket.ts:2264
 msgid "Unsupported version."
 msgstr ""
 
-#: src/app/Socket.ts:2210
+#: src/app/Socket.ts:2265
 msgid "Unsupported server version."
 msgstr ""
 
-#: src/app/Socket.ts:2285
+#: src/app/Socket.ts:2343
 msgid ""
 "This file cannot be written, so the document opened read-only. Use Save As "
 "to keep your changes in a new file."
 msgstr ""
 
-#: src/app/Socket.ts:2425
+#: src/app/Socket.ts:2492
 msgid "Document is getting migrated"
 msgstr ""
 
-#: src/app/Socket.ts:2561
+#: src/app/Socket.ts:2522
+msgid ""
+"Document has been changed in storage, so it was reloaded with the new "
+"version."
+msgstr ""
+
+#: src/app/Socket.ts:2646
 msgid ""
 "Waiting for %USERS to decide which version of this document to keep. The "
 "document opens here once they decide."
 msgstr ""
 
-#: src/app/Socket.ts:2790
+#: src/app/Socket.ts:2869
 msgid "Document requires password to view."
 msgstr ""
 
-#: src/app/Socket.ts:2792
+#: src/app/Socket.ts:2871
 msgid "Document requires password to modify."
 msgstr ""
 
-#: src/app/Socket.ts:2794
+#: src/app/Socket.ts:2873
 msgid "Hit Cancel to open in view-only mode."
 msgstr ""
 
-#: src/app/Socket.ts:2876
+#: src/app/Socket.ts:2961
 msgid "Only the document owner can change the password."
 msgstr ""
 
-#: src/app/Socket.ts:2890
+#: src/app/Socket.ts:2975
 msgid "You do not have permission to edit this document."
 msgstr ""
 
-#: src/app/Socket.ts:2891
+#: src/app/Socket.ts:2976
 msgid "The document could not be made editable."
 msgstr ""
 
-#: src/app/Socket.ts:2963 src/app/Socket.ts:2974
+#: src/app/Socket.ts:3048 src/app/Socket.ts:3059
 msgid "Missing Fonts"
 msgstr ""
 
-#: src/app/Socket.ts:3012
+#: src/app/Socket.ts:3097
 msgid "Someone"
 msgstr ""
 
-#: src/app/Socket.ts:3014
+#: src/app/Socket.ts:3099
 msgid "{username} saved this document as {filename}. Do you want to join?"
 msgstr ""
 
-#: src/app/Socket.ts:3037
+#: src/app/Socket.ts:3122
 msgid "The document is being renamed and will reload shortly"
 msgstr ""
 
-#: src/app/Socket.ts:3040
+#: src/app/Socket.ts:3125
 msgid "The document is switching to Offline mode and will reload shortly"
 msgstr ""
 
-#: src/app/Socket.ts:3188
+#: src/app/Socket.ts:3273
 msgid "Connecting..."
 msgstr ""
 
-#: src/app/Socket.ts:3204
+#: src/app/Socket.ts:3289
 msgid "Server is shutting down"
 msgstr ""
 
@@ -9304,57 +9334,63 @@ msgid ""
 "Please open it again to view it."
 msgstr ""
 
-#: src/errormessages.ts:40
+#: src/errormessages.ts:41
+msgid ""
+"The document storage is not responding. Please try again later and report "
+"to your administrator if the issue persists."
+msgstr ""
+
+#: src/errormessages.ts:43
 msgid "Authorization error was: '{errormessage}'."
 msgstr ""
 
-#: src/errormessages.ts:42
+#: src/errormessages.ts:45
 msgid "Wrong or missing WOPISrc parameter, please contact support."
 msgstr ""
 
-#: src/errormessages.ts:45
+#: src/errormessages.ts:48
 msgid "Your session will end in {time}. Refresh the page to continue."
 msgstr ""
 
-#: src/errormessages.ts:48
+#: src/errormessages.ts:51
 msgid ""
 "Your session has ended. Further changes to the document might not be saved. "
 "Refresh the page to continue."
 msgstr ""
 
-#: src/errormessages.ts:51
+#: src/errormessages.ts:54
 msgid ""
 "Failed to load the document. Please ensure the file type is supported and "
 "not corrupted, and try again."
 msgstr ""
 
-#: src/errormessages.ts:53
+#: src/errormessages.ts:56
 msgid "Invalid link: '{url}'"
 msgstr ""
 
-#: src/errormessages.ts:55
+#: src/errormessages.ts:58
 msgid ""
 "You are leaving the document. The following web page will open in a new "
 "tab: "
 msgstr ""
 
-#: src/errormessages.ts:58
+#: src/errormessages.ts:61
 msgid ""
 "Failed to load the document. This document is either malformed or is taking "
 "more resources than allowed. Please contact the administrator."
 msgstr ""
 
-#: src/errormessages.ts:60
+#: src/errormessages.ts:63
 msgid "Cleaning up the document from the last session."
 msgstr ""
 
-#: src/errormessages.ts:62
+#: src/errormessages.ts:65
 msgid ""
 "We are in the process of cleaning up this document from the last session, "
 "please try again later."
 msgstr ""
 
-#: src/errormessages.ts:65
+#: src/errormessages.ts:68
 msgid ""
 "Your {productname} cluster appear to be mis-configured or scaling rapidly - "
 "please contact your system administrator. Continuing with editing may "
@@ -9363,7 +9399,7 @@ msgid ""
 "{1} but connected to serverId {2}"
 msgstr ""
 
-#: src/errormessages.ts:68
+#: src/errormessages.ts:71
 msgid ""
 "Failed to establish socket connection or socket connection closed "
 "unexpectedly. The reverse proxy might be misconfigured, please contact the "
@@ -9371,85 +9407,85 @@ msgid ""
 "sdk.collaboraonline.com/docs/installation/Proxy_settings.html"
 msgstr ""
 
-#: src/errormessages.ts:71
+#: src/errormessages.ts:74
 msgid ""
 "Failed to establish socket connection or socket connection closed "
 "unexpectedly."
 msgstr ""
 
-#: src/errormessages.ts:74
+#: src/errormessages.ts:77
 msgid "Uploading file to server failed, file not found."
 msgstr ""
 
-#: src/errormessages.ts:75
+#: src/errormessages.ts:78
 msgid "Uploading file to server failed, the file is too large."
 msgstr ""
 
-#: src/errormessages.ts:79
+#: src/errormessages.ts:82
 msgid "Failed to load document."
 msgstr ""
 
-#: src/errormessages.ts:81
+#: src/errormessages.ts:84
 msgid "Save failed due to no disk space left. Document will now be read-only."
 msgstr ""
 
-#: src/errormessages.ts:84
+#: src/errormessages.ts:87
 msgid ""
 "The document is too large or no disk space left to save. Document will now "
 "be read-only."
 msgstr ""
 
-#: src/errormessages.ts:87
+#: src/errormessages.ts:90
 msgid ""
 "Document cannot be saved due to expired session, please reopen the document "
 "to continue."
 msgstr ""
 
-#: src/errormessages.ts:89
+#: src/errormessages.ts:92
 msgid "Document cannot be saved."
 msgstr ""
 
-#: src/errormessages.ts:90 src/errormessages.ts:109
+#: src/errormessages.ts:93 src/errormessages.ts:112
 msgid "The storage refused to save the document."
 msgstr ""
 
-#: src/errormessages.ts:91
+#: src/errormessages.ts:94
 msgid "Document cannot be renamed."
 msgstr ""
 
-#: src/errormessages.ts:95
+#: src/errormessages.ts:98
 msgid ""
 "Failed to read document from storage, please try to load the document again."
 msgstr ""
 
-#: src/errormessages.ts:98
+#: src/errormessages.ts:101
 msgid ""
 "Save failed due to no storage space left. The document will now be read-"
 "only. Please make sure enough disk space is available and try to save again."
 msgstr ""
 
-#: src/errormessages.ts:101
+#: src/errormessages.ts:104
 msgid ""
 "Save failed because the document is too large or exceeds the remaining "
 "storage space. The document will now be read-only but you may still "
 "download it now to preserve a copy locally."
 msgstr ""
 
-#: src/errormessages.ts:104
+#: src/errormessages.ts:107
 msgid ""
 "Document cannot be saved due to expired session, please reload the page to "
 "continue."
 msgstr ""
 
-#: src/errormessages.ts:107
+#: src/errormessages.ts:110
 msgid "Document cannot be saved, please check your permissions."
 msgstr ""
 
-#: src/errormessages.ts:111
+#: src/errormessages.ts:114
 msgid "Document cannot be renamed, please check your permissions."
 msgstr ""
 
-#: src/errormessages.ts:113
+#: src/errormessages.ts:116
 msgid "Document cannot be exported. Please try again."
 msgstr ""
 
@@ -9599,90 +9635,106 @@ msgstr ""
 msgid "Online Editor"
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1443
+#: src/layer/tile/CanvasTileLayer.js:1446
 msgid "%1 started recording changes for all users."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1444
+#: src/layer/tile/CanvasTileLayer.js:1447
 msgid "Recording changes was started for all users."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1446
+#: src/layer/tile/CanvasTileLayer.js:1449
 msgid "Your changes are tracked now."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1532
+#: src/layer/tile/CanvasTileLayer.js:1535
 msgid "Functions"
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1843
+#: src/layer/tile/CanvasTileLayer.js:1846
 msgid "Named Range"
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:4040
+#: src/layer/tile/CanvasTileLayer.js:4043
 msgid "No Comments"
 msgstr ""
 
-#: src/main.js:509
+#: src/main.js:347
+msgid "Not connected. Your changes are kept on this computer."
+msgstr ""
+
+#: src/main.js:368
+msgid "Reconnect"
+msgstr ""
+
+#: src/main.js:774
 msgid "Warning! The browser you are using is not supported."
 msgstr ""
 
-#: src/map/Clipboard.js:206
+#: src/map/Clipboard.js:215
 msgid ""
 "To paste outside {productname}, please first click the 'download' button"
 msgstr ""
 
-#: src/map/Clipboard.js:214
+#: src/map/Clipboard.js:223
 msgid "Copying from the document has been disabled by your administrator"
 msgstr ""
 
-#: src/map/Clipboard.js:327
+#: src/map/Clipboard.js:336
 msgid "warning: copy/paste request timed out"
 msgstr ""
 
-#: src/map/Clipboard.js:361
+#: src/map/Clipboard.js:370
 msgid "Failed to download clipboard, please re-copy"
 msgstr ""
 
-#: src/map/Clipboard.js:414
+#: src/map/Clipboard.js:423
 msgid "Failed to upload the clipboard"
 msgstr ""
 
-#: src/map/Clipboard.js:1650
+#: src/map/Clipboard.js:1705
 msgid ""
 "Your browser has very limited access to the clipboard, so please use the "
 "paste buttons on your on-screen keyboard instead."
 msgstr ""
 
-#: src/map/Clipboard.js:1656
+#: src/map/Clipboard.js:1712
+msgid "In a cloud document, paste with these keyboard shortcuts:"
+msgstr ""
+
+#: src/map/Clipboard.js:1713
 msgid ""
 "Your browser has very limited access to the clipboard, so use these "
 "keyboard shortcuts:"
 msgstr ""
 
-#: src/map/Clipboard.js:1706
+#: src/map/Clipboard.js:1763
 msgid ""
 "A download due to a large copy/paste operation has already started. Please, "
 "wait for the current download or cancel it before starting a new one"
 msgstr ""
 
-#: src/map/Clipboard.js:1734
+#: src/map/Clipboard.js:1791
 msgid "Paste from this document"
 msgstr ""
 
-#: src/map/Clipboard.js:1734
+#: src/map/Clipboard.js:1791
 msgid "Cancel paste special"
 msgstr ""
 
-#: src/map/Clipboard.js:1756
+#: src/map/Clipboard.js:1814
+msgid "In a cloud document, paste with the keyboard"
+msgstr ""
+
+#: src/map/Clipboard.js:1815
 msgid "Your browser has very limited access to the clipboard"
 msgstr ""
 
-#: src/map/Clipboard.js:1761
+#: src/map/Clipboard.js:1820
 msgid "Please use following combination to see more options:"
 msgstr ""
 
-#: src/map/Clipboard.js:1779
+#: src/map/Clipboard.js:1838
 msgid "Close popup to ignore paste special"
 msgstr ""
 
@@ -10136,19 +10188,23 @@ msgstr ""
 msgid "Welcome to Presentation"
 msgstr ""
 
+#: introdocs/introdocs.js:21 introdocs/introdocs.js:24
+msgid "Welcome to Text"
+msgstr ""
+
 #: welcome/welcome.html%2Bhtml.head.title:9-3
 msgid "Collabora Online Welcome"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:26-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:22-7
 msgid "Explore The New {coolversion}"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:27-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:23-7
 msgid "Collabora Online Development Edition"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:28-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:24-7
 msgid ""
 "Enjoy the latest developments in online productivity, free for you to use, "
 "to explore and to use with others in the browser. Various <a "
@@ -10157,11 +10213,11 @@ msgid ""
 "mobile."
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:37-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:33-7
 msgid "Discover All The Changes"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:39-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:35-7
 msgid ""
 "Check the <a target=\"_blank\" rel=\"noopener\" href=\"https://"
 "www.collaboraonline.com/code-26-04-release-notes/\">release notes</a> and "
@@ -10169,15 +10225,15 @@ msgid ""
 "home users and small teams."
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:48-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:44-7
 msgid "Get Involved"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:49-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:45-7
 msgid "https://www.collaboraoffice.org/"
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:50-7
+#: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:46-7
 msgid ""
 "Are you interested in contributing but don’t know where to start? Head over "
 "to the <a target=\"_blank\" rel=\"noopener\" href=\"https://"
@@ -10190,7 +10246,7 @@ msgid ""
 "it."
 msgstr ""
 
-#: welcome/welcome.html%2Bhtml.body.div.div:55-5
+#: welcome/welcome.html%2Bhtml.body.div.div:51-5
 msgid ""
 "<a id=\"slide-1-indicator\" class=\"active\" href=\"#slide-1\" data-"
 "translate=\"true\">1</a> <a id=\"slide-2-indicator\" href=\"#slide-2\" data-"

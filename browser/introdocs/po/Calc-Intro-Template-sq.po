@@ -267,7 +267,7 @@ msgstr ""
 
 #. content.xml (sheet '✚ Formulas & Functions')
 msgid "Function Library"
-msgstr ""
+msgstr "Bibliotekë Funksionesh"
 
 #. content.xml (sheet '✚ Formulas & Functions')
 msgid ""

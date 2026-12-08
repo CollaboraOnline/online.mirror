@@ -268,7 +268,7 @@ msgstr ""
 
 #. content.xml (sheet '✚ Formulas & Functions')
 msgid "Function Library"
-msgstr ""
+msgstr "Tamkarḍit n tseɣnatin"
 
 #. content.xml (sheet '✚ Formulas & Functions')
 msgid ""

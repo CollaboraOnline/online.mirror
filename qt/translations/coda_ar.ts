@@ -5,43 +5,43 @@
     <name>QObject</name>
     <message>
         <source>ODF text document (.odt)</source>
-        <translation type="unfinished"></translation>
+        <translation>ملف ODF نصي ‪(‎.odt)</translation>
     </message>
     <message>
         <source>Rich Text (.rtf)</source>
-        <translation type="unfinished"></translation>
+        <translation>نص منسق (‎.rtf)</translation>
     </message>
     <message>
         <source>Word Document (.docx)</source>
-        <translation type="unfinished"></translation>
+        <translation>مستند وورد (‎.docx)</translation>
     </message>
     <message>
         <source>Word 2003 Document (.doc)</source>
-        <translation type="unfinished"></translation>
+        <translation>مستند وورد ٢٠٠٣ (‎.doc)</translation>
     </message>
     <message>
         <source>ODF spreadsheet (.ods)</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض ODF ‏(‎.ods)</translation>
     </message>
     <message>
         <source>Excel Spreadsheet (.xlsx)</source>
-        <translation type="unfinished"></translation>
+        <translation>ورقة إكسل ممتدّة (‎.xlsx)</translation>
     </message>
     <message>
         <source>Excel 2003 Spreadsheet (.xls)</source>
-        <translation type="unfinished"></translation>
+        <translation>ورقة إكسل ٢٠٠٣ ممتدّة (‎.xls)</translation>
     </message>
     <message>
         <source>ODF presentation (.odp)</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض ODF ‏(‎.odp)</translation>
     </message>
     <message>
         <source>PowerPoint Presentation (.pptx)</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض پورپوينت تقديمي (‎.pptx)</translation>
     </message>
     <message>
         <source>PowerPoint 2003 Presentation (.ppt)</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض پورپوينت ٢٠٠٣ تقديمي (‎.ppt)</translation>
     </message>
     <message>
         <source>ODF drawing (.odg)</source>
@@ -113,7 +113,7 @@
     </message>
     <message>
         <source>Export As</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير كـ</translation>
     </message>
     <message>
         <source>Export Error</source>

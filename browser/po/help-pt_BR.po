@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:54+0200\n"
+"POT-Creation-Date: 2026-12-08 21:12+0200\n"
 "PO-Revision-Date: 2026-11-29 02:35+0000\n"
 "Last-Translator: H2Oufoe <regularwater@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -1787,17 +1787,17 @@ msgstr ""
 "modificado."
 
 #: html/cool-help.html%2Bdiv.div.div.p:442-7
-#, fuzzy
 msgid ""
 "To open a document, either open it in <span "
 "class=\"productname\">{productname}</span> from your platform's file "
 "manager or use <span class=\"ui\">Open</span> on the <span "
 "class=\"ui\">File</span> tab."
 msgstr ""
-"Para abrir um documento, abra-o no <span class=\"productname\">{productname}"
-"</span> a partir do gerenciador de arquivos da sua plataforma ou use o botão "
-"<span class=\"ui\">Abrir</span> na página exibida ao clicar no botão <span "
-"class=\"ui\">Arquivo</span> da barra de menus."
+"Para abrir um documento, abra-o no <span "
+"class=\"productname\">{productname}</span> a partir do gerenciador de "
+"arquivos da sua plataforma ou use o botão <span class=\"ui\">Abrir</span> na"
+" página exibida ao clicar no botão <span class=\"ui\">Arquivo</span> da "
+"barra de menus."
 
 #: html/cool-help.html%2Bdiv.div.div.p:448-7
 msgid ""
@@ -1819,7 +1819,6 @@ msgid ""
 msgstr ""
 
 #: html/cool-help.html%2Bdiv.div.div.p:462-7
-#, fuzzy
 msgid ""
 "Documents are automatically saved periodically, but if you want a document "
 "to be saved right away you can use <span class=\"ui\">Save</span> on the "
@@ -1827,8 +1826,7 @@ msgid ""
 msgstr ""
 "Os documentos são salvos automaticamente de forma periódica, mas, se você "
 "quiser salvar um documento imediatamente, pode usar o botão <span "
-"class=\"ui\">Salvar</span> na página exibida a partir do botão <span "
-"class=\"ui\">Arquivo</span> na barra de menus."
+"class=\"ui\">Salvar</span> na aba <span class=\"ui\">Arquivo</span> acima."
 
 #: html/cool-help.html%2Bdiv.div.div.p:468-7
 msgid ""
@@ -1902,13 +1900,12 @@ msgid ""
 msgstr ""
 
 #: html/cool-help.html%2Bdiv.div.div.p:491-5
-#, fuzzy
 msgid ""
 "To jump back to the selected state, select it with the mouse and hit <span "
 "class=\"ui\">OK</span>."
 msgstr ""
-"Para retornar a um estado selecionado, selecione-o com o mouse e pressione o "
-"botão <span class=\"ui\">Saltar para o estado</span>."
+"Para retornar a um estado selecionado, selecione-o com o mouse e pressione "
+"<span class=\"ui\">OK</span>."
 
 #: html/cool-help.html%2Bdiv.div.div.div.img[alt]:492-55
 msgid ""

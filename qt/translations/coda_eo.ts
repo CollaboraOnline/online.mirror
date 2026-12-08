@@ -5,43 +5,43 @@
     <name>QObject</name>
     <message>
         <source>ODF text document (.odt)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF-teksta dokumento (.odt)</translation>
     </message>
     <message>
         <source>Rich Text (.rtf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Riĉa teksto (.rtf)</translation>
     </message>
     <message>
         <source>Word Document (.docx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumento de Word (.docx)</translation>
     </message>
     <message>
         <source>Word 2003 Document (.doc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokumento de Word 2003 (.doc)</translation>
     </message>
     <message>
         <source>ODF spreadsheet (.ods)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF-kalkultabelo (.ods)</translation>
     </message>
     <message>
         <source>Excel Spreadsheet (.xlsx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalkultabelo de Excel (.xlsx)</translation>
     </message>
     <message>
         <source>Excel 2003 Spreadsheet (.xls)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalkultabelo de Excel 2003 (.xls)</translation>
     </message>
     <message>
         <source>ODF presentation (.odp)</source>
-        <translation type="unfinished"></translation>
+        <translation>ODF-prezentaĵo (.odp)</translation>
     </message>
     <message>
         <source>PowerPoint Presentation (.pptx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Prezentaĵo de PowerPoint (.pptx)</translation>
     </message>
     <message>
         <source>PowerPoint 2003 Presentation (.ppt)</source>
-        <translation type="unfinished"></translation>
+        <translation>Prezentaĵo de PowerPoint 2003 (.ppt)</translation>
     </message>
     <message>
         <source>ODF drawing (.odg)</source>

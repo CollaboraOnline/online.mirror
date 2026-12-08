@@ -154,7 +154,7 @@ msgstr ""
 
 msgctxt "kIP-vf-haE.title"
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Zobraziť postrannú lištu"
 
 msgctxt "oas-Oc-fiZ.title"
 msgid "Open Recent"

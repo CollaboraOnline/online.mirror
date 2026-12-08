@@ -153,7 +153,7 @@ msgstr ""
 
 msgctxt "kIP-vf-haE.title"
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Erakutsi alboko barra"
 
 msgctxt "oas-Oc-fiZ.title"
 msgid "Open Recent"

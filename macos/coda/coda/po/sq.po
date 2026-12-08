@@ -232,7 +232,7 @@ msgstr ""
 
 #. Title of the alert when a cloud account's address redirects elsewhere
 msgid "Account not opened"
-msgstr ""
+msgstr "Llogari jo e hapur"
 
 #. Folder access panel button
 msgid "Allow Access"
@@ -240,7 +240,7 @@ msgstr ""
 
 #. Title of the page shown instead of a document that could not be opened from a server
 msgid "Cannot open remote document"
-msgstr ""
+msgstr "S’hapet dot dokument i largët"
 
 #. The button that hides the notice that says why the server's own editor is shown
 msgid "Close"
@@ -318,4 +318,4 @@ msgstr ""
 
 #. Stands in for the address of a server that has none, in the message that a document could not be opened from it
 msgid "the Collabora Online server"
-msgstr ""
+msgstr "Shërbyesi Collabora Online"

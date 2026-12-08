@@ -154,7 +154,7 @@ msgstr ""
 
 msgctxt "kIP-vf-haE.title"
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Mostrar Barra Lateral"
 
 msgctxt "oas-Oc-fiZ.title"
 msgid "Open Recent"

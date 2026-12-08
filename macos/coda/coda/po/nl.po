@@ -281,7 +281,7 @@ msgstr "Nieuw"
 #. Accessible name of the card that appears while the pointer rests on a document tab, read by screen readers and not shown on screen; %@ is the document's name
 #, objc-format
 msgid "Preview of %@"
-msgstr ""
+msgstr "Voorbeeld van %@"
 
 #. Error when the template of a new document is missing from the app
 msgid "Template not found."
