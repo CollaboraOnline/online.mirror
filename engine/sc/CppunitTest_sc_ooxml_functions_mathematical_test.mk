@@ -9,6 +9,9 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #
 
-$(eval $(call sc_functions_test_common,sc_ooxml_functions_mathematical_test,SumProductFunctionTest))
+$(eval $(call sc_functions_test_common,sc_ooxml_functions_mathematical_test, \
+    SumFunctionTest \
+    SumProductFunctionTest \
+))
 
 # vim: set noet sw=4 ts=4:
