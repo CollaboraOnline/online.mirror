@@ -557,7 +557,8 @@ void SfxObjectShell::ExecFile_Impl(SfxRequest &rReq)
         SfxViewFrame* pSignFrame = GetFrame();
         SfxViewShell* pSignViewShell = pSignFrame ? pSignFrame->GetViewShell() : nullptr;
         if (pSignViewShell && pSignatureCert && pSignatureKey
-            && !pSignatureCert->GetValue().isEmpty() && !pSignatureKey->GetValue().isEmpty())
+            && !pSignatureCert->GetValue().isEmpty() && !pSignatureKey->GetValue().isEmpty()
+            && !IsSigningRefused())
         {
             svl::crypto::CertificateOrName aCertificateOrName;
             aCertificateOrName.m_xCertificate = KitHelper::getSigningCertificate(
@@ -568,6 +569,9 @@ void SfxObjectShell::ExecFile_Impl(SfxRequest &rReq)
 
     if( SID_SIGNATURE == nId || SID_MACRO_SIGNATURE == nId )
     {
+        if (IsSigningRefused())
+            return;
+
         weld::Window* pDialogParent = GetReqDialogParent(rReq, *this);
 
         QueryHiddenInformation(HiddenWarningFact::WhenSigning);
@@ -1839,6 +1843,15 @@ void SfxObjectShell::RefuseLinkUpdates() {
 
 bool SfxObjectShell::LinkUpdatesRefused() const { return GetRemoteDocumentShell() != nullptr; }
 
+bool SfxObjectShell::IsSigningRefused() const
+{
+    if (!LinkUpdatesRefused())
+        return false;
+
+    SAL_WARN("sfx.doc", "Signing refused: the document is from a remote server");
+    return true;
+}
+
 void SfxObjectShell::SetRemoteOrigin(OUString const & origin) { pImpl->m_remoteOrigin = origin; }
 
 std::optional<HostFilter::Scope> SfxObjectShell::CreateRemoteDocumentScope() const {
@@ -2127,6 +2140,9 @@ SignatureState SfxObjectShell::ImplGetSignatureState( bool bScriptingContent )
 
 bool SfxObjectShell::PrepareForSigning(weld::Window* pDialogParent)
 {
+    if (IsSigningRefused())
+        return false;
+
     // check whether the document is signed
     ImplGetSignatureState(); // document signature
     if (GetMedium() && GetMedium()->GetFilter() && GetMedium()->GetFilter()->IsOwnFormat())
@@ -2327,6 +2343,9 @@ void SfxObjectShell::SignDocumentContent(weld::Window* pDialogParent, const std:
 
 bool SfxObjectShell::SignDocumentContentUsingCertificate(svl::crypto::SigningContext& rSigningContext)
 {
+    if (IsSigningRefused())
+        return false;
+
     // 1. PrepareForSigning
 
     // check whether the document is signed
