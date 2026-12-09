@@ -147,6 +147,7 @@ class BackstageView extends window.L.Class {
 	}
 
 	private onTabClick(config: BackstageTabConfig): void {
+		if (config.disabled) return;
 		if (config.type === 'view') this.handleViewTab(config);
 		else this.handleActionTab(config);
 	}
@@ -281,14 +282,20 @@ class BackstageView extends window.L.Class {
 				label: _('Options'),
 				type: 'action',
 				actionType: 'options',
-				visible: !this.isStarterMode,
+				disabled: this.isStarterMode,
+				tooltip: this.isStarterMode
+					? _('Open Options from the File tab of a document')
+					: undefined,
 			},
 			{
 				id: 'about',
 				label: _('About'),
 				type: 'action',
 				actionType: 'about',
-				visible: !this.isStarterMode,
+				disabled: this.isStarterMode,
+				tooltip: this.isStarterMode
+					? _('Open About from the File tab of a document')
+					: undefined,
 			},
 		];
 	}
