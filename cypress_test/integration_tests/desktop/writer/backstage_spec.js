@@ -306,7 +306,7 @@ describe(['tagdesktop'], 'Backstage View Tests', { testIsolation: false }, funct
 		cy.cGet('.backstage-add-template-card').should('contain.text', 'Add template');
 
 		// The chips filter the templates of the user too, but the Add template card stays.
-		cy.cGet('body').contains('.template-type-button', 'Document').click();
+		cy.cGet('body').contains('.template-type-button', 'Text').click();
 		cy.cGet('#user-template-A1').should('not.exist');
 		cy.cGet('.backstage-add-template-card').should('exist');
 		cy.cGet('body').contains('.template-type-button', 'All').click();
@@ -322,7 +322,7 @@ describe(['tagdesktop'], 'Backstage View Tests', { testIsolation: false }, funct
 		cy.cGet('#backstage-user-template-A1').should('exist');
 		cy.cGet('#backstage-user-template-B2').should('not.exist');
 		cy.cGet('.backstage-manage-templates .template-search-input').should('be.focused').clear();
-		cy.cGet('.backstage-manage-templates').contains('.template-type-button', 'Document').click();
+		cy.cGet('.backstage-manage-templates').contains('.template-type-button', 'Text').click();
 		cy.cGet('#backstage-user-template-A1').should('not.exist');
 		cy.cGet('#backstage-user-template-B2').should('exist');
 		cy.cGet('.backstage-manage-templates').contains('.template-type-button', 'Drawing').click();
