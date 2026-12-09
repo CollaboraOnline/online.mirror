@@ -3218,6 +3218,16 @@ kbd,
 	width: max-content;
 }
 
+/* Page Properties - Page tab: ensure Paper tray listbox fits its default option */
+#PageFormatPage.jsdialog #comboPaperTray {
+	min-width: max-content;
+}
+
+#PageFormatPage.jsdialog #comboPaperTray .ui-listbox {
+	min-width: max-content;
+	white-space: nowrap;
+}
+
 /* Writer - Format - Page Style - Columns - Settings */
 
 #ColumnPage.jsdialog #grid4 {
