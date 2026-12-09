@@ -126,7 +126,6 @@ namespace BackstageTemplates {
         }}
       >
         <span>{host}</span>
-        <span class="backstage-sidebar-link-icon" aria-hidden="true" />
         <span class="visuallyhidden">{_('(opens in new tab)')}</span>
       </a>
     );
