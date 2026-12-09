@@ -139,14 +139,18 @@ class AboutDialog {
 		);
 
 		// Version
-		elements.coolwsdVersion.textContent = info.coolwsdVersion;
-		this.appendSpanAndLink(
-			elements.coolwsdVersion,
-			' git hash:\xA0',
-			`https://gerrit.collaboraoffice.com/plugins/gitiles/online/+log/${info.coolwsdHash}`,
-			info.coolwsdHash,
-			info.wsdOptions,
-		);
+		if (info.coolwsdVersion) {
+			elements.coolwsdVersion.textContent = info.coolwsdVersion;
+			this.appendSpanAndLink(
+				elements.coolwsdVersion,
+				' git hash:\xA0',
+				`https://gerrit.collaboraoffice.com/plugins/gitiles/online/+log/${info.coolwsdHash}`,
+				info.coolwsdHash,
+				info.wsdOptions,
+			);
+		} else {
+			elements.coolwsdVersion.parentElement.style.display = 'none';
+		}
 
 		// Served By and Server ID
 		const label = document.createElement('span');
@@ -170,7 +174,7 @@ class AboutDialog {
 		);
 
 		// JSDialogs link for debug mode
-		if (window.enableDebug) {
+		if (window.enableDebug && app.map._docLayer) {
 			const label = document.createTextNode('JSDialogs:\xA0');
 			const link = document.createElement('a');
 			link.href = '#';
@@ -300,9 +304,14 @@ class AboutDialog {
 			}
 		});
 
-		form.addEventListener('click', this.aboutDialogClickHandler.bind(this));
-		form.addEventListener('keyup', this.aboutDialogKeyHandler.bind(this));
-		form.querySelector('#coolwsd-version').querySelector('a').focus();
+		if (this.map._docLayer) {
+			form.addEventListener('click', this.aboutDialogClickHandler.bind(this));
+			form.addEventListener('keyup', this.aboutDialogKeyHandler.bind(this));
+		}
+		const versionLink = form.querySelector(
+			'#coolwsd-version a',
+		) as HTMLElement | null;
+		if (versionLink) versionLink.focus();
 		const copyVersionText = _('Copy all version information in English');
 		var copyVersion = window.L.DomUtil.create(
 			'button',
@@ -373,9 +382,11 @@ class AboutDialog {
 			}
 		};
 
-		let coolwsdLine = info.coolwsdVersion;
-		coolwsdLine += ` (git hash: ${info.coolwsdHash} ${info.wsdOptions})`;
-		addLine('Version', coolwsdLine);
+		if (info.coolwsdVersion) {
+			let coolwsdLine = info.coolwsdVersion;
+			coolwsdLine += ` (git hash: ${info.coolwsdHash} ${info.wsdOptions})`;
+			addLine('Version', coolwsdLine);
+		}
 
 		if (!window.mode.isCODesktop()) {
 			addLine('Served by', info.osInfo);
