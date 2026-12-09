@@ -1085,6 +1085,8 @@ void WebSocketHandler::dumpState(std::ostream& os, const std::string& indent) co
 {
     os << (_shuttingDown ? "shutd " : "alive ");
     os << "closeOrigin " << static_cast<int>(_closeOrigin) << ' ';
+    if (_closeFrameSent)
+        os << "close sent ";
     os << std::setw(5) << _pingTimeUs/1000. << "ms ";
     if (_closeOnPongTimeout)
         os << "last pong "
