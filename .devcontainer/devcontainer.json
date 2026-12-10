@@ -1,0 +1,33 @@
+{
+    // Collabora Online development container: Ubuntu 24.04 with a prebuilt engine, so only online
+    // is built here. Works in GitHub Codespaces (on CollaboraOnline/online.mirror) and in VS Code
+    // with the Dev Containers extension. See .devcontainer/README.md.
+    "name": "Collabora Online",
+    "image": "ghcr.io/collaboraonline/online-dev:latest",
+    "remoteUser": "vscode",
+    "hostRequirements": {
+        "cpus": 4,
+        "memory": "16gb",
+        "storage": "32gb"
+    },
+    // The kit processes that hold documents run in their own namespaces.
+    "runArgs": ["--security-opt", "seccomp=unconfined"],
+    "postCreateCommand": ".devcontainer/post-create.sh",
+    "forwardPorts": [9980],
+    "portsAttributes": {
+        "9980": {
+            "label": "Collabora Online",
+            "protocol": "https",
+            "onAutoForward": "notify"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    }
+}

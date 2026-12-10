@@ -1,0 +1,75 @@
+# Builds the development container image every night on a GitHub-hosted runner and publishes it
+# to the GitHub Container Registry as ghcr.io/<owner>/online-dev. The image and the scripts that
+# build it are in .devcontainer/; see .devcontainer/README.md.
+#
+# The engine build is the slow part. Its compiler cache is saved even when the build runs out of
+# time, so a night that does not finish lets the next one finish from the cache.
+name: Dev container image
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: devcontainer-image
+  cancel-in-progress: false
+
+jobs:
+  image:
+    # The nightly run is for the mirror. In a fork, start it by hand to try a change: it then
+    # publishes to the packages of the fork's owner.
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'CollaboraOnline/online.mirror'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Make room on the disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache \
+                      /usr/local/share/boost /usr/local/.ghcup
+          docker image prune --all --force
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .devcontainer
+
+      - name: Restore the build caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/devcontainer-build/ccache
+            ${{ runner.temp }}/devcontainer-build/tarballs
+          key: devcontainer-ccache-${{ github.run_id }}
+          restore-keys: devcontainer-ccache-
+
+      - name: Log in to the GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build, test and publish the image
+        run: |
+          export IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/online-dev"
+          .devcontainer/image/build-and-push.sh
+        env:
+          WORK: ${{ runner.temp }}/devcontainer-build
+          ONLINE_REPO: https://github.com/${{ github.repository }}
+          ONLINE_REF: ${{ github.ref_name }}
+          # Four and a half hours, which leaves time to save the cache within the job's limit.
+          ENGINE_BUILD_SECONDS: '16200'
+
+      - name: Show the disk use
+        if: always()
+        run: df -h /
+
+      - name: Save the build caches
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/devcontainer-build/ccache
+            ${{ runner.temp }}/devcontainer-build/tarballs
+          key: devcontainer-ccache-${{ github.run_id }}

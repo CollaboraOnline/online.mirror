@@ -13,6 +13,12 @@
 [![Development: Gerrit](https://img.shields.io/badge/Development-Gerrit-orange?logo=git "Code development and review happen on Gerrit. GitHub pull requests are disabled.")](https://gerrit.collaboraoffice.com)
 [![Collabora Office Development Preview](https://img.shields.io/badge/Collabora%20Office-Development%20Preview-blue "Test the latest development snaphots of Collabora Office.")](https://pkgs.collaboraoffice.com/downloads/CODA-Hd7wwbJWxm/)
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/CollaboraOnline/online.mirror?quickstart=1)
+
+Start hacking in minutes: the development container comes with the engine already built, so you
+only build online. It works in GitHub Codespaces, in VS Code and with plain Docker. See
+[.devcontainer/README.md](.devcontainer/README.md).
+
 
 [![Matrix](https://img.shields.io/badge/Matrix-%23cool--dev-turquoise.svg)](https://matrix.to/#/#cool-dev:matrix.org)
 [![Telegram](https://img.shields.io/badge/Telegram-Collabora%20Online-green.svg)](https://t.me/CollaboraOnline)
