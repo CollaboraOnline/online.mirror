@@ -733,6 +733,8 @@ bool FileServerRequestHandler::handleRequest(const HTTPRequest& request,
                 mimeType = "image/png";
             else if (fileType == "svg")
                 mimeType = "image/svg+xml";
+            else if (fileType == "json")
+                mimeType = "application/json";
 #if !MOBILEAPP
             else if (fileType == "wasm" &&
                      COOLWSD::WASMEnabled)
@@ -2075,7 +2077,7 @@ FileServerRequestHandler::ResourceAccessDetails FileServerRequestHandler::prepro
         }
     }
 
-    httpResponse.setBody(preprocess, "text/html");
+    httpResponse.setBody(preprocess, extensionMimeType(relPath));
 
     socket->send(httpResponse);
     LOG_TRC("Sent file: " << relPath << ": " << preprocess);
