@@ -274,6 +274,7 @@ public:
     void testAutoCorrectDialogToggleColumns();
     void testAutoCorrectDialogOnlyOnce();
     void testSpecialCharactersGridSentOnce();
+    void testAutoFilterListSentOnce();
     void testAutoCorrectSettingsOnlyForOwner();
     void testAutoCorrectDialogWithoutOwner();
     void testAutoCorrectDialogOfClosedView();
@@ -422,6 +423,7 @@ public:
     CPPUNIT_TEST(testAutoCorrectDialogToggleColumns);
     CPPUNIT_TEST(testAutoCorrectDialogOnlyOnce);
     CPPUNIT_TEST(testSpecialCharactersGridSentOnce);
+    CPPUNIT_TEST(testAutoFilterListSentOnce);
     CPPUNIT_TEST(testAutoCorrectSettingsOnlyForOwner);
     CPPUNIT_TEST(testAutoCorrectDialogWithoutOwner);
     CPPUNIT_TEST(testAutoCorrectDialogOfClosedView);
@@ -5326,6 +5328,39 @@ void DesktopKitTest::testSpecialCharactersGridSentOnce()
     CPPUNIT_ASSERT(nDialogId != 0);
 
     closeDialog(pDocument, nDialogId);
+}
+
+void DesktopKitTest::testAutoFilterListSentOnce()
+{
+    // Given a spreadsheet with an AutoFilter button in A1:
+    COKitDocumentImpl* pDocument = loadDoc("autofilter.fods", COKitDocumentType::SPREADSHEET);
+    pDocument->initializeForRendering("{}");
+    ViewCallback aView(pDocument);
+    pDocument->postUnoCommand(".uno:GoToCell",
+                              "{ \"ToPoint\": { \"type\": \"string\", \"value\": \"A1\" } }",
+                              false);
+    Scheduler::ProcessEventsToIdle();
+    aView.m_aJSDialogPayloads.clear();
+
+    // When the user opens the AutoFilter popup:
+    pDocument->postUnoCommand(".uno:DataSelect", nullptr, false);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the list of values, which can hold every value of the column, reaches the client
+    // once, in the message of the whole popup:
+    int nLists = 0;
+    for (const std::string& rPayload : aView.m_aJSDialogPayloads)
+    {
+        if (rPayload.find("\"id\": \"check_list_box\"") == std::string::npos)
+            continue;
+        ++nLists;
+        CPPUNIT_ASSERT(rPayload.find("\"type\": \"modalpopup\"") != std::string::npos);
+    }
+    // Without the accompanying fix in place, this test would have failed with:
+    // - Expected: 1
+    // - Actual  : 2
+    // i.e. an update of the list went out before the popup, which has the list as well.
+    CPPUNIT_ASSERT_EQUAL(1, nLists);
 }
 
 void DesktopKitTest::testAutoCorrectDialogOnlyOnce()
