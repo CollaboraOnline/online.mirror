@@ -17,7 +17,7 @@ describe(['tagdesktop'], 'Slideshow of a group that reaches far outside the slid
 			win = w;
 		});
 		cy.cGet('.notebookbar #Slideshow-tab-label').click();
-		cy.cGet('.notebookbar #slide-fullscreen-presentation-button').click();
+		cy.cGet('.notebookbar #slide-presentation-button').click();
 		cy.then(function() {
 			impressHelper.waitForSlideShowIdle(win);
 		});
