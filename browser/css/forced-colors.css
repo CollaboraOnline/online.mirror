@@ -192,4 +192,10 @@
 		}
 	}
 
+	/* Selected treeview entries use system highlight colors; override later branding rules. */
+	.ui-treeview .ui-treeview-entry.selected {
+		background-color: Highlight !important;
+		color: HighlightText !important;
+		border-color: Highlight !important;
+	}
 }
