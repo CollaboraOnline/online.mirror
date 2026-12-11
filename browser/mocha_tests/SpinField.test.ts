@@ -133,6 +133,41 @@ describe('JSDialog spin field', function () {
 		checkStepping(germanField, ',', '.');
 	});
 
+	it('a snapping field steps from between two steps to the next one', function () {
+		const input = openField(
+			{ ...field('6', 100, 5), value: 6, snapToStep: true },
+			'.',
+		);
+		click('up');
+		nodeassert.strictEqual(parseFloat(input.value), 10);
+		click('up');
+		nodeassert.strictEqual(parseFloat(input.value), 15);
+
+		input.value = '6';
+		click('down');
+		nodeassert.strictEqual(parseFloat(input.value), 5);
+		click('down');
+		nodeassert.strictEqual(parseFloat(input.value), 0);
+	});
+
+	it('a snapping field with a fractional step stays on its steps', function () {
+		const input = openField(
+			{ ...field('0.3', 1, 0.1), value: 0.3, snapToStep: true },
+			'.',
+		);
+		click('up');
+		nodeassert.strictEqual(parseFloat(input.value), 0.4);
+		click('down');
+		click('down');
+		nodeassert.strictEqual(parseFloat(input.value), 0.2);
+	});
+
+	it('a field that does not snap adds the step to any value', function () {
+		const input = openField({ ...field('6', 100, 5), value: 6 }, '.');
+		click('up');
+		nodeassert.strictEqual(parseFloat(input.value), 11);
+	});
+
 	it('Ctrl+Home sets the minimum value', function () {
 		const input = openField(englishField, '.');
 		// The field starts at its minimum, so raise it first.

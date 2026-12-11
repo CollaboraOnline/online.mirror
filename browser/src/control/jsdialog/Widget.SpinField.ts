@@ -80,6 +80,8 @@ interface SpinFieldContainer extends HTMLDivElement {
 	_unit: string;
 	_inFlight?: ValuesInFlight;
 	onSetValue?: (value: string) => void;
+	/// Whether a step goes to the next multiple of the step in its direction.
+	_snapToStep?: boolean;
 }
 
 type SpinFieldControls = {
@@ -173,6 +175,17 @@ const _spinFieldStep = function (
 	if (isNaN(current)) current = 0;
 
 	let newVal = current + direction * step;
+	if (div._snapToStep) {
+		// a value between two multiples of the step counts as the one behind it in the
+		// direction of the step, so the step ends on the next multiple
+		const steps = current / step;
+		const nearest = Math.round(steps);
+		const behind =
+			Math.abs(steps - nearest) < 1e-9 ? nearest
+			: direction > 0 ? Math.floor(steps)
+			: Math.ceil(steps);
+		newVal = (behind + direction) * step;
+	}
 	const precision = _getStepPrecision(step);
 	newVal = parseFloat(newVal.toFixed(precision));
 
@@ -321,6 +334,7 @@ JSDialog.baseSpinField = function (
 	}
 
 	div._step = data.step != undefined ? data.step : 1;
+	if (data.snapToStep === true) div._snapToStep = true;
 	if (data.digits != undefined) div._digits = data.digits;
 
 	const isDisabled = data.enabled === false;

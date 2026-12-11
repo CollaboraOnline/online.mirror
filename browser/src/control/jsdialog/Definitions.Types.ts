@@ -442,6 +442,7 @@ interface SpinFieldWidgetJSON extends WidgetJSON {
 	min?: number;
 	max?: number;
 	step?: number;
+	snapToStep?: boolean; // steps go from one multiple of step to the next
 	unit?: string;
 	unitLabel?: string;
 	digits?: number;
