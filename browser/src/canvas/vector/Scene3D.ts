@@ -2893,7 +2893,7 @@ namespace cool {
 
 		/// Whether the body of rotation goes all round with no back scale, so its last slice
 		/// meets its first.
-		private static turnsAllRound(primitive: Primitive3D): boolean {
+		static turnsAllRound(primitive: Primitive3D): boolean {
 			return (
 				Scene3D.backScaleOf(primitive) === 1 &&
 				!!primitive.horizontalSegments &&

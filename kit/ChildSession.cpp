@@ -725,6 +725,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "convertobjects") ||
                tokens.equals(0, "deleteobjects") ||
                tokens.equals(0, "setobjectedgerounding") ||
+               tokens.equals(0, "setobjectbackscale") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -838,9 +839,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
         {
             return convertObjects(tokens);
         }
-        else if (tokens.equals(0, "setobjectedgerounding"))
+        else if (tokens.equals(0, "setobjectedgerounding") ||
+                 tokens.equals(0, "setobjectbackscale"))
         {
-            return setObjectEdgeRounding(tokens);
+            return setObjects3DPercent(tokens);
         }
         else if (tokens.equals(0, "deleteobjects"))
         {
@@ -2670,27 +2672,31 @@ bool ChildSession::convertObjects(const StringVector& tokens)
     return true;
 }
 
-bool ChildSession::setObjectEdgeRounding(const StringVector& tokens)
+bool ChildSession::setObjects3DPercent(const StringVector& tokens)
 {
+    const std::string command = tokens[0];
     std::string objectIds;
     int percent = 0;
 
     if (tokens.size() != 3 || !getTokenString(tokens[1], "ids", objectIds)
         || !getTokenInteger(tokens[2], "percent", percent))
     {
-        sendTextFrameAndLogError("error: cmd=setobjectedgerounding kind=syntax");
+        sendTextFrameAndLogError("error: cmd=" + command + " kind=syntax");
         return false;
     }
 
-    // Rounding the edges changes the document, which a read-only view may not do.
+    // The settings change the document, which a read-only view may not do.
     if (isReadOnly())
     {
-        sendTextFrameAndLogError("error: cmd=setobjectedgerounding kind=failure");
+        sendTextFrameAndLogError("error: cmd=" + command + " kind=failure");
         return false;
     }
 
     getLOKitDocument()->setView(_viewId);
-    getLOKitDocument()->setObjectEdgeRounding(objectIds.c_str(), percent);
+    if (command == "setobjectedgerounding")
+        getLOKitDocument()->setObjectEdgeRounding(objectIds.c_str(), percent);
+    else
+        getLOKitDocument()->setObjectBackScale(objectIds.c_str(), percent);
     return true;
 }
 

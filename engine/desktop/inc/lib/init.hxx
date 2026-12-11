@@ -280,6 +280,7 @@ namespace desktop {
         void convertObjects(const char* pObjectIds, const char* pTo) override;
         bool deleteObjects(const char* pObjectIds) override;
         void setObjectEdgeRounding(const char* pObjectIds, int nPercent) override;
+        void setObjectBackScale(const char* pObjectIds, int nPercent) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,
@@ -311,6 +312,9 @@ namespace desktop {
 
     private:
         std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
+        /// Sets a percent attribute of the 3D objects of those ids, from 0 to nMost.
+        void setObjects3DPercent(const char* pObjectIds, int nPercent, sal_uInt16 nWhich,
+                                 int nMost);
     };
 
     struct DESKTOP_DLLPUBLIC COKitImpl : public COKit

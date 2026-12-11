@@ -1500,6 +1500,20 @@ struct COKitDocument
     virtual void setObjectEdgeRounding(const char* pObjectIds, int nPercent) = 0;
 
     /**
+     * Sets how large the back face of 3D objects is against the front face, on the page the view
+     * shows, as one undo step. An extruded or rotated object narrows or widens from front to
+     * back. A 3D scene passes the value on to all the 3D objects in it.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nPercent the size of the back face, from 0 for a point to 10000. 100 keeps the size
+     *        of the front face.
+     *
+     * Nothing changes for a value outside 0 to 10000, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectBackScale(const char* pObjectIds, int nPercent) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

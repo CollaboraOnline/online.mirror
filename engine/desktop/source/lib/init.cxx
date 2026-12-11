@@ -242,6 +242,7 @@
 #include <sfx2/frame.hxx>
 #include <sfx2/sfxsids.hrc>
 #include <sfx2/ipclient.hxx>
+#include <svl/intitem.hxx>
 #include <svl/stritem.hxx>
 #include <vcl/filter/PDFiumLibrary.hxx>
 #include <vcl/pdf/HybridPDF.hxx>
@@ -269,7 +270,7 @@
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/svditer.hxx>
-#include <svx/svx3ditems.hxx>
+#include <svx/svddef.hxx>
 #include <svx/svxids.hrc>
 #include <svx/ucsubset.hxx>
 #include <svx/PaletteManager.hxx>
@@ -6268,19 +6269,18 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 }
 
 /*
-    Sets how far the edges of the 3D objects of those ids are rounded, on the page the view shows,
-    as one undo step. A 3D scene passes the value on to every 3D object in it, also to those in a
-    scene inside it.
+    Sets the attribute nWhich, a percent from 0 to nMost, on the 3D objects of those ids, on the
+    page the view shows, as one undo step. A 3D scene passes the value on to every 3D object in
+    it, also to those in a scene inside it.
 
     Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
-    for a value outside 0 to 100, for an id that names no object on the page, for an object that
+    for a value outside 0 to nMost, for an id that names no object on the page, for an object that
     is not 3D, for an object the view does not reach, and for objects that do not all sit at the
     same level.
 */
-void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
+void COKitDocumentImpl::setObjects3DPercent(const char* pObjectIds, int nPercent,
+                                            sal_uInt16 nWhich, int nMost)
 {
-    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectEdgeRounding");
-
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
     SetLastExceptionMsg();
@@ -6295,9 +6295,9 @@ void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPerce
     if (SfxViewShell::IsCurrentKitViewReadOnly())
         return;
 
-    if (nPercent < 0 || nPercent > 100)
+    if (nPercent < 0 || nPercent > nMost)
     {
-        SetLastExceptionMsg(u"The edges are rounded by 0 to 100 percent"_ustr);
+        SetLastExceptionMsg("The value lies outside 0 to " + OUString::number(nMost) + " percent");
         return;
     }
 
@@ -6323,7 +6323,7 @@ void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPerce
         }
     }
 
-    // The undo of a scene keeps the attributes of all the objects in it. Rounded edges can change
+    // The undo of a scene keeps the attributes of all the objects in it. The attribute can change
     // the size of the 3D content, and the scene fits its frame to the new size.
     SdrModel& rModel(aObjects.front()->getSdrModelFromSdrObject());
     rModel.BegUndo(SvxResId(STR_EditSetAttributes)
@@ -6336,13 +6336,32 @@ void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPerce
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         {
             const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
-            pObject->SetMergedItem(
-                makeSvx3DPercentDiagonalItem(static_cast<sal_uInt16>(nPercent)));
+            pObject->SetMergedItem(SfxUInt16Item(nWhich, static_cast<sal_uInt16>(nPercent)));
         }
         pObject->SetChanged();
         pObject->BroadcastObjectChange();
     }
     rModel.EndUndo();
+}
+
+/*
+    Sets how far the edges of the 3D objects of those ids are rounded, from 0 to 100 percent, as
+    setObjects3DPercent describes.
+*/
+void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectEdgeRounding");
+    setObjects3DPercent(pObjectIds, nPercent, SDRATTR_3DOBJ_PERCENT_DIAGONAL, 100);
+}
+
+/*
+    Sets how large the back face of the 3D objects of those ids is against the front face, from 0
+    to 10000 percent, as setObjects3DPercent describes.
+*/
+void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectBackScale");
+    setObjects3DPercent(pObjectIds, nPercent, SDRATTR_3DOBJ_BACKSCALE, 10000);
 }
 
 /*
