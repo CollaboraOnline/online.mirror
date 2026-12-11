@@ -61,8 +61,11 @@ def coolwsd_command(port, workers, cores):
             '--o:admin_console.username=admin', '--o:admin_console.password=admin']
 
 
-def allow_cores():
+def raise_limits():
     resource.setrlimit(resource.RLIMIT_CORE, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+    # A shell's soft limit is often 1024 descriptors, too few for coolwsd with many documents open.
+    _, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
 
 
 def wait_until_ready(wsd, port):
@@ -123,7 +126,7 @@ def run_chunk(chunk, tasks, args):
             f.write(f'{task}\t{path}\n')
     with open(os.path.join(chunk, 'coolwsd.log'), 'w') as log:
         wsd = subprocess.Popen(coolwsd_command(args.port, args.workers, args.cores), cwd=TREE,
-                               stdout=log, stderr=subprocess.STDOUT, preexec_fn=allow_cores)
+                               stdout=log, stderr=subprocess.STDOUT, preexec_fn=raise_limits)
         try:
             wait_until_ready(wsd, args.port)
             client.run('localhost', args.port, [path for _, path in tasks], chunk, args.workers)
