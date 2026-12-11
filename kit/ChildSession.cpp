@@ -724,6 +724,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "selectobjects") ||
                tokens.equals(0, "convertobjects") ||
                tokens.equals(0, "deleteobjects") ||
+               tokens.equals(0, "setobjectedgerounding") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -836,6 +837,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
         else if (tokens.equals(0, "convertobjects"))
         {
             return convertObjects(tokens);
+        }
+        else if (tokens.equals(0, "setobjectedgerounding"))
+        {
+            return setObjectEdgeRounding(tokens);
         }
         else if (tokens.equals(0, "deleteobjects"))
         {
@@ -2662,6 +2667,30 @@ bool ChildSession::convertObjects(const StringVector& tokens)
 
     getLOKitDocument()->setView(_viewId);
     getLOKitDocument()->convertObjects(objectIds.c_str(), to.c_str());
+    return true;
+}
+
+bool ChildSession::setObjectEdgeRounding(const StringVector& tokens)
+{
+    std::string objectIds;
+    int percent = 0;
+
+    if (tokens.size() != 3 || !getTokenString(tokens[1], "ids", objectIds)
+        || !getTokenInteger(tokens[2], "percent", percent))
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectedgerounding kind=syntax");
+        return false;
+    }
+
+    // Rounding the edges changes the document, which a read-only view may not do.
+    if (isReadOnly())
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectedgerounding kind=failure");
+        return false;
+    }
+
+    getLOKitDocument()->setView(_viewId);
+    getLOKitDocument()->setObjectEdgeRounding(objectIds.c_str(), percent);
     return true;
 }
 

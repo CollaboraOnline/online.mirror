@@ -2300,6 +2300,8 @@ abstract class SelectionSection extends CanvasSectionObject {
 		this.tellTheStatusBar();
 		// a text edit that starts or ends, or a mode, changes whether the button is there
 		TextEditButtonSection.follow();
+		// the objects that arrive change what the fields of the 3D tab show
+		ImpressObject3DTab.follow();
 		this.drawTheMotionPaths();
 		this.drawTheInteraction();
 		this.drawTheCopies();

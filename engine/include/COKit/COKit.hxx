@@ -1483,6 +1483,23 @@ struct COKitDocument
     virtual bool deleteObjects(const char* pObjectIds) = 0;
 
     /**
+     * Sets how far the edges of 3D objects are rounded, on the page the view shows, as one undo
+     * step. The front and back faces of an extruded or rotated object meet its sides in a slanted
+     * strip instead of a sharp edge. A 3D scene passes the value on to all the 3D objects in it.
+     *
+     * @param pObjectIds the objects, as a comma separated list of the ids
+     *        SdrObject::GetUniqueID() answers: 3D scenes and 3D objects. They all sit at the same
+     *        level: directly on the page, or in one and the same group or scene.
+     * @param nPercent the width of the strip, from 0 for a sharp edge to 100.
+     *
+     * Nothing changes for a document that is not a presentation or a drawing, for a read-only
+     * view, for a value outside 0 to 100, for an id that names no object on the page, for an
+     * object that is not 3D, for an object the view cannot mark, or for objects that do not sit
+     * at the same level.
+     */
+    virtual void setObjectEdgeRounding(const char* pObjectIds, int nPercent) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

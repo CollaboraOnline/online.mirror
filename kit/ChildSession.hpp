@@ -243,6 +243,8 @@ private:
     /// Converts the objects the client names to curves, polygons, contours or editable paths,
     /// and each new object keeps the id of the object it replaces.
     bool convertObjects(const StringVector& tokens);
+    /// Sets how far the edges of the 3D objects the client names are rounded, in percent.
+    bool setObjectEdgeRounding(const StringVector& tokens);
     /// Deletes the objects the client names. The client is told when nothing is deleted.
     bool deleteObjects(const StringVector& tokens);
     /// Moves, adds and removes the points and weights of a drawing object's path which the client

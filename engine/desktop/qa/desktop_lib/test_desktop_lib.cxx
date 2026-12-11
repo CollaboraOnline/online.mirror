@@ -147,6 +147,7 @@
 #include <svx/svdglue.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
+#include <svx/svx3ditems.hxx>
 #include <basegfx/matrix/b3dhommatrix.hxx>
 
 #include <cppunit/TestAssert.h>
@@ -492,6 +493,7 @@ public:
     void testDeleteObjects();
     void testSelectObjectsEndsTheTextEdit();
     void testSelectObjectsEndsTheTextEditInCalc();
+    void testSetObjectEdgeRounding();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -699,6 +701,7 @@ public:
     CPPUNIT_TEST(testDeleteObjects);
     CPPUNIT_TEST(testSelectObjectsEndsTheTextEdit);
     CPPUNIT_TEST(testSelectObjectsEndsTheTextEditInCalc);
+    CPPUNIT_TEST(testSetObjectEdgeRounding);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9602,6 +9605,74 @@ void DesktopKitTest::testDeleteObjects()
     SdrObject* pBack = pPage->FindObjectByUniqueID(nGroupId);
     CPPUNIT_ASSERT(pBack);
     CPPUNIT_ASSERT_EQUAL(size_t(2), pBack->GetSubList()->GetObjCount());
+}
+
+void DesktopKitTest::testSetObjectEdgeRounding()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    SdrObject* pSphere = pScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pSphere));
+    E3dScene* pInner = nullptr;
+    for (const rtl::Reference<SdrObject>& pObject : *pScene->GetSubList())
+        if (!pInner)
+            pInner = DynCastE3dScene(pObject.get());
+    CPPUNIT_ASSERT(pInner);
+    const SdrObject* pCube = pInner->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(pCube);
+
+    auto roundingOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_PERCENT_DIAGONAL).GetValue(); };
+    const sal_uInt16 nSphereWas(roundingOf(pSphere));
+    const sal_uInt16 nCubeWas(roundingOf(pCube));
+    CPPUNIT_ASSERT(nSphereWas != 40);
+    CPPUNIT_ASSERT(nCubeWas != 40);
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+
+    // A value outside 0 to 100 leaves the objects as they are.
+    pDocument->setObjectEdgeRounding(aSceneId.getStr(), 101);
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, roundingOf(pSphere));
+
+    // An object that is not 3D leaves all of them as they are.
+    SdrPage* pPage = pPageView->GetPage();
+    rtl::Reference<SdrRectObj> pRect = new SdrRectObj(pPage->getSdrModelFromSdrPage(),
+                                                      tools::Rectangle(1000, 1000, 5000, 5000));
+    pPage->InsertObject(pRect.get());
+    const OString aBoth(aSceneId + "," + OString::number(pRect->GetUniqueID()));
+    pDocument->setObjectEdgeRounding(aBoth.getStr(), 40);
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, roundingOf(pSphere));
+
+    // A read-only view changes nothing.
+    KitHelper::setViewReadOnly(pDocument->getView(), true);
+    pDocument->setObjectEdgeRounding(aSceneId.getStr(), 40);
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, roundingOf(pSphere));
+    KitHelper::setViewReadOnly(pDocument->getView(), false);
+
+    // The scene passes the value on to its objects, also to the cube in the scene inside it.
+    pDocument->setObjectEdgeRounding(aSceneId.getStr(), 40);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(40), roundingOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(40), roundingOf(pCube));
+
+    // It is one step to undo, which puts back the values of all of them.
+    boost::property_tree::ptree aTree;
+    std::stringstream aStream(pDocument->getCommandValues(".uno:Undo"));
+    boost::property_tree::read_json(aStream, aTree);
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(1), aTree.get_child("actions").size());
+    pDocument->postUnoCommand(".uno:Undo", "", false);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, roundingOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(nCubeWas, roundingOf(pCube));
+
+    // A 3D object inside the scene is changed on its own.
+    pDocument->setObjectEdgeRounding(OString::number(pSphere->GetUniqueID()).getStr(), 40);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(40), roundingOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(nCubeWas, roundingOf(pCube));
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

@@ -32,6 +32,7 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
 		this._controlHandlers['tabpage'] = this._overriddenTabPageHandler;
 		this._controlHandlers['linetransparency'] = this._lineTransparencyControl;
 		this._controlHandlers['linewidth'] = JSDialog.LineWidthField;
+		this._controlHandlers['object3dpercent'] = JSDialog.Object3DPercentField;
 
 		this._toolitemHandlers['.uno:XLineColor'] = JSDialog.colorPickerButton;
 		this._toolitemHandlers['.uno:FontColor'] = JSDialog.colorPickerButton;

@@ -1066,6 +1066,7 @@ class GraphicSelection {
 		// section stands for the selection as it is now.
 		this.updateGroupButtons();
 		TextEditButtonSection.follow();
+		ImpressObject3DTab.follow();
 	}
 
 	/// The buttons beside the bands of groups and diagrams, by name.

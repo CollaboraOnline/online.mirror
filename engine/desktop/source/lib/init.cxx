@@ -269,6 +269,7 @@
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/svditer.hxx>
+#include <svx/svx3ditems.hxx>
 #include <svx/svxids.hrc>
 #include <svx/ucsubset.hxx>
 #include <svx/PaletteManager.hxx>
@@ -6264,6 +6265,84 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 
     pView->DeleteObjects(aObjects);
     return true;
+}
+
+/*
+    Sets how far the edges of the 3D objects of those ids are rounded, on the page the view shows,
+    as one undo step. A 3D scene passes the value on to every 3D object in it, also to those in a
+    scene inside it.
+
+    Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
+    for a value outside 0 to 100, for an id that names no object on the page, for an object that
+    is not 3D, for an object the view does not reach, and for objects that do not all sit at the
+    same level.
+*/
+void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectEdgeRounding");
+
+    SolarMutexGuard aGuard;
+    auto const scope = createRemoteDocumentScope();
+    SetLastExceptionMsg();
+
+    const COKitDocumentType eType(getDocumentType());
+    if (eType != COKitDocumentType::PRESENTATION && eType != COKitDocumentType::DRAWING)
+    {
+        SetLastExceptionMsg(u"3D objects are changed by their ids only on a slide or a page"_ustr);
+        return;
+    }
+
+    if (SfxViewShell::IsCurrentKitViewReadOnly())
+        return;
+
+    if (nPercent < 0 || nPercent > 100)
+    {
+        SetLastExceptionMsg(u"The edges are rounded by 0 to 100 percent"_ustr);
+        return;
+    }
+
+    SfxViewShell* pViewShell = SfxViewShell::Current();
+    SdrView* pView = pViewShell ? pViewShell->GetDrawView() : nullptr;
+    SdrPageView* pPageView = pView ? pView->GetSdrPageView() : nullptr;
+    if (!pPageView || !pPageView->GetPage())
+    {
+        SetLastExceptionMsg(u"The view shows no page to change 3D objects on"_ustr);
+        return;
+    }
+
+    std::vector<SdrObject*> aObjects;
+    if (!lcl_objectsToChange(*pPageView, lcl_idsOf(pObjectIds), aObjects) || aObjects.empty())
+        return;
+
+    for (const SdrObject* pObject : aObjects)
+    {
+        if (!DynCastE3dObject(pObject))
+        {
+            SetLastExceptionMsg(u"The object is not a 3D object"_ustr);
+            return;
+        }
+    }
+
+    // The undo of a scene keeps the attributes of all the objects in it. Rounded edges can change
+    // the size of the 3D content, and the scene fits its frame to the new size.
+    SdrModel& rModel(aObjects.front()->getSdrModelFromSdrObject());
+    rModel.BegUndo(SvxResId(STR_EditSetAttributes)
+                       .replaceFirst("%1", aObjects.size() == 1
+                                               ? aObjects.front()->TakeObjNameSingul()
+                                               : aObjects.front()->TakeObjNamePlural()));
+    for (SdrObject* pObject : aObjects)
+    {
+        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoGeoObject(*pObject));
+        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
+        {
+            const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
+            pObject->SetMergedItem(
+                makeSvx3DPercentDiagonalItem(static_cast<sal_uInt16>(nPercent)));
+        }
+        pObject->SetChanged();
+        pObject->BroadcastObjectChange();
+    }
+    rModel.EndUndo();
 }
 
 /*

@@ -454,6 +454,7 @@
 /// <reference path="../src/control/onboarding/Control.OnboardingTour.ts" />
 /// <reference path="../src/control/Control.UIManager.ts" />
 /// <reference path="../src/control/Notebookbar.AIAssistantTab.ts" />
+/// <reference path="../src/control/Notebookbar.ImpressObject3DTab.ts" />
 /// <reference path="../src/control/Notebookbar.WriterReferencesTab.ts" />
 /// <reference path="../src/control/Notebookbar.WriterTableTab.ts" />
 /// <reference path="../src/control/Notebookbar.TableDesignTabBase.ts" />
