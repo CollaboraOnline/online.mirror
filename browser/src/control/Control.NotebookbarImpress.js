@@ -156,6 +156,10 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 				'context': 'Table',
 				'accessibility': { focusBack: false, combination: 'TB', de: null }
 			},
+			// Of the tabs that share a context, the last one becomes the active tab. The 3D tab
+			// stands before the Shape tab, so a selected 3D object opens the Shape tab.
+			cool.VectorRenderingConfig.isEnabled()
+				? JSDialog.ImpressObject3DTab.getEntry() : null,
 			{
 				'id': 'Shape-tab-label',
 				'text': _('Shape'),
@@ -229,6 +233,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 			this.getFormTab(),
 			this.getTableDesignTab(),
 			this.getTableTab(),
+			this.getObject3DTab(),
 			this.getShapeTab(),
 			this.getPictureTab(),
 			this.getChartTab(),
@@ -549,6 +554,13 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 		if (!cool.VectorRenderingConfig.isEnabled())
 			return null;
 		const tab = JSDialog.ImpressFormTab;
+		return this.getTabPage(tab.getName(), tab.getContent());
+	},
+
+	getObject3DTab: function() {
+		if (!cool.VectorRenderingConfig.isEnabled())
+			return null;
+		const tab = JSDialog.ImpressObject3DTab;
 		return this.getTabPage(tab.getName(), tab.getContent());
 	},
 
