@@ -56,7 +56,7 @@ class TextEditButtonSection extends HTMLObjectSection {
     div.replaceChildren(
       <button
         type="button"
-        class="button button-primary"
+        class="button"
         onClick={() => TextEditButtonSection.press()}
       >
         {_('Edit Text')}
