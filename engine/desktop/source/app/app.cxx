@@ -842,6 +842,25 @@ void restartOnMac(bool passArguments) {
 
 }
 
+namespace {
+
+// Whether the process has begun to end and its DLLs are being detached. On other platforms this is
+// always false.
+bool IsProcessExiting()
+{
+#ifdef _WIN32
+    using DllShutdownInProgressFunction = BOOLEAN(NTAPI*)();
+    DllShutdownInProgressFunction pDllShutdownInProgress
+        = reinterpret_cast<DllShutdownInProgressFunction>(
+            GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "RtlDllShutdownInProgress"));
+    return pDllShutdownInProgress && pDllShutdownInProgress();
+#else
+    return false;
+#endif
+}
+
+}
+
 void Desktop::Exception(ExceptionCategory /*nCategory*/)
 {
     // protect against recursive calls
@@ -856,31 +875,51 @@ void Desktop::Exception(ExceptionCategory /*nCategory*/)
 
     bInException = true;
 
-    // The flush of the configuration that follows writes the list of the saved documents to the
-    // profile.
-    if (IsEmergencySaveEnabled())
+    // The emergency save and the flush of the configuration both need the thread that writes the
+    // configuration, and no thread runs once the process has begun to end. An exception from
+    // either one is caught here, so the report shows the crash that brought the process here.
+    if (!IsProcessExiting())
     {
-        // The app is going down, so the save reports no progress.
-        comphelper::COKit::setStatusIndicatorCallback(nullptr, nullptr);
+        if (IsEmergencySaveEnabled())
+        {
+            // The app is going down, so the save reports no progress.
+            comphelper::COKit::setStatusIndicatorCallback(nullptr, nullptr);
 
+            try
+            {
+                Reference<XDispatch> xRecovery = css::frame::theAutoRecovery::get(
+                    ::comphelper::getProcessComponentContext());
+                Reference<css::util::XURLTransformer> xParser = css::util::URLTransformer::create(
+                    ::comphelper::getProcessComponentContext());
+                css::util::URL aCommand;
+                aCommand.Complete = u"vnd.sun.star.autorecovery:/doEmergencySave"_ustr;
+                xParser->parseStrict(aCommand);
+                xRecovery->dispatch(aCommand, cpo::uno::Sequence<css::beans::PropertyValue>());
+            }
+            catch (const cpo::uno::Exception&)
+            {
+                TOOLS_WARN_EXCEPTION("desktop.app", "emergency save failed");
+            }
+            catch (...)
+            {
+                SAL_WARN("desktop.app", "emergency save failed");
+            }
+        }
+
+        // The flush writes the list of the saved documents to the profile.
         try
         {
-            Reference<XDispatch> xRecovery
-                = css::frame::theAutoRecovery::get(::comphelper::getProcessComponentContext());
-            Reference<css::util::XURLTransformer> xParser
-                = css::util::URLTransformer::create(::comphelper::getProcessComponentContext());
-            css::util::URL aCommand;
-            aCommand.Complete = u"vnd.sun.star.autorecovery:/doEmergencySave"_ustr;
-            xParser->parseStrict(aCommand);
-            xRecovery->dispatch(aCommand, cpo::uno::Sequence<css::beans::PropertyValue>());
+            FlushConfiguration();
         }
         catch (const cpo::uno::Exception&)
         {
-            TOOLS_WARN_EXCEPTION("desktop.app", "emergency save failed");
+            TOOLS_WARN_EXCEPTION("desktop.app", "flush of the configuration failed");
+        }
+        catch (...)
+        {
+            SAL_WARN("desktop.app", "flush of the configuration failed");
         }
     }
-
-    FlushConfiguration();
 
     m_xLockfile.reset();
 
