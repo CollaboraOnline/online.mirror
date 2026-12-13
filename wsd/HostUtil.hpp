@@ -150,8 +150,12 @@ private:
     /// invalid my-domain[1
     static std::string parseAlias(const std::string& aliasPattern);
 
-    /// As above, and sets @port to the port written after the host, or to 0 when there is none.
+    /// As above, and sets @port to the port written after the host, to 0 when there is none, or to
+    /// InvalidPort when it is not a whole number from 1 to 65535.
     static std::string parseAlias(const std::string& aliasPattern, int& port);
+
+    /// The port of an alias whose port is not a whole number from 1 to 65535.
+    static constexpr int InvalidPort = -1;
 
     /// Parse an alias_groups <host> value into a URI so its host and port can be read. The scheme
     /// is not used for matching; when it is missing https is assumed. Returns std::nullopt when the

@@ -27,6 +27,7 @@
 #include <common/Log.hpp>
 #include <common/RegexUtil.hpp>
 #include <common/Util.hpp>
+#include <net/Uri.hpp>
 
 #include <map>
 #include <optional>
@@ -195,8 +196,8 @@ std::string HostUtil::parseAlias(const std::string& aliasPattern, int& port)
         // make the hostname a regex matching itself
         Util::replaceAllSubStr(hostname, ".", "\\.");
 
-        if (matches[5].matched)
-            port = std::stoi(matches[5].str().substr(1));
+        if (matches[5].matched && !net::parsePort(matches[5].str().substr(1), port))
+            port = InvalidPort;
 
         return hostname;
     }
@@ -207,7 +208,9 @@ std::string HostUtil::parseAlias(const std::string& aliasPattern, int& port)
     if (std::regex_match(aliasPattern, matches, portRe) &&
         RegexUtil::isRegexValid(matches[1].str()))
     {
-        port = std::stoi(matches[2].str());
+        if (!net::parsePort(matches[2].str(), port))
+            port = InvalidPort;
+
         return matches[1].str();
     }
 
@@ -344,13 +347,26 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
             for (std::string& aliasPattern : Util::splitStringToVector(aliasString, '|'))
             {
                 int port = 0;
-                aliasPattern = parseAlias(aliasPattern, port);
-                if (aliasPattern.empty())
+                std::string parsed = parseAlias(aliasPattern, port);
+                if (parsed.empty())
                 {
                     if (!warnedInvalidRegex)
                         LOG_WRN("parseAliases: found invalid alias pattern: [" << aliasPattern << "] for uri" << uri);
                     continue;
                 }
+
+                const bool validPort = port != InvalidPort;
+                if (!validPort)
+                {
+                    // A blocked host is blocked on every port. An allowed one needs its port.
+                    LOG_WRN("parseAliases: the port of the alias ["
+                            << aliasPattern << "] of [" << uri
+                            << "] is not a number from 1 to 65535. The alias is "
+                            << (allow ? "not allowed" : "blocked on every port"));
+                    port = 0;
+                }
+
+                aliasPattern = std::move(parsed);
                 LOG_DBG("parseAliases: Mapped URI alias ["
                         << aliasPattern << "] to canonical URI [" << realUri.getAuthority()
                         << ']');
@@ -358,7 +374,8 @@ void HostUtil::parseAliases(Poco::Util::LayeredConfiguration& conf)
 #if ENABLE_FEATURE_LOCK
                 CommandControl::LockManager::mapUnlockLink(aliasPattern, path);
 #endif
-                HostUtil::addWopiHost(aliasPattern, port, allow);
+                if (validPort || !allow)
+                    HostUtil::addWopiHost(aliasPattern, port, allow);
             }
         }
         warnedInvalidRegex = true;

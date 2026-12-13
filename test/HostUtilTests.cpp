@@ -37,6 +37,7 @@ class HostUtilTests : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testFirstHostTrustedOnlyInFirstMode);
     CPPUNIT_TEST(testGroupHostMatchesItsOwnName);
     CPPUNIT_TEST(testWrittenPortIsMatched);
+    CPPUNIT_TEST(testInvalidAliasPort);
     CPPUNIT_TEST(testGetNewUriBracketsIPv6Host);
     CPPUNIT_TEST(testHostsWithoutAliasGroupsGetTheirOwnKey);
     CPPUNIT_TEST(testHostListWithGaps);
@@ -53,6 +54,7 @@ class HostUtilTests : public CPPUNIT_NS::TestFixture
     void testFirstHostTrustedOnlyInFirstMode();
     void testGroupHostMatchesItsOwnName();
     void testWrittenPortIsMatched();
+    void testInvalidAliasPort();
     void testGetNewUriBracketsIPv6Host();
     void testHostsWithoutAliasGroupsGetTheirOwnKey();
     void testHostListWithGaps();
@@ -144,6 +146,16 @@ void HostUtilTests::testParseAlias()
     // The colons of an IPv6 address are not a port.
     LOK_ASSERT_EQUAL_STR("2001:db8::1", HostUtil::parseAlias("2001:db8::1", port));
     LOK_ASSERT_EQUAL(0, port);
+
+    // A port outside the range of a TCP port is read as invalid, and the host is kept.
+    LOK_ASSERT_EQUAL_STR("test14\\.local",
+                         HostUtil::parseAlias("https://test14.local:70000", port));
+    LOK_ASSERT_EQUAL(HostUtil::InvalidPort, port);
+    LOK_ASSERT_EQUAL_STR("test15\\.local", HostUtil::parseAlias("test15.local:0", port));
+    LOK_ASSERT_EQUAL(HostUtil::InvalidPort, port);
+    LOK_ASSERT_EQUAL_STR("aliasname3.*\\.com",
+                         HostUtil::parseAlias("aliasname3.*\\.com:99999", port));
+    LOK_ASSERT_EQUAL(HostUtil::InvalidPort, port);
 }
 
 void HostUtilTests::testParseHostUri()
@@ -326,6 +338,54 @@ void HostUtilTests::testWrittenPortIsMatched()
     LOK_ASSERT(HostUtil::allowedWopiHost("open.example.com"));
     LOK_ASSERT(!HostUtil::allowedWopiHost("other.example.com"));
     LOK_ASSERT(!HostUtil::allowedWopiHost("blocked.example.com"));
+}
+
+/// An alias whose port is not a number from 1 to 65535 allows its host on no port, and still blocks
+/// its host when its group is blocked.
+void HostUtilTests::testInvalidAliasPort()
+{
+    constexpr std::string_view testname = __func__;
+
+    Poco::AutoPtr<Poco::Util::MapConfiguration> config(new Poco::Util::MapConfiguration);
+    config->setString("storage.wopi[@allow]", "true");
+    config->setString("storage.wopi.alias_groups", "");
+    config->setString("storage.wopi.alias_groups[@mode]", "groups");
+    config->setString("storage.wopi.alias_groups.group[0]", "");
+    config->setString("storage.wopi.alias_groups.group[0].host", "https://wopi.example.com");
+    config->setString("storage.wopi.alias_groups.group[0].host[@allow]", "true");
+    config->setString("storage.wopi.alias_groups.group[0].alias[0]", "https://zero.example.com:0");
+    config->setString("storage.wopi.alias_groups.group[0].alias[1]", "wide.example.com:70000");
+    config->setString("storage.wopi.alias_groups.group[1]", "");
+    config->setString("storage.wopi.alias_groups.group[1].host", "https://internal.example.org");
+    config->setString("storage.wopi.alias_groups.group[1].host[@allow]", "false");
+    config->setString("storage.wopi.alias_groups.group[1].alias[0]", "files.example.org:0");
+    config->setString("storage.wopi.alias_groups.group[2]", "");
+    config->setString("storage.wopi.alias_groups.group[2].host", "https://.*\\.example\\.org");
+    config->setString("storage.wopi.alias_groups.group[2].host[@allow]", "true");
+
+    const ScopedHostConfig scopedConfig(config.get());
+    resetHostState(true);
+
+    Poco::AutoPtr<Poco::Util::LayeredConfiguration> layered(new Poco::Util::LayeredConfiguration);
+    layered->add(Poco::Util::AbstractConfiguration::Ptr(config.get(), true));
+    HostUtil::parseAliases(*layered);
+
+    // The group host is allowed, and the aliases with an invalid port are not.
+    LOK_ASSERT(HostUtil::allowedWopiHost("wopi.example.com", 443));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("zero.example.com", 443));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("zero.example.com"));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("wide.example.com", 4464));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("wide.example.com"));
+
+    // Such an alias still names the group host.
+    LOK_ASSERT_EQUAL_STR("https://wopi.example.com:443/wopi/files/1",
+                         HostUtil::getNewUri(Poco::URI("https://zero.example.com/wopi/files/1")));
+
+    // The alias of the blocked group is blocked on every port, though the last group allows the
+    // other hosts of its domain.
+    LOK_ASSERT(HostUtil::allowedWopiHost("other.example.org", 443));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("files.example.org", 443));
+    LOK_ASSERT(!HostUtil::allowedWopiHost("files.example.org"));
 }
 
 void HostUtilTests::testGetNewUriBracketsIPv6Host()
