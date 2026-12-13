@@ -25,6 +25,7 @@
 #include <common/Util.hpp>
 #include <net/AsyncDNS.hpp>
 #include <net/HttpRequest.hpp>
+#include <net/NetUtil.hpp>
 #include <net/ServerSocket.hpp>
 #include <net/Socket.hpp>
 #include <test/helpers.hpp>
@@ -34,6 +35,7 @@
 
 #include <Poco/URI.h>
 
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <memory>
@@ -57,6 +59,8 @@ class HttpRequestTests final : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testParseRetryAfter);
     CPPUNIT_TEST(testSslHostname);
     CPPUNIT_TEST(testInvalidURI);
+    CPPUNIT_TEST(testInvalidPort);
+    CPPUNIT_TEST(testConnectPort);
     CPPUNIT_TEST(testIPv6Host);
     CPPUNIT_TEST(testBadResponse);
     CPPUNIT_TEST(testGoodResponse);
@@ -80,6 +84,8 @@ class HttpRequestTests final : public CPPUNIT_NS::TestFixture
     void testParseRetryAfter();
     void testSslHostname();
     void testInvalidURI();
+    void testInvalidPort();
+    void testConnectPort();
     void testIPv6Host();
     void testBadResponse();
     void testGoodResponse();
@@ -199,6 +205,73 @@ void HttpRequestTests::testInvalidURI()
     catch (const std::exception& ex)
     {
         // Pass.
+    }
+}
+
+void HttpRequestTests::testInvalidPort()
+{
+    constexpr std::string_view testname = __func__;
+
+    // A URI whose port is not a whole number from 1 to 65535 gives no session.
+    for (const std::string uri : { "http://localhost:8443abc", "http://localhost:70000",
+                                   "http://localhost:0", "http://localhost:+80" })
+        LOK_ASSERT_MESSAGE(uri, !http::Session::create(uri));
+
+    // Nor does a host with such a port.
+    bool rejected = false;
+    try
+    {
+        http::Session::createHttp("localhost:8443abc");
+    }
+    catch (const std::exception&)
+    {
+        rejected = true;
+    }
+    LOK_ASSERT(rejected);
+
+    // A valid port is kept, whether it comes in a URI or with the host.
+    std::shared_ptr<http::Session> session = http::Session::create("http://localhost:8443");
+    LOK_ASSERT(session);
+    LOK_ASSERT_EQUAL_STR("8443", session->port());
+    session = http::Session::createHttp("localhost:8443");
+    LOK_ASSERT(session);
+    LOK_ASSERT_EQUAL_STR("8443", session->port());
+}
+
+void HttpRequestTests::testConnectPort()
+{
+    constexpr std::string_view testname = __func__;
+
+    LOK_ASSERT(net::connect("127.0.0.1", std::to_string(_port), false,
+                            std::make_shared<ServerRequestHandler>()));
+
+    // A port that is not a whole number from 1 to 65535 connects nowhere.
+    const std::string trailing = std::to_string(_port) + "abc";
+    const std::string wrapped = std::to_string(_port + 65536);
+    LOK_ASSERT(!net::connect("127.0.0.1", trailing, false,
+                             std::make_shared<ServerRequestHandler>()));
+    LOK_ASSERT(!net::connect("127.0.0.1", wrapped, false,
+                             std::make_shared<ServerRequestHandler>()));
+
+    // An asynchronous connection to such a port fails at once, as one to an invalid host does.
+    // The result is shared with the callback, which could otherwise run later on the DNS thread.
+    for (const std::string& invalid : { trailing, wrapped })
+    {
+        struct Outcome
+        {
+            std::atomic<net::AsyncConnectResult> result = net::AsyncConnectResult::Unknown;
+            std::atomic<bool> connected = false;
+        };
+        const auto outcome = std::make_shared<Outcome>();
+        net::asyncConnect("127.0.0.1", invalid, false, std::make_shared<ServerRequestHandler>(),
+                          [outcome](const std::shared_ptr<StreamSocket>& socket,
+                                    net::AsyncConnectResult connectResult)
+                          {
+                              outcome->connected = socket != nullptr;
+                              outcome->result = connectResult;
+                          });
+        LOK_ASSERT_MESSAGE(invalid, outcome->result == net::AsyncConnectResult::HostNameError);
+        LOK_ASSERT_MESSAGE(invalid, !outcome->connected);
     }
 }
 

@@ -1216,10 +1216,17 @@ std::shared_ptr<Session> Session::create(std::string host, Protocol protocol, in
 
     if (!portString.empty())
     {
-        const auto [portInt, res] = NumUtil::i32FromString(portString);
+        int portInt = 0;
+        if (!net::parsePort(portString, portInt))
+        {
+            LOG_ERR_S("Invalid port [" << portString << "] of host [" << host
+                                       << "] to http::Session::create");
+            throw std::runtime_error("Invalid port [" + portString + "] of host [" + host +
+                                     "] to http::Session::create.");
+        }
+
         assert((port == 0 || port == portInt) && "Two conflicting port numbers given.");
-        if (res && portInt > 0)
-            port = portInt;
+        port = portInt;
     }
 
     port = (port > 0 ? port : getDefaultPort(protocol));
@@ -1597,8 +1604,8 @@ std::shared_ptr<Session> Session::create(const std::string& uri)
     if (portString.empty())
         return create(std::move(hostname), protocol, getDefaultPort(protocol));
 
-    const auto [port, success] = NumUtil::i32FromString(portString);
-    if (success && port > 0)
+    int port = 0;
+    if (net::parsePort(portString, port))
         return create(std::move(hostname), protocol, port);
 
     LOG_ERR_S("Invalid port [" << portString << "] in URI [" << uri

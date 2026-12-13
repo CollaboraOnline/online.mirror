@@ -17,7 +17,6 @@
 
 #include <config.h>
 
-#include <common/NumUtil.hpp>
 #include <common/Syscall.hpp>
 #include <common/Unit.hpp>
 #include <common/Util.hpp>
@@ -506,7 +505,8 @@ void asyncConnect(std::string host, const std::string& port, const bool isSSL,
                   const std::shared_ptr<ProtocolHandlerInterface>& protocolHandler,
                   const asyncConnectCB& asyncCb, const AddressFilter& addressFilter)
 {
-    if (host.empty() || port.empty())
+    int portNumber = 0;
+    if (host.empty() || !parsePort(port, portNumber))
     {
         LOG_ERR("Invalid host/port " << host << ':' << port);
         asyncCb(nullptr, AsyncConnectResult::HostNameError);
@@ -524,7 +524,7 @@ void asyncConnect(std::string host, const std::string& port, const bool isSSL,
     }
 #endif
 
-    net::AsyncDNS::DNSThreadFn callback = [isSSL, host, port, protocolHandler, asyncCb,
+    net::AsyncDNS::DNSThreadFn callback = [isSSL, host, port, portNumber, protocolHandler, asyncCb,
                                            addressFilter](const HostEntry& hostEntry)
     {
         std::shared_ptr<StreamSocket> socket;
@@ -561,8 +561,7 @@ void asyncConnect(std::string host, const std::string& port, const bool isSSL,
                         continue;
                     }
 
-                    auto addrWithPort =
-                        dupAddrWithPort(ai->ai_addr, ai->ai_addrlen, NumUtil::stoi(port));
+                    auto addrWithPort = dupAddrWithPort(ai->ai_addr, ai->ai_addrlen, portNumber);
                     int res = ::connect(fd, addrWithPort.get(), ai->ai_addrlen);
                     if (res < 0 && errno != EINPROGRESS)
                     {
@@ -623,7 +622,8 @@ connect(const std::string& host, const std::string& port, const bool isSSL,
 {
     std::shared_ptr<StreamSocket> socket;
 
-    if (host.empty() || port.empty())
+    int portNumber = 0;
+    if (host.empty() || !parsePort(port, portNumber))
     {
         LOG_ERR("Invalid host/port " << host << ':' << port);
         return socket;
@@ -669,8 +669,7 @@ connect(const std::string& host, const std::string& port, const bool isSSL,
                     continue;
                 }
 
-                auto addrWithPort =
-                    dupAddrWithPort(ai->ai_addr, ai->ai_addrlen, NumUtil::stoi(port));
+                auto addrWithPort = dupAddrWithPort(ai->ai_addr, ai->ai_addrlen, portNumber);
                 int res = ::connect(fd, addrWithPort.get(), ai->ai_addrlen);
                 if (res < 0 && errno != EINPROGRESS)
                 {
