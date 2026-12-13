@@ -69,6 +69,7 @@
 #include <net/AsyncDNS.hpp>
 #include <net/HttpRequest.hpp>
 #include <net/ServerSocket.hpp>
+#include <net/Uri.hpp>
 #if ENABLE_SSL
 #include <net/Ssl.hpp>
 #endif
@@ -3445,7 +3446,11 @@ void COOLWSD::handleOption(const std::string& optionName,
         _overrideSettings["logging.level_startup"] = "none";
     }
     else if (optionName == "port")
-        ClientPortNumber = NumUtil::stoi(value);
+    {
+        if (!net::parsePort(value, ClientPortNumber))
+            throw Poco::Util::InvalidArgumentException("--port=" + value +
+                                                       " is not a port from 1 to 65535");
+    }
 #if ENABLE_DEBUG
     else if (optionName == "find-free-port")
         FindFreePort = true;
