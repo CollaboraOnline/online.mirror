@@ -121,7 +121,13 @@ public:
         const bool secure
             = lowerScheme.starts_with("https") || lowerScheme.starts_with("wss");
 
-        const int portInt = port.empty() ? 0 : NumUtil::stoi(port);
+        int portInt = 0;
+        if (!port.empty() && !net::parsePort(port, portInt))
+        {
+            LOG_ERR_S("Invalid port in URI while creating WebSocketSession: " << uri);
+            return nullptr;
+        }
+
         return create(host, secure ? Protocol::HttpSsl : Protocol::HttpUnencrypted, portInt);
     }
 

@@ -409,7 +409,8 @@ UnitBase::TestResult UnitSession::testSlideShow()
         StringVector tokens(StringVector::tokenize(docResponse.substr(11), ' '));
         // "downloadas: downloadId= port= id=slideshow"
         const std::string downloadId = tokens[0].substr(std::string_view("downloadId=").size());
-        const int port = NumUtil::stoi(tokens[1].substr(std::string_view("port=").size()));
+        int port = 0;
+        LOK_ASSERT(net::parsePort(tokens[1].substr(std::string_view("port=").size()), port));
         const std::string id = tokens[2].substr(std::string_view("id=").size());
         LOK_ASSERT(!downloadId.empty());
         LOK_ASSERT_EQUAL(static_cast<int>(Poco::URI(helpers::getTestServerURI()).getPort()), port);
@@ -543,8 +544,9 @@ UnitBase::TestResult UnitSession::testSlideShowMultiDL()
             StringVector tokens(StringVector::tokenize(response.substr(11), ' '));
             // "downloadas: downloadId= port= id=slideshow"
             const std::string downloadId = tokens[0].substr(std::string_view("downloadId=").size());
-            const int port =
-                NumUtil::stoi(std::string_view(tokens[1]).substr(std::string_view("port=").size()));
+            int port = 0;
+            LOK_ASSERT(net::parsePort(
+                std::string_view(tokens[1]).substr(std::string_view("port=").size()), port));
             const std::string id_has = tokens[2].substr(std::string_view("id=").size());
             LOK_ASSERT(!downloadId.empty());
             LOK_ASSERT_EQUAL(static_cast<int>(Poco::URI(helpers::getTestServerURI()).getPort()),
