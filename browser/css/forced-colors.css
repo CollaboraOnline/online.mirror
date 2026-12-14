@@ -153,6 +153,13 @@
 		mask: var(--icon-url) no-repeat center / contain;
 	}
 
+	[id^='slidelayoutgrid'] img.icon-maskable {
+		content: normal !important;
+		background-color: transparent !important;
+		-webkit-mask: none !important;
+		mask: none !important;
+	}
+
 	/* The submenu arrow is a mask painted in background-color, and the colour
 	   forced on that property is the surface it sits on, so it vanishes. */
 	.ui-combobox-entry.ui-has-menu::after {
@@ -172,7 +179,7 @@
 	}
 
 	@layer forced-colors-icons {
-		:is(.unotoolbutton, .unobutton) img.icon-maskable:not(.locking-disabled img) {
+		:is(.unotoolbutton, .unobutton) img.icon-maskable:not(.locking-disabled img, [id^='slidelayoutgrid'] img) {
 			background-color: ButtonText !important;
 			background-image: none !important;
 			padding-left: 0 !important;
