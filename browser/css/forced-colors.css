@@ -160,6 +160,17 @@
 		background-color: CanvasText !important;
 	}
 
+	.spinfieldbutton-up::after,
+	.spinfieldbutton-down::after {
+		forced-color-adjust: none;
+		border-color: ButtonText transparent !important;
+	}
+
+	.spinfieldcontainer[disabled] .spinfieldbutton-up::after,
+	.spinfieldcontainer[disabled] .spinfieldbutton-down::after {
+		border-color: GrayText transparent !important;
+	}
+
 	@layer forced-colors-icons {
 		:is(.unotoolbutton, .unobutton) img.icon-maskable:not(.locking-disabled img) {
 			background-color: ButtonText !important;
