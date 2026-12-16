@@ -335,14 +335,15 @@ namespace cool {
 		}
 
 		// A color of the document drawn over the given surface. On a dark view
-		// a dark surface lightens it. A picture keeps the colors it has.
+		// a dark surface lightens it until the two reach the text contrast.
+		// A picture keeps the colors it has.
 		private _readableColor(color: string, surface: string): string {
 			if (
 				this._pictureDepth === 0 &&
 				this._documentBackgroundIsDark &&
 				VectorColors.isDark(surface)
 			)
-				return VectorColors.getLightVariant(color);
+				return VectorColors.getReadableVariant(color, surface);
 
 			return color;
 		}

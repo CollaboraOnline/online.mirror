@@ -134,6 +134,11 @@ namespace cool {
 			);
 		}
 
+		// The luminance a color needs to reach the ratio above a darker one.
+		function luminanceAbove(darker: number, ratio: number): number {
+			return ratio * (darker + 0.05) - 0.05;
+		}
+
 		// The lowest luminance of a light variant.
 		const LIGHT_VARIANT_LUMINANCE = 0.5;
 
@@ -141,6 +146,37 @@ namespace cool {
 		// text contrast.
 		const DARK_SURFACE_LUMINANCE =
 			(LIGHT_VARIANT_LUMINANCE + 0.05) / TEXT_CONTRAST - 0.05;
+
+		// The color at the target luminance, with its hue kept. Black comes
+		// back gray, and a channel above 1.0 desaturates to fit.
+		function withLuminance(color: VectorRgb, target: number): string {
+			const luminance = wcagLuminance(color);
+			let r: number;
+			let g: number;
+			let b: number;
+			if (luminance < 0.001) {
+				r = g = b = target;
+			} else {
+				const ratio = target / luminance;
+				r = srgbToLinear(clamp(color.r)) * ratio;
+				g = srgbToLinear(clamp(color.g)) * ratio;
+				b = srgbToLinear(clamp(color.b)) * ratio;
+			}
+
+			const brightest = Math.max(r, g, b);
+			if (brightest > 1.0) {
+				const desaturate = (1.0 - target) / (brightest - target);
+				r = target + (r - target) * desaturate;
+				g = target + (g - target) * desaturate;
+				b = target + (b - target) * desaturate;
+			}
+
+			return format({
+				r: linearToSrgb(r),
+				g: linearToSrgb(g),
+				b: linearToSrgb(b),
+			});
+		}
 
 		// The highest WCAG luminance of a dark color, as a byte.
 		const DARK_LUMINANCE_BYTE = 87;
@@ -183,11 +219,6 @@ namespace cool {
 			const saturation =
 				maxChannel < 0.001 ? 0 : (maxChannel - minChannel) / maxChannel;
 
-			const linear = {
-				r: srgbToLinear(red),
-				g: srgbToLinear(green),
-				b: srgbToLinear(blue),
-			};
 			const luminance = wcagLuminance({ r: red, g: green, b: blue });
 
 			const maximumOutput = 1.0;
@@ -198,33 +229,21 @@ namespace cool {
 			// and the floor.
 			const target = cap - luminance * (cap - minimumOutput);
 
-			let r: number;
-			let g: number;
-			let b: number;
-			if (luminance < 0.001) {
-				r = g = b = target;
-			} else {
-				const ratio = target / luminance;
-				r = linear.r * ratio;
-				g = linear.g * ratio;
-				b = linear.b * ratio;
-			}
+			return withLuminance({ r: red, g: green, b: blue }, target);
+		}
 
-			// A channel above 1.0 comes back by desaturating just
-			// enough, which keeps the hue.
-			const brightest = Math.max(r, g, b);
-			if (brightest > 1.0) {
-				const desaturate = (1.0 - target) / (brightest - target);
-				r = target + (r - target) * desaturate;
-				g = target + (g - target) * desaturate;
-				b = target + (b - target) * desaturate;
-			}
+		/// The light variant of a text color, made lighter until it reaches
+		/// the text contrast against the surface, or white where it cannot.
+		export function getReadableVariant(color: string, surface: string): string {
+			const light = getLightVariant(color);
+			const lightRgb = parse(light);
+			const surfaceRgb = parse(surface);
+			if (!lightRgb || !surfaceRgb) return light;
 
-			return format({
-				r: linearToSrgb(r),
-				g: linearToSrgb(g),
-				b: linearToSrgb(b),
-			});
+			const surfaceLuminance = wcagLuminance(surfaceRgb);
+			const needed = luminanceAbove(surfaceLuminance, TEXT_CONTRAST);
+			if (wcagLuminance(lightRgb) >= needed) return light;
+			return withLuminance(lightRgb, Math.min(1, needed));
 		}
 
 		// The highest luminance of a dark color.

@@ -158,6 +158,64 @@ describe('VectorColors', function () {
 		});
 	});
 
+	describe('the readable variant', function () {
+		const readableOn = (color: string, surface: string): number =>
+			cool.VectorColors.contrast(
+				cool.VectorColors.getReadableVariant(color, surface),
+				surface,
+			);
+
+		it('is the light variant where that already reads', function () {
+			nodeassert.strictEqual(
+				cool.VectorColors.getReadableVariant('#000080', '#1C1C1C'),
+				cool.VectorColors.getLightVariant('#000080'),
+			);
+		});
+
+		it('reaches the text contrast on a surface too light for the light variant', function () {
+			for (const surface of ['#606060', '#805000']) {
+				nodeassert.ok(
+					cool.VectorColors.contrast(
+						cool.VectorColors.getLightVariant('#000080'),
+						surface,
+					) < cool.VectorColors.TEXT_CONTRAST,
+					surface,
+				);
+				for (const color of ['#000080', '#800000', '#000000', '#336699'])
+					nodeassert.ok(
+						readableOn(color, surface) >=
+							cool.VectorColors.TEXT_CONTRAST - 0.05,
+						color + ' on ' + surface,
+					);
+			}
+		});
+
+		it('keeps the hue of a saturated color it makes lighter', function () {
+			const readable = cool.VectorColors.parse(
+				cool.VectorColors.getReadableVariant('#000080', '#606060'),
+			);
+			nodeassert.ok(readable.b > readable.r);
+			nodeassert.ok(readable.b > readable.g);
+		});
+
+		it('comes back white on a surface too light to reach the contrast', function () {
+			nodeassert.strictEqual(
+				cool.VectorColors.getReadableVariant('#000080', '#9E9E9E'),
+				'#FFFFFF',
+			);
+		});
+
+		it('leaves a color it cannot read alone', function () {
+			nodeassert.strictEqual(
+				cool.VectorColors.getReadableVariant(
+					cool.VectorColors.AUTOMATIC,
+					'#1C1C1C',
+				),
+				cool.VectorColors.AUTOMATIC,
+			);
+		});
+	});
+
 	describe('dark variant', function () {
 		const BACKGROUND = '#1C1C1C';
 		const darkVariant = (color: string): string =>

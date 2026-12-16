@@ -1642,7 +1642,29 @@ describe('VectorPrimitiveRenderer', function () {
 
 			nodeassert.strictEqual(
 				fillStyleOfText(renderer, '#000080', '#FFEE99'),
+				cool.VectorColors.getReadableVariant(
+					'#000080',
+					cool.VectorColors.getDarkVariant('#FFEE99', DARK),
+				),
+			);
+		});
+
+		it('draws a text color with the text contrast on a dark shape that keeps its color', function () {
+			// The gray is dark enough for light text and too light for the
+			// light variant of the blue.
+			const renderer = new cool.VectorPrimitiveRenderer();
+			renderer.setDocumentBackground(DARK);
+			renderer.setAuthoredColors(true);
+
+			const drawn = fillStyleOfText(renderer, '#000080', '#606060');
+			nodeassert.notStrictEqual(
+				drawn,
 				cool.VectorColors.getLightVariant('#000080'),
+			);
+			nodeassert.ok(
+				cool.VectorColors.contrast(drawn, '#606060') >=
+					cool.VectorColors.TEXT_CONTRAST - 0.05,
+				drawn,
 			);
 		});
 
