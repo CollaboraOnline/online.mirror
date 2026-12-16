@@ -233,11 +233,29 @@ namespace cool {
 			return VectorColors.getDarkVariant(color, this._documentBackground);
 		}
 
+		// The page as the document gives it.
+		private _authoredPage(): string {
+			if (this._pageBackdrop === undefined)
+				return VectorColors.DEFAULT_DOCUMENT_BACKGROUND;
+			return this._surfaceOver(
+				this._pageBackdrop,
+				this._pageBackdropTransparency,
+				VectorColors.DEFAULT_DOCUMENT_BACKGROUND,
+			);
+		}
+
 		// An override stands in for the primitive's own color and follows
-		// the view the same way.
+		// the view the same way. A fill that stood out from the page of the
+		// document still does on the dark page.
 		private _fillColor(color: string | undefined): string {
 			const own = this._colorOverride?.fill ?? color ?? '#000000';
-			return this._pictureDepth > 0 ? own : this._surfaceColor(own);
+			if (this._pictureDepth > 0 || !this._followsDarkView()) return own;
+
+			const drawn = this._surfaceColor(own);
+			const authored = VectorColors.contrast(own, this._authoredPage());
+			if (authored === undefined || authored < VectorColors.SURFACE_CONTRAST)
+				return drawn;
+			return VectorColors.getVisibleVariant(drawn, this._pageSurface());
 		}
 
 		// On a dark view a dark line turns light, so it shows on the fills

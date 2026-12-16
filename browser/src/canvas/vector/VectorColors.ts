@@ -109,6 +109,9 @@ namespace cool {
 		/// The WCAG 2.1 contrast ratio that text needs against its surface.
 		export const TEXT_CONTRAST = 4.5;
 
+		/// The contrast ratio a fill keeps against the page it lies on.
+		export const SURFACE_CONTRAST = 1.5;
+
 		/// The WCAG 2.1 contrast ratio of two luminances, from 1 to 21.
 		export function contrastOfLuminances(
 			first: number,
@@ -137,6 +140,11 @@ namespace cool {
 		// The luminance a color needs to reach the ratio above a darker one.
 		function luminanceAbove(darker: number, ratio: number): number {
 			return ratio * (darker + 0.05) - 0.05;
+		}
+
+		// The luminance a color needs to reach the ratio below a lighter one.
+		function luminanceBelow(lighter: number, ratio: number): number {
+			return (lighter + 0.05) / ratio - 0.05;
 		}
 
 		// The lowest luminance of a light variant.
@@ -244,6 +252,33 @@ namespace cool {
 			const needed = luminanceAbove(surfaceLuminance, TEXT_CONTRAST);
 			if (wcagLuminance(lightRgb) >= needed) return light;
 			return withLuminance(lightRgb, Math.min(1, needed));
+		}
+
+		/// Move a dark fill away from the dark page until the two reach the
+		/// surface contrast, with the order of the fills kept. The fills up to
+		/// the dark surface luminance spread out above the page. Where that
+		/// would be too light for light text, the fills up to the surface
+		/// contrast above the page go below it instead.
+		export function getVisibleVariant(color: string, page: string): string {
+			const rgb = parse(color);
+			const pageRgb = parse(page);
+			if (!rgb || !pageRgb) return color;
+
+			const luminance = wcagLuminance(rgb);
+			const pageLuminance = wcagLuminance(pageRgb);
+			const above = luminanceAbove(pageLuminance, SURFACE_CONTRAST);
+			if (above <= DARK_SURFACE_LUMINANCE) {
+				if (luminance >= DARK_SURFACE_LUMINANCE) return color;
+				const share = luminance / DARK_SURFACE_LUMINANCE;
+				return withLuminance(
+					rgb,
+					above + share * (DARK_SURFACE_LUMINANCE - above),
+				);
+			}
+
+			if (luminance >= above) return color;
+			const below = luminanceBelow(pageLuminance, SURFACE_CONTRAST);
+			return withLuminance(rgb, (luminance / above) * below);
 		}
 
 		// The highest luminance of a dark color.

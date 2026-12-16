@@ -216,6 +216,73 @@ describe('VectorColors', function () {
 		});
 	});
 
+	describe('the visible variant', function () {
+		const PAGE = '#1C1C1C';
+		const visible = (color: string, page = PAGE): string =>
+			cool.VectorColors.getVisibleVariant(color, page);
+		// A yellow page turns lighter than the dark fills on it.
+		const LIGHTER_PAGE = cool.VectorColors.getDarkVariant('#FFFF00', PAGE);
+
+		it('raises a fill that merges with the page to at least the surface contrast', function () {
+			for (const color of ['#000000', '#102030', '#1C1C1C']) {
+				const drawn = visible(color);
+				nodeassert.ok(luminanceOf(drawn) > luminanceOf(PAGE), color);
+				nodeassert.ok(
+					cool.VectorColors.contrast(drawn, PAGE) >=
+						cool.VectorColors.SURFACE_CONTRAST - 0.005,
+					color,
+				);
+			}
+		});
+
+		it('keeps the order of the dark fills', function () {
+			for (const page of [PAGE, LIGHTER_PAGE]) {
+				let previous = -1;
+				for (const color of ['#000000', '#101010', '#202020', '#303030']) {
+					const drawn = luminanceOf(visible(color, page));
+					nodeassert.ok(drawn > previous, color + ' on ' + page);
+					previous = drawn;
+				}
+			}
+		});
+
+		it('moves a fill below a page too light for light text on a fill above it', function () {
+			const gray = cool.VectorColors.getDarkVariant('#808080', PAGE);
+			for (const color of ['#000000', gray]) {
+				const drawn = visible(color, LIGHTER_PAGE);
+				nodeassert.ok(luminanceOf(drawn) < luminanceOf(LIGHTER_PAGE), color);
+				nodeassert.ok(
+					cool.VectorColors.contrast(drawn, LIGHTER_PAGE) >=
+						cool.VectorColors.SURFACE_CONTRAST - 0.005,
+					color,
+				);
+				nodeassert.ok(
+					cool.VectorColors.contrast('#FFFFFF', drawn) >=
+						cool.VectorColors.TEXT_CONTRAST,
+					color,
+				);
+			}
+		});
+
+		it('keeps the hue of a saturated color', function () {
+			const drawn = cool.VectorColors.parse(visible('#000040'));
+			nodeassert.ok(drawn.b > drawn.r);
+			nodeassert.ok(drawn.b > drawn.g);
+		});
+
+		it('leaves a fill that stands out from the page alone', function () {
+			for (const color of ['#CC0000', '#808080', '#FFFFFF'])
+				nodeassert.strictEqual(visible(color), color);
+		});
+
+		it('leaves a color it cannot read alone', function () {
+			nodeassert.strictEqual(
+				visible(cool.VectorColors.AUTOMATIC),
+				cool.VectorColors.AUTOMATIC,
+			);
+		});
+	});
+
 	describe('dark variant', function () {
 		const BACKGROUND = '#1C1C1C';
 		const darkVariant = (color: string): string =>

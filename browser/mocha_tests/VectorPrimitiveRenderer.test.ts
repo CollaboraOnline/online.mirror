@@ -1453,34 +1453,34 @@ describe('VectorPrimitiveRenderer', function () {
 		});
 	});
 
+	const textPrimitive = (fontcolor: string): any => ({
+		type: 'textSimplePortion',
+		text: 'Hi',
+		fontSize: 20,
+		matrix: [20, 0, 0, 20, 5, 7],
+		fontcolor: fontcolor,
+		familyname: 'Liberation Sans',
+	});
+
+	// backdrop is the fill right under the text, such as the fill of
+	// its shape or of its table cell.
+	const fillStyleOfText = (
+		renderer: any,
+		fontcolor: string,
+		backdrop?: string,
+	): string => {
+		const recorder = new CanvasRecorder();
+		const text = textPrimitive(fontcolor);
+		text.backdrop = backdrop;
+		renderer.renderPrimitive(recorder as any, text);
+		const fillText = recorder.findCall('fillText');
+		nodeassert.ok(fillText, 'fillText not called');
+		return fillText.properties.fillStyle;
+	};
+
 	describe('Automatic colors', function () {
 		const DARK = '#1C1C1C';
 		const LIGHT = '#FFFFFF';
-
-		const textPrimitive = (fontcolor: string): any => ({
-			type: 'textSimplePortion',
-			text: 'Hi',
-			fontSize: 20,
-			matrix: [20, 0, 0, 20, 5, 7],
-			fontcolor: fontcolor,
-			familyname: 'Liberation Sans',
-		});
-
-		// backdrop is the fill right under the text, such as the fill of
-		// its shape or of its table cell.
-		const fillStyleOfText = (
-			renderer: any,
-			fontcolor: string,
-			backdrop?: string,
-		): string => {
-			const recorder = new CanvasRecorder();
-			const text = textPrimitive(fontcolor);
-			text.backdrop = backdrop;
-			renderer.renderPrimitive(recorder as any, text);
-			const fillText = recorder.findCall('fillText');
-			nodeassert.ok(fillText, 'fillText not called');
-			return fillText.properties.fillStyle;
-		};
 
 		it('fills the slide with the document background of a dark view', function () {
 			const recorder = new CanvasRecorder(200, 150);
@@ -1863,10 +1863,76 @@ describe('VectorPrimitiveRenderer', function () {
 			nodeassert.ok(cool.VectorColors.isDark(drawn), drawn);
 		});
 
-		it('keeps a dark shape as it is', function () {
+		it('draws a dark shape lighter than a black one, in its own hue', function () {
+			const black = fillStyleOf(darkRenderer(), shape('#000000'));
+			const red = fillStyleOf(darkRenderer(), shape('#900000'));
+			nodeassert.ok(
+				cool.VectorColors.contrast(red, DARK) >
+					cool.VectorColors.contrast(black, DARK),
+				red,
+			);
+			const redRgb = cool.VectorColors.parse(red);
+			nodeassert.ok(redRgb.r > redRgb.g && redRgb.r > redRgb.b, red);
+		});
+
+		it('raises a black shape from the page that turned dark', function () {
+			// Black stands out from the white page of the document.
+			const drawn = fillStyleOf(darkRenderer(), shape('#000000'));
 			nodeassert.strictEqual(
-				fillStyleOf(darkRenderer(), shape('#102030')),
-				'#102030',
+				drawn,
+				cool.VectorColors.getVisibleVariant('#000000', DARK),
+			);
+			nodeassert.ok(
+				cool.VectorColors.contrast(drawn, DARK) >=
+					cool.VectorColors.SURFACE_CONTRAST - 0.05,
+				drawn,
+			);
+		});
+
+		it('raises a black shape from a black page that is half transparent', function () {
+			// The page shows as gray in the document, so the black shape
+			// stands out from it.
+			const renderer = darkRenderer();
+			renderer.setPageBackdrop('#000000', 0.5);
+			const drawn = fillStyleOf(renderer, shape('#000000'));
+			const page = cool.VectorColors.blend('#000000', DARK, 0.5);
+			nodeassert.ok(
+				cool.VectorColors.contrast(drawn, page) >=
+					cool.VectorColors.SURFACE_CONTRAST - 0.05,
+				drawn,
+			);
+		});
+
+		it('draws text with the text contrast on a dark shape on a page that stays lighter', function () {
+			// A yellow page turns lighter than a gray shape on it.
+			const renderer = darkRenderer();
+			renderer.setPageBackdrop('#FFFF00');
+			const fill = fillStyleOf(renderer, shape('#808080'));
+
+			const text = fillStyleOfText(renderer, '#000000', '#808080');
+			nodeassert.ok(
+				cool.VectorColors.contrast(text, fill) >=
+					cool.VectorColors.TEXT_CONTRAST - 0.05,
+				text + ' on ' + fill,
+			);
+		});
+
+		it('keeps a black shape on a black page as it is', function () {
+			// The two merge in the document, and they merge in the view.
+			const renderer = darkRenderer();
+			renderer.setPageBackdrop('#000000');
+			nodeassert.strictEqual(
+				fillStyleOf(renderer, shape('#000000')),
+				'#000000',
+			);
+		});
+
+		it('keeps a black shape where the document colors are asked for', function () {
+			const renderer = darkRenderer();
+			renderer.setAuthoredColors(true);
+			nodeassert.strictEqual(
+				fillStyleOf(renderer, shape('#000000')),
+				'#000000',
 			);
 		});
 
@@ -1990,8 +2056,18 @@ describe('VectorPrimitiveRenderer', function () {
 					],
 				},
 			});
+			// The black stop is raised from the dark page, and the white
+			// stop lands on it.
+			const raised = cool.VectorColors.parse(
+				cool.VectorColors.getVisibleVariant('#000000', DARK),
+			);
+			const level = Math.round(raised.r * 255);
+			nodeassert.ok(level > 28, 'the black stop is lighter than the page');
 			const stops = recorder.gradients[0].sortedStops();
-			nodeassert.strictEqual(stops[0].color, 'rgba(0,0,0,1)');
+			nodeassert.strictEqual(
+				stops[0].color,
+				'rgba(' + level + ',' + level + ',' + level + ',1)',
+			);
 			nodeassert.strictEqual(stops[stops.length - 1].color, 'rgba(28,28,28,1)');
 		});
 
