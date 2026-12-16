@@ -136,6 +136,28 @@ describe('VectorColors', function () {
 		});
 	});
 
+	describe('contrast', function () {
+		it('runs from 1 for equal colors to 21 for black and white', function () {
+			nodeassert.strictEqual(
+				cool.VectorColors.contrast('#336699', '#336699'),
+				1,
+			);
+			const widest = cool.VectorColors.contrast('#000000', '#FFFFFF');
+			nodeassert.ok(Math.abs(widest - 21) < 1e-9);
+			nodeassert.strictEqual(
+				cool.VectorColors.contrast('#FFFFFF', '#000000'),
+				widest,
+			);
+		});
+
+		it('has no answer for a color it cannot read', function () {
+			nodeassert.strictEqual(
+				cool.VectorColors.contrast('#000000', cool.VectorColors.AUTOMATIC),
+				undefined,
+			);
+		});
+	});
+
 	describe('dark variant', function () {
 		const BACKGROUND = '#1C1C1C';
 		const darkVariant = (color: string): string =>
@@ -167,8 +189,63 @@ describe('VectorColors', function () {
 		});
 
 		it('leaves a dark color alone', function () {
-			for (const color of ['#000000', '#102030', '#FF0000', '#000080'])
+			for (const color of ['#000000', '#102030', '#800000', '#000080'])
 				nodeassert.strictEqual(darkVariant(color), color);
+		});
+
+		it('carries white text at the text contrast', function () {
+			for (const fill of [
+				'#FFFFFF',
+				'#FFEE99',
+				'#FFFF00',
+				'#FF0000',
+				'#729FCF',
+				'#808080',
+				'#9E9E9E',
+			])
+				nodeassert.ok(
+					cool.VectorColors.contrast('#FFFFFF', darkVariant(fill)) >=
+						cool.VectorColors.TEXT_CONTRAST,
+					fill,
+				);
+		});
+
+		it('turns white darker than a lighter background, so light text reads on it', function () {
+			const background = '#606060';
+			const drawn = cool.VectorColors.getDarkVariant('#FFFFFF', background);
+			nodeassert.ok(luminanceOf(drawn) < luminanceOf(background), drawn);
+			nodeassert.ok(
+				cool.VectorColors.contrast(
+					cool.VectorColors.getLightVariant('#FFFFFF'),
+					drawn,
+				) >=
+					cool.VectorColors.TEXT_CONTRAST - 0.01,
+				drawn,
+			);
+		});
+
+		it('keeps a mid tone and a vivid color lighter than a light gray and a pastel', function () {
+			const midGray = luminanceOf(darkVariant('#808080'));
+			nodeassert.ok(midGray < luminanceOf('#808080'));
+			nodeassert.ok(midGray > luminanceOf(darkVariant('#E6E6E6')));
+
+			const yellow = luminanceOf(darkVariant('#FFFF00'));
+			nodeassert.ok(yellow > luminanceOf(darkVariant('#FFEE99')));
+			nodeassert.ok(yellow > luminanceOf(darkVariant('#F2F2F2')));
+		});
+
+		it('turns the grays from black to white into colors without a jump', function () {
+			// Two neighbors come back a step apart at most.
+			const gray = (level: number): string => {
+				const digits = level.toString(16).toUpperCase().padStart(2, '0');
+				return '#' + digits + digits + digits;
+			};
+			let previous = luminanceOf(darkVariant(gray(0)));
+			for (let level = 1; level <= 0xff; level++) {
+				const drawn = luminanceOf(darkVariant(gray(level)));
+				nodeassert.ok(Math.abs(previous - drawn) < 0.01, gray(level));
+				previous = drawn;
+			}
 		});
 
 		it('leaves a color it cannot read alone', function () {

@@ -106,6 +106,45 @@ namespace cool {
 			);
 		}
 
+		/// The WCAG 2.1 contrast ratio that text needs against its surface.
+		export const TEXT_CONTRAST = 4.5;
+
+		/// The WCAG 2.1 contrast ratio of two luminances, from 1 to 21.
+		export function contrastOfLuminances(
+			first: number,
+			second: number,
+		): number {
+			return (
+				(Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)
+			);
+		}
+
+		/// The WCAG 2.1 contrast ratio of two colors, or undefined when one
+		/// cannot be read.
+		export function contrast(
+			first: string,
+			second: string,
+		): number | undefined {
+			const firstRgb = parse(first);
+			const secondRgb = parse(second);
+			if (!firstRgb || !secondRgb) return undefined;
+			return contrastOfLuminances(
+				wcagLuminance(firstRgb),
+				wcagLuminance(secondRgb),
+			);
+		}
+
+		// The lowest luminance of a light variant.
+		const LIGHT_VARIANT_LUMINANCE = 0.5;
+
+		// The lightest surface on which every light variant reaches the
+		// text contrast.
+		const DARK_SURFACE_LUMINANCE =
+			(LIGHT_VARIANT_LUMINANCE + 0.05) / TEXT_CONTRAST - 0.05;
+
+		// The highest WCAG luminance of a dark color, as a byte.
+		const DARK_LUMINANCE_BYTE = 87;
+
 		/// True for a color dark enough to carry light text. The
 		/// thresholds are the engine's: a byte of WCAG luminance at 87
 		/// or below, and for the default shape fill the weighted
@@ -123,7 +162,7 @@ namespace cool {
 				return weighted <= 62;
 			}
 
-			return Math.trunc(wcagLuminance(rgb) * 255) <= 87;
+			return Math.trunc(wcagLuminance(rgb) * 255) <= DARK_LUMINANCE_BYTE;
 		}
 
 		/// Map a color to a lighter variant so it stays readable on a
@@ -152,7 +191,7 @@ namespace cool {
 			const luminance = wcagLuminance({ r: red, g: green, b: blue });
 
 			const maximumOutput = 1.0;
-			const minimumOutput = 0.5;
+			const minimumOutput = LIGHT_VARIANT_LUMINANCE;
 			const cap = maximumOutput - saturation * (maximumOutput - minimumOutput);
 
 			// Flip the input luminance into the range between the cap
@@ -188,40 +227,78 @@ namespace cool {
 			});
 		}
 
-		/// Map a light color to a darker variant for a surface on a dark
-		/// background. White comes back as dark as the background, and
-		/// lighter inputs come back darker. Saturated colors keep their hue
-		/// and stay brighter than gray ones, so a yellow does not turn into
-		/// black. A dark input or one that cannot be read comes back as it
-		/// was.
+		// The highest luminance of a dark color.
+		const MID_TONE_LUMINANCE = DARK_LUMINANCE_BYTE / 255;
+
+		// The luminance range above the mid tones over which a gray comes
+		// down to the dark surface luminance.
+		const LIGHT_GRAY_RANGE = 0.2;
+
+		// The exponent of the saturation. The result is the share of its
+		// luminance that a color keeps, so a pastel keeps almost none.
+		const VIVID_POWER = 3.5;
+
+		// The share of its luminance above the dark surface that a fill
+		// keeps.
+		const KEPT_SHARE = 0.09;
+
+		// The luminance of a gray fill before the kept share applies. A mid
+		// tone stays, a lighter gray comes down to the dark surface
+		// luminance, and white to the darkest.
+		function grayTarget(luminance: number, darkest: number): number {
+			if (luminance <= MID_TONE_LUMINANCE) return luminance;
+
+			const above = luminance - MID_TONE_LUMINANCE;
+			if (above <= LIGHT_GRAY_RANGE)
+				return (
+					MID_TONE_LUMINANCE -
+					(above / LIGHT_GRAY_RANGE) *
+						(MID_TONE_LUMINANCE - DARK_SURFACE_LUMINANCE)
+				);
+
+			const lightest = 1 - MID_TONE_LUMINANCE - LIGHT_GRAY_RANGE;
+			return (
+				DARK_SURFACE_LUMINANCE -
+				((above - LIGHT_GRAY_RANGE) / lightest) *
+					(DARK_SURFACE_LUMINANCE - darkest)
+			);
+		}
+
+		/// Map a fill to a darker one for a dark background. White lands on
+		/// the background, or on the dark surface luminance where the
+		/// background is lighter. A mid tone or a vivid color keeps a small
+		/// share of its luminance, so it stays lighter than a light gray or
+		/// a pastel. White text reaches the text contrast on every result.
 		export function getDarkVariant(color: string, background: string): string {
 			const rgb = parse(color);
-			if (!rgb || isDark(color)) return color;
+			if (!rgb) return color;
 
 			const red = clamp(rgb.r);
 			const green = clamp(rgb.g);
 			const blue = clamp(rgb.b);
+
+			const luminance = wcagLuminance({ r: red, g: green, b: blue });
+			if (luminance <= DARK_SURFACE_LUMINANCE) return color;
 
 			const maxChannel = Math.max(red, green, blue);
 			const minChannel = Math.min(red, green, blue);
 			const saturation =
 				maxChannel < 0.001 ? 0 : (maxChannel - minChannel) / maxChannel;
 
-			// The output stays below the luminance isDark accepts, and white
-			// lands on the luminance of the background.
-			const maximumOutput = 0.2;
 			const backgroundRgb = parse(background);
 			const backgroundLuminance =
 				backgroundRgb ? wcagLuminance(backgroundRgb) : 0;
-			const darkest = Math.min(backgroundLuminance, maximumOutput);
-			const floor = darkest + (saturation * (maximumOutput - darkest)) / 2;
+			const darkest = Math.min(backgroundLuminance, DARK_SURFACE_LUMINANCE);
 
-			// Inputs run from the lightest isDark rejects up to white, and the
-			// targets from the maximum down to the floor.
-			const lightest = 88 / 255;
-			const luminance = wcagLuminance({ r: red, g: green, b: blue });
-			const share = (1 - luminance) / (1 - lightest);
-			const target = floor + clamp(share) * (maximumOutput - floor);
+			// A vivid color moves from the gray target back towards its own
+			// luminance.
+			const gray = grayTarget(luminance, darkest);
+			const vivid =
+				gray + Math.pow(saturation, VIVID_POWER) * (luminance - gray);
+			const target =
+				vivid > DARK_SURFACE_LUMINANCE ?
+					DARK_SURFACE_LUMINANCE + (vivid - DARK_SURFACE_LUMINANCE) * KEPT_SHARE
+				:	vivid;
 
 			// The target is below the input, so the ratio keeps every
 			// channel in range and the hue as it was.
