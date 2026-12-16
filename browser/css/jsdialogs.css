@@ -3002,6 +3002,10 @@ kbd,
 	display: flex;
 }
 
+#DocumentPropertiesDialog {
+	min-width: min(600px, 80vw);
+}
+
 /* DocumentPropertiesDialog Custom props */
 #DocumentPropertiesDialog #headerbox,
 #DocumentPropertiesDialog #properties > .jsdialog.ui-grid {
@@ -3026,7 +3030,7 @@ kbd,
 }
 
 #DocumentPropertiesDialog #customprops #CustomInfoPage > .jsdialog.ui-scrollwindow:not(.formulabar) {
-	height: 540px;
+	height: min(280px, 40vh);
 	max-height: none;
 }
 
