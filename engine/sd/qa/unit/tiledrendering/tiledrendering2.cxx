@@ -104,6 +104,7 @@
 #include <functional>
 #include <set>
 
+#include <CustomAnimationEffect.hxx>
 #include <DrawDocShell.hxx>
 #include <DrawViewShell.hxx>
 #include <SlideSectionManager.hxx>
@@ -116,6 +117,7 @@
 #include <sdpage.hxx>
 #include <sdresid.hxx>
 #include <strings.hrc>
+#include <bitmaps.hlst>
 #include <SlideLink.hxx>
 #include <SlideLinkManager.hxx>
 #include <unomodel.hxx>
@@ -480,6 +482,136 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testSidebarLayoutsContextMenuUsesClic
     // i.e. the context menu acted on the Blank Slide layout at position 0.
     sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
     CPPUNIT_ASSERT_EQUAL(AUTOLAYOUT_TITLE_CONTENT, pViewShell->GetActualPage()->GetAutoLayout());
+}
+
+namespace
+{
+/// The animation list in the newest jsdialog message that carries its rows, or null.
+const boost::property_tree::ptree* findLastAnimationList(const SdTestViewCallback& rView)
+{
+    std::function<const boost::property_tree::ptree*(const boost::property_tree::ptree&)> aFind
+        = [&aFind](const boost::property_tree::ptree& rNode) -> const boost::property_tree::ptree*
+    {
+        if (rNode.get("id", "") == "custom_animation_list" && rNode.get_child_optional("entries"))
+            return &rNode;
+        for (const auto& rChild : rNode)
+        {
+            if (const boost::property_tree::ptree* pFound = aFind(rChild.second))
+                return pFound;
+        }
+        return nullptr;
+    };
+    for (auto it = rView.m_aJSDialogMessages.rbegin(); it != rView.m_aJSDialogMessages.rend(); ++it)
+    {
+        if (const boost::property_tree::ptree* pFound = aFind(*it))
+            return pFound;
+    }
+    return nullptr;
+}
+
+bool hasCustomEntryRenderer(const boost::property_tree::ptree& rNode)
+{
+    return rNode.get_child_optional("customEntryRenderer")
+           || std::any_of(rNode.begin(), rNode.end(),
+                          [](const auto& rChild) { return hasCustomEntryRenderer(rChild.second); });
+}
+
+/// The cells of the top-level row nRow of rList, as the client gets them.
+std::vector<boost::property_tree::ptree> getAnimationListCells(const boost::property_tree::ptree& rList,
+                                                               size_t nRow)
+{
+    const boost::property_tree::ptree& rEntries = rList.get_child("entries");
+    CPPUNIT_ASSERT_GREATER(nRow, rEntries.size());
+    std::vector<boost::property_tree::ptree> aCells;
+    for (const auto& rCell : std::next(rEntries.begin(), nRow)->second.get_child("columns"))
+        aCells.push_back(rCell.second);
+    return aCells;
+}
+
+void checkAnimationListRow(const boost::property_tree::ptree& rList, size_t nRow,
+                           const std::string& rDescription, const OUString& rStartImage,
+                           const OUString& rEffectImage, const std::string& rEffectName,
+                           TranslateId aStart)
+{
+    std::vector<boost::property_tree::ptree> aCells = getAnimationListCells(rList, nRow);
+    CPPUNIT_ASSERT_EQUAL(size_t(5), aCells.size());
+    CPPUNIT_ASSERT_EQUAL(rDescription, aCells[0].get<std::string>("text"));
+    CPPUNIT_ASSERT_EQUAL(rStartImage.toUtf8(), OString(aCells[1].get("collapsed", "")));
+    CPPUNIT_ASSERT_EQUAL(rEffectImage.toUtf8(), OString(aCells[2].get<std::string>("collapsed")));
+    CPPUNIT_ASSERT_EQUAL(rEffectName, aCells[3].get<std::string>("text"));
+    CPPUNIT_ASSERT_EQUAL(SdResId(aStart).toUtf8(), OString(aCells[4].get<std::string>("text")));
+}
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testAnimationListRowsDescribeEffectsInColumns)
+{
+    // The client builds each row of the animation list from text and icon columns, and the effect
+    // menu of a row acts on that row. The first slide has an entrance, an exit, and another
+    // entrance, each starting on click.
+    SdXImpressDocument* pXImpressDocument = createDoc("anim.odp");
+    SdTestViewCallback aView;
+    sfx2::sidebar::Sidebar::Setup(u"");
+    Scheduler::ProcessEventsToIdle();
+    dispatchCommand(mxComponent, u".uno:SidebarDeck.SdCustomAnimationDeck"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+    std::shared_ptr<sd::MainSequence> pMainSequence
+        = pXImpressDocument->GetDocShell()->GetViewShell()->GetActualPage()->getMainSequence();
+
+    const boost::property_tree::ptree* pList = findLastAnimationList(aView);
+    CPPUNIT_ASSERT(pList);
+    CPPUNIT_ASSERT_EQUAL(std::string("tree"), pList->get<std::string>("role"));
+    CPPUNIT_ASSERT(!hasCustomEntryRenderer(*pList));
+    checkAnimationListRow(*pList, 0, "Shape 'Slide 1 Rectangle Orange'",
+                          BMP_CUSTOMANIMATION_ON_CLICK, BMP_CUSTOMANIMATION_ENTRANCE_EFFECT,
+                          "Entrance: Fade In", STR_CUSTOMANIMATION_ON_CLICK);
+    checkAnimationListRow(*pList, 1, "Shape 'Slide 1 Rectangle Green'",
+                          BMP_CUSTOMANIMATION_ON_CLICK, BMP_CUSTOMANIMATION_EXIT_EFFECT,
+                          "Exit: Disappear", STR_CUSTOMANIMATION_ON_CLICK);
+    checkAnimationListRow(*pList, 2, "Shape 'Slide 1 Rectangle Red 1'",
+                          BMP_CUSTOMANIMATION_ON_CLICK, BMP_CUSTOMANIMATION_ENTRANCE_EFFECT,
+                          "Entrance: Rise Up", STR_CUSTOMANIMATION_ON_CLICK);
+
+    const OUString sSidebarId
+        = OUString::number(reinterpret_cast<sal_uInt64>(SfxViewShell::Current())) + "sidebar";
+    const OUString sMenuId = OUString::number(reinterpret_cast<sal_uInt64>(
+                                 static_cast<const vcl::ICOKitNotifier*>(SfxViewShell::Current())))
+                             + "menu";
+    const auto chooseFromEffectMenu = [&](std::u16string_view aRow, const OUString& rItem)
+    {
+        StringMap aContextMenu{ { u"type"_ustr, u"treeview"_ustr },
+                                { u"cmd"_ustr, u"contextmenu"_ustr },
+                                { u"data"_ustr, OUString(aRow) } };
+        CPPUNIT_ASSERT(
+            jsdialog::ExecuteAction(sSidebarId, u"custom_animation_list"_ustr, aContextMenu));
+        Scheduler::ProcessEventsToIdle();
+        StringMap aChoice{ { u"type"_ustr, u"menu"_ustr },
+                           { u"cmd"_ustr, u"select"_ustr },
+                           { u"data"_ustr, rItem } };
+        CPPUNIT_ASSERT(jsdialog::ExecuteAction(sMenuId, u"__MENU__"_ustr, aChoice));
+        // The sequence rebuilds on a timer, and asking for its root node runs that rebuild now.
+        pMainSequence->getRootNode();
+        Scheduler::ProcessEventsToIdle();
+    };
+
+    // When the first effect is made to start with the previous one through its menu:
+    aView.m_aJSDialogMessages.clear();
+    chooseFromEffectMenu(u"0", u"withprev"_ustr);
+
+    // Then its row has no start icon, and says when it starts:
+    pList = findLastAnimationList(aView);
+    CPPUNIT_ASSERT(pList);
+    checkAnimationListRow(*pList, 0, "Shape 'Slide 1 Rectangle Orange'", OUString(),
+                          BMP_CUSTOMANIMATION_ENTRANCE_EFFECT, "Entrance: Fade In",
+                          STR_CUSTOMANIMATION_WITH_PREVIOUS);
+    CPPUNIT_ASSERT_EQUAL(std::string(), getAnimationListCells(*pList, 0)[1].get<std::string>("text"));
+
+    // When Remove is chosen in the menu of the second row, the second effect, the exit, is gone:
+    chooseFromEffectMenu(u"1", u"remove"_ustr);
+    OUStringBuffer aPresetIds;
+    for (auto it = pMainSequence->getBegin(); it != pMainSequence->getEnd(); ++it)
+        aPresetIds.append((*it)->getPresetId() + " ");
+    CPPUNIT_ASSERT_EQUAL(u"ooo-entrance-fade-in ooo-entrance-rise-up "_ustr,
+                         aPresetIds.makeStringAndClear());
 }
 
 #if ENABLE_PDFIMPORT

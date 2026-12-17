@@ -472,8 +472,109 @@ button#button2.ui-pushbutton.jsdialog.sidebar {
 	text-align: center;
 }
 
-.sidebar#CustomAnimationsPanel #custom_animation_list {
-	overflow-x: auto;
+/* The animation list stacks its rows, and a row is as wide as the list, whatever the length of
+   its texts. */
+#custom_animation_list,
+#custom_animation_list .ui-treeview-expanded-content {
+	display: block;
+}
+
+/* An effect row has two lines. The first line has the start icon and the description. The
+   second line has the effect icon and the effect name, and starts under the description. The
+   cells of the row are, in order: the expander, the description, the start icon, the effect icon,
+   the effect name, and the start in words. */
+#custom_animation_list .ui-treeview-entry {
+	display: grid;
+	grid-template-columns: 20px var(--btn-img-size-s) var(--btn-img-size-s) minmax(0, 1fr);
+	column-gap: var(--spacing-s);
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	position: relative;
+}
+
+#custom_animation_list .ui-treeview-entry > div {
+	display: block;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+#custom_animation_list .ui-treeview-entry > .ui-treeview-expander-column {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+#custom_animation_list .ui-treeview-entry > div:nth-child(2) {
+	grid-column: 3 / -1;
+	grid-row: 1;
+}
+
+#custom_animation_list .ui-treeview-entry > div:nth-child(3) {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+#custom_animation_list .ui-treeview-entry > div:nth-child(4) {
+	grid-column: 3;
+	grid-row: 2;
+}
+
+#custom_animation_list .ui-treeview-entry > div:nth-child(5) {
+	grid-column: 4;
+	grid-row: 2;
+}
+
+#custom_animation_list .ui-treeview-entry > div.ui-treeview-icon-column {
+	display: flex;
+	height: auto;
+}
+
+#custom_animation_list .ui-treeview-entry .ui-treeview-icon {
+	margin: 0;
+}
+
+#custom_animation_list .ui-treeview-entry .ui-treeview-cell,
+#custom_animation_list .ui-treeview-entry .ui-treeview-cell-text,
+#custom_animation_list .ui-treeview-entry .ui-treeview-cell-text-content {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The start in words is for screen readers, as the start icon shows it. */
+#custom_animation_list .ui-treeview-entry > div:nth-child(6) {
+	border: 0;
+	clip: rect(0 0 0 0);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
+
+/* A row with no start in words is the trigger of an interactive sequence. It has one line, and
+   its description starts at the start icon of the effects. */
+#custom_animation_list .ui-treeview-entry:not(.selected):has(> div:nth-child(6) .ui-treeview-cell-text-content:empty) {
+	background-color: var(--color-background-dark);
+}
+
+#custom_animation_list .ui-treeview-entry:has(> div:nth-child(6) .ui-treeview-cell-text-content:empty) > div:nth-child(2) {
+	grid-column: 2 / -1;
+}
+
+#custom_animation_list .ui-treeview-entry:has(> div:nth-child(6) .ui-treeview-cell-text-content:empty) > div:is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+	display: none;
+}
+
+/* A row inside a group is indented by the width of the expander. */
+#custom_animation_list .ui-treeview-expanded-content > .ui-treeview-entry {
+	padding-left: 0;
+	padding-inline-start: 20px;
 }
 
 /* The columns of the list of tracked changes share the width of the sidebar, and a cell shows
@@ -495,16 +596,6 @@ button#button2.ui-pushbutton.jsdialog.sidebar {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	max-width: 100%;
-}
-
-/* Entries waiting for their rendered image do not widen the list. */
-.sidebar#CustomAnimationsPanel #custom_animation_list .ui-treeview-cell-text-content:not(img):not(:empty) {
-	display: inline-block;
-	vertical-align: top;
-	max-width: 200px;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 /* Keep the list height fixed so the rows below it don't move when

@@ -142,8 +142,6 @@ private:
     DECL_LINK(CommandHdl, const CommandEvent&, bool);
     DECL_LINK(DoubleClickHdl, weld::TreeView&, bool);
     DECL_LINK(DragBeginHdl, bool&, bool);
-    DECL_STATIC_LINK(CustomAnimationList, CustomRenderHdl, weld::TreeView::render_args, void);
-    DECL_STATIC_LINK(CustomAnimationList, CustomGetSizeHdl, weld::TreeView::get_size_args, Size);
 
     void ExecuteContextMenuAction(const OUString& rSelectedPopupEntry);
 
@@ -168,8 +166,7 @@ private:
 
 OUString getPropertyName( sal_Int32 nPropertyType );
 
-OUString getShapeDescription( const cpo::uno::Reference< css::drawing::XShape >& xShape, bool bWithText,
-                              sal_Int32* pTextStart = nullptr );
+OUString getShapeDescription( const cpo::uno::Reference< css::drawing::XShape >& xShape, bool bWithText );
 
 }
 

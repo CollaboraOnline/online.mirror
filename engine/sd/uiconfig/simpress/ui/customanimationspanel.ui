@@ -44,9 +44,15 @@
   </object>
   <object class="GtkTreeStore" id="liststore1">
     <columns>
-      <!-- column-name expander -->
+      <!-- column-name description -->
+      <column type="gchararray"/>
+      <!-- column-name startimage -->
       <column type="GdkPixbuf"/>
-      <!-- column-name text -->
+      <!-- column-name effectimage -->
+      <column type="GdkPixbuf"/>
+      <!-- column-name effectname -->
+      <column type="gchararray"/>
+      <!-- column-name start -->
       <column type="gchararray"/>
       <!-- column-name id -->
       <column type="gchararray"/>
@@ -106,27 +112,56 @@
                         <property name="model">liststore1</property>
                         <property name="headers-visible">False</property>
                         <property name="reorderable">True</property>
-                        <property name="search-column">1</property>
+                        <property name="search-column">0</property>
                         <child internal-child="selection">
                           <object class="GtkTreeSelection"/>
                         </child>
                         <child>
                           <object class="GtkTreeViewColumn" id="treeviewcolumn1">
                             <child>
-                              <object class="GtkCellRendererPixbuf" id="cellrendererpixbuf1"/>
+                              <object class="GtkCellRendererText" id="cellrenderertext1"/>
                               <attributes>
-                                <attribute name="pixbuf">0</attribute>
+                                <attribute name="text">0</attribute>
                               </attributes>
                             </child>
                           </object>
                         </child>
                         <child>
                           <object class="GtkTreeViewColumn" id="treeviewcolumn2">
-                            <property name="spacing">6</property>
                             <child>
-                              <object class="GtkCellRendererText" id="cellrenderertext2"/>
+                              <object class="GtkCellRendererPixbuf" id="cellrendererpixbuf2"/>
                               <attributes>
-                                <attribute name="text">1</attribute>
+                                <attribute name="pixbuf">1</attribute>
+                              </attributes>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkTreeViewColumn" id="treeviewcolumn3">
+                            <child>
+                              <object class="GtkCellRendererPixbuf" id="cellrendererpixbuf3"/>
+                              <attributes>
+                                <attribute name="pixbuf">2</attribute>
+                              </attributes>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkTreeViewColumn" id="treeviewcolumn4">
+                            <child>
+                              <object class="GtkCellRendererText" id="cellrenderertext4"/>
+                              <attributes>
+                                <attribute name="text">3</attribute>
+                              </attributes>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkTreeViewColumn" id="treeviewcolumn5">
+                            <child>
+                              <object class="GtkCellRendererText" id="cellrenderertext5"/>
+                              <attributes>
+                                <attribute name="text">4</attribute>
                               </attributes>
                             </child>
                           </object>
@@ -135,6 +170,7 @@
                           <object class="AtkObject" id="custom_animation_list-atkobject">
                             <property name="AtkObject::accessible-name" translatable="yes" context="customanimationspanel|custom_animation_list">Animation List</property>
                             <property name="AtkObject::accessible-description" translatable="yes" context="customanimationspanel|extended_tip|custom_animation_list">The animation list displays all animations for the current slide.</property>
+                            <property name="AtkObject::accessible-role">tree</property>
                           </object>
                         </child>
                       </object>

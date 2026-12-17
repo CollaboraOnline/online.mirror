@@ -34,14 +34,11 @@
 #include <utility>
 #include <vcl/commandevent.hxx>
 #include <vcl/event.hxx>
-#include <vcl/image.hxx>
-#include <vcl/settings.hxx>
 #include <vcl/svapp.hxx>
 #include <vcl/weldutils.hxx>
 #include <tools/debug.hxx>
 #include <tools/gen.hxx>
 #include <comphelper/diagnose_ex.hxx>
-#include <comphelper/kit.hxx>
 
 #include <sdresid.hxx>
 
@@ -123,11 +120,9 @@ static sal_Int32 getShapeIndex( const Reference< XShape >& xShape )
         return -1;
 }
 
-OUString getShapeDescription( const Reference< XShape >& xShape, bool bWithText, sal_Int32* pTextStart )
+OUString getShapeDescription( const Reference< XShape >& xShape, bool bWithText )
 {
     OUString aDescription;
-    if (pTextStart)
-        *pTextStart = -1;
     Reference< XPropertySet > xSet( xShape, UNO_QUERY );
     bool bAppendIndex = true;
 
@@ -170,8 +165,6 @@ OUString getShapeDescription( const Reference< XShape >& xShape, bool bWithText,
                 aText = aText.replace( '\n', ' ' );
                 aText = aText.replace( '\r', ' ' );
 
-                if (pTextStart)
-                    *pTextStart = aDescription.getLength();
                 aDescription += aText;
             }
         }
@@ -179,10 +172,9 @@ OUString getShapeDescription( const Reference< XShape >& xShape, bool bWithText,
     return aDescription;
 }
 
-static OUString getDescription( const Any& rTarget, bool bWithText, sal_Int32& rTextStart )
+static OUString getDescription( const Any& rTarget, bool bWithText )
 {
     OUString aDescription;
-    rTextStart = -1;
 
     if( rTarget.getValueType() == ::cppu::UnoType<ParagraphTarget>::get() )
     {
@@ -216,10 +208,7 @@ static OUString getDescription( const Any& rTarget, bool bWithText, sal_Int32& r
             xEnumeration->nextElement() >>= xParagraph;
 
             if( xParagraph.is() )
-            {
                 aDescription = xParagraph->getString();
-                rTextStart = 0;
-            }
         }
     }
     else
@@ -227,7 +216,7 @@ static OUString getDescription( const Any& rTarget, bool bWithText, sal_Int32& r
         Reference< XShape > xShape;
         rTarget >>= xShape;
         if( xShape.is() )
-            aDescription = getShapeDescription( xShape, bWithText, &rTextStart );
+            aDescription = getShapeDescription( xShape, bWithText );
     }
 
     return aDescription;
@@ -236,36 +225,27 @@ static OUString getDescription( const Any& rTarget, bool bWithText, sal_Int32& r
 class CustomAnimationListEntryItem
 {
 public:
-    CustomAnimationListEntryItem(OUString aDescription,
-                                 CustomAnimationEffectPtr pEffect, sal_Int32 nTextStart = -1);
+    CustomAnimationListEntryItem(OUString aDescription, CustomAnimationEffectPtr pEffect);
     const CustomAnimationEffectPtr& getEffect() const { return mpEffect; }
-    OUString getEntryText() const;
 
-    Size GetSize(const vcl::RenderContext& rRenderContext);
-    void Paint(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect, bool bSelected);
-    void PaintEffect(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect, bool bSelected);
-    void PaintTrigger(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect);
+    /** Inserts the row of the entry as the last child of pParent, or at the end of the list when
+        pParent is null, and sets pRet to it when pRet is not null. The row has five columns: the
+        description, the start icon, the effect icon, the effect name, and the start in words. */
+    void insertRow(weld::TreeView& rTreeView, const weld::TreeIter* pParent,
+                   weld::TreeIter* pRet) const;
 
 private:
     OUString getStartImageName() const;
+    OUString getStartLabel() const;
     OUString getEffectImageName() const;
 
     OUString        msDescription;
-    // where the target's text starts in msDescription, or -1
-    sal_Int32       mnTextStart;
-    // msDescription as GetSize fitted it to the width the client has for the entry
-    OUString        msShownDescription;
     OUString        msEffectName;
     CustomAnimationEffectPtr mpEffect;
-
-public:
-    static const ::tools::Long nIconWidth = 19;
-    static const ::tools::Long nItemMinHeight = 38;
 };
 
-CustomAnimationListEntryItem::CustomAnimationListEntryItem(OUString aDescription, CustomAnimationEffectPtr pEffect, sal_Int32 nTextStart)
+CustomAnimationListEntryItem::CustomAnimationListEntryItem(OUString aDescription, CustomAnimationEffectPtr pEffect)
     : msDescription(std::move(aDescription))
-    , mnTextStart(nTextStart)
     , mpEffect(std::move(pEffect))
 {
     if (!mpEffect)
@@ -286,52 +266,26 @@ CustomAnimationListEntryItem::CustomAnimationListEntryItem(OUString aDescription
     msEffectName = msEffectName.replaceFirst( "%1" , CustomAnimationPresets::getCustomAnimationPresets().getUINameForPresetId(mpEffect->getPresetId()));
 }
 
-// changing EntryText clears cached image
-OUString CustomAnimationListEntryItem::getEntryText() const
+void CustomAnimationListEntryItem::insertRow(weld::TreeView& rTreeView,
+                                             const weld::TreeIter* pParent,
+                                             weld::TreeIter* pRet) const
 {
-    if (!mpEffect || !comphelper::COKit::isActive())
-        return msDescription;
+    std::unique_ptr<weld::TreeIter> xRow = rTreeView.make_iterator();
+    weld::TreeIter& rRow = pRet ? *pRet : *xRow;
+    const OUString sId(weld::toId(this));
+    rTreeView.insert(pParent, -1, &msDescription, &sId, nullptr, nullptr, false, &rRow);
 
-    OUString sStart;
-    switch (mpEffect->getNodeType())
+    // The columns are set in their order, and a column that is skipped holds an empty text, so
+    // every row has the same number of columns. A trigger has only its description.
+    if (mpEffect)
     {
-    case EffectNodeType::ON_CLICK:
-        sStart = SdResId(STR_CUSTOMANIMATION_ON_CLICK); break;
-    case EffectNodeType::WITH_PREVIOUS:
-        sStart = SdResId(STR_CUSTOMANIMATION_WITH_PREVIOUS); break;
-    case EffectNodeType::AFTER_PREVIOUS:
-        sStart = SdResId(STR_CUSTOMANIMATION_AFTER_PREVIOUS); break;
-    default:
-        break;
+        if (const OUString sStartImage = getStartImageName(); !sStartImage.isEmpty())
+            rTreeView.set_image(rRow, sStartImage, 1);
+        if (const OUString sEffectImage = getEffectImageName(); !sEffectImage.isEmpty())
+            rTreeView.set_image(rRow, sEffectImage, 2);
+        rTreeView.set_text(rRow, msEffectName, 3);
     }
-
-    OUString sText = msDescription + ", " + msEffectName;
-    if (!sStart.isEmpty())
-        sText += ", " + sStart;
-    return sText;
-}
-
-IMPL_STATIC_LINK(CustomAnimationList, CustomRenderHdl, weld::TreeView::render_args, aPayload, void)
-{
-    vcl::RenderContext& rRenderContext = std::get<0>(aPayload);
-    const ::tools::Rectangle& rRect = std::get<1>(aPayload);
-    bool bSelected = std::get<2>(aPayload);
-    const OUString& rId = std::get<3>(aPayload);
-
-    CustomAnimationListEntryItem* pItem = weld::fromId<CustomAnimationListEntryItem*>(rId);
-
-    pItem->Paint(rRenderContext, rRect, bSelected);
-}
-
-IMPL_STATIC_LINK(CustomAnimationList, CustomGetSizeHdl, weld::TreeView::get_size_args, aPayload, Size)
-{
-    vcl::RenderContext& rRenderContext = aPayload.first;
-    const OUString& rId = aPayload.second;
-
-    CustomAnimationListEntryItem* pItem = weld::fromId<CustomAnimationListEntryItem*>(rId);
-    if (!pItem)
-        return Size(CustomAnimationListEntryItem::nIconWidth, CustomAnimationListEntryItem::nItemMinHeight);
-    return pItem->GetSize(rRenderContext);
+    rTreeView.set_text(rRow, mpEffect ? getStartLabel() : OUString(), 4);
 }
 
 OUString CustomAnimationListEntryItem::getStartImageName() const
@@ -344,6 +298,21 @@ OUString CustomAnimationListEntryItem::getStartImageName() const
         return BMP_CUSTOMANIMATION_AFTER_PREVIOUS;
     default:
         //FIXME With previous image not defined in CustomAnimation.src
+        return OUString();
+    }
+}
+
+OUString CustomAnimationListEntryItem::getStartLabel() const
+{
+    switch (mpEffect->getNodeType())
+    {
+    case EffectNodeType::ON_CLICK:
+        return SdResId(STR_CUSTOMANIMATION_ON_CLICK);
+    case EffectNodeType::WITH_PREVIOUS:
+        return SdResId(STR_CUSTOMANIMATION_WITH_PREVIOUS);
+    case EffectNodeType::AFTER_PREVIOUS:
+        return SdResId(STR_CUSTOMANIMATION_AFTER_PREVIOUS);
+    default:
         return OUString();
     }
 }
@@ -378,141 +347,6 @@ OUString CustomAnimationListEntryItem::getEffectImageName() const
     }
 }
 
-Size CustomAnimationListEntryItem::GetSize(const vcl::RenderContext& rRenderContext)
-{
-    ::tools::Long width;
-    if (mpEffect)
-    {
-        // the same offsets PaintEffect draws the two lines at
-        OUString sStartImage = getStartImageName();
-        OUString sEffectImage = getEffectImageName();
-        ::tools::Long nDescriptionX = Image(StockImage::Yes, sStartImage.isEmpty() ? BMP_CUSTOMANIMATION_AFTER_PREVIOUS : sStartImage).GetSizePixel().Width() + 5;
-        ::tools::Long nEffectNameX = nDescriptionX + Image(StockImage::Yes, sEffectImage.isEmpty() ? BMP_CUSTOMANIMATION_ENTRANCE_EFFECT : sEffectImage).GetSizePixel().Width() + 5;
-
-        // truncate text to effect line / container width
-        msShownDescription = msDescription;
-        ::tools::Long nRoom = rRenderContext.GetOutputSizePixel().Width();
-        if (nRoom > 1)
-            nRoom = std::max(nRoom - 8, nEffectNameX + rRenderContext.GetTextWidth(msEffectName));
-        if (comphelper::COKit::isActive() && mnTextStart >= 0 && nRoom > 1
-            && nDescriptionX + rRenderContext.GetTextWidth(msDescription) > nRoom)
-        {
-            OUString sPrefix = msDescription.copy(0, mnTextStart);
-            ::tools::Long nTextRoom = nRoom - nDescriptionX - rRenderContext.GetTextWidth(sPrefix);
-            OUString sText = rRenderContext.GetEllipsisString(msDescription.copy(mnTextStart), std::max<::tools::Long>(nTextRoom, 0));
-            msShownDescription = sPrefix + (sText.isEmpty() ? u"..."_ustr : sText);
-        }
-
-        width = std::max(nDescriptionX + rRenderContext.GetTextWidth(msShownDescription),
-                         nEffectNameX + rRenderContext.GetTextWidth(msEffectName));
-    }
-    else
-    {
-        width = rRenderContext.GetTextWidth( msDescription ) + nIconWidth;
-        if (width < (rRenderContext.GetTextWidth( msEffectName ) + 2*nIconWidth))
-            width = rRenderContext.GetTextWidth( msEffectName ) + 2*nIconWidth;
-    }
-
-    Size aSize(width, rRenderContext.GetTextHeight() * 2);
-    if (aSize.Height() < nItemMinHeight)
-        aSize.setHeight(nItemMinHeight);
-    return aSize;
-}
-
-void CustomAnimationListEntryItem::PaintTrigger(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect)
-{
-    Size aSize(rRect.GetSize());
-
-    ::tools::Rectangle aOutRect(rRect);
-
-    auto popIt = rRenderContext.ScopedPush();
-    rRenderContext.SetFillColor(rRenderContext.GetSettings().GetStyleSettings().GetDialogColor());
-    rRenderContext.SetLineColor();
-    // fill the background with the dialog bg color
-    rRenderContext.DrawRect(aOutRect);
-
-    // Erase the four corner pixels to make the rectangle appear rounded.
-    rRenderContext.SetLineColor(rRenderContext.GetSettings().GetStyleSettings().GetWindowColor());
-    rRenderContext.DrawPixel(aOutRect.TopLeft());
-    rRenderContext.DrawPixel(Point(aOutRect.Right(), aOutRect.Top()));
-    rRenderContext.DrawPixel(Point(aOutRect.Left(), aOutRect.Bottom()));
-    rRenderContext.DrawPixel(Point(aOutRect.Right(), aOutRect.Bottom()));
-
-    // draw the category title
-
-    int nVertBorder = ((aSize.Height() - rRenderContext.GetTextHeight()) >> 1);
-    int nHorzBorder = rRenderContext.LogicToPixel(Size(3, 3), MapMode(MapUnit::MapAppFont)).Width();
-
-    aOutRect.AdjustLeft(nHorzBorder );
-    aOutRect.AdjustRight( -nHorzBorder );
-    aOutRect.AdjustTop( nVertBorder );
-    aOutRect.AdjustBottom( -nVertBorder );
-
-    // Draw the text with the dialog text color
-    rRenderContext.SetTextColor(rRenderContext.GetSettings().GetStyleSettings().GetDialogTextColor());
-    rRenderContext.DrawText(aOutRect, rRenderContext.GetEllipsisString(msDescription, aOutRect.GetWidth()));
-}
-
-void CustomAnimationListEntryItem::PaintEffect(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect, bool bSelected)
-{
-    auto popIt = rRenderContext.ScopedPush(vcl::PushFlags::TEXTCOLOR);
-    const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
-    if (bSelected)
-        rRenderContext.SetTextColor(rStyleSettings.GetHighlightTextColor());
-    else
-        rRenderContext.SetTextColor(rStyleSettings.GetDialogTextColor());
-
-    Point aPos(rRect.TopLeft());
-    int nItemHeight = rRect.GetHeight();
-
-    Size nImageSize = Image(StockImage::Yes, BMP_CUSTOMANIMATION_AFTER_PREVIOUS).GetSizePixel();
-
-    OUString sStartImage = getStartImageName();
-    if (!sStartImage.isEmpty())
-    {
-        Image aImage(StockImage::Yes, sStartImage);
-        nImageSize = aImage.GetSizePixel();
-        aPos.AdjustY(nItemHeight / 4 - nImageSize.Height() / 2);
-        rRenderContext.DrawImage(aPos, aImage);
-    }
-
-    aPos = rRect.TopLeft();
-    aPos.AdjustX(nImageSize.Width() + 5);
-
-    //TODO, full width of widget ?
-    const OUString& rDescription = msShownDescription.isEmpty() ? msDescription : msShownDescription;
-    rRenderContext.DrawText(aPos, rRenderContext.GetEllipsisString(rDescription, rRect.GetWidth()));
-
-    OUString sImage = getEffectImageName();
-
-    if (!sImage.isEmpty())
-    {
-        Image aImage(StockImage::Yes, sImage);
-        nImageSize = aImage.GetSizePixel();
-        Point aImagePos(aPos);
-        aImagePos.AdjustY(nItemHeight * 3 / 4 - nImageSize.Height() / 2);
-        rRenderContext.DrawImage(aImagePos, aImage);
-    }
-    else
-    {
-        Image aImage(StockImage::Yes, BMP_CUSTOMANIMATION_ENTRANCE_EFFECT);
-        nImageSize = aImage.GetSizePixel();
-    }
-
-    aPos.AdjustX(nImageSize.Width() + 5);
-    aPos.AdjustY(nItemHeight / 2);
-
-    rRenderContext.DrawText(aPos, rRenderContext.GetEllipsisString(msEffectName, rRect.GetWidth()));
-}
-
-void CustomAnimationListEntryItem::Paint(vcl::RenderContext& rRenderContext, const ::tools::Rectangle& rRect, bool bSelected)
-{
-    if (mpEffect)
-        PaintEffect(rRenderContext, rRect, bSelected);
-    else
-        PaintTrigger(rRenderContext, rRect);
-}
-
 CustomAnimationList::CustomAnimationList(std::unique_ptr<weld::TreeView> xTreeView,
                                          std::unique_ptr<weld::Label> xLabel,
                                          std::unique_ptr<weld::Widget> xScrolledWindow)
@@ -536,9 +370,6 @@ CustomAnimationList::CustomAnimationList(std::unique_ptr<weld::TreeView> xTreeVi
     mxTreeView->connect_expanding(LINK(this, CustomAnimationList, ExpandHdl));
     mxTreeView->connect_collapsing(LINK(this, CustomAnimationList, CollapseHdl));
     mxTreeView->connect_drag_begin(LINK(this, CustomAnimationList, DragBeginHdl));
-    mxTreeView->connect_custom_get_size(LINK(this, CustomAnimationList, CustomGetSizeHdl));
-    mxTreeView->connect_custom_render(LINK(this, CustomAnimationList, CustomRenderHdl));
-    mxTreeView->set_column_custom_renderer(1, true);
 }
 
 CustomAnimationListDropTarget::CustomAnimationListDropTarget(CustomAnimationList& rTreeView)
@@ -851,9 +682,7 @@ void CustomAnimationList::update()
                     getShapeDescription( xShape, false );
 
                 mxEntries.emplace_back(std::make_unique<CustomAnimationListEntryItem>(aDescription, nullptr));
-
-                OUString sId(weld::toId(mxEntries.back().get()));
-                mxTreeView->insert(nullptr, -1, &aDescription, &sId, nullptr, nullptr, false, nullptr);
+                mxEntries.back()->insertRow(*mxTreeView, nullptr, nullptr);
                 std::for_each( pIS->getBegin(), pIS->getEnd(), stl_append_effect_func( *this ) );
                 mxLastParentEntry.reset();
             }
@@ -974,8 +803,7 @@ void CustomAnimationList::append( CustomAnimationEffectPtr pEffect )
     try
     {
         // create a ui description
-        sal_Int32 nTextStart;
-        OUString aDescription = getDescription(aTarget, pEffect->getTargetSubItem() != ShapeAnimationSubType::ONLY_BACKGROUND, nTextStart);
+        OUString aDescription = getDescription(aTarget, pEffect->getTargetSubItem() != ShapeAnimationSubType::ONLY_BACKGROUND);
 
         std::unique_ptr<weld::TreeIter> xParentEntry;
 
@@ -990,20 +818,17 @@ void CustomAnimationList::append( CustomAnimationEffectPtr pEffect )
         // create an entry for the effect
         std::unique_ptr<weld::TreeIter> xEntry = mxTreeView->make_iterator();
 
-        mxEntries.emplace_back(std::make_unique<CustomAnimationListEntryItem>(aDescription, pEffect, nTextStart));
-
-        OUString sId(weld::toId(mxEntries.back().get()));
-        OUString sEntryText(mxEntries.back()->getEntryText());
+        mxEntries.emplace_back(std::make_unique<CustomAnimationListEntryItem>(aDescription, pEffect));
 
         if (xParentEntry)
         {
             // add a subentry
-            mxTreeView->insert(xParentEntry.get(), -1, &sEntryText, &sId, nullptr, nullptr, false, xEntry.get());
+            mxEntries.back()->insertRow(*mxTreeView, xParentEntry.get(), xEntry.get());
         }
         else
         {
             // add a root entry
-            mxTreeView->insert(nullptr, -1, &sEntryText, &sId, nullptr, nullptr, false, xEntry.get());
+            mxEntries.back()->insertRow(*mxTreeView, nullptr, xEntry.get());
 
             // and the new root entry becomes the possible next group header
             mxLastTargetShape = std::move(xTargetShape);
