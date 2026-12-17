@@ -148,6 +148,10 @@ class PPTWriter final : public PPTWriterBase, public PPTExBulletProvider
 
         sal_uInt32          mnShapeMasterTitle;
         sal_uInt32          mnShapeMasterBody;
+        // The shape ids of the title and the body of each master page, by master page index.
+        // 0 if a master page is not written, or the title or body has no text.
+        std::vector<sal_uInt32> maMasterTitleShapeIds;
+        std::vector<sal_uInt32> maMasterBodyShapeIds;
 
         std::vector<EPPTHyperlink>  maHyperlink;
 

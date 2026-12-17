@@ -50,6 +50,7 @@
 #include <com/sun/star/style/TabStop.hpp>
 #include <com/sun/star/style/XStyleFamiliesSupplier.hpp>
 #include <com/sun/star/table/BorderLine2.hpp>
+#include <com/sun/star/text/WritingMode.hpp>
 #include <com/sun/star/text/WritingMode2.hpp>
 #include <com/sun/star/text/XTextColumns.hpp>
 
@@ -261,6 +262,25 @@ CPPUNIT_TEST_FIXTURE(SdExportTest1, testTdf162283)
     CPPUNIT_ASSERT_EQUAL(sal_Int32(21600), nWidth);
     CPPUNIT_ASSERT_EQUAL(sal_Int32(21600), nHeight);
     CPPUNIT_ASSERT_EQUAL(sal_Int32(6688), nAdjValue);
+}
+
+CPPUNIT_TEST_FIXTURE(SdExportTest1, testSlideTextStaysHorizontalInPPT)
+{
+    // The slide has a title and a body. The last two of the eleven layouts of the document have
+    // vertical text. The slide uses an earlier one, but before the fix the slides ended up referring
+    // to the last.
+    createSdImpressDoc("pptx/formatting-bullet-indent.pptx");
+    saveAndReload(TestFilter::PPT);
+
+    uno::Reference<drawing::XDrawPage> xPage(getPage(0));
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(3), xPage->getCount());
+    for (sal_Int32 i = 0; i < xPage->getCount(); ++i)
+    {
+        uno::Reference<beans::XPropertySet> xShape(getShape(i, xPage), uno::UNO_QUERY_THROW);
+        CPPUNIT_ASSERT_EQUAL(text::WritingMode_LR_TB,
+                             xShape->getPropertyValue(u"TextWritingMode"_ustr)
+                                 .get<text::WritingMode>());
+    }
 }
 
 CPPUNIT_TEST_FIXTURE(SdExportTest1, testDecorative)

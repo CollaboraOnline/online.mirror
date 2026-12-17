@@ -102,6 +102,9 @@ PPTWriter::PPTWriter( rtl::Reference<SotStorage> xSvStorage,
 
 void PPTWriter::exportPPTPre( const std::vector< css::beans::PropertyValue >& rMediaData )
 {
+    maMasterTitleShapeIds.assign(mnMasterPages, 0);
+    maMasterBodyShapeIds.assign(mnMasterPages, 0);
+
     if ( !mrStg.is() )
         return;
 
@@ -376,6 +379,9 @@ void PPTWriter::ImplWriteSlide( sal_uInt32 nPageNum, sal_uInt32 nMasterNum, sal_
     mpPptEscherEx->OpenContainer( EPP_PPDrawing );
     mpPptEscherEx->OpenContainer( ESCHER_DgContainer );
     mpPptEscherEx->EnterGroup(nullptr,nullptr);
+    // The title and the body placeholders of the slide refer to the shapes of its own master page
+    mnShapeMasterTitle = maMasterTitleShapeIds[nMasterNum];
+    mnShapeMasterBody = maMasterBodyShapeIds[nMasterNum];
     ImplWritePage( rLayout, aSolverContainer, NORMAL, false, nPageNum );    // the shapes of the pages are created in the PPT document
     mpPptEscherEx->LeaveGroup();
 
@@ -512,8 +518,12 @@ void PPTWriter::ImplWriteSlideMaster( sal_uInt32 nPageNum, Reference< XPropertyS
     mpPptEscherEx->OpenContainer( ESCHER_DgContainer );
 
     mpPptEscherEx->EnterGroup(nullptr,nullptr);
+    mnShapeMasterTitle = 0;
+    mnShapeMasterBody = 0;
     ImplWritePage( GetLayout( 0 ), aSolverContainer, MASTER, true );    // the shapes of the pages are created in the PPT document
     mpPptEscherEx->LeaveGroup();
+    maMasterTitleShapeIds[nPageNum] = mnShapeMasterTitle;
+    maMasterBodyShapeIds[nPageNum] = mnShapeMasterBody;
 
     ImplWriteBackground( aXBackgroundPropSet );
 
