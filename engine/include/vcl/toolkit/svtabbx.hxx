@@ -123,6 +123,9 @@ public:
     void             SetColumnCount( sal_uInt16 nCount );
 
     void             SetRole(SvTabListBoxRole e) { m_eRole = e; }
+    SvTabListBoxRole GetRole() const { return m_eRole; }
+
+    virtual bool     set_property(const OUString& rKey, const OUString& rValue) override;
 
     void             SetRowsInParts(bool bInParts) { m_bRowsInParts = bInParts; }
     // True for a list that is long enough for DumpAsPropertyTree to leave rows out.

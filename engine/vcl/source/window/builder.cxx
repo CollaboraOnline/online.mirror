@@ -2582,7 +2582,9 @@ void VclBuilder::tweakInsertedChild(vcl::Window *pParent, vcl::Window* pCurrentC
 {
     assert(pCurrentChild);
 
-    if (SvTabListBox* pTabListBox = dynamic_cast<SvTabListBox*>(pCurrentChild))
+    // The role comes from the structure of the tree view, unless the .ui file gave one.
+    if (SvTabListBox* pTabListBox = dynamic_cast<SvTabListBox*>(pCurrentChild);
+        pTabListBox && pTabListBox->GetRole() == SvTabListBoxRole::Unknown)
     {
         const bool bTree(pTabListBox->GetStyle() & (WB_HASBUTTONS | WB_HASBUTTONSATROOT));
         const sal_uInt16 nRealColumns = m_pVclParserState->m_nTreeViewRenderers -

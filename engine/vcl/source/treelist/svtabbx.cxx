@@ -332,6 +332,23 @@ void SvTabListBox::DumpAsPropertyTree(tools::JsonWriter& rJsonWriter)
                              bCheckButtons, ROWS_AT_EACH_END);
 }
 
+bool SvTabListBox::set_property(const OUString& rKey, const OUString& rValue)
+{
+    // The accessible role of a .ui file names the role of the list, whatever its columns are.
+    if (rKey == "accessible-role")
+    {
+        if (rValue == "tree")
+            m_eRole = SvTabListBoxRole::Tree;
+        else if (rValue == "tree table")
+            m_eRole = SvTabListBoxRole::TreeGrid;
+        else if (rValue == "list box")
+            m_eRole = SvTabListBoxRole::ListBox;
+        else if (rValue == "table")
+            m_eRole = SvTabListBoxRole::Grid;
+    }
+    return SvTreeListBox::set_property(rKey, rValue);
+}
+
 bool SvTabListBox::IsDumpedInParts() const
 {
     return m_bRowsInParts && GetLevelChildCount(nullptr) > ROWS_IN_PART + 2 * ROWS_AT_EACH_END;
