@@ -1464,7 +1464,7 @@ void JSComboBox::notifyChangedByDirectPick()
     signal_changed();
 }
 
-void JSComboBox::render_entry(int pos, int dpiscale, int /*maxwidth*/)
+void JSComboBox::render_entry(int pos, int dpiscale)
 {
     if (pos < 0 || pos >= get_count())
     {
@@ -2189,7 +2189,7 @@ void JSTreeView::clear_column_header_names()
     sendUpdate();
 }
 
-void JSTreeView::render_entry(int pos, int dpiscale, int maxwidth)
+void JSTreeView::render_entry(int pos, int dpiscale)
 {
     ScopedVclPtrInstance<VirtualDevice> pDevice(DeviceFormat::WITHOUT_ALPHA);
     pDevice->SetDPIX(96.0 * dpiscale / 100);
@@ -2204,9 +2204,6 @@ void JSTreeView::render_entry(int pos, int dpiscale, int maxwidth)
         sendUpdate(true);
         return;
     }
-
-    if (maxwidth > 1)
-        pDevice->SetOutputSizePixel(Size(maxwidth, 1));
 
     const OUString* pId = static_cast<const OUString*>(pEntry->GetUserData());
     Size aRenderSize = signal_custom_get_size(*pDevice, pId ? *pId : OUString());
@@ -2300,7 +2297,7 @@ void JSIconView::do_unselect(int pos)
     sendUpdate();
 }
 
-void JSIconView::render_entry(int pos, int dpiscale, int /*maxwidth*/)
+void JSIconView::render_entry(int pos, int dpiscale)
 {
     OUString sImage = m_xIconView->renderEntry(pos, dpiscale);
     if (sImage.isEmpty())
