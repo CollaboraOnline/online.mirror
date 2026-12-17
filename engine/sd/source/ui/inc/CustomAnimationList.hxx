@@ -130,6 +130,12 @@ private:
     std::vector<std::unique_ptr<CustomAnimationListEntryItem>> mxEntries;
     std::vector<std::unique_ptr<weld::TreeIter>> lastSelectedEntries;
 
+    // The effect menu lives until the next one opens, as its choice can arrive after the popup
+    // call has returned.
+    std::unique_ptr<weld::Builder> mxMenuBuilder;
+    std::unique_ptr<weld::Menu> mxMenu;
+    DECL_LINK(ContextMenuActivateHdl, const OUString&, void);
+
     bool    mbIgnorePaint;
 
     DECL_LINK(SelectHdl, weld::TreeView&, void);

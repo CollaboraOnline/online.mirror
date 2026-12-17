@@ -1247,24 +1247,24 @@ IMPL_LINK(CustomAnimationList, CommandHdl, const CommandEvent&, rCEvt, bool)
     if (rCEvt.GetCommand() != CommandEventId::ContextMenu)
         return false;
 
-    if (rCEvt.IsMouseEvent())
+    // The position of the event is the center of the row that the menu is for, so that row is
+    // selected first.
+    ::Point aPos = rCEvt.GetMousePosPixel();
+    std::unique_ptr<weld::TreeIter> xIter(mxTreeView->make_iterator());
+    if (mxTreeView->get_dest_row_at_pos(aPos, xIter.get(), false) && !mxTreeView->is_selected(*xIter))
     {
-        ::Point aPos = rCEvt.GetMousePosPixel();
-        std::unique_ptr<weld::TreeIter> xIter(mxTreeView->make_iterator());
-        if (mxTreeView->get_dest_row_at_pos(aPos, xIter.get(), false) && !mxTreeView->is_selected(*xIter))
-        {
-            mxTreeView->unselect_all();
-            mxTreeView->set_cursor(*xIter);
-            mxTreeView->select(*xIter);
-            SelectHdl(*mxTreeView);
-        }
+        mxTreeView->unselect_all();
+        mxTreeView->set_cursor(*xIter);
+        mxTreeView->select(*xIter);
+        SelectHdl(*mxTreeView);
     }
 
     if (!mxTreeView->get_selected(nullptr))
         return false;
 
-    std::unique_ptr<weld::Builder> xBuilder(Application::CreateBuilder(mxTreeView.get(), u"modules/simpress/ui/effectmenu.ui"_ustr));
-    std::unique_ptr<weld::Menu> xMenu = xBuilder->weld_menu(u"menu"_ustr);
+    mxMenu.reset();
+    mxMenuBuilder = Application::CreateBuilder(mxTreeView.get(), u"modules/simpress/ui/effectmenu.ui"_ustr);
+    mxMenu = mxMenuBuilder->weld_menu(u"menu"_ustr);
 
     sal_Int16 nNodeType = -1;
     sal_Int16 nEntries = 0;
@@ -1293,17 +1293,23 @@ IMPL_LINK(CustomAnimationList, CommandHdl, const CommandEvent&, rCEvt, bool)
         return false;
     });
 
-    xMenu->set_active(u"onclick"_ustr, nNodeType == EffectNodeType::ON_CLICK);
-    xMenu->set_active(u"withprev"_ustr, nNodeType == EffectNodeType::WITH_PREVIOUS);
-    xMenu->set_active(u"afterprev"_ustr, nNodeType == EffectNodeType::AFTER_PREVIOUS);
-    xMenu->set_sensitive(u"options"_ustr, nEntries == 1);
-    xMenu->set_sensitive(u"timing"_ustr, nEntries == 1);
+    mxMenu->set_active(u"onclick"_ustr, nNodeType == EffectNodeType::ON_CLICK);
+    mxMenu->set_active(u"withprev"_ustr, nNodeType == EffectNodeType::WITH_PREVIOUS);
+    mxMenu->set_active(u"afterprev"_ustr, nNodeType == EffectNodeType::AFTER_PREVIOUS);
+    mxMenu->set_sensitive(u"options"_ustr, nEntries == 1);
+    mxMenu->set_sensitive(u"timing"_ustr, nEntries == 1);
 
-    OUString sCommand = xMenu->popup_at_rect(mxTreeView.get(), ::tools::Rectangle(rCEvt.GetMousePosPixel(), Size(1,1)));
-    if (!sCommand.isEmpty())
-        ExecuteContextMenuAction(sCommand);
+    // The chosen item arrives through the activate signal, which a menu in COKit sends after
+    // popup_at_rect has returned.
+    mxMenu->connect_activate(LINK(this, CustomAnimationList, ContextMenuActivateHdl));
+    mxMenu->popup_at_rect(mxTreeView.get(), ::tools::Rectangle(rCEvt.GetMousePosPixel(), Size(1,1)));
 
     return true;
+}
+
+IMPL_LINK(CustomAnimationList, ContextMenuActivateHdl, const OUString&, rIdent, void)
+{
+    ExecuteContextMenuAction(rIdent);
 }
 
 void CustomAnimationList::ExecuteContextMenuAction(const OUString& rIdent)
