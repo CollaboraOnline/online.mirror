@@ -608,6 +608,7 @@ COOL_JS_LST =\
 	src/app/ImageDecoderPolyfill.ts \
 	src/app/CalcVectorManager.ts \
 	src/app/GifFrameSource.ts \
+	src/app/ShapeOverlaySet.ts \
 	src/app/AnimatedGifManager.ts \
 	src/app/VideoPosterManager.ts \
 	src/app/TilesMiddleware.ts \

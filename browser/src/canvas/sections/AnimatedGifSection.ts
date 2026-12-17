@@ -35,6 +35,10 @@ class AnimatedGifSection extends CanvasSectionObject {
 		return this.sectionProperties.url;
 	}
 
+	public getTwipRectangle(): number[] {
+		return this.sectionProperties.twipRectangle;
+	}
+
 	onInitialize(): void {
 		this.updateTwipRectangle(this.sectionProperties.twipRectangle);
 		this.sectionProperties.source.load();
