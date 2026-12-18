@@ -880,8 +880,13 @@ window.L.Control.JSDialog = window.L.Control.extend({
 				// already resolved when the popup was built
 				parent = instance.clickToCloseElement;
 			} else if (instance.clickToCloseText && parent) {
+				// A context menu of a tree view opens at the row that the user opened it on. The
+				// popup gives the text of the row, which several rows can share and which can
+				// differ from the text of the cell in its spaces, so the text is looked up only
+				// inside that row, and the row itself is the anchor when no cell has the text.
+				const contextMenuRow = JSDialog.TreeViewTakeContextMenuRow(parent);
 				var matchingElements;
-				if ((matchingElements = parent.querySelectorAll('span.ui-treeview-cell-text')).length) {// treeview entry for context menu
+				if ((matchingElements = (contextMenuRow || parent).querySelectorAll('span.ui-treeview-cell-text')).length) {// treeview entry for context menu
 					parent = Array.from(matchingElements).find(
 						(value) => {
 							if (value.innerText === instance.clickToCloseText) // text entry
@@ -892,7 +897,7 @@ window.L.Control.JSDialog = window.L.Control.extend({
 							// outer cell span. Match either case.
 							const img = value.querySelector('img');
 							return img && img.alt === instance.clickToCloseText;
-						});
+						}) || contextMenuRow;
 				} else if ((matchingElements = parent.querySelectorAll('div.ui-iconview-entry')).length) {// iconview entry for context menu
 					// An entry holds its text in the alt of its image, or in a title next to the
 					// image when the text is shown.

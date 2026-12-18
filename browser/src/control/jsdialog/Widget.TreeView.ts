@@ -1208,6 +1208,7 @@ class TreeViewControl {
 		builder: JSBuilder,
 	) {
 		tr.addEventListener('contextmenu', (e: Event) => {
+			TreeViewControl.contextMenuRows.set(treeViewData.id, String(entry.row));
 			builder.callback(
 				'treeview',
 				'contextmenu',
@@ -2606,6 +2607,23 @@ class TreeViewControl {
 		}
 	}
 
+	// The row that the user last opened the context menu on, for each tree view, by the id of the
+	// tree view.
+	static contextMenuRows = new Map<string, string>();
+
+	// Returns the element of the row that the user last opened the context menu on in treeView,
+	// or null when there is none. Each row is returned once, so it anchors one menu only.
+	static takeContextMenuRow(treeView: HTMLElement): HTMLElement | null {
+		const row = TreeViewControl.contextMenuRows.get(treeView.id);
+		if (row === undefined) return null;
+		TreeViewControl.contextMenuRows.delete(treeView.id);
+
+		const element = treeView.ownerDocument.getElementById(
+			treeView.id + '_' + row,
+		);
+		return element && treeView.contains(element) ? element : null;
+	}
+
 	static isRealTree(data: TreeWidgetJSON) {
 		if (data.role) return data.role === 'tree' || data.role === 'treegrid';
 
@@ -3557,6 +3575,7 @@ JSDialog.treeView = function (
 };
 
 JSDialog.TreeViewHasSearchField = TreeViewControl.hasSearchField;
+JSDialog.TreeViewTakeContextMenuRow = TreeViewControl.takeContextMenuRow;
 
 JSDialog.isDnDActive = function () {
 	var dndElements = document.querySelectorAll('.droptarget');

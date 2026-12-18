@@ -83,6 +83,19 @@ function assertSelectedOption(selector, text) {
 	});
 }
 
+// The effect menu starts below the top of the row, at most just below the row, and overlaps the
+// row horizontally. It has the keyboard focus.
+function assertMenuNextToRow(win, index) {
+	cy.cGet('#__MENU__').should(function (menu) {
+		var menuRectangle = rectangleOf(menu[0]);
+		var rowRectangle = rectangleOf(win.document.getElementById('custom_animation_list_' + index));
+		expect(menuRectangle.top, 'top of the menu').to.be.within(rowRectangle.top, rowRectangle.bottom + 4);
+		expect(menuRectangle.left, 'left of the menu').to.be.below(rowRectangle.right);
+		expect(menuRectangle.right, 'right of the menu').to.be.above(rowRectangle.left);
+		expect(menu[0].contains(win.document.activeElement), 'the menu has the keyboard focus').to.equal(true);
+	});
+}
+
 // The vertical scroll position of the page and of every element around the list.
 function scrollPositions(win) {
 	var positions = [win.scrollY];
@@ -238,14 +251,7 @@ describe(['tagdesktop'], 'Animation list', function () {
 		row(2).rightclick();
 		cy.cGet('#__MENU__').should('be.visible');
 		idle(win);
-		cy.cGet('#__MENU__').should(function (menu) {
-			var menuRectangle = rectangleOf(menu[0]);
-			var rowRectangle = rectangleOf(win.document.getElementById('custom_animation_list_2'));
-			expect(menuRectangle.top, 'top of the menu').to.be.within(rowRectangle.top, rowRectangle.bottom + 4);
-			expect(menuRectangle.left, 'left of the menu').to.be.below(rowRectangle.right);
-			expect(menuRectangle.right, 'right of the menu').to.be.above(rowRectangle.left);
-			expect(menu[0].contains(win.document.activeElement), 'the menu has the keyboard focus').to.equal(true);
-		});
+		assertMenuNextToRow(win, 2);
 
 		cy.cGet('#__MENU__').contains('.ui-treeview-entry', 'Start With Previous').click();
 		idle(win);
@@ -387,6 +393,35 @@ describe(['tagdesktop'], 'Animation list with a group and an interactive sequenc
 		cy.then(function () {
 			a11yHelper.runA11yValidation(this.win, 'validatesidebara11y');
 		}.bind(this));
+	});
+});
+
+// The first two effects are on the same shape, so their rows have the same description. The
+// description of the third effect has two spaces in a row.
+describe(['tagdesktop'], 'Animation list with rows of the same text', function () {
+
+	beforeEach(function () {
+		loadAndOpenDeck(this, 'animation_list_same_text.fodp');
+	});
+
+	it('a right click opens the effect menu next to the row that was clicked, whatever its text', function () {
+		var win = this.win;
+
+		row(1).should(function (rowElement) {
+			var firstRow = win.document.getElementById('custom_animation_list_0');
+			expect(cell(rowElement[0], 1).textContent, 'the second description')
+				.to.equal(cell(firstRow, 1).textContent);
+		});
+
+		[1, 2].forEach(function (index) {
+			row(index).rightclick();
+			cy.cGet('#__MENU__').should('be.visible');
+			idle(win);
+			assertMenuNextToRow(win, index);
+			cy.realPress('Escape');
+			idle(win);
+			cy.cGet('#__MENU__').should('not.exist');
+		});
 	});
 });
 
