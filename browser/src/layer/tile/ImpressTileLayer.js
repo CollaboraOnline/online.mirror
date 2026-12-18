@@ -64,17 +64,12 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
 		const oldContext = e.detail.oldContext;
 		const isDrawOrNotesPage = ['DrawPage', 'NotesPage'].includes(newContext);
 
-		if (isDrawOrNotesPage)
+		if (isDrawOrNotesPage) {
 			app.impress.notesMode = newContext === 'NotesPage';
-
-		if (app.map.uiManager.getCurrentMode() === 'notebookbar' && isDrawOrNotesPage) {
-			const targetElement = document.getElementById('notesmode');
-			if (!targetElement) return;
-
-			if (newContext === 'NotesPage')
-				targetElement.classList.add('selected');
-			else
-				targetElement.classList.remove('selected');
+			app.map.fire('commandstatechanged', {
+				commandName: 'notesmode',
+				state: app.impress.notesMode ? 'true' : 'false',
+			});
 		}
 
 		if (isDrawOrNotesPage) {

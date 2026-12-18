@@ -58,6 +58,7 @@ function getToggleButtons() {
 		'.uno:Sidebar',
 		'.uno:SidebarDeck.PropertyDeck',
 		'.uno:SidebarDeck.StyleListDeck',
+		'.uno:SlideMasterPage',
 		'.uno:SpacePara1',
 		'.uno:SpacePara15',
 		'.uno:SpacePara2',
@@ -70,6 +71,7 @@ function getToggleButtons() {
 		'.uno:TrackChangesInThisView',
 		'.uno:Underline',
 		'comparechanges',
+		'notesmode',
 		'showannotations',
 		'toggledarktheme',
 	];
