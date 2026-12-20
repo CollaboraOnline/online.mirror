@@ -10,6 +10,7 @@
  */
 
 #include <sctiledrenderingtest.hxx>
+#include <sctestviewcallback.hxx>
 #include <sfx2/kit/ParsedCommand.hxx>
 #include <sfx2/kit/helper.hxx>
 
@@ -26,9 +27,11 @@
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
 #include <com/sun/star/linguistic2/XHyphenator.hpp>
 
+#include <comphelper/scopeguard.hxx>
 #include <comphelper/string.hxx>
 #include <rtl/ustrbuf.hxx>
 
+#include <appoptio.hxx>
 #include <attrib.hxx>
 #include <cellmergeoption.hxx>
 #include <chgtrack.hxx>
@@ -83,6 +86,7 @@
 #include <o3tl/unit_conversion.hxx>
 #include <osl/process.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <functional>
@@ -1344,6 +1348,32 @@ void recordChanges(const cpo::uno::Reference<css::lang::XComponent>& xComponent)
         xComponent, u".uno:TraceChangeMode"_ustr,
         { comphelper::makePropertyValue(u"TraceChangeMode"_ustr, true) });
 }
+
+/// Request content, and return the colors that rView was told since the last call, if any.
+std::optional<boost::property_tree::ptree> changeColorsTold(ScTestViewCallback& rView,
+                                                            ScModelObj* pModelObj)
+{
+    requestVectorPrimitives(pModelObj, sheetPart(pModelObj, 0) + "&mode=-1&blocks=0:0");
+    Scheduler::ProcessEventsToIdle();
+    std::optional<boost::property_tree::ptree> oColors;
+    const auto aState = rView.m_aStateChanges.find(".uno:TrackedChangeColors");
+    if (aState != rView.m_aStateChanges.end())
+        oColors = aState->second.get_child("state");
+    rView.m_aStateChanges.clear();
+    return oColors;
+}
+
+/// The names of the authors that the colors give a color.
+std::set<std::string> authorsOf(const std::optional<boost::property_tree::ptree>& rColors)
+{
+    std::set<std::string> aNames;
+    if (rColors)
+    {
+        for (const auto& rAuthor : rColors->get_child("authors"))
+            aNames.insert(rAuthor.second.get<std::string>("name"));
+    }
+    return aNames;
+}
 }
 
 CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeTravelsWithItsBlock)
@@ -1386,6 +1416,108 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeTravelsWithIts
     CPPUNIT_ASSERT_EQUAL(size_t(1), aRemoved.size());
     CPPUNIT_ASSERT_EQUAL(nId, aRemoved[0]);
     CPPUNIT_ASSERT(aPush.get_child("trackedChanges.blocks").empty());
+}
+
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeColorsAreGivenByAuthorAndType)
+{
+    // A change names its type and its author, and the view is told their colors separately.
+    ScModelObj* pModelObj = createDoc("empty.ods");
+    ScDocShell* pDocShell = dynamic_cast<ScDocShell*>(pModelObj->GetEmbeddedObject());
+    CPPUNIT_ASSERT(pDocShell);
+    ScTestViewCallback aView;
+    recordChanges(mxComponent);
+    setCellString(*pDocShell, 1, 2, u"Changed"_ustr);
+    const ScChangeTrack* pTrack = pDocShell->GetDocument().GetChangeTrack();
+    CPPUNIT_ASSERT(pTrack);
+    CPPUNIT_ASSERT(pTrack->GetFirst());
+    const std::string aAuthor(pTrack->GetFirst()->GetUser().toUtf8());
+
+    const boost::property_tree::ptree aAnswer
+        = requestVectorPrimitives(pModelObj, sheetPart(pModelObj, 0) + "&mode=-1&blocks=0:0");
+    const std::vector<boost::property_tree::ptree> aChanges = changeEntries(aAnswer, 0, 0);
+    CPPUNIT_ASSERT_EQUAL(size_t(1), aChanges.size());
+    CPPUNIT_ASSERT_EQUAL(aAuthor, aChanges[0].get<std::string>("content.author"));
+
+    // No type has a color of its own unless the options set one.
+    const std::optional<boost::property_tree::ptree> oColors = changeColorsTold(aView, pModelObj);
+    CPPUNIT_ASSERT(oColors);
+    CPPUNIT_ASSERT(oColors->get_child("types").empty());
+    CPPUNIT_ASSERT(authorsOf(oColors).contains(aAuthor));
+    // An unknown author has the color of the first author.
+    CPPUNIT_ASSERT_EQUAL(oColors->get<std::string>("unknownAuthor"),
+                         oColors->get_child("authors").front().second.get<std::string>("color"));
+
+    ScModule* pModule = ScModule::get();
+    const ScAppOptions aSavedOptions = pModule->GetAppOptions();
+    comphelper::ScopeGuard aRestoreOptions([pModule, &aSavedOptions]()
+                                           { pModule->SetAppOptions(aSavedOptions); });
+    ScAppOptions aOptions = aSavedOptions;
+    aOptions.SetTrackDeleteColor(COL_BLUE);
+    pModule->SetAppOptions(aOptions);
+
+    // The view is told the colors again, because they changed.
+    const std::optional<boost::property_tree::ptree> oNewColors
+        = changeColorsTold(aView, pModelObj);
+    CPPUNIT_ASSERT(oNewColors);
+    std::set<std::string> aColoredTypes;
+    for (const auto& rType : oNewColors->get_child("types"))
+    {
+        CPPUNIT_ASSERT_EQUAL(std::string("#000080"), rType.second.get<std::string>("color"));
+        aColoredTypes.insert(rType.second.get<std::string>("type"));
+    }
+    CPPUNIT_ASSERT_EQUAL((std::set<std::string>{ "deleteColumns", "deleteRows", "deleteSheet" }),
+                         aColoredTypes);
+}
+
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeColorsAreToldWhenTheyChange)
+{
+    // The view is told the colors with the first change, and again after a change by a new author.
+    ScModelObj* pModelObj = createDoc("empty.ods");
+    ScDocShell* pDocShell = dynamic_cast<ScDocShell*>(pModelObj->GetEmbeddedObject());
+    CPPUNIT_ASSERT(pDocShell);
+    ScTestViewCallback aView;
+    recordChanges(mxComponent);
+    ScChangeTrack* pTrack = pDocShell->GetDocument().GetChangeTrack();
+    CPPUNIT_ASSERT(pTrack);
+
+    setCellString(*pDocShell, 1, 2, u"Changed"_ustr);
+    const std::string aAuthor(pTrack->GetFirst()->GetUser().toUtf8());
+    CPPUNIT_ASSERT_EQUAL(std::set<std::string>{ aAuthor },
+                         authorsOf(changeColorsTold(aView, pModelObj)));
+
+    // Another change by the same author leaves the colors as they are.
+    setCellString(*pDocShell, 1, 3, u"Changed again"_ustr);
+    CPPUNIT_ASSERT(!changeColorsTold(aView, pModelObj));
+
+    pTrack->SetUser(u"Another Author"_ustr);
+    setCellString(*pDocShell, 1, 4, u"Changed by another"_ustr);
+    CPPUNIT_ASSERT_EQUAL((std::set<std::string>{ aAuthor, "Another Author" }),
+                         authorsOf(changeColorsTold(aView, pModelObj)));
+}
+
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeColorsAreToldToAViewThatJoins)
+{
+    // A view that joins later is told the colors with its first content. The first view is not.
+    ScModelObj* pModelObj = createDoc("empty.ods");
+    ScDocShell* pDocShell = dynamic_cast<ScDocShell*>(pModelObj->GetEmbeddedObject());
+    CPPUNIT_ASSERT(pDocShell);
+    ScTestViewCallback aFirstView;
+    recordChanges(mxComponent);
+    setCellString(*pDocShell, 1, 2, u"Changed"_ustr);
+    const ScChangeTrack* pTrack = pDocShell->GetDocument().GetChangeTrack();
+    CPPUNIT_ASSERT(pTrack);
+    const std::string aAuthor(pTrack->GetFirst()->GetUser().toUtf8());
+    CPPUNIT_ASSERT(changeColorsTold(aFirstView, pModelObj));
+
+    KitHelper::createView();
+    pModelObj->initializeForTiledRendering(
+        cpo::uno::Sequence<com::sun::star::beans::PropertyValue>());
+    ScTestViewCallback aSecondView;
+    CPPUNIT_ASSERT(authorsOf(changeColorsTold(aSecondView, pModelObj)).contains(aAuthor));
+    CPPUNIT_ASSERT(!aFirstView.m_aStateChanges.contains(".uno:TrackedChangeColors"));
+
+    // The second view has the colors now, so more content tells it nothing.
+    CPPUNIT_ASSERT(!changeColorsTold(aSecondView, pModelObj));
 }
 
 CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeOfMergedCellCoversTheArea)

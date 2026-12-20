@@ -94,49 +94,51 @@ ScActionColorChanger::ScActionColorChanger( const ScChangeTrack& rTrack ) :
 
 void ScActionColorChanger::Update( const ScChangeAction& rAction )
 {
-    Color nSetColor;
-    switch (rAction.GetType())
+    const Color aSetColor = GetTypeColor(rAction.GetType());
+    nColor = aSetColor != COL_TRANSPARENT ? aSetColor : GetAuthorColor(rAction.GetUser());
+}
+
+Color ScActionColorChanger::GetTypeColor(ScChangeActionType eType) const
+{
+    switch (eType)
     {
         case ScChangeActionType::InsertColumns:
         case ScChangeActionType::InsertRows:
         case ScChangeActionType::InsertSheets:
-            nSetColor = rOpt.GetTrackInsertColor();
-            break;
+            return rOpt.GetTrackInsertColor();
         case ScChangeActionType::DeleteColumns:
         case ScChangeActionType::DeleteRows:
         case ScChangeActionType::DeleteSheets:
-            nSetColor = rOpt.GetTrackDeleteColor();
-            break;
+            return rOpt.GetTrackDeleteColor();
         case ScChangeActionType::Move:
-            nSetColor = rOpt.GetTrackMoveColor();
-            break;
+            return rOpt.GetTrackMoveColor();
         default:
-            nSetColor = rOpt.GetTrackContentColor();
-            break;
-    }
-    if ( nSetColor != COL_TRANSPARENT )     // color assigned
-        nColor = nSetColor;
-    else                                    // by author
-    {
-        if (aLastUserName != rAction.GetUser())
-        {
-            aLastUserName = rAction.GetUser();
-            std::set<OUString>::const_iterator it = rUsers.find(aLastUserName);
-            if (it == rUsers.end())
-            {
-                // empty string is possible if a name wasn't found while saving a 5.0 file
-                SAL_INFO_IF( aLastUserName.isEmpty(), "sc.ui", "Author not found" );
-                nLastUserIndex = 0;
-            }
-            else
-            {
-                size_t nPos = std::distance(rUsers.begin(), it);
-                nLastUserIndex = nPos % SC_AUTHORCOLORCOUNT;
-            }
-        }
-        nColor = nAuthorColor[nLastUserIndex];
+            return rOpt.GetTrackContentColor();
     }
 }
+
+Color ScActionColorChanger::GetAuthorColor(const OUString& rUser)
+{
+    if (aLastUserName != rUser)
+    {
+        aLastUserName = rUser;
+        std::set<OUString>::const_iterator it = rUsers.find(aLastUserName);
+        if (it == rUsers.end())
+        {
+            // empty string is possible if a name wasn't found while saving a 5.0 file
+            SAL_INFO_IF(aLastUserName.isEmpty(), "sc.ui", "Author not found");
+            nLastUserIndex = 0;
+        }
+        else
+        {
+            size_t nPos = std::distance(rUsers.begin(), it);
+            nLastUserIndex = nPos % SC_AUTHORCOLORCOUNT;
+        }
+    }
+    return nAuthorColor[nLastUserIndex];
+}
+
+Color ScActionColorChanger::GetUnknownAuthorColor() { return nAuthorColor[0]; }
 
 ScOutputData::ScOutputData( OutputDevice* pNewDev, ScOutputType eNewType,
                             ScTableInfo& rTabInfo, ScDocument* pNewDoc,

@@ -14,8 +14,8 @@
 #include "VectorBlockEntries.hxx"
 
 #include <address.hxx>
+#include <rtl/ustring.hxx>
 #include <sal/types.h>
-#include <tools/color.hxx>
 
 #include <functional>
 #include <map>
@@ -53,8 +53,8 @@ public:
     /** Compare the tracked changes that the sheet nTab shows with the ones written before. The
         changed ones get a new version from rVerTracker, and rBumpBlock gives it to the blocks they
         joined or left. rHoldsBlock tells the blocks the sheet holds, the only ones that keep the
-        records of the changes that left them. */
-    void resolve(ScDocument& rDocument, SCTAB nTab, svx::vector::PartVersionTracker& rVerTracker,
+        records of the changes that left them. Returns false when nothing was read again. */
+    bool resolve(ScDocument& rDocument, SCTAB nTab, svx::vector::PartVersionTracker& rVerTracker,
                  const vector::BumpBlock& rBumpBlock,
                  const std::function<bool(const vector::BlockKey&)>& rHoldsBlock);
     /// Write the trackedChanges node of the block with the changes that changed after nFrom, or
@@ -73,8 +73,8 @@ private:
     {
         /// The name of the type of the change, as the JSON gives it.
         std::string_view maType;
-        /// The color of the type, or that of the author when the type has none.
-        Color maColor;
+        /// The name of the author of the change.
+        OUString maAuthor;
         /// The cells the change put its content into.
         std::optional<ScRange> moRange;
         /// The cells a move took its content from.
@@ -122,6 +122,10 @@ private:
     /// The JSON of maReach, with the version at which it last changed.
     vector::EntryState maReachJson;
 };
+
+/** Write the colors of the tracked changes: types for the types of change that have a color of
+    their own, authors for each author, and unknownAuthor for any other author. */
+void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDocument);
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */

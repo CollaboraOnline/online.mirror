@@ -19,7 +19,7 @@ function calcTrackedChange(
 	return {
 		id,
 		version,
-		content: { type, color: '#ff0000', range },
+		content: { type, author: 'Jane Doe', range },
 	};
 }
 

@@ -86,6 +86,7 @@
 #include <set>
 #include <string_view>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace drawinglayer;
@@ -942,9 +943,11 @@ std::set<vector::BlockKey> VectorContent::resolveAll(SheetState& rState,
         rState.maTrackedChanges.markDirty();
     }
     resolveObjects(rState);
-    rState.maTrackedChanges.resolve(mrDocShell.GetDocument(), rState.mnTab, rState.maVerTracker,
-                                    bumpBlockOf(rState), [&rState](const BlockKey& rKey)
-                                    { return rState.maBlocks.contains(rKey); });
+    // A change by a new author gives the authors their colors anew.
+    const bool bChangesRead = rState.maTrackedChanges.resolve(
+        mrDocShell.GetDocument(), rState.mnTab, rState.maVerTracker, bumpBlockOf(rState),
+        [&rState](const BlockKey& rKey) { return rState.maBlocks.contains(rKey); });
+    tellTrackedChangeColors(bChangesRead, /*bAnswer*/ !bPush);
     resolveSheet(rState);
     return aPartlyBuilt;
 }
@@ -1177,6 +1180,43 @@ void VectorContent::writeBlockEntry(tools::JsonWriter& rWriter, const SheetState
                          vector::removedEntries(rState.maRemovedObjects, rKey, nFrom));
 
     rState.maTrackedChanges.writeBlock(rWriter, rKey, nFrom);
+}
+
+void VectorContent::tellTrackedChangeColors(bool bChangesRead, bool bAnswer)
+{
+    const ScDocument& rDocument = mrDocShell.GetDocument();
+    if (!rDocument.GetChangeTrack())
+        return;
+
+    std::set<sal_Int32> aToldOtherColors;
+    if (bChangesRead || maTrackedChangeColors.isEmpty())
+    {
+        tools::JsonWriter aWriter;
+        aWriter.put("commandName", ".uno:TrackedChangeColors");
+        {
+            auto aState = aWriter.startNode("state");
+            writeTrackedChangeColors(aWriter, rDocument);
+        }
+        OString aPayload = aWriter.finishAndGetAsOString();
+        if (aPayload != maTrackedChangeColors)
+        {
+            maTrackedChangeColors = std::move(aPayload);
+            aToldOtherColors = std::exchange(maViewsToldChangeColors, {});
+        }
+    }
+
+    // A view that never asked for content draws no tracked changes, so it is told nothing.
+    const SfxViewShell* pAsking = bAnswer ? SfxViewShell::Current() : nullptr;
+    for (SfxViewShell* pShell = SfxViewShell::GetFirst(false); pShell;
+         pShell = SfxViewShell::GetNext(*pShell, false))
+    {
+        if (pShell->GetObjectShell() != &mrDocShell)
+            continue;
+        const sal_Int32 nViewId = sal_Int32(pShell->GetViewShellId().get());
+        if ((pShell == pAsking || aToldOtherColors.contains(nViewId))
+            && maViewsToldChangeColors.insert(nViewId).second)
+            pShell->viewCallback(COKitCallbackType::STATE_CHANGED, maTrackedChangeColors);
+    }
 }
 
 void VectorContent::writeObjectOnNoSheet(tools::JsonWriter& rWriter, SCTAB nTab,

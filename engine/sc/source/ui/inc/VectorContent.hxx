@@ -495,6 +495,9 @@ private:
                                    BlockRowSet aBuiltRows,
                                    const std::set<BlockKey>& rReachingBlocks);
     void resolveObjects(SheetState& rState);
+    /// Send the colors of the tracked changes to the asking view once, and again to every view told
+    /// before when they change. The colors are compared only when bChangesRead.
+    void tellTrackedChangeColors(bool bChangesRead, bool bAnswer);
     /// Write the object from its anchor cell, and record the cells it paints over in rCells and
     /// the box it paints from the start of that cell in rPaintedPlace.
     OString writeObjectContent(SdrObject& rObject, const ScAddress& rAnchor, ScRange& rCells,
@@ -520,6 +523,10 @@ private:
     drawinglayer::VectorResourceCache maResources;
     /// The font attributes of the cell text of every sheet, which the text names by id.
     drawinglayer::TextStyleTable maTextStyles;
+    /// The colors of the tracked changes as last told to the views. Empty before the first time.
+    OString maTrackedChangeColors;
+    /// The ids of the views that were told maTrackedChangeColors.
+    std::set<sal_Int32> maViewsToldChangeColors;
     /// Listens to written charts, which change with their data without a drawing layer hint.
     rtl::Reference<ChartModifyListener> mxChartListener;
     /// Hears of cells with new results on each served sheet, which come without a paint. The key

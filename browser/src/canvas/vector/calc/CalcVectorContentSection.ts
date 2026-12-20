@@ -642,6 +642,7 @@ namespace cool {
 				cool.CalcChangeMarks.draw(
 					context,
 					sheet,
+					this._manager.changeColors,
 					pane.geometry,
 					pane.offset,
 					view,

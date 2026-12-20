@@ -178,8 +178,8 @@ namespace cool {
 		/// 'content', 'insertColumns', 'insertRows', 'insertSheet', 'deleteColumns', 'deleteRows',
 		/// 'deleteSheet', 'move', 'reject', or 'unknown'.
 		type: string;
-		/// The color of the type, or of the author when the type has none.
-		color: string;
+		/// The name of the author of the change.
+		author: string;
 		/// The cells the change put its content into. A deletion is the one row or column where
 		/// the cells were removed.
 		range?: CalcCellRange;

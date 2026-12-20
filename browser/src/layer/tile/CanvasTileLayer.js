@@ -2650,6 +2650,13 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
 				return;
 			}
 
+			// The colors of the tracked changes of a spreadsheet, not the state of a command.
+			if (json.commandName === '.uno:TrackedChangeColors') {
+				const manager = RenderManager.calcVectorManager();
+				if (manager && json.state) manager.changeColors.take(json.state);
+				return;
+			}
+
 			// json.state as empty string is fine, for example it means no selection
 			// when json.commandName is '.uno:RowColSelCount'.
 			// A command may only carry 'enabled' flag (.uno:DatabaseSettings).

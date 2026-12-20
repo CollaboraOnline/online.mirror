@@ -44,6 +44,20 @@ class ScChangeTrack;
 class ScAppOptions;
 namespace tools { class JsonWriter; }
 
+enum class ScChangeActionType
+{
+    None,
+    InsertColumns,
+    InsertRows,
+    InsertSheets,
+    DeleteColumns,
+    DeleteRows,
+    DeleteSheets,
+    Move,
+    Content,
+    Reject
+};
+
 class ScActionColorChanger
 {
 private:
@@ -57,20 +71,12 @@ public:
     ScActionColorChanger( const ScChangeTrack& rTrack );
     void        Update( const ScChangeAction& rAction );
     Color       GetColor() const { return nColor; }
-};
-
-enum class ScChangeActionType
-{
-    None,
-    InsertColumns,
-    InsertRows,
-    InsertSheets,
-    DeleteColumns,
-    DeleteRows,
-    DeleteSheets,
-    Move,
-    Content,
-    Reject
+    /// The color set for the type, or COL_TRANSPARENT when the author gives the color.
+    Color GetTypeColor(ScChangeActionType eType) const;
+    /// The color of the changes of the author.
+    Color GetAuthorColor(const OUString& rUser);
+    /// The color of the changes of an author that the change track does not name.
+    static Color GetUnknownAuthorColor();
 };
 
 enum ScChangeActionState

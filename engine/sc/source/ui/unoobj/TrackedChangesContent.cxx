@@ -25,31 +25,33 @@
 
 namespace
 {
+/// The name that the JSON of a change gives a type of change.
+struct ChangeTypeName
+{
+    ScChangeActionType meType;
+    std::string_view maName;
+};
+
+constexpr ChangeTypeName constChangeTypeNames[] = {
+    { ScChangeActionType::InsertColumns, "insertColumns" },
+    { ScChangeActionType::InsertRows, "insertRows" },
+    { ScChangeActionType::InsertSheets, "insertSheet" },
+    { ScChangeActionType::DeleteColumns, "deleteColumns" },
+    { ScChangeActionType::DeleteRows, "deleteRows" },
+    { ScChangeActionType::DeleteSheets, "deleteSheet" },
+    { ScChangeActionType::Move, "move" },
+    { ScChangeActionType::Content, "content" },
+    { ScChangeActionType::Reject, "reject" },
+};
+
 std::string_view changeTypeName(ScChangeActionType eType)
 {
-    switch (eType)
+    for (const ChangeTypeName& rType : constChangeTypeNames)
     {
-        case ScChangeActionType::InsertColumns:
-            return "insertColumns";
-        case ScChangeActionType::InsertRows:
-            return "insertRows";
-        case ScChangeActionType::InsertSheets:
-            return "insertSheet";
-        case ScChangeActionType::DeleteColumns:
-            return "deleteColumns";
-        case ScChangeActionType::DeleteRows:
-            return "deleteRows";
-        case ScChangeActionType::DeleteSheets:
-            return "deleteSheet";
-        case ScChangeActionType::Move:
-            return "move";
-        case ScChangeActionType::Content:
-            return "content";
-        case ScChangeActionType::Reject:
-            return "reject";
-        default:
-            return "unknown";
+        if (rType.meType == eType)
+            return rType.maName;
     }
+    return "unknown";
 }
 }
 
@@ -71,7 +73,7 @@ bool TrackedChangesContent::paintReaches(const ScRange& rPainted, const ScDocume
     return false;
 }
 
-void TrackedChangesContent::resolve(ScDocument& rDocument, SCTAB nTab,
+bool TrackedChangesContent::resolve(ScDocument& rDocument, SCTAB nTab,
                                     svx::vector::PartVersionTracker& rVerTracker,
                                     const vector::BumpBlock& rBumpBlock,
                                     const std::function<bool(const vector::BlockKey&)>& rHoldsBlock)
@@ -79,7 +81,7 @@ void TrackedChangesContent::resolve(ScDocument& rDocument, SCTAB nTab,
     const ScChangeTrack* pTrack = rDocument.GetChangeTrack();
     const sal_uInt64 nActionMax = pTrack ? pTrack->GetActionMax() : 0;
     if (!mbDirty && nActionMax == mnActionMax)
-        return;
+        return false;
     // Clear the mark before the write, so a hint during it marks the changes again.
     mbDirty = false;
     mnActionMax = nActionMax;
@@ -95,7 +97,8 @@ void TrackedChangesContent::resolve(ScDocument& rDocument, SCTAB nTab,
             const sal_uInt64 nId = rChange.mrAction.GetActionNumber();
             if (aShown.empty() || aShown.back().first != nId)
                 aShown.emplace_back(nId, ChangeMark{ changeTypeName(rChange.mrAction.GetType()),
-                                                     rChange.maColor, std::nullopt, std::nullopt });
+                                                     rChange.mrAction.GetUser(), std::nullopt,
+                                                     std::nullopt });
             ChangeMark& rMark = aShown.back().second;
             // The mark of one cell goes around the whole merged area the cell starts.
             ScRange aRange = rChange.maRange;
@@ -131,13 +134,14 @@ void TrackedChangesContent::resolve(ScDocument& rDocument, SCTAB nTab,
         maChangesByBlock.emplace_back(rChange.maBlock, nId);
     std::sort(maChangesByBlock.begin(), maChangesByBlock.end());
     dropRemovedChanges(rHoldsBlock);
+    return true;
 }
 
 OString TrackedChangesContent::writeChangeContent(const ChangeMark& rMark)
 {
     tools::JsonWriter aWriter;
     aWriter.put("type", rMark.maType);
-    aWriter.put("color", vector::colorToHex(rMark.maColor));
+    aWriter.put("author", rMark.maAuthor);
     if (rMark.moRange)
     {
         auto aNode = aWriter.startNode("range");
@@ -233,6 +237,39 @@ void TrackedChangesContent::writeSheet(tools::JsonWriter& rWriter) const
 {
     auto aTrackedChanges = rWriter.startNode("trackedChanges");
     rWriter.putRaw(Concat2View("\"blocks\": " + maReachJson.maContent));
+}
+
+void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDocument)
+{
+    const ScChangeTrack* pTrack = rDocument.GetChangeTrack();
+    std::optional<ScActionColorChanger> oColors;
+    if (pTrack)
+        oColors.emplace(*pTrack);
+    {
+        auto aTypes = rWriter.startArray("types");
+        for (const ChangeTypeName& rType : constChangeTypeNames)
+        {
+            const Color aColor = oColors ? oColors->GetTypeColor(rType.meType) : COL_TRANSPARENT;
+            if (aColor == COL_TRANSPARENT)
+                continue;
+            auto aType = rWriter.startStruct();
+            rWriter.put("type", rType.maName);
+            rWriter.put("color", vector::colorToHex(aColor));
+        }
+    }
+    {
+        auto aAuthors = rWriter.startArray("authors");
+        if (pTrack)
+        {
+            for (const OUString& rUser : pTrack->GetUserCollection())
+            {
+                auto aAuthor = rWriter.startStruct();
+                rWriter.put("name", rUser);
+                rWriter.put("color", vector::colorToHex(oColors->GetAuthorColor(rUser)));
+            }
+        }
+    }
+    rWriter.put("unknownAuthor", vector::colorToHex(ScActionColorChanger::GetUnknownAuthorColor()));
 }
 }
 

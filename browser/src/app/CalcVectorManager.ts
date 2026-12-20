@@ -76,6 +76,11 @@ class CalcVectorManager extends VectorManagerBase {
 		new cool.TextMeasurer(this._textMeasure()),
 	);
 
+	/// The colors of the marks of tracked changes, on every sheet.
+	readonly changeColors = new cool.CalcChangeColors(() =>
+		this._fireChanged([]),
+	);
+
 	// Font attributes of cell text by id. An id is stable within an epoch.
 	private _textStyles: Map<number, cool.CalcTextStyle> = new Map();
 

@@ -78,6 +78,7 @@ namespace cool {
 		static draw(
 			context: CanvasRenderingContext2D,
 			sheet: CalcSheetData,
+			colors: CalcChangeColors,
 			geometry: SheetGeometry,
 			offset: Point,
 			view: CalcCanvasArea,
@@ -87,18 +88,23 @@ namespace cool {
 			if (changes.length === 0) return;
 			const drawRange = (
 				range: CalcCellRange | undefined,
-				content: CalcChangeContent,
+				type: string,
+				color: string,
 			): void => {
 				if (!range || !CalcChangeMarks._touches(range, cells)) return;
 				const area = CalcChangeMarks.markArea(geometry, offset, range);
 				if (!area || !CalcChangeMarks._reaches(area, view)) return;
-				CalcChangeMarks._drawMark(context, area, content);
+				CalcChangeMarks._drawMark(context, area, type, color);
 			};
 			context.save();
 			context.lineWidth = 1;
 			for (const change of changes) {
-				drawRange(change.content.range, change.content);
-				drawRange(change.content.from, change.content);
+				const content = change.content;
+				// A mark is drawn once the engine has told its color.
+				const color = colors.colorOf(content);
+				if (color === undefined) continue;
+				drawRange(content.range, content.type, color);
+				drawRange(content.from, content.type, color);
 			}
 			context.restore();
 		}
@@ -169,11 +175,12 @@ namespace cool {
 		private static _drawMark(
 			context: CanvasRenderingContext2D,
 			area: CalcCanvasArea,
-			content: CalcChangeContent,
+			type: string,
+			color: string,
 		): void {
-			context.strokeStyle = content.color;
+			context.strokeStyle = color;
 			context.beginPath();
-			if (content.type === 'deleteRows') {
+			if (type === 'deleteRows') {
 				for (const y of [area.top, area.top + 1]) {
 					context.moveTo(area.left, y + 0.5);
 					context.lineTo(area.right + 1, y + 0.5);
@@ -181,7 +188,7 @@ namespace cool {
 				context.stroke();
 				return;
 			}
-			if (content.type === 'deleteColumns') {
+			if (type === 'deleteColumns') {
 				for (const x of [area.left, area.left + 1]) {
 					context.moveTo(x + 0.5, area.top);
 					context.lineTo(x + 0.5, area.bottom + 1);
@@ -196,7 +203,7 @@ namespace cool {
 				area.bottom - area.top,
 			);
 			context.stroke();
-			context.fillStyle = content.color;
+			context.fillStyle = color;
 			context.fillRect(
 				area.left + 1,
 				area.top + 1,

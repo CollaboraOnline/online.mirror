@@ -76,18 +76,36 @@ describe('CalcChangeMarks', function () {
 		} as unknown as cool.CalcSheetData;
 	}
 
-	// A context that records the calls that draw.
+	// The colors as the engine told them, with a color for the author of every change here.
+	function colorsOf(
+		types: cool.CalcChangeTypeColor[] = [],
+	): cool.CalcChangeColors {
+		const colors = new cool.CalcChangeColors(() => {});
+		colors.take({
+			types,
+			authors: [{ name: 'Jane Doe', color: '#ff0000' }],
+			unknownAuthor: '#808080',
+		});
+		return colors;
+	}
+	const colors = colorsOf();
+
+	// A context that records the calls that draw, and the color of each line drawn.
 	function recordingContext() {
 		const calls: Array<{ name: string; args: number[] }> = [];
+		const strokes: string[] = [];
 		const record =
 			(name: string) =>
 			(...args: number[]) =>
 				calls.push({ name, args });
 		const context = {
+			strokeStyle: '',
 			save: () => {},
 			restore: () => {},
 			beginPath: () => {},
-			stroke: () => {},
+			stroke(this: CanvasRenderingContext2D): void {
+				strokes.push(String(this.strokeStyle));
+			},
 			moveTo: record('moveTo'),
 			lineTo: record('lineTo'),
 			rect: record('rect'),
@@ -95,6 +113,7 @@ describe('CalcChangeMarks', function () {
 		} as unknown as CanvasRenderingContext2D;
 		return {
 			context,
+			strokes,
 			named: (name: string) =>
 				calls.filter((call) => call.name === name).map((call) => call.args),
 		};
@@ -219,6 +238,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheetWith([[change(1, 1, 'content', cell)]]),
+			colors,
 			geometry,
 			offset,
 			view,
@@ -235,6 +255,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheetWith([[change(1, 1, 'deleteRows', cell)]]),
+			colors,
 			geometry,
 			offset,
 			view,
@@ -262,6 +283,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheetWith([[move]]),
+			colors,
 			geometry,
 			offset,
 			view,
@@ -278,6 +300,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheetWith([[change(1, 1, 'content', cell)]]),
+			colors,
 			geometry,
 			offset,
 			narrow,
@@ -312,6 +335,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheet,
+			colors,
 			geometry,
 			offset,
 			view,
@@ -344,6 +368,71 @@ describe('CalcChangeMarks', function () {
 		);
 	});
 
+	it('draws a mark in the color of its author', function () {
+		const recorder = recordingContext();
+
+		cool.CalcChangeMarks.draw(
+			recorder.context,
+			sheetWith([[change(1, 1, 'content', cell)]]),
+			colors,
+			geometry,
+			offset,
+			view,
+			cellsIn(view),
+		);
+
+		nodeassert.deepStrictEqual(recorder.strokes, ['#ff0000']);
+	});
+
+	it('draws a mark in the color of its type when the type has one', function () {
+		const recorder = recordingContext();
+
+		cool.CalcChangeMarks.draw(
+			recorder.context,
+			sheetWith([[change(1, 1, 'deleteRows', cell)]]),
+			colorsOf([{ type: 'deleteRows', color: '#0000ff' }]),
+			geometry,
+			offset,
+			view,
+			cellsIn(view),
+		);
+
+		nodeassert.deepStrictEqual(recorder.strokes, ['#0000ff']);
+	});
+
+	it('draws a mark once the engine told its color', function () {
+		const sheet = sheetWith([[change(1, 1, 'content', cell)]]);
+		const untold = new cool.CalcChangeColors(() => {});
+		const before = recordingContext();
+		cool.CalcChangeMarks.draw(
+			before.context,
+			sheet,
+			untold,
+			geometry,
+			offset,
+			view,
+			cellsIn(view),
+		);
+		nodeassert.deepStrictEqual(before.named('rect'), []);
+
+		untold.take({
+			types: [],
+			authors: [{ name: 'Jane Doe', color: '#ff0000' }],
+			unknownAuthor: '#808080',
+		});
+		const after = recordingContext();
+		cool.CalcChangeMarks.draw(
+			after.context,
+			sheet,
+			untold,
+			geometry,
+			offset,
+			view,
+			cellsIn(view),
+		);
+		nodeassert.strictEqual(after.named('rect').length, 1);
+	});
+
 	it('leaves out a mark that does not reach into the view', function () {
 		const recorder = recordingContext();
 		const beside = { left: 500, top: 0, right: 1000, bottom: 1000 };
@@ -351,6 +440,7 @@ describe('CalcChangeMarks', function () {
 		cool.CalcChangeMarks.draw(
 			recorder.context,
 			sheetWith([[change(1, 1, 'content', cell)]]),
+			colors,
 			geometry,
 			offset,
 			beside,
