@@ -25,6 +25,18 @@
 	width: 100%;
 }
 
+/* The numbers in the fields of the 3D tab line up at the end, next to their step buttons. */
+#object3d-geometry-fields .spinfield {
+	text-align: end;
+	padding-inline-end: 4px;
+}
+
+/* The labels under the fields of the 3D tab sit in the middle of their column. */
+#object3d-geometry-fields .ui-text {
+	justify-self: center;
+	text-align: center;
+}
+
 /* A dropdown is at least as wide as the entry it shows, and stretches further
    when there is more room. */
 .notebookbar.ui-listbox-container {
