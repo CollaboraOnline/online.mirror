@@ -698,18 +698,18 @@ abstract class ClassicCreateContext implements InteractionMode {
 	}
 
 	/*
-		The length in the unit the sidebar measures positions and sizes in: inches where the
-		ruler says so or the language is American English, centimetres otherwise.
+		The unit the sidebar measures positions and sizes in: inches for American English and
+		centimetres for the other languages.
 	*/
-	public static inTheUnit(twips: number): string {
-		const ruler = app.map.stateChangeHandler.getItemValue(
-			'.uno:LeftRightParaMargin',
-		);
-		const unit =
-			ruler && typeof ruler === 'object' && ruler.unit ? ruler.unit
-			: (window.coolParams?.get('lang') || navigator.language) === 'en-US' ?
+	public static lengthUnit(): string {
+		return (window.coolParams?.get('lang') || navigator.language) === 'en-US' ?
 				'inch'
 			:	'cm';
+	}
+
+	/// The length in the unit the sidebar measures positions and sizes in.
+	public static inTheUnit(twips: number): string {
+		const unit = ClassicCreateContext.lengthUnit();
 		if (unit === 'inch') return (twips / 1440).toFixed(2) + '"';
 		if (unit === 'mm') return (twips / 56.7).toFixed(1) + ' mm';
 		return (twips / 567).toFixed(2) + ' cm';

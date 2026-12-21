@@ -6270,7 +6270,7 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 
 /*
     Sets the attribute nWhich to nValue, from 0 to nMost, on the 3D objects of those ids, on the
-    page the view shows, as one undo step. A 3D scene passes the value on to every 3D object in
+    page the view shows, as one undo step. The attribute holds a whole number of the type of Item. A 3D scene passes the value on to every 3D object in
     it, also to those in a scene inside it.
 
     Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
@@ -6278,8 +6278,9 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
     is not 3D, for an object the view does not reach, and for objects that do not all sit at the
     same level.
 */
-void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue, sal_uInt16 nWhich,
-                                          int nMost)
+template <class Item>
+void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
+                                          TypedWhichId<Item> nWhich, int nMost)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6336,7 +6337,8 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue, sa
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         {
             const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
-            pObject->SetMergedItem(SfxUInt16Item(nWhich, static_cast<sal_uInt16>(nValue)));
+            using Value = decltype(std::declval<const Item&>().GetValue());
+            pObject->SetMergedItem(Item(nWhich, static_cast<Value>(nValue)));
         }
         pObject->SetChanged();
         pObject->BroadcastObjectChange();
@@ -6372,6 +6374,16 @@ void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSweepAngle");
     setObjects3DValue(pObjectIds, nAngle, SDRATTR_3DOBJ_END_ANGLE, 3600);
+}
+
+/*
+    Sets how deep the 3D objects of those ids are extruded, from 0 to 100000 hundredths of a
+    millimetre, as setObjects3DValue describes.
+*/
+void COKitDocumentImpl::setObjectDepth(const char* pObjectIds, int nDepth)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectDepth");
+    setObjects3DValue(pObjectIds, nDepth, SDRATTR_3DOBJ_DEPTH, 100000);
 }
 
 /*

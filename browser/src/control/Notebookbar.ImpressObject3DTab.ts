@@ -21,15 +21,18 @@
 	slide carry it in the 3D primitive of each extruded or rotated object.
 */
 interface Object3DSetting {
-	/// The field of the 3D primitive: a fraction where 1 is 100 percent, or an angle in radians.
-	field: 'diagonal' | 'backScale' | 'rotation';
+	/// The field of the 3D primitive: a fraction where 1 is 100 percent, an angle in radians, or
+	/// a length in hundredths of a millimetre.
+	field: 'diagonal' | 'backScale' | 'rotation' | 'depth';
 	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
 	/// The name of the value in the message.
-	valueName: 'percent' | 'angle';
-	/// The whole number the field shows for the value of the 3D primitive.
+	valueName: 'percent' | 'angle' | 'depth';
+	/// The unit, the largest value and the step of the field, in the numbers it shows.
+	scale: () => Object3DScale;
+	/// The number the field shows for the value of the 3D primitive.
 	shown: (value: number) => number;
-	/// The value the message carries for the number the field shows.
+	/// The whole number the message carries for the number the field shows.
 	sent: (shown: number) => number;
 	/// Whether the setting shows on that 3D primitive.
 	showsOn: (primitive: cool.Primitive3D) => boolean;
@@ -40,12 +43,20 @@ interface Object3DSetting {
 	label: (types: Set<string>) => string;
 }
 
+/// The unit a field of the tab shows next to its number, the largest number and the step.
+interface Object3DScale {
+	unit: string;
+	max: number;
+	step: number;
+}
+
 /// What a field of the tab shows: nothing to change, one value, or several different ones, and the
 /// label under the field. A hidden field shows neither.
 interface Object3DState {
 	enabled: boolean;
 	hidden: boolean;
 	value: number | null;
+	unit: string;
 	label: string;
 }
 
@@ -56,7 +67,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// scale of its end. The scale is of the face that an extruded object turns to the viewer
 	/// when it is made, and of the end of the turn of a rotated object. The sweep angle is how
 	/// far a rotated object turns its outline, and the message carries it in tenths of a degree.
-	/// It hides where no rotated object is selected.
+	/// It hides where no rotated object is selected. The depth is how far an extruded object
+	/// reaches back, shown in the unit the sidebar measures lengths in. It hides where no
+	/// extruded object is selected.
 	private static readonly settings: Map<string, Object3DSetting> = new Map([
 		[
 			'object3d-edge-rounding',
@@ -64,8 +77,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'diagonal',
 				message: 'setobjectedgerounding',
 				valueName: 'percent',
+				scale: () => ({ unit: '%', max: 100, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
-				sent: (shown: number) => shown,
+				sent: (shown: number) => Math.round(shown),
 				showsOn: (primitive: cool.Primitive3D) =>
 					ImpressObject3DTab.isABody(primitive) &&
 					!!(primitive.closeFront || primitive.closeBack) &&
@@ -79,8 +93,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'backScale',
 				message: 'setobjectbackscale',
 				valueName: 'percent',
+				scale: () => ({ unit: '%', max: 10000, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
-				sent: (shown: number) => shown,
+				sent: (shown: number) => Math.round(shown),
 				showsOn: (primitive: cool.Primitive3D) =>
 					ImpressObject3DTab.isABody(primitive),
 				label: (types: Set<string>) =>
@@ -95,11 +110,40 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'rotation',
 				message: 'setobjectsweepangle',
 				valueName: 'angle',
+				scale: () => ({ unit: '\u00b0', max: 360, step: 5 }),
 				shown: (value: number) => Math.round((value * 180) / Math.PI),
-				sent: (shown: number) => shown * 10,
+				sent: (shown: number) => Math.round(shown * 10),
 				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
 				hidesWhenOff: true,
 				label: () => _('Sweep Angle'),
+			},
+		],
+		[
+			'object3d-depth',
+			{
+				field: 'depth',
+				message: 'setobjectdepth',
+				valueName: 'depth',
+				scale: () => {
+					const length = ImpressObject3DTab.lengthUnit();
+					const most = 100000 / length.size;
+					return {
+						unit: length.unit,
+						max: Math.floor(most * length.places) / length.places,
+						step: length.step,
+					};
+				},
+				shown: (value: number) => {
+					const length = ImpressObject3DTab.lengthUnit();
+					return (
+						Math.round((value / length.size) * length.places) / length.places
+					);
+				},
+				sent: (shown: number) =>
+					Math.round(shown * ImpressObject3DTab.lengthUnit().size),
+				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'extrude',
+				hidesWhenOff: true,
+				label: () => _('Depth'),
 			},
 		],
 	]);
@@ -189,11 +233,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 						{
 							id: 'object3d-edge-rounding',
 							type: 'object3dfield',
-							min: 0,
-							max: 100,
-							step: 5,
 							snapToStep: true,
-							unit: '%',
 							labelledBy: 'object3d-edge-rounding-label',
 							accessibility: { focusBack: true, combination: 'RE', de: null },
 							top: '0',
@@ -209,11 +249,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 						{
 							id: 'object3d-back-scale',
 							type: 'object3dfield',
-							min: 0,
-							max: 10000,
-							step: 5,
 							snapToStep: true,
-							unit: '%',
 							labelledBy: 'object3d-back-scale-label',
 							accessibility: { focusBack: true, combination: 'SC', de: null },
 							top: '0',
@@ -227,17 +263,30 @@ class ImpressObject3DTab implements NotebookbarTab {
 							left: '1',
 						},
 						{
+							id: 'object3d-depth',
+							type: 'object3dfield',
+							snapToStep: true,
+							labelledBy: 'object3d-depth-label',
+							accessibility: { focusBack: true, combination: 'DP', de: null },
+							top: '0',
+							left: '2',
+						},
+						{
+							id: 'object3d-depth-label',
+							type: 'fixedtext',
+							text: ImpressObject3DTab.labelOf('object3d-depth'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-depth'),
+							top: '1',
+							left: '2',
+						},
+						{
 							id: 'object3d-sweep-angle',
 							type: 'object3dfield',
-							min: 0,
-							max: 360,
-							step: 5,
 							snapToStep: true,
-							unit: 'degree',
 							labelledBy: 'object3d-sweep-angle-label',
 							accessibility: { focusBack: true, combination: 'SW', de: null },
 							top: '0',
-							left: '2',
+							left: '3',
 						},
 						{
 							id: 'object3d-sweep-angle-label',
@@ -245,7 +294,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 							text: ImpressObject3DTab.labelOf('object3d-sweep-angle'),
 							visible: !ImpressObject3DTab.hiddenOf('object3d-sweep-angle'),
 							top: '1',
-							left: '2',
+							left: '3',
 						},
 					],
 				},
@@ -265,14 +314,16 @@ class ImpressObject3DTab implements NotebookbarTab {
 		const setting = ImpressObject3DTab.settings.get(data.id);
 		if (!setting) return false;
 
+		const scale = setting.scale();
+		data.min = 0;
+		data.max = scale.max;
+		data.step = scale.step;
+		data.unit = scale.unit;
+
+		// The spin field reads the number from the text with a point for the decimals and
+		// shows it with the decimal sign of the language.
 		const state = ImpressObject3DTab.stateOf(setting);
-		data.text =
-			state.value !== null ?
-				JSDialog._formatSpinFieldValue(
-					state.value,
-					builder._unitToVisibleString(data.unit),
-				)
-			:	'';
+		data.text = state.value !== null ? '' + state.value : '';
 		data.enabled = state.enabled;
 		data.visible = !state.hidden;
 		ImpressObject3DTab.written.set(data.id, ImpressObject3DTab.keyOf(state));
@@ -287,7 +338,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 				_object: unknown,
 				value: string,
 			) {
-				const shown = parseInt(value, 10);
+				const shown = parseFloat(value);
 				if (isNaN(shown)) return;
 				ImpressObject3DTab.send(setting, shown);
 			},
@@ -328,7 +379,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		app.layoutingService.appendLayoutingTask(() => {
 			ImpressObject3DTab.updatePending = false;
 			ImpressObject3DTab.settings.forEach((setting, id) =>
-				ImpressObject3DTab.write(id, ImpressObject3DTab.stateOf(setting)),
+				ImpressObject3DTab.write(
+					id,
+					setting,
+					ImpressObject3DTab.stateOf(setting),
+				),
 			);
 		});
 	}
@@ -393,6 +448,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 			hidden: !!setting.hidesWhenOff && values.size === 0,
 			value:
 				values.size === 1 ? (values.values().next().value as number) : null,
+			unit: setting.scale().unit,
 			label: setting.label(types),
 		};
 		ImpressObject3DTab.states.set(setting.field, state);
@@ -404,11 +460,34 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return primitive.type === 'extrude' || primitive.type === 'lathe';
 	}
 
-	private static keyOf(state: Object3DState): string {
-		return (state.enabled ? 'on:' : 'off:') + (state.value ?? '');
+	/*
+		How the tab shows a length: in the unit the sidebar measures positions and sizes in, with
+		the size of that unit in hundredths of a millimetre, the step of a field, and the power
+		of ten a value is rounded with to the decimals the field shows.
+	*/
+	private static lengthUnit(): {
+		unit: string;
+		size: number;
+		step: number;
+		places: number;
+	} {
+		const unit = ClassicCreateContext.lengthUnit();
+		if (unit === 'inch')
+			return { unit: '"', size: 2540, step: 0.1, places: 100 };
+		return { unit: 'cm', size: 1000, step: 0.1, places: 100 };
 	}
 
-	private static write(id: string, state: Object3DState): void {
+	private static keyOf(state: Object3DState): string {
+		return (
+			(state.enabled ? 'on:' : 'off:') + (state.value ?? '') + ':' + state.unit
+		);
+	}
+
+	private static write(
+		id: string,
+		setting: Object3DSetting,
+		state: Object3DState,
+	): void {
 		const container = document.getElementById(id) as any;
 		const spinfield = container?.querySelector(
 			'input',
@@ -416,6 +495,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (!container || !spinfield) return;
 
 		ImpressObject3DTab.written.set(id, ImpressObject3DTab.keyOf(state));
+		const scale = setting.scale();
+		container._unit = scale.unit;
+		container._max = scale.max;
+		container._step = scale.step;
 		if (state.value !== null)
 			JSDialog._setSpinFieldValue(
 				spinfield,

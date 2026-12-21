@@ -1528,6 +1528,19 @@ struct COKitDocument
     virtual void setObjectSweepAngle(const char* pObjectIds, int nAngle) = 0;
 
     /**
+     * Sets how deep 3D objects are extruded, on the page the view shows, as one undo step. A 3D
+     * scene passes the value on to all the 3D objects in it. Only an extruded object shows the
+     * value.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nDepth the depth, in hundredths of a millimetre from 0 to 100000.
+     *
+     * Nothing changes for a value outside 0 to 100000, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectDepth(const char* pObjectIds, int nDepth) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

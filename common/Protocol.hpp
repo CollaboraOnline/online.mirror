@@ -479,7 +479,8 @@ namespace COOLProtocol
             tokens.equals(0, "deleteobjects") ||
             tokens.equals(0, "setobjectedgerounding") ||
             tokens.equals(0, "setobjectbackscale") ||
-            tokens.equals(0, "setobjectsweepangle"))
+            tokens.equals(0, "setobjectsweepangle") ||
+            tokens.equals(0, "setobjectdepth"))
         {
             return true;
         }

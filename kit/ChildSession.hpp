@@ -244,7 +244,8 @@ private:
     /// and each new object keeps the id of the object it replaces.
     bool convertObjects(const StringVector& tokens);
     /// Sets a setting of the 3D objects the client names: how far their edges are rounded, how
-    /// large their back face is against the front face, or how far their outline is turned.
+    /// large their back face is against the front face, how far their outline is turned, or how
+    /// deep they are extruded.
     bool setObjects3DValue(const StringVector& tokens);
     /// Deletes the objects the client names. The client is told when nothing is deleted.
     bool deleteObjects(const StringVector& tokens);
