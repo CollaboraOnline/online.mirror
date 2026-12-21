@@ -104,6 +104,8 @@
 #include <comphelper/kit.hxx>
 #include <sfx2/kit/helper.hxx>
 
+#include <algorithm>
+
 using namespace com::sun::star;
 using namespace ::cpo;
 
@@ -337,6 +339,12 @@ void ScDocument::EndChangeTracking()
     if (pChangeTrack && mpShell)
         mpShell->SetModified();
     pChangeTrack.reset();
+}
+
+void ScDocument::AddChangeAuthor(const OUString& rAuthor)
+{
+    if (std::find(maChangeAuthors.begin(), maChangeAuthors.end(), rAuthor) == maChangeAuthors.end())
+        maChangeAuthors.push_back(rAuthor);
 }
 
 void ScDocument::SetChangeTrack( std::unique_ptr<ScChangeTrack> pTrack )
@@ -1414,7 +1422,7 @@ bool ScDocument::IsCellInChangeTrack(const ScAddress &cell,Color *pColCellBorder
     ScChangeViewSettings* pSettings = GetChangeViewSettings();
     if ( !pTrack || !pTrack->GetFirst() || !pSettings || !pSettings->ShowChanges() )
         return false;           // missing or turned-off
-    ScActionColorChanger aColorChanger(*pTrack);
+    ScActionColorChanger aColorChanger(*this);
     //  Clipping happens from outside
     //! TODO: without Clipping; only paint affected cells ??!??!?
     const ScChangeAction* pAction = pTrack->GetFirst();

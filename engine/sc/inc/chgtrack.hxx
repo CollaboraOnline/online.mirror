@@ -62,13 +62,13 @@ class ScActionColorChanger
 {
 private:
     const ScAppOptions&     rOpt;
-    const std::set<OUString>& rUsers;
+    const std::vector<OUString>& rUsers;
     OUString                aLastUserName;
     sal_uInt16              nLastUserIndex;
     Color                   nColor;
 
 public:
-    ScActionColorChanger( const ScChangeTrack& rTrack );
+    ScActionColorChanger(const ScDocument& rDocument);
     void        Update( const ScChangeAction& rAction );
     Color       GetColor() const { return nColor; }
     /// The color set for the type, or COL_TRANSPARENT when the author gives the color.

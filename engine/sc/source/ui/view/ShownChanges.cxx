@@ -33,7 +33,7 @@ void forEachShownChange(ScDocument& rDocument, SCTAB nTab, const ScRange& rArea,
     if (!pTrack || !pTrack->GetFirst() || !pSettings || !pSettings->ShowChanges())
         return;
 
-    ScActionColorChanger aColorChanger(*pTrack);
+    ScActionColorChanger aColorChanger(rDocument);
     auto show = [&](const ScChangeAction& rAction, const ScRange& rRange, bool bMoveSource)
     {
         if (!rRange.Intersects(rArea) || !ScViewUtil::IsActionShown(rAction, *pSettings, rDocument))

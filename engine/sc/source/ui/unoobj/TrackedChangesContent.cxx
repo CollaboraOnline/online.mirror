@@ -244,7 +244,7 @@ void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDoc
     const ScChangeTrack* pTrack = rDocument.GetChangeTrack();
     std::optional<ScActionColorChanger> oColors;
     if (pTrack)
-        oColors.emplace(*pTrack);
+        oColors.emplace(rDocument);
     {
         auto aTypes = rWriter.startArray("types");
         for (const ChangeTypeName& rType : constChangeTypeNames)
@@ -261,7 +261,7 @@ void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDoc
         auto aAuthors = rWriter.startArray("authors");
         if (pTrack)
         {
-            for (const OUString& rUser : pTrack->GetUserCollection())
+            for (const OUString& rUser : rDocument.GetChangeAuthors())
             {
                 auto aAuthor = rWriter.startStruct();
                 rWriter.put("name", rUser);

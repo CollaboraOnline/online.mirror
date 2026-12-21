@@ -2050,11 +2050,14 @@ ScChangeTrack::ScChangeTrack( ScDocument& rDocP ) :
     memset( ppContentSlots.get(), 0, mnContentSlots * sizeof( ScChangeActionContent* ) );
 }
 
-ScChangeTrack::ScChangeTrack( ScDocument& rDocP, std::set<OUString>&& aTempUserCollection) :
-        maUserCollection(std::move(aTempUserCollection)),
-        aFixDateTime( DateTime::SYSTEM ),
-        rDoc( rDocP )
+ScChangeTrack::ScChangeTrack(ScDocument& rDocP, std::set<OUString>&& aTempUserCollection)
+    : maUserCollection(std::move(aTempUserCollection))
+    , aFixDateTime(DateTime::SYSTEM)
+    , rDoc(rDocP)
 {
+    // The authors of a loaded document take their places in sorted order.
+    for (const OUString& rUser : maUserCollection)
+        rDoc.AddChangeAuthor(rUser);
     Init();
     ScModule::get()->GetUserOptions().AddListener(this);
     ppContentSlots.reset( new ScChangeActionContent* [ mnContentSlots ] );
@@ -2241,6 +2244,7 @@ void ScChangeTrack::SetUser( const OUString& rUser )
 {
     maUser = rUser;
     maUserCollection.insert(maUser);
+    rDoc.AddChangeAuthor(maUser);
 }
 
 void ScChangeTrack::StartBlockModify( ScChangeTrackMsgType eMsgType,

@@ -1341,12 +1341,13 @@ boost::property_tree::ptree pushCellPositions(ScModelObj* pModelObj)
     return parseJson(aJson);
 }
 
-/// Record the changes made to the document from here on.
-void recordChanges(const cpo::uno::Reference<css::lang::XComponent>& xComponent)
+/// Start recording changes, or with bRecord false stop and drop the recorded changes.
+void recordChanges(const cpo::uno::Reference<css::lang::XComponent>& xComponent,
+                   bool bRecord = true)
 {
     unotest::MacrosTest::dispatchCommand(
         xComponent, u".uno:TraceChangeMode"_ustr,
-        { comphelper::makePropertyValue(u"TraceChangeMode"_ustr, true) });
+        { comphelper::makePropertyValue(u"TraceChangeMode"_ustr, bRecord) });
 }
 
 /// Request content, and return the colors that rView was told since the last call, if any.
@@ -1493,6 +1494,55 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeColorsAreToldW
     setCellString(*pDocShell, 1, 4, u"Changed by another"_ustr);
     CPPUNIT_ASSERT_EQUAL((std::set<std::string>{ aAuthor, "Another Author" }),
                          authorsOf(changeColorsTold(aView, pModelObj)));
+}
+
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeAuthorKeepsItsColor)
+{
+    // An author keeps its color when an author whose name sorts first joins, and when recording
+    // starts again.
+    ScModelObj* pModelObj = createDoc("empty.ods");
+    ScDocShell* pDocShell = dynamic_cast<ScDocShell*>(pModelObj->GetEmbeddedObject());
+    CPPUNIT_ASSERT(pDocShell);
+    ScTestViewCallback aView;
+    recordChanges(mxComponent);
+    ScChangeTrack* pTrack = pDocShell->GetDocument().GetChangeTrack();
+    CPPUNIT_ASSERT(pTrack);
+
+    // The color that the view was told for Zoe with its next content.
+    auto colorOfZoe = [&aView, pModelObj]()
+    {
+        const std::optional<boost::property_tree::ptree> oColors
+            = changeColorsTold(aView, pModelObj);
+        CPPUNIT_ASSERT(oColors);
+        std::string aColor;
+        for (const auto& rAuthor : oColors->get_child("authors"))
+        {
+            if (rAuthor.second.get<std::string>("name") == "Zoe")
+                aColor = rAuthor.second.get<std::string>("color");
+        }
+        CPPUNIT_ASSERT(!aColor.empty());
+        return aColor;
+    };
+
+    pTrack->SetUser(u"Zoe"_ustr);
+    setCellString(*pDocShell, 1, 2, u"Changed by Zoe"_ustr);
+    const std::string aColor = colorOfZoe();
+
+    pTrack->SetUser(u"Adam"_ustr);
+    setCellString(*pDocShell, 1, 3, u"Changed by Adam"_ustr);
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOfZoe());
+
+    // Bob is the first new author after the restart, and Zoe keeps the same color.
+    recordChanges(mxComponent, false);
+    CPPUNIT_ASSERT(!pDocShell->GetDocument().GetChangeTrack());
+    recordChanges(mxComponent);
+    pTrack = pDocShell->GetDocument().GetChangeTrack();
+    CPPUNIT_ASSERT(pTrack);
+    pTrack->SetUser(u"Bob"_ustr);
+    setCellString(*pDocShell, 1, 4, u"Changed by Bob"_ustr);
+    pTrack->SetUser(u"Zoe"_ustr);
+    setCellString(*pDocShell, 1, 5, u"Changed by Zoe again"_ustr);
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOfZoe());
 }
 
 CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testVectorTrackedChangeColorsAreToldToAViewThatJoins)

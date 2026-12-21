@@ -943,7 +943,7 @@ std::set<vector::BlockKey> VectorContent::resolveAll(SheetState& rState,
         rState.maTrackedChanges.markDirty();
     }
     resolveObjects(rState);
-    // A change by a new author gives the authors their colors anew.
+    // A change by a new author adds the color of that author.
     const bool bChangesRead = rState.maTrackedChanges.resolve(
         mrDocShell.GetDocument(), rState.mnTab, rState.maVerTracker, bumpBlockOf(rState),
         [&rState](const BlockKey& rKey) { return rState.maBlocks.contains(rKey); });

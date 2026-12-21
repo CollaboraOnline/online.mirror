@@ -67,6 +67,7 @@
 #include <colorscale.hxx>
 
 #include <math.h>
+#include <algorithm>
 #include <memory>
 
 using namespace com::sun::star;
@@ -84,11 +85,11 @@ const Color nAuthorColor[ SC_AUTHORCOLORCOUNT ] = {
 
 // Helper class for color assignment to avoid repeated lookups for the same user
 
-ScActionColorChanger::ScActionColorChanger( const ScChangeTrack& rTrack ) :
-    rOpt( ScModule::get()->GetAppOptions() ),
-    rUsers( rTrack.GetUserCollection() ),
-    nLastUserIndex( 0 ),
-    nColor( COL_BLACK )
+ScActionColorChanger::ScActionColorChanger(const ScDocument& rDocument)
+    : rOpt(ScModule::get()->GetAppOptions())
+    , rUsers(rDocument.GetChangeAuthors())
+    , nLastUserIndex(0)
+    , nColor(COL_BLACK)
 {
 }
 
@@ -122,8 +123,9 @@ Color ScActionColorChanger::GetAuthorColor(const OUString& rUser)
     if (aLastUserName != rUser)
     {
         aLastUserName = rUser;
-        std::set<OUString>::const_iterator it = rUsers.find(aLastUserName);
-        if (it == rUsers.end())
+        // The place of an author never changes, so neither does the color of the author.
+        const auto aUser = std::find(rUsers.begin(), rUsers.end(), aLastUserName);
+        if (aUser == rUsers.end())
         {
             // empty string is possible if a name wasn't found while saving a 5.0 file
             SAL_INFO_IF(aLastUserName.isEmpty(), "sc.ui", "Author not found");
@@ -131,7 +133,7 @@ Color ScActionColorChanger::GetAuthorColor(const OUString& rUser)
         }
         else
         {
-            size_t nPos = std::distance(rUsers.begin(), it);
+            size_t nPos = std::distance(rUsers.begin(), aUser);
             nLastUserIndex = nPos % SC_AUTHORCOLORCOUNT;
         }
     }

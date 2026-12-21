@@ -440,6 +440,8 @@ private:
     std::unique_ptr<SvMemoryStream>     pClipData;
     std::unique_ptr<ScDetOpList>        pDetOpList;
     std::unique_ptr<ScChangeTrack>      pChangeTrack;
+    /// The authors of tracked changes in order of first appearance, kept when recording stops.
+    std::vector<OUString> maChangeAuthors;
     std::unique_ptr<SfxBroadcaster>     pUnoBroadcaster;
     std::unique_ptr<ScUnoListenerCalls> pUnoListenerCalls;
     std::unique_ptr<ScUnoRefList>       pUnoRefUndoList;
@@ -2753,6 +2755,10 @@ public:
     void            KeyInput();      // TimerDelays etc.
 
     ScChangeTrack*  GetChangeTrack() const { return pChangeTrack.get(); }
+
+    /// Adds rAuthor after the other authors of tracked changes, unless it is one of them already.
+    void AddChangeAuthor(const OUString& rAuthor);
+    const std::vector<OUString>& GetChangeAuthors() const { return maChangeAuthors; }
 
     //! only for import filter, deletes any existing ChangeTrack via
     //! EndChangeTracking() and takes ownership of new ChangeTrack pTrack
