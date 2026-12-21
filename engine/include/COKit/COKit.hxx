@@ -1514,6 +1514,20 @@ struct COKitDocument
     virtual void setObjectBackScale(const char* pObjectIds, int nPercent) = 0;
 
     /**
+     * Sets how far the outline of 3D objects is turned round its axis to make a rotated object, on
+     * the page the view shows, as one undo step. A 3D scene passes the value on to all the 3D
+     * objects in it. Only a rotated object shows the value.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nAngle the angle, in tenths of a degree from 0 to 3600. 3600 turns the outline all
+     *        round.
+     *
+     * Nothing changes for a value outside 0 to 3600, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectSweepAngle(const char* pObjectIds, int nAngle) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

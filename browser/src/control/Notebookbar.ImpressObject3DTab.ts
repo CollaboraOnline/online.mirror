@@ -17,64 +17,94 @@
  */
 
 /*
-	A setting of the selected 3D objects that the tab shows in percent. The objects of the slide
-	carry it as a fraction in the 3D primitive of each extruded or rotated object.
+	A setting of the selected 3D objects that the tab shows in a number field. The objects of the
+	slide carry it in the 3D primitive of each extruded or rotated object.
 */
-interface Object3DPercentSetting {
-	/// The field of the 3D primitive, where 1 is 100 percent.
-	field: 'diagonal' | 'backScale';
-	/// The message that sets the value, with the ids of the objects and the percent.
+interface Object3DSetting {
+	/// The field of the 3D primitive: a fraction where 1 is 100 percent, or an angle in radians.
+	field: 'diagonal' | 'backScale' | 'rotation';
+	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
+	/// The name of the value in the message.
+	valueName: 'percent' | 'angle';
+	/// The whole number the field shows for the value of the 3D primitive.
+	shown: (value: number) => number;
+	/// The value the message carries for the number the field shows.
+	sent: (shown: number) => number;
 	/// Whether the setting shows on that 3D primitive.
 	showsOn: (primitive: cool.Primitive3D) => boolean;
+	/// Whether the field and its label hide while the setting shows on none of the selected
+	/// objects. The field turns off then where this is not set.
+	hidesWhenOff?: boolean;
 	/// The label of the field, for the types of the 3D primitives that the field shows.
 	label: (types: Set<string>) => string;
 }
 
-/// What a percent field of the tab shows: nothing to change, one value, or several different ones,
-/// and the label under the field.
-interface Object3DPercentState {
+/// What a field of the tab shows: nothing to change, one value, or several different ones, and the
+/// label under the field. A hidden field shows neither.
+interface Object3DState {
 	enabled: boolean;
-	percent: number | null;
+	hidden: boolean;
+	value: number | null;
 	label: string;
 }
 
 class ImpressObject3DTab implements NotebookbarTab {
-	/// The settings the percent fields of the tab show, by the id of the field. Both show on the
-	/// extruded and rotated objects. The rounded edges show where one end is closed and the
-	/// object has ends, so not on a rotated object that goes all round with no scale of its
-	/// end. The scale is of the face that an extruded object turns to the viewer when it is
-	/// made, and of the end of the turn of a rotated object.
-	private static readonly percentSettings: Map<string, Object3DPercentSetting> =
-		new Map([
-			[
-				'object3d-edge-rounding',
-				{
-					field: 'diagonal',
-					message: 'setobjectedgerounding',
-					showsOn: (primitive: cool.Primitive3D) =>
-						ImpressObject3DTab.isABody(primitive) &&
-						!!(primitive.closeFront || primitive.closeBack) &&
-						!cool.Scene3D.turnsAllRound(primitive),
-					label: () => _('Rounded Edges'),
-				},
-			],
-			[
-				'object3d-back-scale',
-				{
-					field: 'backScale',
-					message: 'setobjectbackscale',
-					showsOn: (primitive: cool.Primitive3D) =>
-						ImpressObject3DTab.isABody(primitive),
-					label: (types: Set<string>) =>
-						types.size === 1 && types.has('lathe') ?
-							_('End Scale')
-						:	_('Top Scale'),
-				},
-			],
-		]);
+	/// The settings the fields of the tab show, by the id of the field. The rounded edges and the
+	/// scale show on the extruded and rotated objects. The rounded edges show where one end is
+	/// closed and the object has ends, so not on a rotated object that goes all round with no
+	/// scale of its end. The scale is of the face that an extruded object turns to the viewer
+	/// when it is made, and of the end of the turn of a rotated object. The sweep angle is how
+	/// far a rotated object turns its outline, and the message carries it in tenths of a degree.
+	/// It hides where no rotated object is selected.
+	private static readonly settings: Map<string, Object3DSetting> = new Map([
+		[
+			'object3d-edge-rounding',
+			{
+				field: 'diagonal',
+				message: 'setobjectedgerounding',
+				valueName: 'percent',
+				shown: (value: number) => Math.round(value * 100),
+				sent: (shown: number) => shown,
+				showsOn: (primitive: cool.Primitive3D) =>
+					ImpressObject3DTab.isABody(primitive) &&
+					!!(primitive.closeFront || primitive.closeBack) &&
+					!cool.Scene3D.turnsAllRound(primitive),
+				label: () => _('Rounded Edges'),
+			},
+		],
+		[
+			'object3d-back-scale',
+			{
+				field: 'backScale',
+				message: 'setobjectbackscale',
+				valueName: 'percent',
+				shown: (value: number) => Math.round(value * 100),
+				sent: (shown: number) => shown,
+				showsOn: (primitive: cool.Primitive3D) =>
+					ImpressObject3DTab.isABody(primitive),
+				label: (types: Set<string>) =>
+					types.size === 1 && types.has('lathe') ?
+						_('End Scale')
+					:	_('Top Scale'),
+			},
+		],
+		[
+			'object3d-sweep-angle',
+			{
+				field: 'rotation',
+				message: 'setobjectsweepangle',
+				valueName: 'angle',
+				shown: (value: number) => Math.round((value * 180) / Math.PI),
+				sent: (shown: number) => shown * 10,
+				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
+				hidesWhenOff: true,
+				label: () => _('Sweep Angle'),
+			},
+		],
+	]);
 
-	/// What each percent field shows now, by the id of the field, as last written to the page.
+	/// What each field shows now, by the id of the field, as last written to the page.
 	private static readonly written: Map<string, string> = new Map();
 
 	/// Whether a layouting task waits to write the fields.
@@ -82,7 +112,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 
 	/// The state of each setting, by its field, for the objects and the selection named in
 	/// statesOf.
-	private static states: Map<string, Object3DPercentState> = new Map();
+	private static states: Map<string, Object3DState> = new Map();
 	private static statesOf: {
 		data: cool.VectorPrimitivesData | undefined;
 		version: number | undefined;
@@ -158,7 +188,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 					children: [
 						{
 							id: 'object3d-edge-rounding',
-							type: 'object3dpercent',
+							type: 'object3dfield',
 							min: 0,
 							max: 100,
 							step: 5,
@@ -178,7 +208,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 						},
 						{
 							id: 'object3d-back-scale',
-							type: 'object3dpercent',
+							type: 'object3dfield',
 							min: 0,
 							max: 10000,
 							step: 5,
@@ -196,6 +226,27 @@ class ImpressObject3DTab implements NotebookbarTab {
 							top: '1',
 							left: '1',
 						},
+						{
+							id: 'object3d-sweep-angle',
+							type: 'object3dfield',
+							min: 0,
+							max: 360,
+							step: 5,
+							snapToStep: true,
+							unit: 'degree',
+							labelledBy: 'object3d-sweep-angle-label',
+							accessibility: { focusBack: true, combination: 'SW', de: null },
+							top: '0',
+							left: '2',
+						},
+						{
+							id: 'object3d-sweep-angle-label',
+							type: 'fixedtext',
+							text: ImpressObject3DTab.labelOf('object3d-sweep-angle'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-sweep-angle'),
+							top: '1',
+							left: '2',
+						},
 					],
 				},
 			],
@@ -203,20 +254,27 @@ class ImpressObject3DTab implements NotebookbarTab {
 	}
 
 	/*
-		Builds a percent field of the tab. It shows the value of the selected 3D objects, and a
+		Builds a number field of the tab. It shows the value of the selected 3D objects, and a
 		value typed or stepped to goes to the engine for all of them.
 	*/
-	public static percentField(
+	public static field(
 		parentContainer: Element,
 		data: any,
 		builder: any,
 	): boolean {
-		const setting = ImpressObject3DTab.percentSettings.get(data.id);
+		const setting = ImpressObject3DTab.settings.get(data.id);
 		if (!setting) return false;
 
 		const state = ImpressObject3DTab.stateOf(setting);
-		data.text = state.percent !== null ? state.percent + '%' : '';
+		data.text =
+			state.value !== null ?
+				JSDialog._formatSpinFieldValue(
+					state.value,
+					builder._unitToVisibleString(data.unit),
+				)
+			:	'';
 		data.enabled = state.enabled;
+		data.visible = !state.hidden;
 		ImpressObject3DTab.written.set(data.id, ImpressObject3DTab.keyOf(state));
 
 		JSDialog.spinfieldControl(
@@ -229,26 +287,32 @@ class ImpressObject3DTab implements NotebookbarTab {
 				_object: unknown,
 				value: string,
 			) {
-				const percent = parseInt(value, 10);
-				if (isNaN(percent)) return;
-				ImpressObject3DTab.send(setting, percent);
+				const shown = parseInt(value, 10);
+				if (isNaN(shown)) return;
+				ImpressObject3DTab.send(setting, shown);
 			},
 		);
 		return false;
 	}
 
-	/// The label of a percent field for the selection now.
+	/// The label of a field for the selection now.
 	private static labelOf(id: string): string {
-		const setting = ImpressObject3DTab.percentSettings.get(id);
+		const setting = ImpressObject3DTab.settings.get(id);
 		return setting ? ImpressObject3DTab.stateOf(setting).label : '';
 	}
 
-	/// Shows the values of the selection in the percent fields of the tab, and their labels,
+	/// Whether a field and its label are hidden for the selection now.
+	private static hiddenOf(id: string): boolean {
+		const setting = ImpressObject3DTab.settings.get(id);
+		return setting ? ImpressObject3DTab.stateOf(setting).hidden : false;
+	}
+
+	/// Shows the values of the selection in the fields of the tab, and their labels,
 	/// where they changed. The fields change in a layouting task.
 	public static follow(): void {
 		if (ImpressObject3DTab.updatePending) return;
 		let changed = false;
-		ImpressObject3DTab.percentSettings.forEach((setting, id) => {
+		ImpressObject3DTab.settings.forEach((setting, id) => {
 			if (!document.getElementById(id)) return;
 			const state = ImpressObject3DTab.stateOf(setting);
 			if (
@@ -263,20 +327,21 @@ class ImpressObject3DTab implements NotebookbarTab {
 		ImpressObject3DTab.updatePending = true;
 		app.layoutingService.appendLayoutingTask(() => {
 			ImpressObject3DTab.updatePending = false;
-			ImpressObject3DTab.percentSettings.forEach((setting, id) =>
+			ImpressObject3DTab.settings.forEach((setting, id) =>
 				ImpressObject3DTab.write(id, ImpressObject3DTab.stateOf(setting)),
 			);
 		});
 	}
 
-	/// Sets the value on the selected objects.
-	private static send(setting: Object3DPercentSetting, percent: number): void {
+	/// Sets the value the field shows on the selected objects.
+	private static send(setting: Object3DSetting, shown: number): void {
 		const ids = GraphicSelection.selectedObjectIDs;
 		if (!ids.length) return;
 
 		ChangeOutbox.sendEverythingAhead();
+		const value = setting.valueName + '=' + setting.sent(shown);
 		app.socket.sendMessage(
-			setting.message + ' ids=' + ids.join(',') + ' percent=' + percent,
+			setting.message + ' ids=' + ids.join(',') + ' ' + value,
 		);
 	}
 
@@ -285,9 +350,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 		that the setting shows on. The field is off where there is none of them, and empty where
 		they differ.
 	*/
-	private static stateOf(
-		setting: Object3DPercentSetting,
-	): Object3DPercentState {
+	private static stateOf(setting: Object3DSetting): Object3DState {
 		const data = RenderGeometrySection.currentPart();
 		const selected = GraphicSelection.selectedObjectIDs;
 		const known = ImpressObject3DTab.statesOf;
@@ -320,14 +383,15 @@ class ImpressObject3DTab implements NotebookbarTab {
 					)
 				)
 					continue;
-				values.add(Math.round((primitive[setting.field] ?? 0) * 100));
+				values.add(setting.shown(primitive[setting.field] ?? 0));
 				types.add(primitive.type);
 			}
 		}
 
-		const state: Object3DPercentState = {
+		const state: Object3DState = {
 			enabled: values.size > 0,
-			percent:
+			hidden: !!setting.hidesWhenOff && values.size === 0,
+			value:
 				values.size === 1 ? (values.values().next().value as number) : null,
 			label: setting.label(types),
 		};
@@ -340,11 +404,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return primitive.type === 'extrude' || primitive.type === 'lathe';
 	}
 
-	private static keyOf(state: Object3DPercentState): string {
-		return (state.enabled ? 'on:' : 'off:') + (state.percent ?? '');
+	private static keyOf(state: Object3DState): string {
+		return (state.enabled ? 'on:' : 'off:') + (state.value ?? '');
 	}
 
-	private static write(id: string, state: Object3DPercentState): void {
+	private static write(id: string, state: Object3DState): void {
 		const container = document.getElementById(id) as any;
 		const spinfield = container?.querySelector(
 			'input',
@@ -352,11 +416,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (!container || !spinfield) return;
 
 		ImpressObject3DTab.written.set(id, ImpressObject3DTab.keyOf(state));
-		if (state.percent !== null)
+		if (state.value !== null)
 			JSDialog._setSpinFieldValue(
 				spinfield,
-				JSDialog._formatSpinFieldValue(state.percent, container._unit),
-				state.percent,
+				JSDialog._formatSpinFieldValue(state.value, container._unit),
+				state.value,
 			);
 		else JSDialog._setSpinFieldValue(spinfield, '', undefined);
 
@@ -364,11 +428,13 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (state.enabled) container.removeAttribute('disabled');
 		else container.setAttribute('disabled', 'true');
 
+		container.classList.toggle('hidden', state.hidden);
 		const label = document.getElementById(id + '-label');
-		if (label && label.textContent !== state.label)
-			label.textContent = state.label;
+		if (!label) return;
+		if (label.textContent !== state.label) label.textContent = state.label;
+		label.classList.toggle('hidden', state.hidden);
 	}
 }
 
 JSDialog.ImpressObject3DTab = new ImpressObject3DTab();
-JSDialog.Object3DPercentField = ImpressObject3DTab.percentField;
+JSDialog.Object3DField = ImpressObject3DTab.field;

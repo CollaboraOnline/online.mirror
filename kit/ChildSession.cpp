@@ -726,6 +726,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "deleteobjects") ||
                tokens.equals(0, "setobjectedgerounding") ||
                tokens.equals(0, "setobjectbackscale") ||
+               tokens.equals(0, "setobjectsweepangle") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -840,9 +841,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
             return convertObjects(tokens);
         }
         else if (tokens.equals(0, "setobjectedgerounding") ||
-                 tokens.equals(0, "setobjectbackscale"))
+                 tokens.equals(0, "setobjectbackscale") ||
+                 tokens.equals(0, "setobjectsweepangle"))
         {
-            return setObjects3DPercent(tokens);
+            return setObjects3DValue(tokens);
         }
         else if (tokens.equals(0, "deleteobjects"))
         {
@@ -2672,14 +2674,16 @@ bool ChildSession::convertObjects(const StringVector& tokens)
     return true;
 }
 
-bool ChildSession::setObjects3DPercent(const StringVector& tokens)
+bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
+    // The sweep angle comes in tenths of a degree, the other settings in percent.
+    const std::string valueName = command == "setobjectsweepangle" ? "angle" : "percent";
     std::string objectIds;
-    int percent = 0;
+    int value = 0;
 
     if (tokens.size() != 3 || !getTokenString(tokens[1], "ids", objectIds)
-        || !getTokenInteger(tokens[2], "percent", percent))
+        || !getTokenInteger(tokens[2], valueName, value))
     {
         sendTextFrameAndLogError("error: cmd=" + command + " kind=syntax");
         return false;
@@ -2694,9 +2698,11 @@ bool ChildSession::setObjects3DPercent(const StringVector& tokens)
 
     getLOKitDocument()->setView(_viewId);
     if (command == "setobjectedgerounding")
-        getLOKitDocument()->setObjectEdgeRounding(objectIds.c_str(), percent);
+        getLOKitDocument()->setObjectEdgeRounding(objectIds.c_str(), value);
+    else if (command == "setobjectbackscale")
+        getLOKitDocument()->setObjectBackScale(objectIds.c_str(), value);
     else
-        getLOKitDocument()->setObjectBackScale(objectIds.c_str(), percent);
+        getLOKitDocument()->setObjectSweepAngle(objectIds.c_str(), value);
     return true;
 }
 

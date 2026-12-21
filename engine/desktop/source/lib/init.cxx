@@ -6269,7 +6269,7 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 }
 
 /*
-    Sets the attribute nWhich, a percent from 0 to nMost, on the 3D objects of those ids, on the
+    Sets the attribute nWhich to nValue, from 0 to nMost, on the 3D objects of those ids, on the
     page the view shows, as one undo step. A 3D scene passes the value on to every 3D object in
     it, also to those in a scene inside it.
 
@@ -6278,8 +6278,8 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
     is not 3D, for an object the view does not reach, and for objects that do not all sit at the
     same level.
 */
-void COKitDocumentImpl::setObjects3DPercent(const char* pObjectIds, int nPercent,
-                                            sal_uInt16 nWhich, int nMost)
+void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue, sal_uInt16 nWhich,
+                                          int nMost)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6295,9 +6295,9 @@ void COKitDocumentImpl::setObjects3DPercent(const char* pObjectIds, int nPercent
     if (SfxViewShell::IsCurrentKitViewReadOnly())
         return;
 
-    if (nPercent < 0 || nPercent > nMost)
+    if (nValue < 0 || nValue > nMost)
     {
-        SetLastExceptionMsg("The value lies outside 0 to " + OUString::number(nMost) + " percent");
+        SetLastExceptionMsg("The value lies outside 0 to " + OUString::number(nMost));
         return;
     }
 
@@ -6336,7 +6336,7 @@ void COKitDocumentImpl::setObjects3DPercent(const char* pObjectIds, int nPercent
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         {
             const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
-            pObject->SetMergedItem(SfxUInt16Item(nWhich, static_cast<sal_uInt16>(nPercent)));
+            pObject->SetMergedItem(SfxUInt16Item(nWhich, static_cast<sal_uInt16>(nValue)));
         }
         pObject->SetChanged();
         pObject->BroadcastObjectChange();
@@ -6346,22 +6346,32 @@ void COKitDocumentImpl::setObjects3DPercent(const char* pObjectIds, int nPercent
 
 /*
     Sets how far the edges of the 3D objects of those ids are rounded, from 0 to 100 percent, as
-    setObjects3DPercent describes.
+    setObjects3DValue describes.
 */
 void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectEdgeRounding");
-    setObjects3DPercent(pObjectIds, nPercent, SDRATTR_3DOBJ_PERCENT_DIAGONAL, 100);
+    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_PERCENT_DIAGONAL, 100);
 }
 
 /*
     Sets how large the back face of the 3D objects of those ids is against the front face, from 0
-    to 10000 percent, as setObjects3DPercent describes.
+    to 10000 percent, as setObjects3DValue describes.
 */
 void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectBackScale");
-    setObjects3DPercent(pObjectIds, nPercent, SDRATTR_3DOBJ_BACKSCALE, 10000);
+    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_BACKSCALE, 10000);
+}
+
+/*
+    Sets how far the outline of the 3D objects of those ids is turned round its axis, from 0 to
+    3600 tenths of a degree, as setObjects3DValue describes.
+*/
+void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSweepAngle");
+    setObjects3DValue(pObjectIds, nAngle, SDRATTR_3DOBJ_END_ANGLE, 3600);
 }
 
 /*
