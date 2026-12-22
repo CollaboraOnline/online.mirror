@@ -213,11 +213,17 @@ COOL_WELCOME_DST = $(DIST_FOLDER)/welcome/slide1.png \
 	$(DIST_FOLDER)/welcome/slide1-dark.png \
 	$(DIST_FOLDER)/welcome/slide3.png \
 	$(DIST_FOLDER)/welcome/intro-writer.png \
+	$(DIST_FOLDER)/welcome/intro-writer-2x.png \
 	$(DIST_FOLDER)/welcome/intro-writer-dark.png \
+	$(DIST_FOLDER)/welcome/intro-writer-dark-2x.png \
 	$(DIST_FOLDER)/welcome/intro-calc.png \
+	$(DIST_FOLDER)/welcome/intro-calc-2x.png \
 	$(DIST_FOLDER)/welcome/intro-calc-dark.png \
+	$(DIST_FOLDER)/welcome/intro-calc-dark-2x.png \
 	$(DIST_FOLDER)/welcome/intro-impress.png \
-	$(DIST_FOLDER)/welcome/intro-impress-dark.png
+	$(DIST_FOLDER)/welcome/intro-impress-2x.png \
+	$(DIST_FOLDER)/welcome/intro-impress-dark.png \
+	$(DIST_FOLDER)/welcome/intro-impress-dark-2x.png
 endif
 
 COOL_EXTENSIONS_SRC = \
