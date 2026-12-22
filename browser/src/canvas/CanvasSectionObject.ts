@@ -279,10 +279,11 @@ class CanvasSectionObject {
 		xMax = Math.round(xMax * app.twipsToPixels);
 		yMax = Math.round(yMax * app.twipsToPixels);
 
-		this.setPosition(xMin, yMin);
+		// this.setPosition uses this.size so set it before calling it.
 		this.size = [xMax - xMin, yMax - yMin];
 		if (this.size[0] < 5)
 			this.size[0] = 5;
+		this.setPosition(xMin, yMin);
 	}
 
 	public getLineWidth(): number {
