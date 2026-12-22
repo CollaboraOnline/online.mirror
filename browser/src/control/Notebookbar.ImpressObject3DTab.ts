@@ -247,6 +247,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 				id: 'object3d-effects-break',
 				type: 'separator',
 				orientation: 'vertical',
+				visible: ImpressObject3DTab.hasGeometry(),
 			} as SeparatorWidgetJSON,
 			this.getGeometryGroup(),
 		];
@@ -276,13 +277,15 @@ class ImpressObject3DTab implements NotebookbarTab {
 		};
 	}
 
-	// The shape of the selected extruded and rotated objects and spheres.
+	// The shape of the selected extruded and rotated objects and spheres. The group hides with the
+	// separator before it while none of the selected objects has a setting in it, as with a cube.
 	private getGeometryGroup(): any {
 		return {
 			type: 'overflowgroup',
 			id: 'object3d-geometry',
 			name: _('Geometry'),
 			icon: 'lc_view3d.svg',
+			visible: ImpressObject3DTab.hasGeometry(),
 			accessibility: { focusBack: true, combination: 'GE', de: null },
 			children: [
 				{
@@ -627,8 +630,16 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return setting ? ImpressObject3DTab.stateOf(setting).hidden : false;
 	}
 
-	/// Shows the values of the selection in the fields of the tab, and their labels,
-	/// where they changed. The fields change in a layouting task.
+	/// Whether a selected object has any of the settings.
+	private static hasGeometry(): boolean {
+		return Array.from(ImpressObject3DTab.settings.values()).some(
+			(setting) => !ImpressObject3DTab.stateOf(setting).hidden,
+		);
+	}
+
+	/// Shows the values of the selection in the fields of the tab, and their labels, where they
+	/// changed, and hides the group of the fields while all of them are hidden. The page changes in
+	/// a layouting task.
 	public static follow(): void {
 		if (ImpressObject3DTab.updatePending) return;
 		let changed = false;
@@ -647,6 +658,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 				if (ImpressObject3DTab.isStale(id, state))
 					ImpressObject3DTab.write(id, setting, state);
 			});
+			const hidden = !ImpressObject3DTab.hasGeometry();
+			for (const id of ['object3d-effects-break', 'object3d-geometry'])
+				document.getElementById(id)?.classList.toggle('hidden', hidden);
 		});
 	}
 
