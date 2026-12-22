@@ -23,7 +23,13 @@
 interface Object3DSetting {
 	/// The field of the 3D primitive: a fraction where 1 is 100 percent, an angle in radians, a
 	/// length in hundredths of a millimetre, or a number of segments.
-	field: 'diagonal' | 'backScale' | 'rotation' | 'depth' | 'horizontalSegments';
+	field:
+		| 'diagonal'
+		| 'backScale'
+		| 'rotation'
+		| 'depth'
+		| 'horizontalSegments'
+		| 'verticalSegments';
 	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
 	/// The name of the value in the message.
@@ -38,11 +44,14 @@ interface Object3DSetting {
 	shown: (value: number) => number;
 	/// The whole number the message carries for the number the field shows.
 	sent: (shown: number) => number;
-	/// Whether the setting shows on that 3D primitive.
-	showsOn: (primitive: cool.Primitive3D) => boolean;
-	/// Whether the field and its label hide while the setting shows on none of the selected
-	/// objects. The field turns off then where this is not set.
-	hidesWhenOff?: boolean;
+	/// A typed number with only the decimals that the message carries.
+	kept: (typed: number) => number;
+	/// Whether that kind of 3D primitive has the setting. The field and its label hide while
+	/// none of the selected objects has it.
+	belongsTo: (primitive: cool.Primitive3D) => boolean;
+	/// Whether the setting changes nothing on a 3D primitive that has it, as the primitive is
+	/// now. The field turns off while that is so for all of the selected objects.
+	idleOn?: (primitive: cool.Primitive3D) => boolean;
 	/// The label of the field, for the types of the 3D primitives that the field shows.
 	label: (types: Set<string>) => string;
 }
@@ -67,16 +76,19 @@ interface Object3DState {
 }
 
 class ImpressObject3DTab implements NotebookbarTab {
-	/// The settings the fields of the tab show, by the id of the field. The rounded edges and the
-	/// scale show on the extruded and rotated objects. The rounded edges show where one end is
-	/// closed and the object has ends, so not on a rotated object that goes all round with no
-	/// scale of its end. The scale is of the face that an extruded object turns to the viewer
+	/// The settings the fields of the tab show, by the id of the field. The extruded and rotated
+	/// objects have the rounded edges and the scale. The rounded edges change something where one
+	/// end is closed and the object has ends, so not on a rotated object that goes all round with
+	/// no scale of its end. The scale is of the face that an extruded object turns to the viewer
 	/// when it is made, and of the end of the turn of a rotated object. The sweep angle is how
 	/// far a rotated object turns its outline, and the message carries it in tenths of a degree.
 	/// It hides where no rotated object is selected. The depth is how far an extruded object
 	/// reaches back, shown in the unit the sidebar measures lengths in. It hides where no
 	/// extruded object is selected. The smoothness is the number of segments a rotated object
-	/// turns its outline in, from 2 to 256. It hides where no rotated object is selected.
+	/// turns its outline in, or a sphere has round its middle, from 2 to 256. It hides where
+	/// neither is selected, and its label names the direction where a sphere is selected. The
+	/// vertical smoothness is the number of segments a sphere has from its top to its bottom,
+	/// from 2 to 256. It hides where no sphere is selected.
 	private static readonly settings: Map<string, Object3DSetting> = new Map([
 		[
 			'object3d-edge-rounding',
@@ -87,10 +99,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 				scale: () => ({ unit: '%', min: 0, max: 100, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
 				sent: (shown: number) => Math.round(shown),
-				showsOn: (primitive: cool.Primitive3D) =>
-					ImpressObject3DTab.isABody(primitive) &&
-					!!(primitive.closeFront || primitive.closeBack) &&
-					!cool.Scene3D.turnsAllRound(primitive),
+				kept: (typed: number) => Math.round(typed),
+				belongsTo: (primitive: cool.Primitive3D) =>
+					ImpressObject3DTab.isABody(primitive),
+				idleOn: (primitive: cool.Primitive3D) =>
+					!(primitive.closeFront || primitive.closeBack) ||
+					cool.Scene3D.turnsAllRound(primitive),
 				label: () => _('Rounded Edges'),
 			},
 		],
@@ -103,7 +117,8 @@ class ImpressObject3DTab implements NotebookbarTab {
 				scale: () => ({ unit: '%', min: 0, max: 10000, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
 				sent: (shown: number) => Math.round(shown),
-				showsOn: (primitive: cool.Primitive3D) =>
+				kept: (typed: number) => Math.round(typed),
+				belongsTo: (primitive: cool.Primitive3D) =>
 					ImpressObject3DTab.isABody(primitive),
 				label: (types: Set<string>) =>
 					types.size === 1 && types.has('lathe') ?
@@ -118,10 +133,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 				message: 'setobjectsweepangle',
 				valueName: 'angle',
 				scale: () => ({ unit: '\u00b0', min: 0, max: 360, step: 5 }),
-				shown: (value: number) => Math.round((value * 180) / Math.PI),
+				shown: (value: number) => Math.round((value * 1800) / Math.PI) / 10,
 				sent: (shown: number) => Math.round(shown * 10),
-				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
-				hidesWhenOff: true,
+				kept: (typed: number) => Math.round(typed * 10) / 10,
+				belongsTo: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
 				label: () => _('Sweep Angle'),
 			},
 		],
@@ -149,8 +164,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 				},
 				sent: (shown: number) =>
 					Math.round(shown * ImpressObject3DTab.lengthUnit().size),
-				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'extrude',
-				hidesWhenOff: true,
+				kept: (typed: number) => {
+					const places = ImpressObject3DTab.lengthUnit().places;
+					return Math.round(typed * places) / places;
+				},
+				belongsTo: (primitive: cool.Primitive3D) =>
+					primitive.type === 'extrude',
 				label: () => _('Depth'),
 			},
 		],
@@ -164,9 +183,26 @@ class ImpressObject3DTab implements NotebookbarTab {
 				scale: () => ({ unit: '', min: 2, max: 256, step: 1 }),
 				shown: (value: number) => value,
 				sent: (shown: number) => Math.round(shown),
-				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
-				hidesWhenOff: true,
-				label: () => _('Smoothness'),
+				kept: (typed: number) => Math.round(typed),
+				belongsTo: (primitive: cool.Primitive3D) =>
+					primitive.type === 'lathe' || primitive.type === 'sphere',
+				label: (types: Set<string>) =>
+					types.has('sphere') ? _('Horizontal Smoothness') : _('Smoothness'),
+			},
+		],
+		[
+			'object3d-vertical-smoothness',
+			{
+				field: 'verticalSegments',
+				message: 'setobjectverticalsmoothness',
+				valueName: 'segments',
+				slider: true,
+				scale: () => ({ unit: '', min: 2, max: 256, step: 1 }),
+				shown: (value: number) => value,
+				sent: (shown: number) => Math.round(shown),
+				kept: (typed: number) => Math.round(typed),
+				belongsTo: (primitive: cool.Primitive3D) => primitive.type === 'sphere',
+				label: () => _('Vertical Smoothness'),
 			},
 		],
 	]);
@@ -240,7 +276,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 		};
 	}
 
-	// The shape of the selected extruded and rotated objects.
+	// The shape of the selected extruded and rotated objects and spheres.
 	private getGeometryGroup(): any {
 		return {
 			type: 'overflowgroup',
@@ -266,6 +302,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 							id: 'object3d-edge-rounding-label',
 							type: 'fixedtext',
 							text: ImpressObject3DTab.labelOf('object3d-edge-rounding'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-edge-rounding'),
 							top: '1',
 							left: '0',
 						},
@@ -282,6 +319,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 							id: 'object3d-back-scale-label',
 							type: 'fixedtext',
 							text: ImpressObject3DTab.labelOf('object3d-back-scale'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-back-scale'),
 							top: '1',
 							left: '1',
 						},
@@ -336,6 +374,25 @@ class ImpressObject3DTab implements NotebookbarTab {
 							top: '1',
 							left: '4',
 						},
+						{
+							id: 'object3d-vertical-smoothness',
+							type: 'object3dslider',
+							labelledBy: 'object3d-vertical-smoothness-label',
+							accessibility: { focusBack: true, combination: 'VS', de: null },
+							top: '0',
+							left: '5',
+						},
+						{
+							id: 'object3d-vertical-smoothness-label',
+							type: 'fixedtext',
+							cssClass: 'object3d-slider-label',
+							text: ImpressObject3DTab.labelOf('object3d-vertical-smoothness'),
+							visible: !ImpressObject3DTab.hiddenOf(
+								'object3d-vertical-smoothness',
+							),
+							top: '1',
+							left: '5',
+						},
 					],
 				},
 			],
@@ -375,14 +432,49 @@ class ImpressObject3DTab implements NotebookbarTab {
 			function (
 				_objectType: string,
 				_eventType: string,
-				_object: unknown,
+				container: any,
 				value: string,
 			) {
-				const shown = parseFloat(value);
-				if (isNaN(shown)) return;
-				ImpressObject3DTab.send(setting, shown);
+				const input = container.querySelector('input') as HTMLInputElement;
+				const selected = GraphicSelection.selectedObjectIDs.join(',');
+				const ids = input.dataset.typing ?? selected;
+				delete input.dataset.typing;
+				delete input.dataset.updateMissed;
+				const typed = parseFloat(value);
+				const shown = setting.kept(typed);
+				if (!isNaN(typed)) ImpressObject3DTab.send(setting, shown, ids);
+
+				// The value comes limited to the range of the field, and the field shows what
+				// was sent. It shows the state where no number was typed, and where other
+				// objects are selected by now.
+				if (!isNaN(typed) && ids === selected)
+					JSDialog._setSpinFieldValue(
+						input,
+						JSDialog._formatSpinFieldValue(shown, container._unit),
+						shown,
+					);
+				else
+					ImpressObject3DTab.write(
+						data.id,
+						setting,
+						ImpressObject3DTab.stateOf(setting),
+					);
 			},
 		);
+
+		// A number that is being typed keeps its place until it is sent or the field is left. The
+		// mark for it holds the ids of the objects that were selected when the typing began, and
+		// the number goes to them.
+		const spinfield = parentContainer.querySelector(
+			'#' + data.id + '-input',
+		) as HTMLInputElement | null;
+		spinfield?.addEventListener('input', () => {
+			spinfield.dataset.typing ??= GraphicSelection.selectedObjectIDs.join(',');
+		});
+		spinfield?.addEventListener('blur', () => {
+			delete spinfield.dataset.typing;
+			ImpressObject3DTab.writeMissed(data.id, setting, spinfield);
+		});
 		return false;
 	}
 
@@ -442,8 +534,42 @@ class ImpressObject3DTab implements NotebookbarTab {
 		) as HTMLElement;
 		number.setAttribute('aria-hidden', 'true');
 		number.textContent = slider.value;
+
+		// The value goes to the objects that were selected when the thumb began to move.
+		let movedFor: string | null = null;
 		slider.addEventListener('input', () => {
 			number.textContent = slider.value;
+			movedFor ??= GraphicSelection.selectedObjectIDs.join(',');
+		});
+		const sendValue = () => {
+			const selected = GraphicSelection.selectedObjectIDs.join(',');
+			const ids = movedFor ?? selected;
+			movedFor = null;
+			ImpressObject3DTab.send(setting, Number(slider.value), ids);
+			// The answer of the engine brings the value back to the slider, unless other objects
+			// are selected by now.
+			if (ids === selected) delete slider.dataset.updateMissed;
+			else
+				ImpressObject3DTab.write(
+					data.id,
+					setting,
+					ImpressObject3DTab.stateOf(setting),
+				);
+		};
+
+		// The change event of a drag comes right after the release, so a layouting task sees
+		// whether the drag sent a value.
+		slider.addEventListener('pointerdown', () => {
+			const released = () => {
+				window.removeEventListener('pointerup', released, true);
+				window.removeEventListener('pointercancel', released, true);
+				app.layoutingService.appendLayoutingTask(() => {
+					if (slider.dataset.keysPending === undefined) movedFor = null;
+					ImpressObject3DTab.writeMissed(data.id, setting, slider);
+				});
+			};
+			window.addEventListener('pointerup', released, true);
+			window.addEventListener('pointercancel', released, true);
 		});
 
 		// A key moves the thumb at once. The value goes to the engine when no key has moved it
@@ -459,8 +585,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 			return true;
 		};
 		const sendKeyedValue = () => {
-			if (forgetKeyedValue() && !slider.disabled)
-				ImpressObject3DTab.send(setting, Number(slider.value));
+			if (forgetKeyedValue()) sendValue();
 		};
 		slider.addEventListener('keydown', () => {
 			keyed = true;
@@ -476,7 +601,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 			if (slider.disabled) return;
 			if (!keyed) {
 				forgetKeyedValue();
-				ImpressObject3DTab.send(setting, Number(slider.value));
+				sendValue();
 				return;
 			}
 			slider.dataset.keysPending = '';
@@ -509,12 +634,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 		let changed = false;
 		ImpressObject3DTab.settings.forEach((setting, id) => {
 			if (!document.getElementById(id)) return;
-			const state = ImpressObject3DTab.stateOf(setting);
-			if (
-				ImpressObject3DTab.written.get(id) !==
-					ImpressObject3DTab.keyOf(state) ||
-				document.getElementById(id + '-label')?.textContent !== state.label
-			)
+			if (ImpressObject3DTab.isStale(id, ImpressObject3DTab.stateOf(setting)))
 				changed = true;
 		});
 		if (!changed) return;
@@ -522,32 +642,49 @@ class ImpressObject3DTab implements NotebookbarTab {
 		ImpressObject3DTab.updatePending = true;
 		app.layoutingService.appendLayoutingTask(() => {
 			ImpressObject3DTab.updatePending = false;
-			ImpressObject3DTab.settings.forEach((setting, id) =>
-				ImpressObject3DTab.write(
-					id,
-					setting,
-					ImpressObject3DTab.stateOf(setting),
-				),
-			);
+			ImpressObject3DTab.settings.forEach((setting, id) => {
+				const state = ImpressObject3DTab.stateOf(setting);
+				if (ImpressObject3DTab.isStale(id, state))
+					ImpressObject3DTab.write(id, setting, state);
+			});
 		});
 	}
 
-	/// Sets the value the field shows on the selected objects.
-	private static send(setting: Object3DSetting, shown: number): void {
-		const ids = GraphicSelection.selectedObjectIDs;
-		if (!ids.length) return;
-
-		ChangeOutbox.sendEverythingAhead();
-		const value = setting.valueName + '=' + setting.sent(shown);
-		app.socket.sendMessage(
-			setting.message + ' ids=' + ids.join(',') + ' ' + value,
+	/// Whether the field or its label shows something else than the state.
+	private static isStale(id: string, state: Object3DState): boolean {
+		return (
+			ImpressObject3DTab.written.get(id) !== ImpressObject3DTab.keyOf(state) ||
+			document.getElementById(id + '-label')?.textContent !== state.label
 		);
 	}
 
+	/// Shows the state in a field or on a slider that kept its number while the state changed.
+	private static writeMissed(
+		id: string,
+		setting: Object3DSetting,
+		input: HTMLInputElement,
+	): void {
+		if (input.dataset.updateMissed === undefined) return;
+		ImpressObject3DTab.write(id, setting, ImpressObject3DTab.stateOf(setting));
+	}
+
+	/// Sets the value the field shows on the objects of those ids, a comma separated list.
+	private static send(
+		setting: Object3DSetting,
+		shown: number,
+		ids: string,
+	): void {
+		if (!ids) return;
+
+		ChangeOutbox.sendEverythingAhead();
+		const value = setting.valueName + '=' + setting.sent(shown);
+		app.socket.sendMessage(setting.message + ' ids=' + ids + ' ' + value);
+	}
+
 	/*
-		The value of the setting on the objects that are selected or lie in a selected scene, and
-		that the setting shows on. The field is off where there is none of them, and empty where
-		they differ.
+		The value of the setting on the objects that are selected or lie in a selected scene. The
+		field is hidden where none of them has the setting, off where it changes nothing on those
+		that have it, and empty where they differ.
 	*/
 	private static stateOf(setting: Object3DSetting): Object3DState {
 		const data = RenderGeometrySection.currentPart();
@@ -576,20 +713,21 @@ class ImpressObject3DTab implements NotebookbarTab {
 				const primitive = data.objects.get(id)?.primitives3D?.[0];
 				if (
 					!primitive ||
-					!setting.showsOn(primitive) ||
+					!setting.belongsTo(primitive) ||
 					!selected.some((holder: number) =>
 						cool.Scene3D.liesIn(data, id, holder),
 					)
 				)
 					continue;
-				values.add(setting.shown(primitive[setting.field] ?? 0));
 				types.add(primitive.type);
+				if (setting.idleOn?.(primitive)) continue;
+				values.add(setting.shown(primitive[setting.field] ?? 0));
 			}
 		}
 
 		const state: Object3DState = {
 			enabled: values.size > 0,
-			hidden: !!setting.hidesWhenOff && values.size === 0,
+			hidden: types.size === 0,
 			value:
 				values.size === 1 ? (values.values().next().value as number) : null,
 			unit: setting.scale().unit,
@@ -621,9 +759,18 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return { unit: 'cm', size: 1000, step: 0.1, places: 100 };
 	}
 
+	/// What a field shows for the state, with the objects it shows it for, so a field is written
+	/// again when other objects are selected.
 	private static keyOf(state: Object3DState): string {
 		return (
-			(state.enabled ? 'on:' : 'off:') + (state.value ?? '') + ':' + state.unit
+			(state.hidden ? 'hidden:'
+			: state.enabled ? 'on:'
+			: 'off:') +
+			(state.value ?? '') +
+			':' +
+			state.unit +
+			':' +
+			(ImpressObject3DTab.statesOf?.selected ?? '')
 		);
 	}
 
@@ -648,13 +795,18 @@ class ImpressObject3DTab implements NotebookbarTab {
 		container._unit = scale.unit;
 		container._max = scale.max;
 		container._step = scale.step;
-		if (state.value !== null)
-			JSDialog._setSpinFieldValue(
-				spinfield,
-				JSDialog._formatSpinFieldValue(state.value, container._unit),
-				state.value,
-			);
-		else JSDialog._setSpinFieldValue(spinfield, '', undefined);
+		// A field that turns off drops the number that was being typed.
+		if (!state.enabled) delete spinfield.dataset.typing;
+		if (spinfield.dataset.typing !== undefined)
+			spinfield.dataset.updateMissed = '';
+		else {
+			delete spinfield.dataset.updateMissed;
+			const text =
+				state.value !== null ?
+					JSDialog._formatSpinFieldValue(state.value, container._unit)
+				:	'';
+			JSDialog._setSpinFieldValue(spinfield, text, state.value ?? undefined);
+		}
 
 		// the input and its step buttons follow the disabled state of the container
 		if (state.enabled) container.removeAttribute('disabled');
@@ -680,10 +832,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 			slider.dataset.thumbHeld === undefined &&
 			slider.dataset.keysPending === undefined
 		) {
+			delete slider.dataset.updateMissed;
 			slider.value = String(state.value ?? setting.scale().min);
 			const number = holder.querySelector('.object3d-slider-number');
 			if (number) number.textContent = slider.value;
-		}
+		} else slider.dataset.updateMissed = '';
 		slider.disabled = !state.enabled;
 		holder.classList.toggle('hidden', state.hidden);
 		ImpressObject3DTab.writeLabel(id, state);

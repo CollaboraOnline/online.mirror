@@ -729,6 +729,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "setobjectsweepangle") ||
                tokens.equals(0, "setobjectdepth") ||
                tokens.equals(0, "setobjectsmoothness") ||
+               tokens.equals(0, "setobjectverticalsmoothness") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -846,7 +847,8 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                  tokens.equals(0, "setobjectbackscale") ||
                  tokens.equals(0, "setobjectsweepangle") ||
                  tokens.equals(0, "setobjectdepth") ||
-                 tokens.equals(0, "setobjectsmoothness"))
+                 tokens.equals(0, "setobjectsmoothness") ||
+                 tokens.equals(0, "setobjectverticalsmoothness"))
         {
             return setObjects3DValue(tokens);
         }
@@ -2682,11 +2684,12 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
     // The sweep angle comes in tenths of a degree, the depth in hundredths of a millimetre, the
-    // smoothness as a number of segments, the other settings in percent.
-    const std::string valueName = command == "setobjectsweepangle"   ? "angle"
-                                  : command == "setobjectdepth"      ? "depth"
-                                  : command == "setobjectsmoothness" ? "segments"
-                                                                     : "percent";
+    // smoothness in both directions as a number of segments, the other settings in percent.
+    const std::string valueName = command == "setobjectsweepangle"           ? "angle"
+                                  : command == "setobjectdepth"              ? "depth"
+                                  : command == "setobjectsmoothness"         ? "segments"
+                                  : command == "setobjectverticalsmoothness" ? "segments"
+                                                                             : "percent";
     std::string objectIds;
     int value = 0;
 
@@ -2713,8 +2716,10 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
         getLOKitDocument()->setObjectSweepAngle(objectIds.c_str(), value);
     else if (command == "setobjectdepth")
         getLOKitDocument()->setObjectDepth(objectIds.c_str(), value);
-    else
+    else if (command == "setobjectsmoothness")
         getLOKitDocument()->setObjectSmoothness(objectIds.c_str(), value);
+    else
+        getLOKitDocument()->setObjectVerticalSmoothness(objectIds.c_str(), value);
     return true;
 }
 

@@ -6272,7 +6272,7 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
     Sets the attribute nWhich to nValue, from nLeast to nMost, on the 3D objects of those ids, on
     the page the view shows, as one undo step. The attribute holds a whole number of the type of
     Item. A 3D scene passes the value on to every 3D object in it, also to those in a scene inside
-    it.
+    it. With bOnlySpheres only the spheres among those objects and in those scenes get the value.
 
     Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
     for a value outside nLeast to nMost, for an id that names no object on the page, for an object
@@ -6281,7 +6281,8 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 */
 template <class Item>
 void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
-                                          TypedWhichId<Item> nWhich, int nLeast, int nMost)
+                                          TypedWhichId<Item> nWhich, int nLeast, int nMost,
+                                          bool bOnlySpheres)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6322,6 +6323,27 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
         if (!DynCastE3dObject(pObject))
         {
             SetLastExceptionMsg(u"The object is not a 3D object"_ustr);
+            return;
+        }
+    }
+
+    if (bOnlySpheres)
+    {
+        std::vector<SdrObject*> aSpheres;
+        for (const SdrObject* pObject : aObjects)
+        {
+            SdrObjListIter aIter(*pObject);
+            while (aIter.IsMore())
+            {
+                SdrObject* pInside = aIter.Next();
+                if (pInside->GetObjIdentifier() == SdrObjKind::E3D_Sphere)
+                    aSpheres.push_back(pInside);
+            }
+        }
+        aObjects = std::move(aSpheres);
+        if (aObjects.empty())
+        {
+            SetLastExceptionMsg(u"There is no sphere among the objects"_ustr);
             return;
         }
     }
@@ -6396,6 +6418,18 @@ void COKitDocumentImpl::setObjectSmoothness(const char* pObjectIds, int nSegment
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSmoothness");
     setObjects3DValue(pObjectIds, nSegments, SDRATTR_3DOBJ_HORZ_SEGS, 2, 256);
+}
+
+/*
+    Sets how many segments the spheres of those ids have from their top to their bottom, from 2 to
+    256, as setObjects3DValue describes. A rotated object keeps its value, which is the number of
+    edges its outline is divided into in a file.
+*/
+void COKitDocumentImpl::setObjectVerticalSmoothness(const char* pObjectIds, int nSegments)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectVerticalSmoothness");
+    setObjects3DValue(pObjectIds, nSegments, SDRATTR_3DOBJ_VERT_SEGS, 2, 256,
+                      /*bOnlySpheres=*/true);
 }
 
 /*

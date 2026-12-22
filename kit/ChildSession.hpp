@@ -245,7 +245,8 @@ private:
     bool convertObjects(const StringVector& tokens);
     /// Sets a setting of the 3D objects the client names: how far their edges are rounded, how
     /// large their back face is against the front face, how far their outline is turned, how
-    /// deep they are extruded, or in how many segments they are turned.
+    /// deep they are extruded, in how many segments they are turned, or how many segments a
+    /// sphere has from its top to its bottom.
     bool setObjects3DValue(const StringVector& tokens);
     /// Deletes the objects the client names. The client is told when nothing is deleted.
     bool deleteObjects(const StringVector& tokens);

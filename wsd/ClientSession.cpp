@@ -3108,6 +3108,7 @@ bool ClientSession::_handleInput(const char *buffer, std::size_t length)
              tokens.equals(0, "setobjectsweepangle") ||
              tokens.equals(0, "setobjectdepth") ||
              tokens.equals(0, "setobjectsmoothness") ||
+             tokens.equals(0, "setobjectverticalsmoothness") ||
              tokens.equals(0, "setobjectpoints") ||
              tokens.equals(0, "splitobjectpath") ||
              tokens.equals(0, "setobjectpathclosed") ||

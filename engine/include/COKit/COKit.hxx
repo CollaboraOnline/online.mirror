@@ -1555,6 +1555,18 @@ struct COKitDocument
     virtual void setObjectSmoothness(const char* pObjectIds, int nSegments) = 0;
 
     /**
+     * Sets how many segments spheres have from their top to their bottom, on the page the view
+     * shows, as one undo step. The more segments, the smoother the surface looks. A 3D scene
+     * passes the value on to all the spheres in it. Other 3D objects keep what they have.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nSegments the number of segments, from 2 to 256.
+     *
+     * Value should be in range 2 to 256.
+     */
+    virtual void setObjectVerticalSmoothness(const char* pObjectIds, int nSegments) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *
