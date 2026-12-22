@@ -1541,6 +1541,20 @@ struct COKitDocument
     virtual void setObjectDepth(const char* pObjectIds, int nDepth) = 0;
 
     /**
+     * Sets in how many segments 3D objects are turned round their axis, on the page the view
+     * shows, as one undo step. The more segments, the smoother the turned surface looks. A 3D
+     * scene passes the value on to all the 3D objects in it. A rotated object shows the value,
+     * and a sphere shows it as the number of segments round its middle.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nSegments the number of segments, from 2 to 256.
+     *
+     * Nothing changes for a value outside 2 to 256, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectSmoothness(const char* pObjectIds, int nSegments) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

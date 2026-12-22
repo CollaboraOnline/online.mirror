@@ -17,18 +17,22 @@
  */
 
 /*
-	A setting of the selected 3D objects that the tab shows in a number field. The objects of the
-	slide carry it in the 3D primitive of each extruded or rotated object.
+	A setting of the selected 3D objects that the tab shows in a number field or on a slider. The
+	objects of the slide carry it in the 3D primitive of each extruded or rotated object.
 */
 interface Object3DSetting {
-	/// The field of the 3D primitive: a fraction where 1 is 100 percent, an angle in radians, or
-	/// a length in hundredths of a millimetre.
-	field: 'diagonal' | 'backScale' | 'rotation' | 'depth';
+	/// The field of the 3D primitive: a fraction where 1 is 100 percent, an angle in radians, a
+	/// length in hundredths of a millimetre, or a number of segments.
+	field: 'diagonal' | 'backScale' | 'rotation' | 'depth' | 'horizontalSegments';
 	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
 	/// The name of the value in the message.
-	valueName: 'percent' | 'angle' | 'depth';
-	/// The unit, the largest value and the step of the field, in the numbers it shows.
+	valueName: 'percent' | 'angle' | 'depth' | 'segments';
+	/// Whether the tab shows the setting on a slider, with no number and no unit. It shows it in
+	/// a number field where this is not set.
+	slider?: boolean;
+	/// The unit, the smallest and the largest value and the step of the field, in the numbers it
+	/// shows.
 	scale: () => Object3DScale;
 	/// The number the field shows for the value of the 3D primitive.
 	shown: (value: number) => number;
@@ -43,9 +47,11 @@ interface Object3DSetting {
 	label: (types: Set<string>) => string;
 }
 
-/// The unit a field of the tab shows next to its number, the largest number and the step.
+/// The unit a field of the tab shows next to its number, the smallest and the largest number and
+/// the step.
 interface Object3DScale {
 	unit: string;
+	min: number;
 	max: number;
 	step: number;
 }
@@ -69,7 +75,8 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// far a rotated object turns its outline, and the message carries it in tenths of a degree.
 	/// It hides where no rotated object is selected. The depth is how far an extruded object
 	/// reaches back, shown in the unit the sidebar measures lengths in. It hides where no
-	/// extruded object is selected.
+	/// extruded object is selected. The smoothness is the number of segments a rotated object
+	/// turns its outline in, from 2 to 256. It hides where no rotated object is selected.
 	private static readonly settings: Map<string, Object3DSetting> = new Map([
 		[
 			'object3d-edge-rounding',
@@ -77,7 +84,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'diagonal',
 				message: 'setobjectedgerounding',
 				valueName: 'percent',
-				scale: () => ({ unit: '%', max: 100, step: 5 }),
+				scale: () => ({ unit: '%', min: 0, max: 100, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
 				sent: (shown: number) => Math.round(shown),
 				showsOn: (primitive: cool.Primitive3D) =>
@@ -93,7 +100,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'backScale',
 				message: 'setobjectbackscale',
 				valueName: 'percent',
-				scale: () => ({ unit: '%', max: 10000, step: 5 }),
+				scale: () => ({ unit: '%', min: 0, max: 10000, step: 5 }),
 				shown: (value: number) => Math.round(value * 100),
 				sent: (shown: number) => Math.round(shown),
 				showsOn: (primitive: cool.Primitive3D) =>
@@ -110,7 +117,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 				field: 'rotation',
 				message: 'setobjectsweepangle',
 				valueName: 'angle',
-				scale: () => ({ unit: '\u00b0', max: 360, step: 5 }),
+				scale: () => ({ unit: '\u00b0', min: 0, max: 360, step: 5 }),
 				shown: (value: number) => Math.round((value * 180) / Math.PI),
 				sent: (shown: number) => Math.round(shown * 10),
 				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
@@ -129,6 +136,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 					const most = 100000 / length.size;
 					return {
 						unit: length.unit,
+						min: 0,
 						max: Math.floor(most * length.places) / length.places,
 						step: length.step,
 					};
@@ -144,6 +152,21 @@ class ImpressObject3DTab implements NotebookbarTab {
 				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'extrude',
 				hidesWhenOff: true,
 				label: () => _('Depth'),
+			},
+		],
+		[
+			'object3d-smoothness',
+			{
+				field: 'horizontalSegments',
+				message: 'setobjectsmoothness',
+				valueName: 'segments',
+				slider: true,
+				scale: () => ({ unit: '', min: 2, max: 256, step: 1 }),
+				shown: (value: number) => value,
+				sent: (shown: number) => Math.round(shown),
+				showsOn: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
+				hidesWhenOff: true,
+				label: () => _('Smoothness'),
 			},
 		],
 	]);
@@ -296,6 +319,23 @@ class ImpressObject3DTab implements NotebookbarTab {
 							top: '1',
 							left: '3',
 						},
+						{
+							id: 'object3d-smoothness',
+							type: 'object3dslider',
+							labelledBy: 'object3d-smoothness-label',
+							accessibility: { focusBack: true, combination: 'SM', de: null },
+							top: '0',
+							left: '4',
+						},
+						{
+							id: 'object3d-smoothness-label',
+							type: 'fixedtext',
+							cssClass: 'object3d-slider-label',
+							text: ImpressObject3DTab.labelOf('object3d-smoothness'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-smoothness'),
+							top: '1',
+							left: '4',
+						},
 					],
 				},
 			],
@@ -315,7 +355,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (!setting) return false;
 
 		const scale = setting.scale();
-		data.min = 0;
+		data.min = scale.min;
 		data.max = scale.max;
 		data.step = scale.step;
 		data.unit = scale.unit;
@@ -343,6 +383,110 @@ class ImpressObject3DTab implements NotebookbarTab {
 				ImpressObject3DTab.send(setting, shown);
 			},
 		);
+		return false;
+	}
+
+	/*
+		Builds a slider of the tab, with the number it is at on its right. It shows the value of
+		the selected 3D objects. The value the thumb is let go at goes to the engine for all of
+		them, as one undo step, and so does the value a run of key presses ends at.
+	*/
+	public static slider(
+		parentContainer: Element,
+		data: any,
+		builder: any,
+	): boolean {
+		const setting = ImpressObject3DTab.settings.get(data.id);
+		if (!setting) return false;
+
+		const state = ImpressObject3DTab.stateOf(setting);
+		data.visible = !state.hidden;
+		ImpressObject3DTab.written.set(data.id, ImpressObject3DTab.keyOf(state));
+
+		// The holder carries the id of the setting and takes the place in the grid.
+		const holder = window.L.DomUtil.create(
+			'div',
+			'object3d-slider',
+			parentContainer,
+		) as HTMLElement;
+		holder.id = data.id;
+
+		// The slider tells the builder of each step of a drag. The tab sends the value itself
+		// when the thumb is let go, so the builder gets no call.
+		const quiet = Object.create(builder);
+		quiet.callback = () => {
+			// the change listener below sends the value
+		};
+		const scale = setting.scale();
+		JSDialog.slider(
+			holder,
+			{
+				...data,
+				id: data.id + '-input',
+				min: scale.min,
+				max: scale.max,
+				step: scale.step,
+				value: state.value ?? scale.min,
+				enabled: state.enabled,
+			},
+			quiet,
+		);
+		const slider = holder.querySelector('input') as HTMLInputElement | null;
+		if (!slider) return false;
+
+		// The number repeats the value of the slider, which tells it to a screen reader itself.
+		const number = window.L.DomUtil.create(
+			'span',
+			'object3d-slider-number',
+			holder,
+		) as HTMLElement;
+		number.setAttribute('aria-hidden', 'true');
+		number.textContent = slider.value;
+		slider.addEventListener('input', () => {
+			number.textContent = slider.value;
+		});
+
+		// A key moves the thumb at once. The value goes to the engine when no key has moved it
+		// for a moment, or when the slider loses the focus, and until then the thumb keeps its
+		// place.
+		let keyed = false;
+		let keysTimer: ReturnType<typeof setTimeout> | null = null;
+		const forgetKeyedValue = (): boolean => {
+			if (keysTimer === null) return false;
+			app.timerRegistry.clearTimeout(keysTimer);
+			keysTimer = null;
+			delete slider.dataset.keysPending;
+			return true;
+		};
+		const sendKeyedValue = () => {
+			if (forgetKeyedValue() && !slider.disabled)
+				ImpressObject3DTab.send(setting, Number(slider.value));
+		};
+		slider.addEventListener('keydown', () => {
+			keyed = true;
+		});
+		slider.addEventListener('keyup', () => {
+			keyed = false;
+		});
+		slider.addEventListener('pointerdown', () => {
+			keyed = false;
+		});
+		slider.addEventListener('blur', sendKeyedValue);
+		slider.addEventListener('change', () => {
+			if (slider.disabled) return;
+			if (!keyed) {
+				forgetKeyedValue();
+				ImpressObject3DTab.send(setting, Number(slider.value));
+				return;
+			}
+			slider.dataset.keysPending = '';
+			if (keysTimer !== null) app.timerRegistry.clearTimeout(keysTimer);
+			keysTimer = app.timerRegistry.setTimeout(
+				'object3d-slider-keys',
+				sendKeyedValue,
+				400,
+			);
+		});
 		return false;
 	}
 
@@ -488,6 +632,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		setting: Object3DSetting,
 		state: Object3DState,
 	): void {
+		if (setting.slider) {
+			ImpressObject3DTab.writeSlider(id, setting, state);
+			return;
+		}
+
 		const container = document.getElementById(id) as any;
 		const spinfield = container?.querySelector(
 			'input',
@@ -512,6 +661,36 @@ class ImpressObject3DTab implements NotebookbarTab {
 		else container.setAttribute('disabled', 'true');
 
 		container.classList.toggle('hidden', state.hidden);
+		ImpressObject3DTab.writeLabel(id, state);
+	}
+
+	/// Shows the state on a slider and its number. A thumb that is held, or that keys moved to a
+	/// value the engine does not have yet, keeps its place.
+	private static writeSlider(
+		id: string,
+		setting: Object3DSetting,
+		state: Object3DState,
+	): void {
+		const holder = document.getElementById(id);
+		const slider = holder?.querySelector('input') as HTMLInputElement | null;
+		if (!holder || !slider) return;
+
+		ImpressObject3DTab.written.set(id, ImpressObject3DTab.keyOf(state));
+		if (
+			slider.dataset.thumbHeld === undefined &&
+			slider.dataset.keysPending === undefined
+		) {
+			slider.value = String(state.value ?? setting.scale().min);
+			const number = holder.querySelector('.object3d-slider-number');
+			if (number) number.textContent = slider.value;
+		}
+		slider.disabled = !state.enabled;
+		holder.classList.toggle('hidden', state.hidden);
+		ImpressObject3DTab.writeLabel(id, state);
+	}
+
+	/// Shows the label of the field and hides it with the field.
+	private static writeLabel(id: string, state: Object3DState): void {
 		const label = document.getElementById(id + '-label');
 		if (!label) return;
 		if (label.textContent !== state.label) label.textContent = state.label;
@@ -521,3 +700,4 @@ class ImpressObject3DTab implements NotebookbarTab {
 
 JSDialog.ImpressObject3DTab = new ImpressObject3DTab();
 JSDialog.Object3DField = ImpressObject3DTab.field;
+JSDialog.Object3DSlider = ImpressObject3DTab.slider;

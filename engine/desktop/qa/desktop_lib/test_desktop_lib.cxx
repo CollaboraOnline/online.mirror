@@ -497,6 +497,7 @@ public:
     void testSetObjectBackScale();
     void testSetObjectSweepAngle();
     void testSetObjectDepth();
+    void testSetObjectSmoothness();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -708,6 +709,7 @@ public:
     CPPUNIT_TEST(testSetObjectBackScale);
     CPPUNIT_TEST(testSetObjectSweepAngle);
     CPPUNIT_TEST(testSetObjectDepth);
+    CPPUNIT_TEST(testSetObjectSmoothness);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9770,6 +9772,38 @@ void DesktopKitTest::testSetObjectDepth()
     pDocument->postUnoCommand(".uno:Undo", "", false);
     Scheduler::ProcessEventsToIdle();
     CPPUNIT_ASSERT_EQUAL(nSphereWas, depthOf(pSphere));
+}
+
+void DesktopKitTest::testSetObjectSmoothness()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const SdrObject* pSphere = pScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pSphere));
+
+    auto segmentsOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_HORZ_SEGS).GetValue(); };
+    const sal_uInt32 nSphereWas(segmentsOf(pSphere));
+    CPPUNIT_ASSERT(nSphereWas != 64);
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+
+    // A value outside 2 to 256 leaves the objects as they are.
+    pDocument->setObjectSmoothness(aSceneId.getStr(), 1);
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, segmentsOf(pSphere));
+    pDocument->setObjectSmoothness(aSceneId.getStr(), 257);
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, segmentsOf(pSphere));
+
+    // The scene passes the value on to its objects, and one undo step puts it back.
+    pDocument->setObjectSmoothness(aSceneId.getStr(), 64);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt32(64), segmentsOf(pSphere));
+    pDocument->postUnoCommand(".uno:Undo", "", false);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(nSphereWas, segmentsOf(pSphere));
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

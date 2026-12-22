@@ -284,6 +284,7 @@ namespace desktop {
         void setObjectBackScale(const char* pObjectIds, int nPercent) override;
         void setObjectSweepAngle(const char* pObjectIds, int nAngle) override;
         void setObjectDepth(const char* pObjectIds, int nDepth) override;
+        void setObjectSmoothness(const char* pObjectIds, int nSegments) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,
@@ -315,10 +316,10 @@ namespace desktop {
 
     private:
         std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
-        /// Sets an attribute of the 3D objects of those ids to a value from 0 to nMost.
+        /// Sets an attribute of the 3D objects of those ids to a value from nLeast to nMost.
         template <class Item>
         void setObjects3DValue(const char* pObjectIds, int nValue, TypedWhichId<Item> nWhich,
-                               int nMost);
+                               int nLeast, int nMost);
     };
 
     struct DESKTOP_DLLPUBLIC COKitImpl : public COKit

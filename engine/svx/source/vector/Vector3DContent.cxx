@@ -355,20 +355,8 @@ void writePrimitive3D(tools::JsonWriter& rWriter, drawinglayer::Primitive2dJsonP
         {
             const auto& rLathe = static_cast<const primitive3d::SdrLathePrimitive3D&>(rPrimitive);
             rWriter.put("type", "lathe");
-            // the turned outline has as many edges as the body has segments along it
-            basegfx::B2DPolyPolygon aOutline(preparedOutline(rLathe.getPolyPolygon()));
-            if (aOutline.count())
-            {
-                const basegfx::B2DPolygon aFirst(aOutline.getB2DPolygon(0));
-                const sal_uInt32 nEdges(aFirst.isClosed() ? aFirst.count()
-                                                          : (aFirst.count() ? aFirst.count() - 1 : 0));
-                if (nEdges != rLathe.getVerticalSegments())
-                    aOutline = basegfx::utils::reSegmentPolyPolygon(aOutline,
-                                                                    rLathe.getVerticalSegments());
-            }
-            putOutline(rWriter, aOutline);
+            putOutline(rWriter, preparedOutline(rLathe.getPolyPolygon()));
             rWriter.put("horizontalSegments", sal_Int64(rLathe.getHorizontalSegments()));
-            rWriter.put("verticalSegments", sal_Int64(rLathe.getVerticalSegments()));
             rWriter.put("rotation", rLathe.getRotation());
             putBody(rWriter, rLathe);
             break;

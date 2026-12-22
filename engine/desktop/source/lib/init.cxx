@@ -6269,18 +6269,19 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 }
 
 /*
-    Sets the attribute nWhich to nValue, from 0 to nMost, on the 3D objects of those ids, on the
-    page the view shows, as one undo step. The attribute holds a whole number of the type of Item. A 3D scene passes the value on to every 3D object in
-    it, also to those in a scene inside it.
+    Sets the attribute nWhich to nValue, from nLeast to nMost, on the 3D objects of those ids, on
+    the page the view shows, as one undo step. The attribute holds a whole number of the type of
+    Item. A 3D scene passes the value on to every 3D object in it, also to those in a scene inside
+    it.
 
     Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
-    for a value outside 0 to nMost, for an id that names no object on the page, for an object that
-    is not 3D, for an object the view does not reach, and for objects that do not all sit at the
-    same level.
+    for a value outside nLeast to nMost, for an id that names no object on the page, for an object
+    that is not 3D, for an object the view does not reach, and for objects that do not all sit at
+    the same level.
 */
 template <class Item>
 void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
-                                          TypedWhichId<Item> nWhich, int nMost)
+                                          TypedWhichId<Item> nWhich, int nLeast, int nMost)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6296,9 +6297,10 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
     if (SfxViewShell::IsCurrentKitViewReadOnly())
         return;
 
-    if (nValue < 0 || nValue > nMost)
+    if (nValue < nLeast || nValue > nMost)
     {
-        SetLastExceptionMsg("The value lies outside 0 to " + OUString::number(nMost));
+        SetLastExceptionMsg("The value lies outside " + OUString::number(nLeast) + " to "
+                            + OUString::number(nMost));
         return;
     }
 
@@ -6353,7 +6355,7 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
 void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectEdgeRounding");
-    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_PERCENT_DIAGONAL, 100);
+    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_PERCENT_DIAGONAL, 0, 100);
 }
 
 /*
@@ -6363,7 +6365,7 @@ void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPerce
 void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectBackScale");
-    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_BACKSCALE, 10000);
+    setObjects3DValue(pObjectIds, nPercent, SDRATTR_3DOBJ_BACKSCALE, 0, 10000);
 }
 
 /*
@@ -6373,7 +6375,7 @@ void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
 void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSweepAngle");
-    setObjects3DValue(pObjectIds, nAngle, SDRATTR_3DOBJ_END_ANGLE, 3600);
+    setObjects3DValue(pObjectIds, nAngle, SDRATTR_3DOBJ_END_ANGLE, 0, 3600);
 }
 
 /*
@@ -6383,7 +6385,17 @@ void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
 void COKitDocumentImpl::setObjectDepth(const char* pObjectIds, int nDepth)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectDepth");
-    setObjects3DValue(pObjectIds, nDepth, SDRATTR_3DOBJ_DEPTH, 100000);
+    setObjects3DValue(pObjectIds, nDepth, SDRATTR_3DOBJ_DEPTH, 0, 100000);
+}
+
+/*
+    Sets in how many segments the 3D objects of those ids are turned round their axis, from 2 to
+    256, as setObjects3DValue describes.
+*/
+void COKitDocumentImpl::setObjectSmoothness(const char* pObjectIds, int nSegments)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSmoothness");
+    setObjects3DValue(pObjectIds, nSegments, SDRATTR_3DOBJ_HORZ_SEGS, 2, 256);
 }
 
 /*

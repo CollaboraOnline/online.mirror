@@ -3674,6 +3674,29 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testExtrusionSendsItsSceneIn3D)
     CPPUNIT_ASSERT(oScene->getSize("children").value_or(0) > 0);
 }
 
+CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testRotatedObjectKeepsTheCornersOfItsOutline)
+{
+    // a rotated object is made from every point of its outline, so the four corners of a
+    // rectangle stay as they are, also where the object has another number of vertical segments
+    loadFromURL(m_directories.getURLFromSrc(u"/sd/qa/unit/data/vector-3d-lathe.fodp"));
+    E3dScene* pScene = DynCastE3dScene(page(1)->GetObj(0));
+    CPPUNIT_ASSERT(pScene);
+    E3dObject* pLathe = DynCastE3dObject(pScene->GetObj(0));
+    CPPUNIT_ASSERT(pLathe);
+    CPPUNIT_ASSERT_EQUAL(SdrObjKind::E3D_Lathe, pLathe->GetObjIdentifier());
+    pLathe->SetMergedItem(makeSvx3DVerticalSegmentsItem(5));
+
+    const tools::JsonPath aJson
+        = getVectorPrimitives(u"testRotatedObjectKeepsTheCornersOfItsOutline");
+    const auto oLathe = findEntryOfObject(aJson, pLathe->GetUniqueID());
+    CPPUNIT_ASSERT(oLathe);
+    CPPUNIT_ASSERT_EQUAL("lathe"_ostr, oLathe->getString("primitives3D/0/type").value_or(""_ostr));
+    CPPUNIT_ASSERT_EQUAL(size_t(1), oLathe->getSize("primitives3D/0/outline").value_or(0));
+    // the x and the y of each of the four corners
+    CPPUNIT_ASSERT_EQUAL(size_t(8),
+                         oLathe->getSize("primitives3D/0/outline/0/points").value_or(0));
+}
+
 CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneComesWithoutPictureWhereTheViewDrawsIt)
 {
     // a view that draws the 3D scenes itself gets them without the engine's picture, and with

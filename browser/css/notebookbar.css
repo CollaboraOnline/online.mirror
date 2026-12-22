@@ -37,6 +37,44 @@
 	text-align: center;
 }
 
+#object3d-geometry-fields {
+	--object3d-slider-width: 120px;
+}
+
+#object3d-geometry-fields .object3d-slider {
+	display: flex;
+	align-items: center;
+	align-self: center;
+	gap: 4px;
+}
+
+/* The label of a slider sits in the middle under the slider, and the number on the right of the
+   slider is no part of it. */
+#object3d-geometry-fields .ui-text.object3d-slider-label {
+	justify-self: start;
+	min-width: var(--object3d-slider-width);
+}
+
+#object3d-geometry-fields .ui-slider {
+	width: var(--object3d-slider-width);
+	margin: 0;
+	accent-color: var(--color-primary);
+}
+
+/* The number of a slider shows while the slider is pointed at or has the focus. Its place stays
+   taken when it does not show, so the fields beside it keep still. */
+#object3d-geometry-fields .object3d-slider-number {
+	visibility: hidden;
+	min-width: 3ch;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+#object3d-geometry-fields .object3d-slider:hover .object3d-slider-number,
+#object3d-geometry-fields .object3d-slider:focus-within .object3d-slider-number {
+	visibility: visible;
+}
+
 /* A dropdown is at least as wide as the entry it shows, and stretches further
    when there is more room. */
 .notebookbar.ui-listbox-container {

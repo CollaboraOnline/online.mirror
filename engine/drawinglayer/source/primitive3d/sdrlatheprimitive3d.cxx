@@ -208,16 +208,8 @@ namespace drawinglayer::primitive3d
             maCorrectedPolyPolygon = basegfx::utils::correctOrientations(maCorrectedPolyPolygon);
             maCorrectedPolyPolygon = basegfx::utils::correctOutmostPolygon(maCorrectedPolyPolygon);
 
-            // check edge count of first sub-polygon. If different, reSegment polyPolygon. This ensures
-            // that for polyPolygons, the subPolys 1..n only get reSegmented when polygon 0 is different
-            // at all (and not always)
-            const basegfx::B2DPolygon aSubCandidate(maCorrectedPolyPolygon.getB2DPolygon(0));
-            const sal_uInt32 nSubEdgeCount(aSubCandidate.isClosed() ? aSubCandidate.count() : (aSubCandidate.count() ? aSubCandidate.count() - 1 : 0));
-
-            if(nSubEdgeCount != getVerticalSegments())
-            {
-                maCorrectedPolyPolygon = basegfx::utils::reSegmentPolyPolygon(maCorrectedPolyPolygon, getVerticalSegments());
-            }
+            // The slices are made from every point of the outline, so each corner of it stays
+            // where it is.
 
             // prepare slices as geometry
             createLatheSlices(maSlices, maCorrectedPolyPolygon, getBackScale(), getDiagonal(), getRotation(), getHorizontalSegments(), getCharacterMode(), getCloseFront(), getCloseBack());
