@@ -120,9 +120,21 @@ basegfx::B2DRange getTextAnchorRange(const attribute::SdrTextAttribute& rText,
     double fTextRightDistance = static_cast<double>(rText.getTextRightDistance());
     if (fWidthForText > 0 && fTextLeftDistance + fTextRightDistance >= fWidthForText)
     {
-        const double diffFactor = (fTextLeftDistance + fTextRightDistance - fWidthForText) / 2.0;
-        fTextLeftDistance = std::max(fTextLeftDistance - diffFactor, 0.0);
-        fTextRightDistance = std::max(fTextRightDistance - diffFactor, 0.0);
+        if (rText.isAutoFit())
+        {
+            // tdf#172136: preserve a text area when the margins consume the full width. AutoFit
+            // needs the shape's width to shrink the text into it; a zero-width anchor is expanded
+            // to a huge range below and can place the text outside the shape.
+            fTextLeftDistance = 0.0;
+            fTextRightDistance = 0.0;
+        }
+        else
+        {
+            const double diffFactor
+                = (fTextLeftDistance + fTextRightDistance - fWidthForText) / 2.0;
+            fTextLeftDistance = std::max(fTextLeftDistance - diffFactor, 0.0);
+            fTextRightDistance = std::max(fTextRightDistance - diffFactor, 0.0);
+        }
     }
     // If top + bottom margins exceed the available height, reduce each by half the excess.
     // Guard on fWidthForText > 0 for consistency with the horizontal check: skip for

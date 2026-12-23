@@ -43,6 +43,9 @@
 #include <svx/svdoashp.hxx>
 #include <svx/svdomedia.hxx>
 #include <svx/svdpage.hxx>
+#include <svx/svdotext.hxx>
+#include <svx/svdogrp.hxx>
+#include <string>
 #include <svx/svdview.hxx>
 #include <svx/unopage.hxx>
 #include <vcl/scheduler.hxx>
@@ -66,6 +69,7 @@ public:
 
     drawinglayer::primitive2d::Primitive2DContainer
     renderPageToPrimitives(const uno::Reference<drawing::XDrawPage>& xDrawPage);
+    drawinglayer::primitive2d::Primitive2DContainer renderObjectToPrimitives(SdrObject* pObject);
 };
 
 drawinglayer::primitive2d::Primitive2DContainer
@@ -82,6 +86,20 @@ SdrTest::renderPageToPrimitives(const uno::Reference<drawing::XDrawPage>& xDrawP
     sdr::contact::DisplayInfo aDisplayInfo;
     drawinglayer::primitive2d::Primitive2DContainer aContainer;
     rDrawPageVOContact.getPrimitive2DSequenceHierarchy(aDisplayInfo, aContainer);
+    return aContainer;
+}
+
+drawinglayer::primitive2d::Primitive2DContainer
+SdrTest::renderObjectToPrimitives(SdrObject* pObject)
+{
+    ScopedVclPtrInstance<VirtualDevice> aVirtualDevice;
+    sdr::contact::ObjectContactOfObjListPainter aObjectContact(*aVirtualDevice, { pObject },
+                                                               nullptr);
+    sdr::contact::ViewObjectContact const& rVOContact
+        = pObject->GetViewContact().GetViewObjectContact(aObjectContact);
+    sdr::contact::DisplayInfo aDisplayInfo;
+    drawinglayer::primitive2d::Primitive2DContainer aContainer;
+    rVOContact.getPrimitive2DSequenceHierarchy(aDisplayInfo, aContainer);
     return aContainer;
 }
 
@@ -292,6 +310,66 @@ CPPUNIT_TEST_FIXTURE(SdrTest, testZeroWidthTextWrap)
     // - Actual  : 12
     // i.e. the text on the only shape on the slide had 12 lines, not a single one.
     assertXPath(pDocument, "//textsimpleportion", 1);
+}
+
+CPPUNIT_TEST_FIXTURE(SdrTest, testTdf172136ShrinkToFitNarrowTextFrame)
+{
+    loadFromFile(u"tdf172136.odg");
+
+    auto xDrawPages = mxComponent.queryThrow<drawing::XDrawPagesSupplier>()->getDrawPages();
+    auto xDrawPage = xDrawPages->getByIndex(0).queryThrow<drawing::XDrawPage>();
+    auto pDrawPage = dynamic_cast<SvxDrawPage*>(xDrawPage.get());
+    CPPUNIT_ASSERT(pDrawPage);
+    SdrPage* pSdrPage = pDrawPage->GetSdrPage();
+
+    const auto findDateText = [](auto&& self, SdrObjList* pObjList) -> SdrTextObj*
+    {
+        if (!pObjList)
+            return nullptr;
+        for (size_t i = 0; i < pObjList->GetObjCount(); ++i)
+        {
+            SdrObject* pObject = pObjList->GetObj(i);
+            if (auto pCandidate = dynamic_cast<SdrTextObj*>(pObject))
+            {
+                const OutlinerParaObject* pOutliner = pCandidate->GetOutlinerParaObject();
+                if (pOutliner)
+                {
+                    const OUString aText = pOutliner->GetTextObject().GetText();
+                    if (aText == u"2023")
+                        return pCandidate;
+                }
+            }
+            if (auto pGroup = dynamic_cast<SdrObjGroup*>(pObject))
+                if (auto pFound = self(self, pGroup->GetSubList()))
+                    return pFound;
+        }
+        return nullptr;
+    };
+    SdrTextObj* pDateText = findDateText(findDateText, pSdrPage);
+    CPPUNIT_ASSERT(pDateText);
+    CPPUNIT_ASSERT(pDateText->IsAutoFit());
+
+    auto aPrimitives = renderObjectToPrimitives(pDateText);
+    svx::ExtendedPrimitive2dXmlDump aDumper;
+    xmlDocUniquePtr pDocument = aDumper.dumpAndParse(aPrimitives);
+    CPPUNIT_ASSERT(pDocument);
+    const char* const pTextPortionsXPath = "//textsimpleportion[@text='2023']";
+    xmlXPathObjectPtr pTextPortions = getXPathNode(pDocument, pTextPortionsXPath);
+    CPPUNIT_ASSERT(pTextPortions);
+    CPPUNIT_ASSERT(pTextPortions->nodesetval);
+    const int nTextPortions = pTextPortions->nodesetval->nodeNr;
+    xmlXPathFreeObject(pTextPortions);
+    CPPUNIT_ASSERT(nTextPortions > 0);
+
+    for (int i = 0; i < nTextPortions; ++i)
+    {
+        const double fTextX
+            = getXPath(pDocument, pTextPortionsXPath, nTextPortions, i, "x").toDouble();
+        CPPUNIT_ASSERT_MESSAGE("Text was placed outside the page at x=" + std::to_string(fTextX),
+                               fTextX > 0.0);
+        CPPUNIT_ASSERT_MESSAGE("Text was placed outside the page at x=" + std::to_string(fTextX),
+                               fTextX < 30000.0);
+    }
 }
 
 CPPUNIT_TEST_FIXTURE(SdrTest, testSlideBackground)
