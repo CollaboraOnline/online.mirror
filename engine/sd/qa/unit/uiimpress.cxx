@@ -10775,6 +10775,52 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testMasterOutlineStyleNumbersTheSlideText)
     CPPUNIT_ASSERT_EQUAL(u"1.1"_ustr, rEditEngine.GetBulletText(1));
 }
 
+CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testLineDashStyleArgument)
+{
+    // Create a presentation, and select its title shape:
+    createSdImpressDoc();
+    auto pImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
+    sd::ViewShell* pViewShell = pImpressDocument->GetDocShell()->GetViewShell();
+    SdrObject* pTitle = pViewShell->GetActualPage()->GetObj(0);
+    CPPUNIT_ASSERT(pTitle);
+    SdrView* pView = pViewShell->GetView();
+    pView->MarkObj(pTitle, pView->GetSdrPageView());
+
+    // When a macro sets its dash style, given as a DashStyle, and its dots:
+    dispatchCommand(
+        mxComponent, u".uno:LineDash"_ustr,
+        { comphelper::makePropertyValue(u"LineDash.Style"_ustr, drawing::DashStyle_ROUND),
+          comphelper::makePropertyValue(u"LineDash.Dots"_ustr, sal_Int16(2)) });
+
+    // Then the shape has that style. Without the fix, the style argument was rejected, and the
+    // shape got the default RECT:
+    CPPUNIT_ASSERT_EQUAL(drawing::DashStyle_ROUND,
+                         pTitle->GetMergedItem(XATTR_LINEDASH).GetDashValue().GetDashStyle());
+}
+
+CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testFillHatchStyleArgument)
+{
+    // Create a presentation, and select its title shape:
+    createSdImpressDoc();
+    auto pImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
+    sd::ViewShell* pViewShell = pImpressDocument->GetDocShell()->GetViewShell();
+    SdrObject* pTitle = pViewShell->GetActualPage()->GetObj(0);
+    CPPUNIT_ASSERT(pTitle);
+    SdrView* pView = pViewShell->GetView();
+    pView->MarkObj(pTitle, pView->GetSdrPageView());
+
+    // When a macro sets its hatch style, given as a HatchStyle, and its distance:
+    dispatchCommand(
+        mxComponent, u".uno:FillHatch"_ustr,
+        { comphelper::makePropertyValue(u"FillHatch.Style"_ustr, drawing::HatchStyle_DOUBLE),
+          comphelper::makePropertyValue(u"FillHatch.Distance"_ustr, sal_Int32(100)) });
+
+    // Then the shape has that style. Without the fix, the style argument was rejected, and the
+    // shape got the default SINGLE:
+    CPPUNIT_ASSERT_EQUAL(drawing::HatchStyle_DOUBLE,
+                         pTitle->GetMergedItem(XATTR_FILLHATCH).GetHatchValue().GetHatchStyle());
+}
+
 CPPUNIT_PLUGIN_IMPLEMENT();
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

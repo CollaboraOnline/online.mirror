@@ -22,6 +22,7 @@
 #include <o3tl/any.hxx>
 #include <o3tl/safeint.hxx>
 #include <o3tl/string_view.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/propertysequence.hxx>
 #include <hintids.hxx>
 #include <utility>
@@ -3887,17 +3888,7 @@ PropValuesToAutoStyleItemSet(SwDoc& rDoc, IStyleAccess::SwAutoStyleFamily eFamil
                 {
                     drawing::BitmapMode eMode;
 
-                    if(!(aValue >>= eMode))
-                    {
-                        sal_Int32 nMode = 0;
-
-                        if(!(aValue >>= nMode))
-                        {
-                            throw lang::IllegalArgumentException();
-                        }
-
-                        eMode = static_cast<drawing::BitmapMode>(nMode);
-                    }
+                    cppu::any2enum(eMode, aValue);
 
                     aSet.Put(XFillBmpStretchItem(drawing::BitmapMode_STRETCH == eMode));
                     aSet.Put(XFillBmpTileItem(drawing::BitmapMode_REPEAT == eMode));

@@ -17,6 +17,10 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
+#include <sal/config.h>
+
+#include <comphelper/extract.hxx>
+
 #include <editeng/writingmodeitem.hxx>
 #include <editeng/frmdir.hxx>
 #include <editeng/eerdll.hxx>
@@ -52,28 +56,17 @@ bool SvxWritingModeItem::GetPresentation( SfxItemPresentation /*ePres*/,
 
 bool SvxWritingModeItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 )
 {
-    sal_Int32 nVal = 0;
-    bool bRet = ( rVal >>= nVal );
-
-    if( !bRet )
-    {
-        WritingMode eMode;
-        bRet = rVal >>= eMode;
-
-        if( bRet )
-        {
-            nVal = static_cast<sal_Int32>(eMode);
-        }
-    }
+    WritingMode eMode;
+    bool bRet = cppu::tryAny2Enum(eMode, rVal);
 
     if( bRet )
     {
-        switch( static_cast<WritingMode>(nVal) )
+        switch (eMode)
         {
             case WritingMode_LR_TB:
             case WritingMode_RL_TB:
             case WritingMode_TB_RL:
-                SetValue( static_cast<sal_uInt16>(nVal) );
+                SetValue(static_cast<sal_uInt16>(eMode));
                 bRet = true;
                 break;
             default:

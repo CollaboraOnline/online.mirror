@@ -63,25 +63,40 @@ inline bool enum2int(sal_Int32& rnEnum, const cpo::uno::Any& rAny)
 }
 
 /**
- * Sets int32 from enum or int in any with additional typecheck
+ * Extracts enum from enum of the given type or int in any.  This function does NOT check for valid
+ * enum values!
  *
- * @param[out] eRet     the enum value as int. If there is no enum of the given type
- *                      a css::lang::IllegalArgumentException is thrown
+ * @param[out] eRet     the enum value; left unchanged if there is neither
+ * @param rAny          enum or int
+ * @retval true if enum or int value was set
+ * @retval false otherwise
+ */
+template <typename E> inline bool tryAny2Enum(E& eRet, const cpo::uno::Any& rAny)
+{
+    // check for typesafe enum
+    if (rAny >>= eRet)
+        return true;
+
+    // if not enum, maybe integer (for Basic)?
+    sal_Int32 nValue = 0;
+    if (!(rAny >>= nValue))
+        return false;
+
+    eRet = static_cast<E>(nValue);
+    return true;
+}
+
+/**
+ * Extracts enum from enum of the given type or int in any; throws if there is neither
+ *
+ * @param[out] eRet     the enum value
  * @param rAny          enum or int
  * @throws css::lang::IllegalArgumentException
  */
 template <typename E> inline void any2enum(E& eRet, const cpo::uno::Any& rAny)
 {
-    // check for typesafe enum
-    if (!(rAny >>= eRet))
-    {
-        // if not enum, maybe integer?
-        sal_Int32 nValue = 0;
-        if (!(rAny >>= nValue))
-            throw css::lang::IllegalArgumentException();
-
-        eRet = static_cast<E>(nValue);
-    }
+    if (!tryAny2Enum(eRet, rAny))
+        throw css::lang::IllegalArgumentException();
 }
 
 /**

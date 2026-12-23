@@ -24,6 +24,7 @@
 #include <o3tl/safeint.hxx>
 #include <osl/diagnose.h>
 #include <comphelper/configuration.hxx>
+#include <comphelper/extract.hxx>
 #include <unotools/fontdefs.hxx>
 #include <unotools/intlwrapper.hxx>
 #include <unotools/syslocale.hxx>
@@ -477,14 +478,8 @@ bool SvxPostureItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
         case MID_POSTURE:
         {
             awt::FontSlant eSlant;
-            if(!(rVal >>= eSlant))
-            {
-                sal_Int32 nValue = 0;
-                if(!(rVal >>= nValue))
-                    return false;
-
-                eSlant = static_cast<awt::FontSlant>(nValue);
-            }
+            if (!cppu::tryAny2Enum(eSlant, rVal))
+                return false;
             ASSERT_CHANGE_REFCOUNTED_ITEM;
             SetValue(vcl::unohelper::ConvertFontSlant(eSlant));
         }

@@ -22,6 +22,7 @@
 #include <utility>
 
 #include <osl/diagnose.h>
+#include <comphelper/extract.hxx>
 #include <comphelper/processfactory.hxx>
 #include <tools/resary.hxx>
 #include <svx/pageitem.hxx>
@@ -229,13 +230,8 @@ bool SvxPageItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
         case MID_PAGE_LAYOUT     :
         {
             style::PageStyleLayout eLayout;
-            if(!(rVal >>= eLayout))
-            {
-                sal_Int32 nValue = 0;
-                if(!(rVal >>= nValue))
-                    return false;
-                eLayout = static_cast<style::PageStyleLayout>(nValue);
-            }
+            if (!cppu::tryAny2Enum(eLayout, rVal))
+                return false;
             switch( eLayout )
             {
                 case style::PageStyleLayout_LEFT    : m_eUse = SvxPageUsage::Left ; break;

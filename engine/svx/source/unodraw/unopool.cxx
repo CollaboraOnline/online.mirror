@@ -20,6 +20,7 @@
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <com/sun/star/beans/PropertyState.hpp>
 
+#include <comphelper/extract.hxx>
 #include <comphelper/propertysetinfo.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <editeng/unoipset.hxx>
@@ -145,14 +146,7 @@ void SvxUnoDrawPool::putAny( SfxItemPool* pPool, const comphelper::PropertyMapEn
             do
             {
                 drawing::BitmapMode eMode;
-                if(!(aValue >>= eMode) )
-                {
-                    sal_Int32 nMode = 0;
-                    if(!(aValue >>= nMode))
-                        throw lang::IllegalArgumentException();
-
-                    eMode = static_cast<drawing::BitmapMode>(nMode);
-                }
+                cppu::any2enum(eMode, aValue);
 
                 pPool->SetUserDefaultItem( XFillBmpStretchItem( eMode == drawing::BitmapMode_STRETCH ) );
                 pPool->SetUserDefaultItem( XFillBmpTileItem( eMode == drawing::BitmapMode_REPEAT ) );

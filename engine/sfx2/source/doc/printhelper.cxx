@@ -28,6 +28,7 @@
 #include <com/sun/star/ucb/NameClash.hpp>
 #include <com/sun/star/frame/XModel.hpp>
 #include <com/sun/star/view/DuplexMode.hpp>
+#include <comphelper/extract.hxx>
 #include <comphelper/processfactory.hxx>
 #include <comphelper/propertyvalue.hxx>
 #include <svl/itemset.hxx>
@@ -307,7 +308,6 @@ void SfxPrintHelper::impl_setPrinter(const cpo::uno::Sequence< beans::PropertyVa
 
     // new Printer-Name available?
     nChangeFlags = SfxPrinterChangeFlags::NONE;
-    sal_Int32 lDummy = 0;
     auto pProp = std::find_if(rPrinter.begin(), rPrinter.end(),
         [](const beans::PropertyValue &rProp) { return rProp.Name == "Name"; });
     if (pProp != rPrinter.end())
@@ -334,12 +334,7 @@ void SfxPrintHelper::impl_setPrinter(const cpo::uno::Sequence< beans::PropertyVa
         if ( rProp.Name == "PaperOrientation" )
         {
             view::PaperOrientation eOrient;
-            if ( !( rProp.Value >>= eOrient ) )
-            {
-                if ( !( rProp.Value >>= lDummy ) )
-                    throw css::lang::IllegalArgumentException();
-                eOrient = static_cast<view::PaperOrientation>(lDummy);
-            }
+            cppu::any2enum(eOrient, rProp.Value);
 
             if ( static_cast<Orientation>(eOrient) != pPrinter->GetOrientation() )
             {
@@ -351,12 +346,7 @@ void SfxPrintHelper::impl_setPrinter(const cpo::uno::Sequence< beans::PropertyVa
         // PaperFormat-Property?
         else if ( rProp.Name == "PaperFormat" )
         {
-            if ( !( rProp.Value >>= nPaperFormat ) )
-            {
-                if ( !( rProp.Value >>= lDummy ) )
-                    throw css::lang::IllegalArgumentException();
-                nPaperFormat = static_cast<view::PaperFormat>(lDummy);
-            }
+            cppu::any2enum(nPaperFormat, rProp.Value);
 
             if ( convertToPaper(nPaperFormat) != pPrinter->GetPaper() )
             {

@@ -22,6 +22,7 @@
 #include <tools/mapunit.hxx>
 #include <tools/UnitConversion.hxx>
 #include <com/sun/star/table/CellOrientation.hpp>
+#include <comphelper/extract.hxx>
 
 #include <svx/algitem.hxx>
 #include <svx/dialmgr.hxx>
@@ -89,13 +90,8 @@ bool SvxOrientationItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*
 bool SvxOrientationItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/ )
 {
     table::CellOrientation eOrient;
-    if(!(rVal >>= eOrient))
-    {
-        sal_Int32 nValue = 0;
-        if(!(rVal >>= nValue))
-            return false;
-        eOrient = static_cast<table::CellOrientation>(nValue);
-    }
+    if (!cppu::tryAny2Enum(eOrient, rVal))
+        return false;
     SvxCellOrientation eSvx = SvxCellOrientation::Standard;
     switch (eOrient)
     {

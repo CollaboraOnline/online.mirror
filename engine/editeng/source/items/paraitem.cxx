@@ -1076,14 +1076,8 @@ bool SvxTabStopItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
                     if ( rAnySeq.getLength() == 4 )
                     {
                         if (!(rAnySeq[0] >>= pSeq[n].Position)) return false;
-                        if (!(rAnySeq[1] >>= pSeq[n].Alignment))
-                        {
-                            sal_Int32 nVal = 0;
-                            if (rAnySeq[1] >>= nVal)
-                                pSeq[n].Alignment = static_cast<css::style::TabAlign>(nVal);
-                            else
-                                return false;
-                        }
+                        if (!cppu::tryAny2Enum(pSeq[n].Alignment, rAnySeq[1]))
+                            return false;
                         if (!(rAnySeq[2] >>= pSeq[n].DecimalChar))
                         {
                             OUString aVal;

@@ -35,6 +35,7 @@
 #include <docmodel/theme/FormatScheme.hxx>
 
 #include <basegfx/polygon/b2dpolypolygontools.hxx>
+#include <comphelper/extract.hxx>
 #include <editeng/boxitem.hxx>
 #include <editeng/eeitem.hxx>
 #include <editeng/lineitem.hxx>
@@ -1188,14 +1189,8 @@ bool SdrTextFitToSizeTypeItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMem
 bool SdrTextFitToSizeTypeItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::TextFitToSizeType eFS;
-    if(!(rVal >>= eFS))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eFS = static_cast<drawing::TextFitToSizeType>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eFS, rVal))
+        return false;
 
     SetValue(eFS);
 
@@ -1238,14 +1233,8 @@ bool SdrTextVertAdjustItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMember
 bool SdrTextVertAdjustItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::TextVerticalAdjust eAdj;
-    if(!(rVal >>= eAdj))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eAdj = static_cast<drawing::TextVerticalAdjust>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eAdj, rVal))
+        return false;
 
     SetValue( static_cast<SdrTextVertAdjust>(eAdj) );
 
@@ -1295,14 +1284,8 @@ bool SdrTextHorzAdjustItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMember
 bool SdrTextHorzAdjustItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::TextHorizontalAdjust eAdj;
-    if(!(rVal >>= eAdj))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eAdj = static_cast<drawing::TextHorizontalAdjust>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eAdj, rVal))
+        return false;
 
     SetValue( static_cast<SdrTextHorzAdjust>(eAdj) );
 
@@ -1345,13 +1328,8 @@ bool SdrTextAniKindItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*
 bool SdrTextAniKindItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::TextAnimationKind eKind;
-    if(!(rVal >>= eKind))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-        eKind = static_cast<drawing::TextAnimationKind>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eKind, rVal))
+        return false;
 
     SetValue( static_cast<SdrTextAniKind>(eKind) );
 
@@ -1393,14 +1371,8 @@ bool SdrTextAniDirectionItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemb
 bool SdrTextAniDirectionItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::TextAnimationDirection eDir;
-    if(!(rVal >>= eDir))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eDir = static_cast<drawing::TextAnimationDirection>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eDir, rVal))
+        return false;
 
     SetValue( static_cast<SdrTextAniDirection>(eDir) );
 
@@ -1558,14 +1530,8 @@ bool SdrEdgeKindItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/) 
 bool SdrEdgeKindItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::ConnectorType eCT;
-    if(!(rVal >>= eCT))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eCT = static_cast<drawing::ConnectorType>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eCT, rVal))
+        return false;
 
     SdrEdgeKind eEK = SdrEdgeKind::OrthoLines;
     switch( eCT )
@@ -1708,14 +1674,8 @@ bool SdrMeasureKindItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*
 bool SdrMeasureKindItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::MeasureKind eKind;
-    if(!(rVal >>= eKind))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eKind = static_cast<drawing::MeasureKind>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eKind, rVal))
+        return false;
 
     SetValue( static_cast<SdrMeasureKind>(eKind) );
     return true;
@@ -1756,14 +1716,8 @@ bool SdrMeasureTextHPosItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMembe
 bool SdrMeasureTextHPosItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::MeasureTextHorzPos ePos;
-    if(!(rVal >>= ePos))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        ePos = static_cast<drawing::MeasureTextHorzPos>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(ePos, rVal))
+        return false;
 
     SetValue(ePos);
     return true;
@@ -1804,14 +1758,8 @@ bool SdrMeasureTextVPosItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMembe
 bool SdrMeasureTextVPosItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::MeasureTextVertPos ePos;
-    if(!(rVal >>= ePos))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        ePos = static_cast<drawing::MeasureTextVertPos>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(ePos, rVal))
+        return false;
 
     SetValue(ePos);
     return true;
@@ -1888,14 +1836,8 @@ bool SdrCircKindItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/) 
 bool SdrCircKindItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     drawing::CircleKind eKind;
-    if(!(rVal >>= eKind))
-    {
-        sal_Int32 nEnum = 0;
-        if(!(rVal >>= nEnum))
-            return false;
-
-        eKind = static_cast<drawing::CircleKind>(nEnum);
-    }
+    if (!cppu::tryAny2Enum(eKind, rVal))
+        return false;
 
     SetValue( static_cast<SdrCircKind>(eKind) );
     return true;

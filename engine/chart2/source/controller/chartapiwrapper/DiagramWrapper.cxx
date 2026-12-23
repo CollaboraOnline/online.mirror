@@ -44,6 +44,7 @@
 #include "WrappedAutomaticPositionProperties.hxx"
 #include <CommonConverters.hxx>
 #include <unonames.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/sequence.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <ChartTypeManager.hxx>
@@ -1225,13 +1226,10 @@ WrappedDataRowSourceProperty::WrappedDataRowSourceProperty(std::shared_ptr<Chart
 void WrappedDataRowSourceProperty::setPropertyValue( const Any& rOuterValue, const Reference< beans::XPropertySet >& /*xInnerPropertySet*/ ) const
 {
     css::chart::ChartDataRowSource eChartDataRowSource = css::chart::ChartDataRowSource_ROWS;
-    if( ! (rOuterValue >>= eChartDataRowSource) )
-    {
-        sal_Int32 nNew = sal_Int32(css::chart::ChartDataRowSource_ROWS);
-        if( !(rOuterValue >>= nNew) )
-            throw lang::IllegalArgumentException( u"Property DataRowSource requires css::chart::ChartDataRowSource value"_ustr, nullptr, 0 );
-        eChartDataRowSource = css::chart::ChartDataRowSource(nNew);
-    }
+    if (!cppu::tryAny2Enum(eChartDataRowSource, rOuterValue))
+        throw lang::IllegalArgumentException(
+            u"Property DataRowSource requires css::chart::ChartDataRowSource value"_ustr, nullptr,
+            0);
 
     m_aOuterValue = rOuterValue;
 

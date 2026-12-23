@@ -1444,12 +1444,7 @@ ScChart2DataProvider::createDataSource(
         if ( rArgument.Name == "DataRowSource" )
         {
             chart::ChartDataRowSource eSource = chart::ChartDataRowSource_COLUMNS;
-            if( ! (rArgument.Value >>= eSource))
-            {
-                sal_Int32 nSource(0);
-                if( rArgument.Value >>= nSource )
-                    eSource = static_cast< chart::ChartDataRowSource >( nSource );
-            }
+            cppu::tryAny2Enum(eSource, rArgument.Value);
             bOrientCol = (eSource == chart::ChartDataRowSource_COLUMNS);
         }
         else if ( rArgument.Name == "FirstCellAsLabel" )

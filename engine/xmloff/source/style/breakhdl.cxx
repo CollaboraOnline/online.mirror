@@ -23,6 +23,7 @@
 #include <xmloff/xmlement.hxx>
 #include <rtl/ustrbuf.hxx>
 #include <com/sun/star/style/BreakType.hpp>
+#include <comphelper/extract.hxx>
 #include <cpo/uno/Any.hxx>
 
 using namespace ::com::sun::star;
@@ -75,14 +76,8 @@ bool XMLFmtBreakBeforePropHdl::exportXML( OUString& rStrExpValue, const cpo::uno
 {
     style::BreakType eBreak;
 
-    if( !( rValue >>= eBreak ) )
-    {
-        sal_Int32 nValue = 0;
-        if( !( rValue >>= nValue ) )
-            return false;
-
-        eBreak = static_cast<style::BreakType>(nValue);
-    }
+    if (!cppu::tryAny2Enum(eBreak, rValue))
+        return false;
 
     sal_uInt16 nEnum = 0;
     switch( eBreak )
@@ -144,14 +139,8 @@ bool XMLFmtBreakAfterPropHdl::exportXML( OUString& rStrExpValue, const cpo::uno:
 {
     style::BreakType eBreak;
 
-    if( !( rValue >>= eBreak ) )
-    {
-        sal_Int32 nValue = 0;
-        if( !( rValue >>= nValue ) )
-            return false;
-
-        eBreak = static_cast<style::BreakType>(nValue);
-    }
+    if (!cppu::tryAny2Enum(eBreak, rValue))
+        return false;
 
     sal_uInt16 nEnum = 0;
     switch( eBreak )

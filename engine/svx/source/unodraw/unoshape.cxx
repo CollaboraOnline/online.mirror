@@ -29,6 +29,7 @@
 #include <editeng/unotext.hxx>
 #include <svx/svdobj.hxx>
 #include <svx/svdoole2.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/scopeguard.hxx>
 #include <comphelper/servicehelper.hxx>
 #include <comphelper/multiinterfacecontainer4.hxx>
@@ -2286,14 +2287,8 @@ bool SvxShape::setPropertyValueImpl( const OUString&, const SfxItemPropertyMapEn
     case OWN_ATTR_FILLBMP_MODE:
         {
             drawing::BitmapMode eMode;
-            if(!(rValue >>= eMode) )
-            {
-                sal_Int32 nMode = 0;
-                if(!(rValue >>= nMode))
-                    break;
-
-                eMode = static_cast<drawing::BitmapMode>(nMode);
-            }
+            if (!cppu::tryAny2Enum(eMode, rValue))
+                break;
             pSdrObject->SetMergedItem( XFillBmpStretchItem( eMode == drawing::BitmapMode_STRETCH ) );
             pSdrObject->SetMergedItem( XFillBmpTileItem( eMode == drawing::BitmapMode_REPEAT ) );
             return true;

@@ -31,6 +31,7 @@
 #include <cpo/uno/Any.h>
 #include <com/sun/star/util/Color.hpp>
 
+#include <comphelper/extract.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <o3tl/safeint.hxx>
 #include <svl/itemprop.hxx>
@@ -231,12 +232,7 @@ void SvxXTextColumns::setPropertyValue(const OUString& rPropertyName, const cpo:
             break;
         }
         case WID_TXTCOL_LINE_ALIGN:
-            if (css::style::VerticalAlignment eAlign; aValue >>= eAlign)
-                m_nSepLineVertAlign = eAlign;
-            else if (sal_Int8 nTmp; aValue >>= nTmp)
-                m_nSepLineVertAlign = static_cast<css::style::VerticalAlignment>(nTmp);
-            else
-                throw css::lang::IllegalArgumentException();
+            cppu::any2enum(m_nSepLineVertAlign, aValue);
             break;
         case WID_TXTCOL_LINE_IS_ON:
             if (!(aValue >>= m_bSepLineIsOn))

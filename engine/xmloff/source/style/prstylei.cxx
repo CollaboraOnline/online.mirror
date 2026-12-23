@@ -41,6 +41,7 @@
 #include <xmloff/maptype.hxx>
 #include <xmloff/xmlimppr.hxx>
 #include <xmloff/xmlprmap.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/sequence.hxx>
 #include <com/sun/star/drawing/FillStyle.hpp>
 #include "StylePropertiesContext.hxx"
@@ -554,21 +555,7 @@ bool XMLPropStyleContext::doNewDrawingLayerFillStyleDefinitionsExist(
                     if(rPropName == rFillStyleTag)
                     {
                         FillStyle eFillStyle(FillStyle_NONE);
-
-                        if(a.maValue >>= eFillStyle)
-                        {
-                            // okay, type was good, FillStyle is set
-                        }
-                        else
-                        {
-                            // also try an int (see XFillStyleItem::PutValue)
-                            sal_Int32 nFillStyle(0);
-
-                            if(a.maValue >>= nFillStyle)
-                            {
-                                eFillStyle = static_cast< FillStyle >(nFillStyle);
-                            }
-                        }
+                        cppu::tryAny2Enum(eFillStyle, a.maValue);
 
                         // we found the entry, check it
                         return FillStyle_NONE != eFillStyle;

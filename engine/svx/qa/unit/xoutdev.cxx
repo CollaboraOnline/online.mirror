@@ -172,4 +172,38 @@ CPPUNIT_TEST_FIXTURE(XOutdevTest, testLineDashLengthsAreUnoLongs)
     CPPUNIT_ASSERT_EQUAL(350.0, aCopy.GetDashValue().GetDistance());
 }
 
+CPPUNIT_TEST_FIXTURE(XOutdevTest, testLineDashStyleRoundTrip)
+{
+    // PutValue takes the style as QueryValue puts it, a DashStyle, and as an integer
+    const XLineDashItem aItem{ XDash(css::drawing::DashStyle_ROUND) };
+    cpo::uno::Any aValue;
+
+    CPPUNIT_ASSERT(aItem.QueryValue(aValue, MID_LINEDASH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(cpo::uno::TypeClass_ENUM, aValue.getValueTypeClass());
+    XLineDashItem aCopy;
+    CPPUNIT_ASSERT(aCopy.PutValue(aValue, MID_LINEDASH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(css::drawing::DashStyle_ROUND, aCopy.GetDashValue().GetDashStyle());
+
+    CPPUNIT_ASSERT(aCopy.PutValue(cpo::uno::Any(sal_Int16(css::drawing::DashStyle_RECTRELATIVE)),
+                                  MID_LINEDASH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(css::drawing::DashStyle_RECTRELATIVE, aCopy.GetDashValue().GetDashStyle());
+}
+
+CPPUNIT_TEST_FIXTURE(XOutdevTest, testFillHatchStyleRoundTrip)
+{
+    // PutValue takes the style as QueryValue puts it, a HatchStyle, and as an integer
+    const XFillHatchItem aItem{ XHatch(COL_BLACK, css::drawing::HatchStyle_DOUBLE) };
+    cpo::uno::Any aValue;
+
+    CPPUNIT_ASSERT(aItem.QueryValue(aValue, MID_HATCH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(cpo::uno::TypeClass_ENUM, aValue.getValueTypeClass());
+    XFillHatchItem aCopy;
+    CPPUNIT_ASSERT(aCopy.PutValue(aValue, MID_HATCH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(css::drawing::HatchStyle_DOUBLE, aCopy.GetHatchValue().GetHatchStyle());
+
+    CPPUNIT_ASSERT(
+        aCopy.PutValue(cpo::uno::Any(sal_Int16(css::drawing::HatchStyle_TRIPLE)), MID_HATCH_STYLE));
+    CPPUNIT_ASSERT_EQUAL(css::drawing::HatchStyle_TRIPLE, aCopy.GetHatchValue().GetHatchStyle());
+}
+
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

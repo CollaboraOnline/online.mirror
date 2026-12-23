@@ -22,6 +22,7 @@
 #include <xmloff/xmluconv.hxx>
 #include <xmloff/xmlement.hxx>
 #include <sax/tools/converter.hxx>
+#include <comphelper/extract.hxx>
 #include <cpo/uno/Any.hxx>
 #include <rtl/ustrbuf.hxx>
 #include <sal/log.hxx>
@@ -142,14 +143,8 @@ bool XMLBackGraphicPositionPropHdl::exportXML( OUString& rStrExpValue, const cpo
     OUStringBuffer aOut;
 
     style::GraphicLocation eLocation;
-    if( !( rValue >>= eLocation ) )
-    {
-        sal_Int32 nValue = 0;
-        if( rValue >>= nValue )
-            eLocation = static_cast<style::GraphicLocation>(nValue);
-        else
-            bRet = false;
-    }
+    if (!cppu::tryAny2Enum(eLocation, rValue))
+        bRet = false;
 
     if( bRet )
     {

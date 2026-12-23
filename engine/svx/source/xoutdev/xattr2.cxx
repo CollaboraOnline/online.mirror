@@ -48,6 +48,7 @@
 #include <vcl/svapp.hxx>
 #include <vcl/settings.hxx>
 
+#include <comphelper/extract.hxx>
 #include <comphelper/kit.hxx>
 
 #include <libxml/xmlwriter.h>
@@ -152,14 +153,8 @@ bool XLineJointItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*
 {
     css::drawing::LineJoint eUnoJoint;
 
-    if(!(rVal >>= eUnoJoint))
-    {
-        // also try an int (for Basic)
-        sal_Int32 nLJ = 0;
-        if(!(rVal >>= nLJ))
-            return false;
-        eUnoJoint = static_cast<css::drawing::LineJoint>(nLJ);
-    }
+    if (!cppu::tryAny2Enum(eUnoJoint, rVal))
+        return false;
 
     SetValue( eUnoJoint );
 
@@ -288,18 +283,8 @@ bool XLineCapItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     css::drawing::LineCap eUnoCap;
 
-    if(!(rVal >>= eUnoCap))
-    {
-        // also try an int (for Basic)
-        sal_Int32 nLJ(0);
-
-        if(!(rVal >>= nLJ))
-        {
-            return false;
-        }
-
-        eUnoCap = static_cast<css::drawing::LineCap>(nLJ);
-    }
+    if (!cppu::tryAny2Enum(eUnoCap, rVal))
+        return false;
 
     OSL_ENSURE(css::drawing::LineCap_BUTT == eUnoCap
         || css::drawing::LineCap_ROUND == eUnoCap

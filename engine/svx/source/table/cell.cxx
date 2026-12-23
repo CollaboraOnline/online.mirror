@@ -26,6 +26,7 @@
 #include <com/sun/star/awt/Gradient2.hpp>
 #include <com/sun/star/lang/Locale.hpp>
 
+#include <comphelper/extract.hxx>
 #include <comphelper/sequence.hxx>
 #include <o3tl/any.hxx>
 #include <svl/grabbagitem.hxx>
@@ -1068,14 +1069,7 @@ void Cell::setPropertyValueImpl( const OUString& rPropertyName, const Any& rValu
     case OWN_ATTR_FILLBMP_MODE:
     {
         BitmapMode eMode;
-        if(!(rValue >>= eMode) )
-        {
-            sal_Int32 nMode = 0;
-            if(!(rValue >>= nMode))
-                throw IllegalArgumentException();
-
-            eMode = static_cast<BitmapMode>(nMode);
-        }
+        cppu::any2enum(eMode, rValue);
 
         rSet.Put( XFillBmpStretchItem( eMode == BitmapMode_STRETCH ) );
         rSet.Put( XFillBmpTileItem( eMode == BitmapMode_REPEAT ) );

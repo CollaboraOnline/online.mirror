@@ -112,6 +112,7 @@
 #include <fmtfollowtextflow.hxx>
 #include <fmtwrapinfluenceonobjpos.hxx>
 #include <toolkit/helper/vclunohelper.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/servicehelper.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <sal/log.hxx>
@@ -607,17 +608,7 @@ bool BaseFrameProperties_Impl::FillBaseProperties(SfxItemSet& rToSet, const SfxI
         {
             drawing::BitmapMode eMode;
 
-            if(!(*pOwnAttrFillBmpItem >>= eMode))
-            {
-                sal_Int32 nMode = 0;
-
-                if(!(*pOwnAttrFillBmpItem >>= nMode))
-                {
-                    throw lang::IllegalArgumentException();
-                }
-
-                eMode = static_cast<drawing::BitmapMode>(nMode);
-            }
+            cppu::any2enum(eMode, *pOwnAttrFillBmpItem);
 
             rToSet.Put(XFillBmpStretchItem(drawing::BitmapMode_STRETCH == eMode));
             rToSet.Put(XFillBmpTileItem(drawing::BitmapMode_REPEAT == eMode));
@@ -1747,17 +1738,7 @@ void SwXFrame::setPropertyValue(const OUString& rPropertyName, const ::cpo::uno:
             {
                 drawing::BitmapMode eMode;
 
-                if(!(aValue >>= eMode))
-                {
-                    sal_Int32 nMode = 0;
-
-                    if(!(aValue >>= nMode))
-                    {
-                        throw lang::IllegalArgumentException();
-                    }
-
-                    eMode = static_cast<drawing::BitmapMode>(nMode);
-                }
+                cppu::any2enum(eMode, aValue);
 
                 aSet.Put(XFillBmpStretchItem(drawing::BitmapMode_STRETCH == eMode));
                 aSet.Put(XFillBmpTileItem(drawing::BitmapMode_REPEAT == eMode));

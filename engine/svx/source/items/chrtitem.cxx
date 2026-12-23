@@ -21,6 +21,7 @@
 #include <unotools/intlwrapper.hxx>
 #include <unotools/localedatawrapper.hxx>
 #include <com/sun/star/chart/ChartAxisArrangeOrderType.hpp>
+#include <comphelper/extract.hxx>
 #include <o3tl/hash_combine.hxx>
 
 #include <svx/ChartColorPaletteType.hxx>
@@ -74,14 +75,8 @@ bool SvxChartTextOrderItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMe
     css::chart::ChartAxisArrangeOrderType eAO;
     SvxChartTextOrder eOrder;
 
-    if(!(rVal >>= eAO))
-    {
-        // also try an int (for Basic)
-        sal_Int32 nAO = 0;
-        if(!(rVal >>= nAO))
-            return false;
-        eAO = static_cast< css::chart::ChartAxisArrangeOrderType >( nAO );
-    }
+    if (!cppu::tryAny2Enum(eAO, rVal))
+        return false;
 
     switch( eAO )
     {

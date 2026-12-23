@@ -25,6 +25,7 @@
 #include <com/sun/star/embed/XEmbeddedObject.hpp>
 #include <com/sun/star/frame/XModel.hpp>
 #include <comphelper/diagnose_ex.hxx>
+#include <comphelper/extract.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <o3tl/deleter.hxx>
 #include <o3tl/string_view.hxx>
@@ -541,13 +542,7 @@ uno::Reference< chart2::data::XDataSource > SwChartDataProvider::Impl_createData
         if ( rArg.Name == "DataRowSource" )
         {
             chart::ChartDataRowSource eSource;
-            if (!(rArg.Value >>= eSource))
-            {
-                sal_Int32 nTmp = 0;
-                if (!(rArg.Value >>= nTmp))
-                    throw lang::IllegalArgumentException();
-                eSource = static_cast< chart::ChartDataRowSource >( nTmp );
-            }
+            cppu::any2enum(eSource, rArg.Value);
             bDtaSrcIsColumns = eSource == chart::ChartDataRowSource_COLUMNS;
         }
         else if ( rArg.Name == "FirstCellAsLabel" )

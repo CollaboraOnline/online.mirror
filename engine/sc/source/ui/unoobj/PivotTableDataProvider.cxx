@@ -28,6 +28,7 @@
 
 #include <o3tl/safeint.hxx>
 #include <vcl/svapp.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/propertysequence.hxx>
 #include <comphelper/sequence.hxx>
 #include <comphelper/processfactory.hxx>
@@ -205,12 +206,7 @@ uno::Reference<chart2::data::XDataSource>
         if (rProperty.Name == "DataRowSource")
         {
             chart::ChartDataRowSource eSource = chart::ChartDataRowSource_COLUMNS;
-            if (!(rProperty.Value >>= eSource))
-            {
-                sal_Int32 nSource(0);
-                if (rProperty.Value >>= nSource)
-                    eSource = chart::ChartDataRowSource(nSource);
-            }
+            cppu::tryAny2Enum(eSource, rProperty.Value);
             bOrientCol = (eSource == chart::ChartDataRowSource_COLUMNS);
         }
         else if (rProperty.Name == "CellRangeRepresentation")

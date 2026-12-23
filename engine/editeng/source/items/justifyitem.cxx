@@ -27,6 +27,8 @@
 #include <com/sun/star/table/CellVertJustify2.hpp>
 #include <com/sun/star/style/VerticalAlignment.hpp>
 
+#include <comphelper/extract.hxx>
+
 #include <strings.hrc>
 
 SfxPoolItem* SvxHorJustifyItem::CreateDefault() { return new  SvxHorJustifyItem(SvxCellHorJustify::Standard, 0) ;}
@@ -105,13 +107,8 @@ bool SvxHorJustifyItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId
         case MID_HORJUST_HORJUST:
             {
                 table::CellHoriJustify eUno;
-                if(!(rVal >>= eUno))
-                {
-                    sal_Int32 nValue = 0;
-                    if(!(rVal >>= nValue))
-                        return false;
-                    eUno = static_cast<table::CellHoriJustify>(nValue);
-                }
+                if (!cppu::tryAny2Enum(eUno, rVal))
+                    return false;
                 SvxCellHorJustify eSvx = SvxCellHorJustify::Standard;
                 switch (eUno)
                 {

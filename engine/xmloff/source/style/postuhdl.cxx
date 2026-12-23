@@ -24,6 +24,7 @@
 #include <rtl/ustrbuf.hxx>
 #include <cpo/uno/Any.hxx>
 #include <com/sun/star/awt/FontSlant.hpp>
+#include <comphelper/extract.hxx>
 #include <tools/fontenum.hxx>
 #include <vcl/unohelp.hxx>
 
@@ -60,15 +61,8 @@ bool XMLPosturePropHdl::exportXML( OUString& rStrExpValue, const cpo::uno::Any& 
 {
     awt::FontSlant eSlant;
 
-    if( !( rValue >>= eSlant ) )
-    {
-        sal_Int32 nValue = 0;
-
-        if( !( rValue >>= nValue ) )
-            return false;
-
-        eSlant = static_cast<awt::FontSlant>(nValue);
-    }
+    if (!cppu::tryAny2Enum(eSlant, rValue))
+        return false;
 
     OUStringBuffer aOut;
     bool bRet = SvXMLUnitConverter::convertEnum(aOut, vcl::unohelper::ConvertFontSlant(eSlant), aPostureGenericMapping);

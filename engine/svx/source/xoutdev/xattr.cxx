@@ -31,6 +31,7 @@
 #include <cpo/uno/Sequence.hxx>
 #include <com/sun/star/beans/PropertyValue.hpp>
 
+#include <comphelper/extract.hxx>
 #include <comphelper/propertyvalue.hxx>
 #include <o3tl/string_view.hxx>
 #include <o3tl/any.hxx>
@@ -486,14 +487,8 @@ bool XLineStyleItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/) c
 bool XLineStyleItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     css::drawing::LineStyle eLS;
-    if(!(rVal >>= eLS ))
-    {
-        // also try an int (for Basic)
-        sal_Int32 nLS = 0;
-        if(!(rVal >>= nLS))
-            return false;
-        eLS = static_cast<css::drawing::LineStyle>(nLS);
-    }
+    if (!cppu::tryAny2Enum(eLS, rVal))
+        return false;
 
     SetValue( eLS );
     return true;
@@ -903,12 +898,12 @@ bool XLineDashItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
 
         case MID_LINEDASH_STYLE:
         {
-            sal_Int16 nVal = sal_Int16();
-            if(!(rVal >>= nVal))
+            css::drawing::DashStyle eStyle;
+            if (!cppu::tryAny2Enum(eStyle, rVal))
                 return false;
 
             XDash aXDash = GetDashValue();
-            aXDash.SetDashStyle(static_cast<css::drawing::DashStyle>(static_cast<sal_uInt16>(nVal)));
+            aXDash.SetDashStyle(eStyle);
 
             if((0 == aXDash.GetDots()) && (0 == aXDash.GetDashes()))
                 aXDash.SetDots(1);
@@ -1771,14 +1766,8 @@ bool XFillStyleItem::QueryValue( cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/) c
 bool XFillStyleItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMemberId*/)
 {
     css::drawing::FillStyle eFS;
-    if(!(rVal >>= eFS))
-    {
-        // also try an int (for Basic)
-        sal_Int32 nFS = 0;
-        if(!(rVal >>= nFS))
-            return false;
-        eFS = static_cast<css::drawing::FillStyle>(nFS);
-    }
+    if (!cppu::tryAny2Enum(eFS, rVal))
+        return false;
 
     SetValue( eFS );
 
@@ -2659,10 +2648,10 @@ bool XFillHatchItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
 
         case MID_HATCH_STYLE:
         {
-            sal_Int16 nVal = sal_Int16();
-            if (!(rVal >>= nVal ))
+            css::drawing::HatchStyle eStyle;
+            if (!cppu::tryAny2Enum(eStyle, rVal))
                 return false;
-            m_aHatch.SetHatchStyle( static_cast<css::drawing::HatchStyle>(nVal) );
+            m_aHatch.SetHatchStyle(eStyle);
             break;
         }
 

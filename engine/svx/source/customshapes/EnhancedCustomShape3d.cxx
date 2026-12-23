@@ -60,6 +60,7 @@
 #include <svx/xlntrit.hxx>
 #include <svx/xfltrit.hxx>
 #include <comphelper/configuration.hxx>
+#include <comphelper/extract.hxx>
 #include <svx/xflbstit.hxx>
 #include <svx/xfilluseslidebackgrounditem.hxx>
 #include <svx/svdpage.hxx>
@@ -154,14 +155,7 @@ drawing::ShadeMode GetShadeMode( const SdrCustomShapeGeometryItem& rItem, const 
     const Any* pAny = rItem.GetPropertyValueByName( u"Extrusion"_ustr, u"ShadeMode"_ustr );
     if ( pAny )
     {
-        if (!(*pAny >>= eRet))
-        {
-            sal_Int32 nEnum = 0;
-            if(*pAny >>= nEnum)
-            {
-                eRet = static_cast<drawing::ShadeMode>(nEnum);
-            }
-        }
+        cppu::tryAny2Enum(eRet, *pAny);
     }
     return eRet;
 }
@@ -422,14 +416,7 @@ rtl::Reference<SdrObject> EnhancedCustomShape3d::Create3DObject(
         const Any* pAny = rGeometryItem.GetPropertyValueByName( u"Extrusion"_ustr, u"ProjectionMode"_ustr );
         if (pAny)
         {
-            if(!(*pAny >>= eProjectionMode))
-            {
-                sal_Int32 nEnum = 0;
-                if(*pAny >>= nEnum)
-                {
-                    eProjectionMode = static_cast<drawing::ProjectionMode>(nEnum);
-                }
-            }
+            cppu::tryAny2Enum(eProjectionMode, *pAny);
         }
         // pShape2d Convert in scenes which include 3D Objects
         E3dDefaultAttributes a3DDefaultAttr;

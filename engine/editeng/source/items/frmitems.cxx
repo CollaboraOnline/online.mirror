@@ -38,6 +38,7 @@
 #include <osl/diagnose.h>
 #include <i18nutil/unicode.hxx>
 #include <unotools/ucbstreamhelper.hxx>
+#include <comphelper/extract.hxx>
 #include <comphelper/processfactory.hxx>
 #include <utility>
 #include <vcl/GraphicObject.hxx>
@@ -2627,13 +2628,7 @@ bool SvxShadowItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
     {
         case MID_LOCATION:
         {
-            bRet = (rVal >>= aShadow.Location);
-            if ( !bRet )
-            {
-                sal_Int16 nVal = 0;
-                bRet = (rVal >>= nVal);
-                aShadow.Location = static_cast<table::ShadowLocation>(nVal);
-            }
+            bRet = cppu::tryAny2Enum(aShadow.Location, rVal);
 
             break;
         }
@@ -4330,14 +4325,8 @@ bool SvxFormatBreakItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 /*nMembe
 {
     style::BreakType nBreak;
 
-    if(!(rVal >>= nBreak))
-    {
-        sal_Int32 nValue = 0;
-        if(!(rVal >>= nValue))
-            return false;
-
-        nBreak = static_cast<style::BreakType>(nValue);
-    }
+    if (!cppu::tryAny2Enum(nBreak, rVal))
+        return false;
 
     SvxBreak eBreak = SvxBreak::NONE;
     switch( nBreak )
@@ -4744,13 +4733,8 @@ bool SvxBrushItem::PutValue( const cpo::uno::Any& rVal, sal_uInt8 nMemberId )
         case MID_GRAPHIC_POSITION:
         {
             style::GraphicLocation eLocation;
-            if ( !( rVal>>=eLocation ) )
-            {
-                sal_Int32 nValue = 0;
-                if ( !( rVal >>= nValue ) )
-                    return false;
-                eLocation = static_cast<style::GraphicLocation>(nValue);
-            }
+            if (!cppu::tryAny2Enum(eLocation, rVal))
+                return false;
             ASSERT_CHANGE_REFCOUNTED_ITEM;
             SetGraphicPos( static_cast<SvxGraphicPosition>(static_cast<sal_uInt16>(eLocation)) );
         }
