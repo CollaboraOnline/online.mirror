@@ -525,9 +525,9 @@ IMPL_LINK_NOARG(NotesPanelView, EditModifiedHdl, LinkParamNone*, void)
     // EditEngine calls ModifyHdl many times in succession for some edits.
     // (e.g. when deleting multiple lines)
     // Debounce the rapid ModifyHdl calls using a timer.
-    // The placeholder text changes only with the document, for example with the notes style, so it
-    // stays out of the document.
-    if (!isShowingPlaceholder())
+    // The placeholder text and the text of a read-only view change only with the document, for
+    // example with the notes style, so they stay out of the document.
+    if (!isViewReadOnly() && !isShowingPlaceholder())
         aModifyIdle.Start();
 
     invalidateUndoState();

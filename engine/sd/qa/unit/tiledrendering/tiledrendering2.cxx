@@ -1090,7 +1090,7 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testNotesPanelShowsPlaceholderInItsVi
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testNotesPanelShowsNoPlaceholderInReadOnlyView)
 {
     // Given a slide with empty notes, in a view that is read-only:
-    createDoc("2slides.odp");
+    SdXImpressDocument* pXImpressDocument = createDoc("2slides.odp");
     const int nView = KitHelper::getCurrentView();
     SdTestViewCallback aView;
     KitHelper::setViewReadOnly(nView, true);
@@ -1114,6 +1114,13 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testNotesPanelShowsNoPlaceholderInRea
     // Then the pane shows the empty notes with no text. Without the accompanying fix in place, this
     // test would have failed: the pane asked the user to click to add notes.
     CPPUNIT_ASSERT_EQUAL(std::string(), aView.m_aNotesPanelText);
+
+    // When the notes style changes, the notes in the document stay empty.
+    SdPage* pNotesPage = pXImpressDocument->GetDoc()->GetSdPage(0, PageKind::Notes);
+    SdrObject* pNotes = pNotesPage->GetPresObj(PresObjKind::Notes);
+    pNotes->GetStyleSheet()->Broadcast(SfxHint(SfxHintId::DataChanged));
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(pNotes->IsEmptyPresObj());
 
     // When the view can be edited again, the pane shows the placeholder.
     const std::string aPlaceholder("Click to add Notes");
