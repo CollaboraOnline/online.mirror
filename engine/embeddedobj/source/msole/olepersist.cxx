@@ -18,6 +18,7 @@
  */
 
 #include <oleembobj.hxx>
+#include <targetstatecontrol.hxx>
 #include "olepersist.hxx"
 #include <com/sun/star/embed/EmbedStates.hpp>
 #include <com/sun/star/embed/EmbedVerbs.hpp>
@@ -996,8 +997,13 @@ void OleEmbeddedObject::CreateOleComponentAndLoad_Impl(
 
 void OleEmbeddedObject::LoadOleComponent_Impl( osl::ResettableMutexGuard& rGuard )
 {
-    if ( m_pOleComponent || m_nObjectState != embed::EmbedStates::LOADED || !m_xObjectStream.is() )
+    if ( m_pOleComponent || m_nTargetState != -1 || m_nObjectState != embed::EmbedStates::LOADED
+         || !m_xObjectStream.is() )
         return;
+
+    // If GetCLSID fails, the component is dropped again. Until then m_nTargetState makes changeState
+    // refuse to run it from another thread.
+    TargetStateControl_Impl aControl( m_nTargetState, embed::EmbedStates::RUNNING );
 
     try
     {
