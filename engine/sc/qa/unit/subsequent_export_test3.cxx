@@ -306,7 +306,7 @@ CPPUNIT_TEST_FIXTURE(ScExportTest3, testTrackChangesSimpleXLSX)
 
             switch (eType)
             {
-                case SC_CAT_INSERT_ROWS:
+                case ScChangeActionType::InsertRows:
                 {
                     // Ignore columns.
                     aExpected.aStart.SetCol(0);
@@ -324,19 +324,19 @@ CPPUNIT_TEST_FIXTURE(ScExportTest3, testTrackChangesSimpleXLSX)
         bool check(ScDocument& rDoc)
         {
             static const CheckItem aChecks[] = {
-                { 1, SC_CAT_CONTENT, 1, 1, 0, 1, 1, 0, false },
-                { 2, SC_CAT_INSERT_ROWS, 0, 2, 0, 0, 2, 0, true },
-                { 3, SC_CAT_CONTENT, 1, 2, 0, 1, 2, 0, false },
-                { 4, SC_CAT_INSERT_ROWS, 0, 3, 0, 0, 3, 0, true },
-                { 5, SC_CAT_CONTENT, 1, 3, 0, 1, 3, 0, false },
-                { 6, SC_CAT_INSERT_ROWS, 0, 4, 0, 0, 4, 0, true },
-                { 7, SC_CAT_CONTENT, 1, 4, 0, 1, 4, 0, false },
-                { 8, SC_CAT_INSERT_ROWS, 0, 5, 0, 0, 5, 0, true },
-                { 9, SC_CAT_CONTENT, 1, 5, 0, 1, 5, 0, false },
-                { 10, SC_CAT_INSERT_ROWS, 0, 6, 0, 0, 6, 0, true },
-                { 11, SC_CAT_CONTENT, 1, 6, 0, 1, 6, 0, false },
-                { 12, SC_CAT_INSERT_ROWS, 0, 7, 0, 0, 7, 0, true },
-                { 13, SC_CAT_CONTENT, 1, 7, 0, 1, 7, 0, false },
+                { 1, ScChangeActionType::Content, 1, 1, 0, 1, 1, 0, false },
+                { 2, ScChangeActionType::InsertRows, 0, 2, 0, 0, 2, 0, true },
+                { 3, ScChangeActionType::Content, 1, 2, 0, 1, 2, 0, false },
+                { 4, ScChangeActionType::InsertRows, 0, 3, 0, 0, 3, 0, true },
+                { 5, ScChangeActionType::Content, 1, 3, 0, 1, 3, 0, false },
+                { 6, ScChangeActionType::InsertRows, 0, 4, 0, 0, 4, 0, true },
+                { 7, ScChangeActionType::Content, 1, 4, 0, 1, 4, 0, false },
+                { 8, ScChangeActionType::InsertRows, 0, 5, 0, 0, 5, 0, true },
+                { 9, ScChangeActionType::Content, 1, 5, 0, 1, 5, 0, false },
+                { 10, ScChangeActionType::InsertRows, 0, 6, 0, 0, 6, 0, true },
+                { 11, ScChangeActionType::Content, 1, 6, 0, 1, 6, 0, false },
+                { 12, ScChangeActionType::InsertRows, 0, 7, 0, 0, 7, 0, true },
+                { 13, ScChangeActionType::Content, 1, 7, 0, 1, 7, 0, false },
             };
 
             ScChangeTrack* pCT = rDoc.GetChangeTrack();
@@ -385,7 +385,7 @@ CPPUNIT_TEST_FIXTURE(ScExportTest3, testTrackChangesSimpleXLSX)
 
                 switch (pAction->GetType())
                 {
-                    case SC_CAT_INSERT_ROWS:
+                    case ScChangeActionType::InsertRows:
                     {
                         const ScChangeActionIns* p = static_cast<const ScChangeActionIns*>(pAction);
                         if (p->IsEndOfList() != aChecks[i].mbRowInsertedAtBottom)
@@ -518,7 +518,7 @@ CPPUNIT_TEST_FIXTURE(ScExportTest3, testTrackChangesAbbreviatedDescription)
 
     ScChangeAction* pAction = pDoc->GetChangeTrack()->GetLast();
     CPPUNIT_ASSERT(pAction);
-    CPPUNIT_ASSERT_EQUAL(SC_CAT_CONTENT, pAction->GetType());
+    CPPUNIT_ASSERT_EQUAL(ScChangeActionType::Content, pAction->GetType());
     auto* pContent = static_cast<ScChangeActionContent*>(pAction);
 
     CPPUNIT_ASSERT_EQUAL(

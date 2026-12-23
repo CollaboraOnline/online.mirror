@@ -1691,7 +1691,8 @@ void ScTabViewShell::Execute( SfxRequest& rReq )
                 ScDocument& rDoc = GetViewData().GetDocument();
                 bool bSheetInserted = false;
                 for (const ScChangeAction* pAction = rDoc.GetChangeTrack()->GetFirst(); pAction; pAction = pAction->GetNext())
-                    bSheetInserted |= pAction->GetType() == SC_CAT_INSERT_TABS && pAction->IsDialogRoot();
+                    bSheetInserted |= pAction->GetType() == ScChangeActionType::InsertSheets
+                                      && pAction->IsDialogRoot();
 
                 GetViewData().GetDocShell()->AcceptOrRejectAllChanges(nSlot == FID_CHG_ACCEPT_ALL);
                 UpdateInputHandler(true);

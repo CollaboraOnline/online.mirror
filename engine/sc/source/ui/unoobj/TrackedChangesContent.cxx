@@ -29,23 +29,23 @@ std::string_view changeTypeName(ScChangeActionType eType)
 {
     switch (eType)
     {
-        case SC_CAT_INSERT_COLS:
+        case ScChangeActionType::InsertColumns:
             return "insertColumns";
-        case SC_CAT_INSERT_ROWS:
+        case ScChangeActionType::InsertRows:
             return "insertRows";
-        case SC_CAT_INSERT_TABS:
+        case ScChangeActionType::InsertSheets:
             return "insertSheet";
-        case SC_CAT_DELETE_COLS:
+        case ScChangeActionType::DeleteColumns:
             return "deleteColumns";
-        case SC_CAT_DELETE_ROWS:
+        case ScChangeActionType::DeleteRows:
             return "deleteRows";
-        case SC_CAT_DELETE_TABS:
+        case ScChangeActionType::DeleteSheets:
             return "deleteSheet";
-        case SC_CAT_MOVE:
+        case ScChangeActionType::Move:
             return "move";
-        case SC_CAT_CONTENT:
+        case ScChangeActionType::Content:
             return "content";
-        case SC_CAT_REJECT:
+        case ScChangeActionType::Reject:
             return "reject";
         default:
             return "unknown";

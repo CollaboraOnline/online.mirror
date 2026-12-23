@@ -146,7 +146,7 @@ void ScChangeTrackingExportHelper::WriteGenerated(const ScChangeAction* pGenerat
 void ScChangeTrackingExportHelper::WriteDeleted(const ScChangeAction* pDeletedAction)
 {
     sal_uInt32 nActionNumber(pDeletedAction->GetActionNumber());
-    if (pDeletedAction->GetType() == SC_CAT_CONTENT)
+    if (pDeletedAction->GetType() == ScChangeActionType::Content)
     {
         const ScChangeActionContent* pContentAction = static_cast<const ScChangeActionContent*>(pDeletedAction);
         if (pContentAction)
@@ -416,21 +416,21 @@ void ScChangeTrackingExportHelper::AddInsertionAttributes(const ScChangeAction* 
         nEndColumn, nEndRow, nEndSheet);
     switch (pConstAction->GetType())
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_COLUMN);
             nStartPosition = nStartColumn;
             nEndPosition = nEndColumn;
         }
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_ROW);
             nStartPosition = nStartRow;
             nEndPosition = nEndRow;
         }
         break;
-        case SC_CAT_INSERT_TABS :
+        case ScChangeActionType::InsertSheets :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_TABLE);
             nStartPosition = nStartSheet;
@@ -451,7 +451,7 @@ void ScChangeTrackingExportHelper::AddInsertionAttributes(const ScChangeAction* 
     {
         rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_COUNT, OUString::number(nCount));
     }
-    if (pConstAction->GetType() != SC_CAT_INSERT_TABS)
+    if (pConstAction->GetType() != ScChangeActionType::InsertSheets)
     {
         rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TABLE, OUString::number(nStartSheet));
     }
@@ -479,19 +479,19 @@ void ScChangeTrackingExportHelper::AddDeletionAttributes(const ScChangeActionDel
         nEndColumn, nEndRow, nEndSheet);
     switch (pDelAction->GetType())
     {
-        case SC_CAT_DELETE_COLS :
+        case ScChangeActionType::DeleteColumns :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_COLUMN);
             nPosition = nStartColumn;
         }
         break;
-        case SC_CAT_DELETE_ROWS :
+        case ScChangeActionType::DeleteRows :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_ROW);
             nPosition = nStartRow;
         }
         break;
-        case SC_CAT_DELETE_TABS :
+        case ScChangeActionType::DeleteSheets :
         {
             rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TYPE, XML_TABLE);
             nPosition = nStartSheet;
@@ -504,7 +504,7 @@ void ScChangeTrackingExportHelper::AddDeletionAttributes(const ScChangeActionDel
         break;
     }
     rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_POSITION, OUString::number(nPosition));
-    if (pDelAction->GetType() == SC_CAT_DELETE_TABS)
+    if (pDelAction->GetType() == ScChangeActionType::DeleteSheets)
         return;
 
     rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_TABLE, OUString::number(nStartSheet));
@@ -606,7 +606,7 @@ void ScChangeTrackingExportHelper::CollectCellAutoStyles(const ScCellValue& rCel
 
 void ScChangeTrackingExportHelper::CollectActionAutoStyles(const ScChangeAction* pAction)
 {
-    if (pAction->GetType() != SC_CAT_CONTENT)
+    if (pAction->GetType() != ScChangeActionType::Content)
         return;
 
     if (pChangeTrack->IsGenerated(pAction->GetActionNumber()))
@@ -621,7 +621,7 @@ void ScChangeTrackingExportHelper::CollectActionAutoStyles(const ScChangeAction*
 
 void ScChangeTrackingExportHelper::WorkWithChangeAction(ScChangeAction* pAction)
 {
-    if (pAction->GetType() == SC_CAT_NONE)
+    if (pAction->GetType() == ScChangeActionType::None)
     {
         SAL_WARN("sc.filter", "WorkWithChangeAction: type is not writable");
         return;
@@ -630,15 +630,15 @@ void ScChangeTrackingExportHelper::WorkWithChangeAction(ScChangeAction* pAction)
     GetAcceptanceState(pAction);
     if (pAction->IsRejecting())
         rExport.AddAttribute(XML_NAMESPACE_TABLE, XML_REJECTING_CHANGE_ID, GetChangeID(pAction->GetRejectAction()));
-    if (pAction->GetType() == SC_CAT_CONTENT)
+    if (pAction->GetType() == ScChangeActionType::Content)
         WriteContentChange(pAction);
     else if (pAction->IsInsertType())
         WriteInsertion(pAction);
     else if (pAction->IsDeleteType())
         WriteDeletion(pAction);
-    else if (pAction->GetType() == SC_CAT_MOVE)
+    else if (pAction->GetType() == ScChangeActionType::Move)
         WriteMovement(pAction);
-    else if (pAction->GetType() == SC_CAT_REJECT)
+    else if (pAction->GetType() == ScChangeActionType::Reject)
         WriteRejection(pAction);
     else
     {

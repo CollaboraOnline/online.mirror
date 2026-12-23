@@ -74,9 +74,9 @@ bool ScGridWindow::ShowNoteMarker( SCCOL nPosX, SCROW nPosY, bool bKeyboard )
                 {
                     ScRange aRange = rBig.MakeRange( rDoc );
 
-                    if ( eType == SC_CAT_DELETE_ROWS )
+                    if ( eType == ScChangeActionType::DeleteRows )
                         aRange.aEnd.SetRow( aRange.aStart.Row() );
-                    else if ( eType == SC_CAT_DELETE_COLS )
+                    else if ( eType == ScChangeActionType::DeleteColumns )
                         aRange.aEnd.SetCol( aRange.aStart.Col() );
 
                     if ( aRange.Contains( aCellPos ) )
@@ -84,10 +84,10 @@ bool ScGridWindow::ShowNoteMarker( SCCOL nPosX, SCROW nPosY, bool bKeyboard )
                         pFound = pAction;       // the last one wins
                         switch ( eType )
                         {
-                            case SC_CAT_CONTENT :
+                            case ScChangeActionType::Content :
                                 pFoundContent = pAction;
                             break;
-                            case SC_CAT_MOVE :
+                            case ScChangeActionType::Move :
                                 pFoundMove = pAction;
                             break;
                             default:
@@ -97,7 +97,7 @@ bool ScGridWindow::ShowNoteMarker( SCCOL nPosX, SCROW nPosY, bool bKeyboard )
                         }
                     }
                 }
-                if ( eType == SC_CAT_MOVE )
+                if ( eType == ScChangeActionType::Move )
                 {
                     ScRange aRange =
                         static_cast<const ScChangeActionMove*>(pAction)->
@@ -113,15 +113,15 @@ bool ScGridWindow::ShowNoteMarker( SCCOL nPosX, SCROW nPosY, bool bKeyboard )
 
         if ( pFound )
         {
-            if ( pFoundContent && pFound->GetType() != SC_CAT_CONTENT )
+            if ( pFoundContent && pFound->GetType() != ScChangeActionType::Content )
                 pFound = pFoundContent;     // content wins
-            if ( pFoundMove && pFound->GetType() != SC_CAT_MOVE &&
+            if ( pFoundMove && pFound->GetType() != ScChangeActionType::Move &&
                     pFoundMove->GetActionNumber() >
                     pFound->GetActionNumber() )
                 pFound = pFoundMove;        // move wins
 
             // for deleted columns: Arrow on the left side of the cell
-            if ( pFound->GetType() == SC_CAT_DELETE_COLS )
+            if ( pFound->GetType() == ScChangeActionType::DeleteColumns )
                 bLeftEdge = true;
 
             DateTime aDT = pFound->GetDateTime();

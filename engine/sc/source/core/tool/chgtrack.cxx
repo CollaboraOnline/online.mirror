@@ -115,12 +115,14 @@ ScChangeAction::~ScChangeAction()
 
 bool ScChangeAction::IsInsertType() const
 {
-    return eType == SC_CAT_INSERT_COLS || eType == SC_CAT_INSERT_ROWS || eType == SC_CAT_INSERT_TABS;
+    return eType == ScChangeActionType::InsertColumns || eType == ScChangeActionType::InsertRows
+           || eType == ScChangeActionType::InsertSheets;
 }
 
 bool ScChangeAction::IsDeleteType() const
 {
-    return eType == SC_CAT_DELETE_COLS || eType == SC_CAT_DELETE_ROWS || eType == SC_CAT_DELETE_TABS;
+    return eType == ScChangeActionType::DeleteColumns || eType == ScChangeActionType::DeleteRows
+           || eType == ScChangeActionType::DeleteSheets;
 }
 
 bool ScChangeAction::IsVirgin() const
@@ -146,9 +148,9 @@ bool ScChangeAction::IsRejecting() const
 bool ScChangeAction::IsVisible() const
 {
     // sequence order of execution is significant!
-    if ( IsRejected() || GetType() == SC_CAT_DELETE_TABS || IsDeletedIn() )
+    if ( IsRejected() || GetType() == ScChangeActionType::DeleteSheets || IsDeletedIn() )
         return false;
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
         return static_cast<const ScChangeActionContent*>(this)->IsTopContent();
     return true;
 }
@@ -156,10 +158,10 @@ bool ScChangeAction::IsVisible() const
 bool ScChangeAction::IsTouchable() const
 {
     // sequence order of execution is significant!
-    if ( IsRejected() || GetType() == SC_CAT_REJECT || IsDeletedIn() )
+    if ( IsRejected() || GetType() == ScChangeActionType::Reject || IsDeletedIn() )
         return false;
     // content may reject and be touchable if on top
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
         return static_cast<const ScChangeActionContent*>(this)->IsTopContent();
     if ( IsRejecting() )
         return false;
@@ -173,7 +175,7 @@ bool ScChangeAction::IsClickable() const
         return false;
     if ( IsDeletedIn() )
         return false;
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
     {
         ScChangeActionContentCellType eCCT =
             ScChangeActionContent::GetContentCellType(
@@ -202,7 +204,7 @@ bool ScChangeAction::IsRejectable() const
     // sequence order of execution is significant!
     if ( !IsClickable() )
         return false;
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
     {
         if ( static_cast<const ScChangeActionContent*>(this)->IsOldMatrixReference() )
             return false;
@@ -222,7 +224,7 @@ bool ScChangeAction::IsInternalRejectable() const
         return false;
     if ( IsDeletedIn() )
         return false;
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
     {
         ScChangeActionContent* pNextContent =
             static_cast<const ScChangeActionContent*>(this)->GetNextContent();
@@ -241,7 +243,7 @@ bool ScChangeAction::IsDialogRoot() const
 bool ScChangeAction::IsDialogParent() const
 {
     // sequence order of execution is significant!
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
     {
         if ( !IsDialogRoot() )
             return false;
@@ -354,17 +356,17 @@ bool ScChangeAction::IsDeletedInDelType( ScChangeActionType eDelType ) const
         ScChangeActionType eInsType;
         switch ( eDelType )
         {
-            case SC_CAT_DELETE_COLS :
-                eInsType = SC_CAT_INSERT_COLS;
+            case ScChangeActionType::DeleteColumns :
+                eInsType = ScChangeActionType::InsertColumns;
             break;
-            case SC_CAT_DELETE_ROWS :
-                eInsType = SC_CAT_INSERT_ROWS;
+            case ScChangeActionType::DeleteRows :
+                eInsType = ScChangeActionType::InsertRows;
             break;
-            case SC_CAT_DELETE_TABS :
-                eInsType = SC_CAT_INSERT_TABS;
+            case ScChangeActionType::DeleteSheets :
+                eInsType = ScChangeActionType::InsertSheets;
             break;
             default:
-                eInsType = SC_CAT_NONE;
+                eInsType = ScChangeActionType::None;
         }
         while ( pL )
         {
@@ -391,7 +393,7 @@ void ScChangeAction::SetDeletedIn( ScChangeAction* p )
 {
     ScChangeActionLinkEntry* pLink1 = new ScChangeActionLinkEntry( GetDeletedInAddress(), p );
     ScChangeActionLinkEntry* pLink2;
-    if ( GetType() == SC_CAT_CONTENT )
+    if ( GetType() == ScChangeActionType::Content )
         pLink2 = p->AddDeleted( static_cast<ScChangeActionContent*>(this)->GetTopContent() );
     else
         pLink2 = p->AddDeleted( this );
@@ -431,7 +433,7 @@ OUString ScChangeAction::GetDescription(
     // not properly restored in formulas. See specification at
     // http://specs.openoffice.org/calc/ease-of-use/redlining_comment.sxw
 
-    if (GetType() == SC_CAT_MOVE)
+    if (GetType() == ScChangeActionType::Move)
     {
         return ScResId(STR_CHANGED_MOVE_REJECTION_WARNING) + " ";
     }
@@ -450,7 +452,7 @@ OUString ScChangeAction::GetDescription(
     if (!pReject)
         return OUString();
 
-    if (pReject->GetType() == SC_CAT_MOVE)
+    if (pReject->GetType() == ScChangeActionType::Move)
     {
         return ScResId(STR_CHANGED_MOVE_REJECTION_WARNING) + " ";
     }
@@ -465,13 +467,16 @@ OUString ScChangeAction::GetDescription(
 
     ScChangeActionMap aMap;
     pCT->GetDependents( pReject, aMap, false, true );
-    ScChangeActionMap::iterator itChangeAction = std::find_if(aMap.begin(), aMap.end(),
-        [&pReject](const ScChangeActionMap::value_type& rEntry) {
-            return rEntry.second->GetType() == SC_CAT_MOVE || pReject->IsDeleteType(); });
+    ScChangeActionMap::iterator itChangeAction = std::find_if(
+        aMap.begin(), aMap.end(),
+        [&pReject](const ScChangeActionMap::value_type& rEntry)
+        {
+            return rEntry.second->GetType() == ScChangeActionType::Move || pReject->IsDeleteType();
+        });
     if (itChangeAction == aMap.end())
         return OUString();
 
-    if( itChangeAction->second->GetType() == SC_CAT_MOVE)
+    if( itChangeAction->second->GetType() == ScChangeActionType::Move)
         return ScResId(STR_CHANGED_MOVE_REJECTION_WARNING) + " ";
     else
         return ScResId(STR_CHANGED_DELETE_REJECTION_WARNING) + " ";
@@ -489,8 +494,8 @@ OUString ScChangeAction::GetRefString(
         ScRange aTmpRange( rRange.MakeRange( rDoc ) );
         switch ( GetType() )
         {
-            case SC_CAT_INSERT_COLS :
-            case SC_CAT_DELETE_COLS :
+            case ScChangeActionType::InsertColumns :
+            case ScChangeActionType::DeleteColumns :
                 if ( bFlag3D )
                 {
                     OUString aTmp;
@@ -500,8 +505,8 @@ OUString ScChangeAction::GetRefString(
                 aBuf.append(ScColToAlpha(aTmpRange.aStart.Col())
                     + ":" + ScColToAlpha(aTmpRange.aEnd.Col()));
             break;
-            case SC_CAT_INSERT_ROWS :
-            case SC_CAT_DELETE_ROWS :
+            case ScChangeActionType::InsertRows :
+            case ScChangeActionType::DeleteRows :
                 if ( bFlag3D )
                 {
                     OUString aTmp;
@@ -513,7 +518,7 @@ OUString ScChangeAction::GetRefString(
             break;
             default:
             {
-                if ( bFlag3D || GetType() == SC_CAT_INSERT_TABS )
+                if ( bFlag3D || GetType() == ScChangeActionType::InsertSheets )
                     nFlags |= ScRefFlags::TAB_3D;
 
                 aBuf.append(aTmpRange.Format(rDoc, nFlags, rDoc.GetAddressConvention()));
@@ -570,7 +575,7 @@ void ScChangeAction::RejectRestoreContents( ScChangeTrack* pTrack,
     for ( ScChangeActionLinkEntry* pL = pLinkDeleted; pL; pL = pL->GetNext() )
     {
         ScChangeAction* p = pL->GetAction();
-        if ( p && p->GetType() == SC_CAT_CONTENT )
+        if ( p && p->GetType() == ScChangeActionType::Content )
         {
             aContentsList.push_back(static_cast<ScChangeActionContent*>(p) );
         }
@@ -619,7 +624,7 @@ void ScChangeAction::AddDependent( sal_uLong nActionNumber,
 
 //  ScChangeActionIns
 ScChangeActionIns::ScChangeActionIns( const ScDocument* pDoc, const ScRange& rRange, bool bEndOfList ) :
-    ScChangeAction(SC_CAT_NONE, rRange),
+    ScChangeAction(ScChangeActionType::None, rRange),
     mbEndOfList(bEndOfList)
 {
     if ( rRange.aStart.Col() == 0 && rRange.aEnd.Col() == pDoc->MaxCol() )
@@ -628,16 +633,16 @@ ScChangeActionIns::ScChangeActionIns( const ScDocument* pDoc, const ScRange& rRa
         aBigRange.aEnd.SetCol( ScBigRange::nRangeMax );
         if ( rRange.aStart.Row() == 0 && rRange.aEnd.Row() == pDoc->MaxRow() )
         {
-            SetType( SC_CAT_INSERT_TABS );
+            SetType( ScChangeActionType::InsertSheets );
             aBigRange.aStart.SetRow( ScBigRange::nRangeMin );
             aBigRange.aEnd.SetRow( ScBigRange::nRangeMax );
         }
         else
-            SetType( SC_CAT_INSERT_ROWS );
+            SetType( ScChangeActionType::InsertRows );
     }
     else if ( rRange.aStart.Row() == 0 && rRange.aEnd.Row() == pDoc->MaxRow() )
     {
-        SetType( SC_CAT_INSERT_COLS );
+        SetType( ScChangeActionType::InsertColumns );
         aBigRange.aStart.SetRow( ScBigRange::nRangeMin );
         aBigRange.aEnd.SetRow( ScBigRange::nRangeMax );
     }
@@ -669,10 +674,10 @@ OUString ScChangeActionIns::GetDescription( ScDocument& rDoc, bool bSplitRange, 
     TranslateId pWhatId;
     switch ( GetType() )
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
             pWhatId = STR_COLUMN;
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
             pWhatId = STR_ROW;
         break;
         default:
@@ -711,13 +716,13 @@ bool ScChangeActionIns::Reject( ScDocument& rDoc )
 
     switch ( GetType() )
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
             rDoc.DeleteCol( aRange );
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
             rDoc.DeleteRow( aRange );
         break;
-        case SC_CAT_INSERT_TABS :
+        case ScChangeActionType::InsertSheets :
             rDoc.DeleteTab( aRange.aStart.Tab() );
         break;
         default:
@@ -734,7 +739,7 @@ bool ScChangeActionIns::Reject( ScDocument& rDoc )
 ScChangeActionDel::ScChangeActionDel( const ScDocument* pDoc, const ScRange& rRange,
             SCCOL nDxP, SCROW nDyP, ScChangeTrack* pTrackP )
         :
-        ScChangeAction( SC_CAT_NONE, rRange ),
+        ScChangeAction( ScChangeActionType::None, rRange ),
         pTrack( pTrackP ),
         pCutOff( nullptr ),
         nCutOff( 0 ),
@@ -748,16 +753,16 @@ ScChangeActionDel::ScChangeActionDel( const ScDocument* pDoc, const ScRange& rRa
         aBigRange.aEnd.SetCol( ScBigRange::nRangeMax );
         if ( rRange.aStart.Row() == 0 && rRange.aEnd.Row() == pDoc->MaxRow() )
         {
-            SetType( SC_CAT_DELETE_TABS );
+            SetType( ScChangeActionType::DeleteSheets );
             aBigRange.aStart.SetRow( ScBigRange::nRangeMin );
             aBigRange.aEnd.SetRow( ScBigRange::nRangeMax );
         }
         else
-            SetType( SC_CAT_DELETE_ROWS );
+            SetType( ScChangeActionType::DeleteRows );
     }
     else if ( rRange.aStart.Row() == 0 && rRange.aEnd.Row() == pDoc->MaxRow() )
     {
-        SetType( SC_CAT_DELETE_COLS );
+        SetType( ScChangeActionType::DeleteColumns );
         aBigRange.aStart.SetRow( ScBigRange::nRangeMin );
         aBigRange.aEnd.SetRow( ScBigRange::nRangeMax );
     }
@@ -780,9 +785,9 @@ ScChangeActionDel::ScChangeActionDel(
     nDx( 0 ),
     nDy( 0 )
 {
-    if (eType == SC_CAT_DELETE_COLS)
+    if (eType == ScChangeActionType::DeleteColumns)
         nDx = static_cast<SCCOL>(nD);
-    else if (eType == SC_CAT_DELETE_ROWS)
+    else if (eType == ScChangeActionType::DeleteRows)
         nDy = static_cast<SCROW>(nD);
 }
 
@@ -833,13 +838,13 @@ bool ScChangeActionDel::IsMultiDelete() const
 
 bool ScChangeActionDel::IsTabDeleteCol() const
 {
-    if ( GetType() != SC_CAT_DELETE_COLS )
+    if ( GetType() != ScChangeActionType::DeleteColumns )
         return false;
     const ScChangeAction* p = this;
-    while ( p && p->GetType() == SC_CAT_DELETE_COLS &&
+    while ( p && p->GetType() == ScChangeActionType::DeleteColumns &&
             !static_cast<const ScChangeActionDel*>(p)->IsTopDelete() )
         p = p->GetNext();
-    return p && p->GetType() == SC_CAT_DELETE_TABS;
+    return p && p->GetType() == ScChangeActionType::DeleteSheets;
 }
 
 ScChangeActionDelMoveEntry* ScChangeActionDel::AddCutOffMove(
@@ -861,20 +866,20 @@ void ScChangeActionDel::UpdateReference( const ScChangeTrack* /* pTrack */,
     for ( ScChangeActionLinkEntry* pL = pLinkDeleted; pL; pL = pL->GetNext() )
     {
         ScChangeAction* p = pL->GetAction();
-        if ( p && p->GetType() == SC_CAT_CONTENT &&
+        if ( p && p->GetType() == ScChangeActionType::Content &&
                 !GetBigRange().Contains( p->GetBigRange() ) )
         {
             switch ( GetType() )
             {
-                case SC_CAT_DELETE_COLS :
+                case ScChangeActionType::DeleteColumns :
                     p->GetBigRange().aStart.SetCol( GetBigRange().aStart.Col() );
                     p->GetBigRange().aEnd.SetCol( GetBigRange().aStart.Col() );
                 break;
-                case SC_CAT_DELETE_ROWS :
+                case ScChangeActionType::DeleteRows :
                     p->GetBigRange().aStart.SetRow( GetBigRange().aStart.Row() );
                     p->GetBigRange().aEnd.SetRow( GetBigRange().aStart.Row() );
                 break;
-                case SC_CAT_DELETE_TABS :
+                case ScChangeActionType::DeleteSheets :
                     p->GetBigRange().aStart.SetTab( GetBigRange().aStart.Tab() );
                     p->GetBigRange().aEnd.SetTab( GetBigRange().aStart.Tab() );
                 break;
@@ -902,10 +907,10 @@ OUString ScChangeActionDel::GetDescription( ScDocument& rDoc, bool bSplitRange, 
     TranslateId pWhatId;
     switch ( GetType() )
     {
-        case SC_CAT_DELETE_COLS :
+        case ScChangeActionType::DeleteColumns :
             pWhatId = STR_COLUMN;
         break;
-        case SC_CAT_DELETE_ROWS :
+        case ScChangeActionType::DeleteRows :
             pWhatId = STR_ROW;
         break;
         default:
@@ -939,7 +944,7 @@ OUString ScChangeActionDel::GetDescription( ScDocument& rDoc, bool bSplitRange, 
 
 bool ScChangeActionDel::Reject( ScDocument& rDoc )
 {
-    if ( !aBigRange.IsValid( rDoc ) && GetType() != SC_CAT_DELETE_TABS )
+    if ( !aBigRange.IsValid( rDoc ) && GetType() != ScChangeActionType::DeleteSheets )
         return false;
 
     if ( IsTopDelete() )
@@ -948,7 +953,7 @@ bool ScChangeActionDel::Reject( ScDocument& rDoc )
         ScBigRange aTmpRange( GetOverAllRange() );
         if ( !aTmpRange.IsValid( rDoc ) )
         {
-            if ( GetType() == SC_CAT_DELETE_TABS )
+            if ( GetType() == ScChangeActionType::DeleteSheets )
             {   // Do we attach a Tab?
                 if ( aTmpRange.aStart.Tab() > rDoc.GetMaxTableNumber() )
                     bOk = false;
@@ -966,16 +971,16 @@ bool ScChangeActionDel::Reject( ScDocument& rDoc )
             pTrack->SetInDelete( true );
             switch ( GetType() )
             {
-                case SC_CAT_DELETE_COLS :
+                case ScChangeActionType::DeleteColumns :
                     if ( aRange.aStart.Col() != 0 || aRange.aEnd.Col() != rDoc.MaxCol() )
                     {   // Only if not TabDelete
                         bOk = rDoc.CanInsertCol( aRange ) && rDoc.InsertCol( aRange );
                     }
                 break;
-                case SC_CAT_DELETE_ROWS :
+                case ScChangeActionType::DeleteRows :
                     bOk = rDoc.CanInsertRow( aRange ) && rDoc.InsertRow( aRange );
                 break;
-                case SC_CAT_DELETE_TABS :
+                case ScChangeActionType::DeleteSheets :
                 {
                     //TODO: Remember table names?
                     OUString aName;
@@ -1017,7 +1022,7 @@ void ScChangeActionDel::UndoCutOffMoves()
         short nTo = pLinkMove->GetCutOffTo();
         switch ( GetType() )
         {
-            case SC_CAT_DELETE_COLS :
+            case ScChangeActionType::DeleteColumns :
                 if ( nFrom > 0 )
                     pMove->GetFromRange().aStart.IncCol( -nFrom );
                 else if ( nFrom < 0 )
@@ -1027,7 +1032,7 @@ void ScChangeActionDel::UndoCutOffMoves()
                 else if ( nTo < 0 )
                     pMove->GetBigRange().aEnd.IncCol( -nTo );
             break;
-            case SC_CAT_DELETE_ROWS :
+            case ScChangeActionType::DeleteRows :
                 if ( nFrom > 0 )
                     pMove->GetFromRange().aStart.IncRow( -nFrom );
                 else if ( nFrom < 0 )
@@ -1037,7 +1042,7 @@ void ScChangeActionDel::UndoCutOffMoves()
                 else if ( nTo < 0 )
                     pMove->GetBigRange().aEnd.IncRow( -nTo );
             break;
-            case SC_CAT_DELETE_TABS :
+            case ScChangeActionType::DeleteSheets :
                 if ( nFrom > 0 )
                     pMove->GetFromRange().aStart.IncTab( -nFrom );
                 else if ( nFrom < 0 )
@@ -1063,19 +1068,19 @@ void ScChangeActionDel::UndoCutOffInsert()
 
     switch ( pCutOff->GetType() )
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
             if ( nCutOff < 0 )
                 pCutOff->GetBigRange().aEnd.IncCol( -nCutOff );
             else
                 pCutOff->GetBigRange().aStart.IncCol( -nCutOff );
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
             if ( nCutOff < 0 )
                 pCutOff->GetBigRange().aEnd.IncRow( -nCutOff );
             else
                 pCutOff->GetBigRange().aStart.IncRow( -nCutOff );
         break;
-        case SC_CAT_INSERT_TABS :
+        case ScChangeActionType::InsertSheets :
             if ( nCutOff < 0 )
                 pCutOff->GetBigRange().aEnd.IncTab( -nCutOff );
             else
@@ -1090,17 +1095,20 @@ void ScChangeActionDel::UndoCutOffInsert()
 }
 
 //  ScChangeActionMove
-ScChangeActionMove::ScChangeActionMove(
-    const sal_uLong nActionNumber, const ScChangeActionState eStateP,
-    const sal_uLong nRejectingNumber, const ScBigRange& aToBigRange,
-    const OUString& aUserP, const DateTime& aDateTimeP,
-    const OUString &sComment, ScBigRange  aFromBigRange,
-    ScChangeTrack* pTrackP) : // which of nDx and nDy is set depends on the type
-    ScChangeAction(SC_CAT_MOVE, aToBigRange, nActionNumber, nRejectingNumber, eStateP, aDateTimeP, aUserP, sComment),
-    aFromRange(std::move(aFromBigRange)),
-    pTrack( pTrackP ),
-    nStartLastCut(0),
-    nEndLastCut(0)
+ScChangeActionMove::ScChangeActionMove(const sal_uLong nActionNumber,
+                                       const ScChangeActionState eStateP,
+                                       const sal_uLong nRejectingNumber,
+                                       const ScBigRange& aToBigRange, const OUString& aUserP,
+                                       const DateTime& aDateTimeP, const OUString& sComment,
+                                       ScBigRange aFromBigRange,
+                                       ScChangeTrack* pTrackP)
+    : // which of nDx and nDy is set depends on the type
+    ScChangeAction(ScChangeActionType::Move, aToBigRange, nActionNumber, nRejectingNumber, eStateP,
+                   aDateTimeP, aUserP, sComment)
+    , aFromRange(std::move(aFromBigRange))
+    , pTrack(pTrackP)
+    , nStartLastCut(0)
+    , nEndLastCut(0)
 {
 }
 
@@ -1214,7 +1222,7 @@ bool ScChangeActionMove::Reject( ScDocument& rDoc )
     while ( pLinkDependent )
     {
         ScChangeAction* p = pLinkDependent->GetAction();
-        if ( p && p->GetType() == SC_CAT_CONTENT )
+        if ( p && p->GetType() == ScChangeActionType::Content )
         {
             ScChangeActionContent* pContent = static_cast<ScChangeActionContent*>(p);
             if ( !pContent->IsDeletedIn() &&
@@ -1236,25 +1244,28 @@ bool ScChangeActionMove::Reject( ScDocument& rDoc )
 }
 
 ScChangeActionContent::ScChangeActionContent( const ScRange& rRange ) :
-    ScChangeAction(SC_CAT_CONTENT, rRange),
+    ScChangeAction(ScChangeActionType::Content, rRange),
     pNextContent(nullptr),
     pPrevContent(nullptr),
     pNextInSlot(nullptr),
     ppPrevInSlot(nullptr)
 {}
 
-ScChangeActionContent::ScChangeActionContent( const sal_uLong nActionNumber,
-            const ScChangeActionState eStateP, const sal_uLong nRejectingNumber,
-            const ScBigRange& aBigRangeP, const OUString& aUserP,
-            const DateTime& aDateTimeP, const OUString& sComment,
-            ScCellValue aOldCell, const ScDocument& rDoc, const OUString& sOldValue ) :
-    ScChangeAction(SC_CAT_CONTENT, aBigRangeP, nActionNumber, nRejectingNumber, eStateP, aDateTimeP, aUserP, sComment),
-    maOldCell(std::move(aOldCell)),
-    maOldValue(sOldValue),
-    pNextContent(nullptr),
-    pPrevContent(nullptr),
-    pNextInSlot(nullptr),
-    ppPrevInSlot(nullptr)
+ScChangeActionContent::ScChangeActionContent(const sal_uLong nActionNumber,
+                                             const ScChangeActionState eStateP,
+                                             const sal_uLong nRejectingNumber,
+                                             const ScBigRange& aBigRangeP, const OUString& aUserP,
+                                             const DateTime& aDateTimeP, const OUString& sComment,
+                                             ScCellValue aOldCell, const ScDocument& rDoc,
+                                             const OUString& sOldValue)
+    : ScChangeAction(ScChangeActionType::Content, aBigRangeP, nActionNumber, nRejectingNumber,
+                     eStateP, aDateTimeP, aUserP, sComment)
+    , maOldCell(std::move(aOldCell))
+    , maOldValue(sOldValue)
+    , pNextContent(nullptr)
+    , pPrevContent(nullptr)
+    , pNextInSlot(nullptr)
+    , ppPrevInSlot(nullptr)
 {
     if (!maOldCell.isEmpty())
         SetCell(maOldValue, maOldCell, 0, rDoc);
@@ -1266,7 +1277,7 @@ ScChangeActionContent::ScChangeActionContent( const sal_uLong nActionNumber,
 ScChangeActionContent::ScChangeActionContent( const sal_uLong nActionNumber,
             ScCellValue aNewCell, const ScBigRange& aBigRangeP,
             const ScDocument& rDoc, const OUString& sNewValue ) :
-    ScChangeAction(SC_CAT_CONTENT, aBigRangeP, nActionNumber),
+    ScChangeAction(ScChangeActionType::Content, aBigRangeP, nActionNumber),
     maNewCell(std::move(aNewCell)),
     maNewValue(sNewValue),
     pNextContent(nullptr),
@@ -1997,12 +2008,13 @@ bool ScChangeActionContent::IsOldMatrixReference() const
 }
 
 //  ScChangeActionReject
-ScChangeActionReject::ScChangeActionReject(
-    const sal_uLong nActionNumber, const ScChangeActionState eStateP,
-    const sal_uLong nRejectingNumber,
-    const ScBigRange& aBigRangeP, const OUString& aUserP,
-    const DateTime& aDateTimeP, const OUString& sComment) :
-    ScChangeAction(SC_CAT_CONTENT, aBigRangeP, nActionNumber, nRejectingNumber, eStateP, aDateTimeP, aUserP, sComment)
+ScChangeActionReject::ScChangeActionReject(const sal_uLong nActionNumber,
+                                           const ScChangeActionState eStateP,
+                                           const sal_uLong nRejectingNumber,
+                                           const ScBigRange& aBigRangeP, const OUString& aUserP,
+                                           const DateTime& aDateTimeP, const OUString& sComment)
+    : ScChangeAction(ScChangeActionType::Content, aBigRangeP, nActionNumber, nRejectingNumber,
+                     eStateP, aDateTimeP, aUserP, sComment)
 {
 }
 
@@ -2303,7 +2315,7 @@ void ScChangeTrack::MasterLinks( ScChangeAction* pAppend )
 {
     ScChangeActionType eType = pAppend->GetType();
 
-    if ( eType == SC_CAT_CONTENT )
+    if ( eType == ScChangeActionType::Content )
     {
         if ( !IsGenerated( pAppend->GetActionNumber() ) )
         {
@@ -2320,28 +2332,28 @@ void ScChangeTrack::MasterLinks( ScChangeAction* pAppend )
 
     switch ( eType )
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
         {
             ScChangeActionLinkEntry* pLink = new ScChangeActionLinkEntry(
                 &pLinkInsertCol, pAppend );
             pAppend->AddLink( nullptr, pLink );
         }
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
         {
             ScChangeActionLinkEntry* pLink = new ScChangeActionLinkEntry(
                 &pLinkInsertRow, pAppend );
             pAppend->AddLink( nullptr, pLink );
         }
         break;
-        case SC_CAT_INSERT_TABS :
+        case ScChangeActionType::InsertSheets :
         {
             ScChangeActionLinkEntry* pLink = new ScChangeActionLinkEntry(
                 &pLinkInsertTab, pAppend );
             pAppend->AddLink( nullptr, pLink );
         }
         break;
-        case SC_CAT_MOVE :
+        case ScChangeActionType::Move :
         {
             ScChangeActionLinkEntry* pLink = new ScChangeActionLinkEntry(
                 &pLinkMove, pAppend );
@@ -2401,7 +2413,7 @@ void ScChangeTrack::Append( ScChangeAction* pAppend, sal_uLong nAction )
     // Move rejecting Move, which had UpdateReference with Move Undo.
     // Do not delete content in ToRange.
     if ( !pAppend->IsInsertType() &&
-            !(pAppend->GetType() == SC_CAT_MOVE && pAppend->IsRejecting()) )
+            !(pAppend->GetType() == ScChangeActionType::Move && pAppend->IsRejecting()) )
         UpdateReference( pAppend, false );
     MasterLinks( pAppend );
 
@@ -2409,7 +2421,7 @@ void ScChangeTrack::Append( ScChangeAction* pAppend, sal_uLong nAction )
         return;
 
     NotifyModified( ScChangeTrackMsgType::Append, nAction, nAction );
-    if ( pAppend->GetType() == SC_CAT_CONTENT )
+    if ( pAppend->GetType() == ScChangeActionType::Content )
     {
         ScChangeActionContent* pContent = static_cast<ScChangeActionContent*>(pAppend);
         if ( ( pContent = pContent->GetPrevContent() ) != nullptr )
@@ -2892,11 +2904,11 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
     // Concatenate Content at the same position
     // Move dependencies
     ScChangeActionType eActType = pAct->GetType();
-    if ( eActType == SC_CAT_REJECT ||
-            (eActType == SC_CAT_MOVE && pAct->IsRejecting()) )
+    if ( eActType == ScChangeActionType::Reject ||
+            (eActType == ScChangeActionType::Move && pAct->IsRejecting()) )
         return ; // These Rejects are not dependent
 
-    if ( eActType == SC_CAT_CONTENT )
+    if ( eActType == ScChangeActionType::Content )
     {
         if ( !(static_cast<ScChangeActionContent*>(pAct)->GetNextContent() ||
             static_cast<ScChangeActionContent*>(pAct)->GetPrevContent()) )
@@ -2939,11 +2951,11 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
 
     const ScBigRange& rRange = pAct->GetBigRange();
     bool bActNoInsert = !pAct->IsInsertType();
-    bool bActColDel = ( eActType == SC_CAT_DELETE_COLS );
-    bool bActRowDel = ( eActType == SC_CAT_DELETE_ROWS );
-    bool bActTabDel = ( eActType == SC_CAT_DELETE_TABS );
+    bool bActColDel = ( eActType == ScChangeActionType::DeleteColumns );
+    bool bActRowDel = ( eActType == ScChangeActionType::DeleteRows );
+    bool bActTabDel = ( eActType == ScChangeActionType::DeleteSheets );
 
-    if ( pLinkInsertCol && (eActType == SC_CAT_INSERT_COLS ||
+    if ( pLinkInsertCol && (eActType == ScChangeActionType::InsertColumns ||
             (bActNoInsert && !bActRowDel && !bActTabDel)) )
     {
         for ( ScChangeActionLinkEntry* pL = pLinkInsertCol; pL; pL = pL->GetNext() )
@@ -2957,7 +2969,7 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
             }
         }
     }
-    if ( pLinkInsertRow && (eActType == SC_CAT_INSERT_ROWS ||
+    if ( pLinkInsertRow && (eActType == ScChangeActionType::InsertRows ||
             (bActNoInsert && !bActColDel && !bActTabDel)) )
     {
         for ( ScChangeActionLinkEntry* pL = pLinkInsertRow; pL; pL = pL->GetNext() )
@@ -2971,7 +2983,7 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
             }
         }
     }
-    if ( pLinkInsertTab && (eActType == SC_CAT_INSERT_TABS ||
+    if ( pLinkInsertTab && (eActType == ScChangeActionType::InsertSheets ||
             (bActNoInsert && !bActColDel &&  !bActRowDel)) )
     {
         for ( ScChangeActionLinkEntry* pL = pLinkInsertTab; pL; pL = pL->GetNext() )
@@ -2989,7 +3001,7 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
     if ( !pLinkMove )
         return;
 
-    if ( eActType == SC_CAT_CONTENT )
+    if ( eActType == ScChangeActionType::Content )
     {   // Content is depending on FromRange
         const ScBigAddress& rPos = rRange.aStart;
         for ( ScChangeActionLinkEntry* pL = pLinkMove; pL; pL = pL->GetNext() )
@@ -3002,7 +3014,7 @@ void ScChangeTrack::Dependencies( ScChangeAction* pAct )
             }
         }
     }
-    else if ( eActType == SC_CAT_MOVE )
+    else if ( eActType == ScChangeActionType::Move )
     {   // Move FromRange is depending on ToRange
         const ScBigRange& rFromRange = static_cast<ScChangeActionMove*>(pAct)->GetFromRange();
         for ( ScChangeActionLinkEntry* pL = pLinkMove; pL; pL = pL->GetNext() )
@@ -3057,7 +3069,7 @@ void ScChangeTrack::Remove( ScChangeAction* pRemove )
     if ( aModifiedLink.IsSet() )
     {
         NotifyModified( ScChangeTrackMsgType::Remove, nAct, nAct );
-        if ( pRemove->GetType() == SC_CAT_CONTENT )
+        if ( pRemove->GetType() == ScChangeActionType::Content )
         {
             ScChangeActionContent* pContent = static_cast<ScChangeActionContent*>(pRemove);
             if ( ( pContent = pContent->GetPrevContent() ) != nullptr )
@@ -3071,7 +3083,7 @@ void ScChangeTrack::Remove( ScChangeAction* pRemove )
                 pLast->GetActionNumber() );
     }
 
-    if ( IsInPasteCut() && pRemove->GetType() == SC_CAT_CONTENT )
+    if ( IsInPasteCut() && pRemove->GetType() == ScChangeActionType::Content )
     {   // Content is reused!
         ScChangeActionContent* pContent = static_cast<ScChangeActionContent*>(pRemove);
         pContent->RemoveAllLinks();
@@ -3124,7 +3136,7 @@ void ScChangeTrack::Undo( sal_uLong nStartAction, sal_uLong nEndAction, bool bMe
                 continue;
             }
 
-            if ( j == nStartAction && pAct->GetType() == SC_CAT_MOVE )
+            if ( j == nStartAction && pAct->GetType() == ScChangeActionType::Move )
             {
                 ScChangeActionMove* pMove = static_cast<ScChangeActionMove*>(pAct);
                 sal_uLong nStart = pMove->GetStartLastCut();
@@ -3240,7 +3252,7 @@ void ScChangeTrack::MergeOwn( ScChangeAction* pAct, sal_uLong nFirstMerge, bool 
 void ScChangeTrack::UpdateReference( ScChangeAction* pAct, bool bUndo )
 {
     ScChangeActionType eActType = pAct->GetType();
-    if ( eActType == SC_CAT_CONTENT || eActType == SC_CAT_REJECT )
+    if ( eActType == ScChangeActionType::Content || eActType == ScChangeActionType::Reject )
         return ;
 
     // Formula cells are not in the Document!
@@ -3296,37 +3308,37 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
     bool bDel = false;
     switch ( eActType )
     {
-        case SC_CAT_INSERT_COLS :
+        case ScChangeActionType::InsertColumns :
             aRange.aEnd.SetCol( ScBigRange::nRangeMax );
             nDx = rOrgRange.aEnd.Col() - rOrgRange.aStart.Col() + 1;
         break;
-        case SC_CAT_INSERT_ROWS :
+        case ScChangeActionType::InsertRows :
             aRange.aEnd.SetRow( ScBigRange::nRangeMax );
             nDy = rOrgRange.aEnd.Row() - rOrgRange.aStart.Row() + 1;
         break;
-        case SC_CAT_INSERT_TABS :
+        case ScChangeActionType::InsertSheets :
             aRange.aEnd.SetTab( ScBigRange::nRangeMax );
             nDz = rOrgRange.aEnd.Tab() - rOrgRange.aStart.Tab() + 1;
         break;
-        case SC_CAT_DELETE_COLS :
+        case ScChangeActionType::DeleteColumns :
             aRange.aEnd.SetCol( ScBigRange::nRangeMax );
             nDx = -(rOrgRange.aEnd.Col() - rOrgRange.aStart.Col() + 1);
             aDelRange.aEnd.SetCol( aDelRange.aStart.Col() - nDx - 1 );
             bDel = true;
         break;
-        case SC_CAT_DELETE_ROWS :
+        case ScChangeActionType::DeleteRows :
             aRange.aEnd.SetRow( ScBigRange::nRangeMax );
             nDy = -(rOrgRange.aEnd.Row() - rOrgRange.aStart.Row() + 1);
             aDelRange.aEnd.SetRow( aDelRange.aStart.Row() - nDy - 1 );
             bDel = true;
         break;
-        case SC_CAT_DELETE_TABS :
+        case ScChangeActionType::DeleteSheets :
             aRange.aEnd.SetTab( ScBigRange::nRangeMax );
             nDz = -(rOrgRange.aEnd.Tab() - rOrgRange.aStart.Tab() + 1);
             aDelRange.aEnd.SetTab( aDelRange.aStart.Tab() - nDz - 1 );
             bDel = true;
         break;
-        case SC_CAT_MOVE :
+        case ScChangeActionType::Move :
             eMode = URM_MOVE;
             static_cast<ScChangeActionMove*>(pAct)->GetDelta( nDx, nDy, nDz );
         break;
@@ -3345,17 +3357,17 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
         ScChangeActionDel* pActDel = static_cast<ScChangeActionDel*>(pAct);
         if ( !bUndo )
         {   // Delete
-            ScChangeActionType eInsType = SC_CAT_NONE; // for Insert Undo "Deletes"
+            ScChangeActionType eInsType = ScChangeActionType::None; // for Insert Undo "Deletes"
             switch ( eActType )
             {
-                case SC_CAT_DELETE_COLS :
-                    eInsType = SC_CAT_INSERT_COLS;
+                case ScChangeActionType::DeleteColumns :
+                    eInsType = ScChangeActionType::InsertColumns;
                 break;
-                case SC_CAT_DELETE_ROWS :
-                    eInsType = SC_CAT_INSERT_ROWS;
+                case ScChangeActionType::DeleteRows :
+                    eInsType = ScChangeActionType::InsertRows;
                 break;
-                case SC_CAT_DELETE_TABS :
-                    eInsType = SC_CAT_INSERT_TABS;
+                case ScChangeActionType::DeleteSheets :
+                    eInsType = ScChangeActionType::InsertSheets;
                 break;
                 default:
                 {
@@ -3378,7 +3390,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                             p->UpdateReference( this, eMode, aRange, nDx, nDy, nDz );
                         bUpdate = false;
                     }
-                    else if ( p->GetType() == SC_CAT_CONTENT &&
+                    else if ( p->GetType() == ScChangeActionType::Content &&
                             p->IsDeletedInDelType( eInsType ) )
                     {   // Content in Insert Undo "Delete"
                         // Do not adjust if this Delete would be in the Insert "Delete" (was just moved)
@@ -3429,8 +3441,8 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                     // ! 1 without calculating the intersection.
                     switch ( p->GetType() )
                     {
-                        case SC_CAT_INSERT_COLS :
-                            if ( eActType == SC_CAT_DELETE_COLS )
+                        case ScChangeActionType::InsertColumns :
+                            if ( eActType == ScChangeActionType::DeleteColumns )
                             {
                                 if ( aDelRange.Contains( p->GetBigRange().aStart ) )
                                 {
@@ -3446,8 +3458,8 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                                 }
                             }
                         break;
-                        case SC_CAT_INSERT_ROWS :
-                            if ( eActType == SC_CAT_DELETE_ROWS )
+                        case ScChangeActionType::InsertRows :
+                            if ( eActType == ScChangeActionType::DeleteRows )
                             {
                                 if ( aDelRange.Contains( p->GetBigRange().aStart ) )
                                 {
@@ -3463,8 +3475,8 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                                 }
                             }
                         break;
-                        case SC_CAT_INSERT_TABS :
-                            if ( eActType == SC_CAT_DELETE_TABS )
+                        case ScChangeActionType::InsertSheets :
+                            if ( eActType == ScChangeActionType::DeleteSheets )
                             {
                                 if ( aDelRange.Contains( p->GetBigRange().aStart ) )
                                 {
@@ -3480,7 +3492,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                                 }
                             }
                         break;
-                        case SC_CAT_MOVE :
+                        case ScChangeActionType::Move :
                         {
                             ScChangeActionMove* pMove = static_cast<ScChangeActionMove*>(p);
                             short nFrom = 0;
@@ -3497,19 +3509,19 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                             {
                                 switch ( eActType )
                                 {
-                                    case SC_CAT_DELETE_COLS :
+                                    case ScChangeActionType::DeleteColumns :
                                         if ( nFrom > 0 )
                                             pMove->GetFromRange().aStart.IncCol( nFrom );
                                         else
                                             pMove->GetFromRange().aEnd.IncCol( nFrom );
                                     break;
-                                    case SC_CAT_DELETE_ROWS :
+                                    case ScChangeActionType::DeleteRows :
                                         if ( nFrom > 0 )
                                             pMove->GetFromRange().aStart.IncRow( nFrom );
                                         else
                                             pMove->GetFromRange().aEnd.IncRow( nFrom );
                                     break;
-                                    case SC_CAT_DELETE_TABS :
+                                    case ScChangeActionType::DeleteSheets :
                                         if ( nFrom > 0 )
                                             pMove->GetFromRange().aStart.IncTab( nFrom );
                                         else
@@ -3525,19 +3537,19 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                             {
                                 switch ( eActType )
                                 {
-                                    case SC_CAT_DELETE_COLS :
+                                    case ScChangeActionType::DeleteColumns :
                                         if ( nTo > 0 )
                                             pMove->GetBigRange().aStart.IncCol( nTo );
                                         else
                                             pMove->GetBigRange().aEnd.IncCol( nTo );
                                     break;
-                                    case SC_CAT_DELETE_ROWS :
+                                    case ScChangeActionType::DeleteRows :
                                         if ( nTo > 0 )
                                             pMove->GetBigRange().aStart.IncRow( nTo );
                                         else
                                             pMove->GetBigRange().aEnd.IncRow( nTo );
                                     break;
-                                    case SC_CAT_DELETE_TABS :
+                                    case ScChangeActionType::DeleteSheets :
                                         if ( nTo > 0 )
                                             pMove->GetBigRange().aStart.IncTab( nTo );
                                         else
@@ -3583,10 +3595,13 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                 if ( aDelRange.Contains( p->GetBigRange() ) )
                 {
                     // #i94841# [Collaboration] When deleting rows is rejected, the content is sometimes wrong
-                    if ( GetMergeState() == SC_CTMS_UNDO && !p->IsDeletedIn( pAct ) && pAct->IsDeleteType() &&
-                         ( p->GetType() == SC_CAT_CONTENT ||
-                           p->GetType() == SC_CAT_DELETE_ROWS || p->GetType() == SC_CAT_DELETE_COLS ||
-                           p->GetType() == SC_CAT_INSERT_ROWS || p->GetType() == SC_CAT_INSERT_COLS ) )
+                    if (GetMergeState() == SC_CTMS_UNDO && !p->IsDeletedIn(pAct)
+                        && pAct->IsDeleteType()
+                        && (p->GetType() == ScChangeActionType::Content
+                            || p->GetType() == ScChangeActionType::DeleteRows
+                            || p->GetType() == ScChangeActionType::DeleteColumns
+                            || p->GetType() == ScChangeActionType::InsertRows
+                            || p->GetType() == ScChangeActionType::InsertColumns))
                     {
                         p->SetDeletedIn( pAct );
                     }
@@ -3595,7 +3610,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                     {
                         if ( p->IsDeletedIn( pActDel ) )
                         {
-                            if ( p->GetType() != SC_CAT_CONTENT ||
+                            if ( p->GetType() != ScChangeActionType::Content ||
                                     static_cast<ScChangeActionContent*>(p)->IsTopContent() )
                             {   // First really remove the TopContent
                                 p->RemoveDeletedIn( pActDel );
@@ -3605,8 +3620,8 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                         }
                         bUpdate = false;
                     }
-                    else if ( eActType != SC_CAT_DELETE_TABS &&
-                            p->IsDeletedInDelType( SC_CAT_DELETE_TABS ) )
+                    else if ( eActType != ScChangeActionType::DeleteSheets &&
+                            p->IsDeletedInDelType( ScChangeActionType::DeleteSheets ) )
                     {   // Do not update in deleted Tables except for when moving Tables
                         bUpdate = false;
                     }
@@ -3626,7 +3641,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
             }
         }
     }
-    else if ( eActType == SC_CAT_MOVE )
+    else if ( eActType == ScChangeActionType::Move )
     {
         ScChangeActionMove* pActMove = static_cast<ScChangeActionMove*>(pAct);
         bool bLastCutMove = ( pActMove == pLastCutMove.get() );
@@ -3638,7 +3653,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
             {
                 if ( p == pAct )
                     continue; // for
-                if ( p->GetType() == SC_CAT_CONTENT )
+                if ( p->GetType() == ScChangeActionType::Content )
                 {
                     // Delete content in Target (Move Content to Source)
                     if ( rTo.Contains( p->GetBigRange() ) )
@@ -3688,7 +3703,7 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
             {
                 if ( p == pAct )
                     continue;   // for
-                if ( p->GetType() == SC_CAT_CONTENT )
+                if ( p->GetType() == ScChangeActionType::Content )
                 {
                     // Move Content into Target if not deleted else to delete (FIXME: What?)
                     if ( p->IsDeletedIn( pActMove ) )
@@ -3745,12 +3760,14 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                 // #i87049# [Collaboration] Conflict between delete row and insert content is not merged correctly
                 for ( ScChangeAction* p = *ppFirstAction; p; p = p->GetNext() )
                 {
-                    if ( !p->IsDeletedIn( pAct ) && pAct->IsInsertType() &&
-                         // #i94841# [Collaboration] When deleting rows is rejected, the content is sometimes wrong
-                         ( p->GetType() == SC_CAT_CONTENT ||
-                           p->GetType() == SC_CAT_DELETE_ROWS || p->GetType() == SC_CAT_DELETE_COLS ||
-                           p->GetType() == SC_CAT_INSERT_ROWS || p->GetType() == SC_CAT_INSERT_COLS ) &&
-                         pAct->GetBigRange().Intersects( p->GetBigRange() ) )
+                    if (!p->IsDeletedIn(pAct) && pAct->IsInsertType() &&
+                        // #i94841# [Collaboration] When deleting rows is rejected, the content is sometimes wrong
+                        (p->GetType() == ScChangeActionType::Content
+                         || p->GetType() == ScChangeActionType::DeleteRows
+                         || p->GetType() == ScChangeActionType::DeleteColumns
+                         || p->GetType() == ScChangeActionType::InsertRows
+                         || p->GetType() == ScChangeActionType::InsertColumns)
+                        && pAct->GetBigRange().Intersects(p->GetBigRange()))
                     {
                         p->SetDeletedIn( pAct );
                     }
@@ -3795,12 +3812,14 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
                 // #i87049# [Collaboration] Conflict between delete row and insert content is not merged correctly
                 for ( ScChangeAction* p = *ppFirstAction; p; p = p->GetNext() )
                 {
-                    if ( p->IsDeletedIn( pAct ) && pAct->IsInsertType() &&
-                         // #i94841# [Collaboration] When deleting rows is rejected, the content is sometimes wrong
-                         ( p->GetType() == SC_CAT_CONTENT ||
-                           p->GetType() == SC_CAT_DELETE_ROWS || p->GetType() == SC_CAT_DELETE_COLS ||
-                           p->GetType() == SC_CAT_INSERT_ROWS || p->GetType() == SC_CAT_INSERT_COLS ) &&
-                         pAct->GetBigRange().Intersects( p->GetBigRange() ) )
+                    if (p->IsDeletedIn(pAct) && pAct->IsInsertType() &&
+                        // #i94841# [Collaboration] When deleting rows is rejected, the content is sometimes wrong
+                        (p->GetType() == ScChangeActionType::Content
+                         || p->GetType() == ScChangeActionType::DeleteRows
+                         || p->GetType() == ScChangeActionType::DeleteColumns
+                         || p->GetType() == ScChangeActionType::InsertRows
+                         || p->GetType() == ScChangeActionType::InsertColumns)
+                        && pAct->GetBigRange().Intersects(p->GetBigRange()))
                     {
                         p->RemoveDeletedIn( pAct );
                     }
@@ -3812,11 +3831,13 @@ void ScChangeTrack::UpdateReference( ScChangeAction** ppFirstAction,
             {
                 for ( ScChangeAction* p = *ppFirstAction; p; p = p->GetNext() )
                 {
-                    if ( !p->IsDeletedIn( pAct ) && pAct->IsInsertType() &&
-                         ( p->GetType() == SC_CAT_CONTENT ||
-                           p->GetType() == SC_CAT_DELETE_ROWS || p->GetType() == SC_CAT_DELETE_COLS ||
-                           p->GetType() == SC_CAT_INSERT_ROWS || p->GetType() == SC_CAT_INSERT_COLS ) &&
-                         pAct->GetBigRange().Intersects( p->GetBigRange() ) )
+                    if (!p->IsDeletedIn(pAct) && pAct->IsInsertType()
+                        && (p->GetType() == ScChangeActionType::Content
+                            || p->GetType() == ScChangeActionType::DeleteRows
+                            || p->GetType() == ScChangeActionType::DeleteColumns
+                            || p->GetType() == ScChangeActionType::InsertRows
+                            || p->GetType() == ScChangeActionType::InsertColumns)
+                        && pAct->GetBigRange().Intersects(p->GetBigRange()))
                     {
                         p->SetDeletedIn( pAct );
                     }
@@ -3873,7 +3894,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                     }
                     else
                     {
-                        if ( p->GetType() == SC_CAT_CONTENT )
+                        if ( p->GetType() == ScChangeActionType::Content )
                         {
                             if ( static_cast<ScChangeActionContent*>(p)->IsTopContent() )
                                 rMap.insert( ::std::make_pair( p->GetActionNumber(), p ) );
@@ -3921,7 +3942,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                                 sal_uLong n = p->GetActionNumber();
                                 if ( !IsGenerated( n ) && rMap.insert( ::std::make_pair( n, p ) ).second )
                                     if ( p->HasDeleted() ||
-                                            p->GetType() == SC_CAT_CONTENT )
+                                            p->GetType() == ScChangeActionType::Content )
                                         cStack.push( p );
                             }
                             else
@@ -3940,7 +3961,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                 }
             }
         }
-        else if ( pCur->GetType() == SC_CAT_MOVE )
+        else if ( pCur->GetType() == ScChangeActionType::Move )
         {
             // Deleted Contents in ToRange
             const ScChangeActionLinkEntry* pL = pCur->GetFirstDeletedEntry();
@@ -3951,7 +3972,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                 {
                     // Only one TopContent of a chain is in LinkDeleted
                     if ( bAllFlat && (p->HasDeleted() ||
-                            p->GetType() == SC_CAT_CONTENT) )
+                            p->GetType() == ScChangeActionType::Content) )
                         cStack.push( p );
                 }
                 pL = pL->GetNext();
@@ -3973,7 +3994,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                     }
                     else
                     {
-                        if ( p->GetType() == SC_CAT_CONTENT )
+                        if ( p->GetType() == ScChangeActionType::Content )
                         {
                             if ( static_cast<ScChangeActionContent*>(p)->IsTopContent() )
                                 rMap.insert( ::std::make_pair( p->GetActionNumber(), p ) );
@@ -3985,7 +4006,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                 pL = pL->GetNext();
             }
         }
-        else if ( pCur->GetType() == SC_CAT_CONTENT )
+        else if ( pCur->GetType() == ScChangeActionType::Content )
         {   // All changes at same position
             ScChangeActionContent* pContent = const_cast<ScChangeActionContent*>(static_cast<const ScChangeActionContent*>(pCur));
             // All preceding ones
@@ -4021,7 +4042,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
                 pL = pL->GetNext();
             }
         }
-        else if ( pCur->GetType() == SC_CAT_REJECT )
+        else if ( pCur->GetType() == ScChangeActionType::Reject )
         {
             if ( bAllFlat )
             {
@@ -4036,7 +4057,7 @@ void ScChangeTrack::GetDependents( ScChangeAction* pAct,
 
 bool ScChangeTrack::SelectContent( ScChangeAction* pAct, bool bOldest )
 {
-    if ( pAct->GetType() != SC_CAT_CONTENT )
+    if ( pAct->GetType() != ScChangeActionType::Content )
         return false;
 
     ScChangeActionContent* pContent = static_cast<ScChangeActionContent*>(pAct);
@@ -4084,7 +4105,7 @@ bool ScChangeTrack::SelectContent( ScChangeAction* pAct, bool bOldest )
             ScChangeAction* p = const_cast<ScChangeAction*>(pL->GetAction());
             if ( p != pContent )
             {
-                if ( p->GetType() == SC_CAT_CONTENT )
+                if ( p->GetType() == ScChangeActionType::Content )
                 {
                     // we don't need no recursion here, do we?
                     bOk &= static_cast<ScChangeActionContent*>(p)->Select( rDoc, this,
@@ -4130,7 +4151,7 @@ bool ScChangeTrack::Accept( ScChangeAction* pAct )
     if ( !pAct->IsClickable() )
         return false;
 
-    if ( pAct->IsDeleteType() || pAct->GetType() == SC_CAT_CONTENT )
+    if ( pAct->IsDeleteType() || pAct->GetType() == ScChangeActionType::Content )
     {
         ScChangeActionMap aActionMap;
 
@@ -4194,7 +4215,7 @@ bool ScChangeTrack::Reject(
                  itChangeAction != pMap->rend() && bOk; ++itChangeAction)
             {
                 // Do not restore Contents which would end up being deleted anyways
-                if ( itChangeAction->second->GetType() == SC_CAT_CONTENT )
+                if ( itChangeAction->second->GetType() == ScChangeActionType::Content )
                     itChangeAction->second->SetRejected();
                 else if ( itChangeAction->second->IsDeleteType() )
                     itChangeAction->second->Accept(); // Deleted to Nirvana
@@ -4219,7 +4240,7 @@ bool ScChangeTrack::Reject(
         ScBigRange aDelRange;
         sal_uLong nRejectAction = pAct->GetActionNumber();
         bool bTabDel, bTabDelOk;
-        if ( pAct->GetType() == SC_CAT_DELETE_TABS )
+        if ( pAct->GetType() == ScChangeActionType::DeleteSheets )
         {
             bTabDel = true;
             aDelRange = pAct->GetBigRange();
@@ -4228,7 +4249,7 @@ bool ScChangeTrack::Reject(
             if ( bOk )
             {
                 pAct = pAct->GetPrev();
-                bOk = ( pAct && pAct->GetType() == SC_CAT_DELETE_COLS );
+                bOk = ( pAct && pAct->GetType() == ScChangeActionType::DeleteColumns );
             }
         }
         else
@@ -4245,13 +4266,13 @@ bool ScChangeTrack::Reject(
             ScChangeActionType eActType = pAct->GetType();
             switch ( eActType )
             {
-                case SC_CAT_DELETE_COLS :
+                case ScChangeActionType::DeleteColumns :
                     aDelRange.aStart.SetCol( aDelRange.aEnd.Col() );
                 break;
-                case SC_CAT_DELETE_ROWS :
+                case ScChangeActionType::DeleteRows :
                     aDelRange.aStart.SetRow( aDelRange.aEnd.Row() );
                 break;
-                case SC_CAT_DELETE_TABS :
+                case ScChangeActionType::DeleteSheets :
                     aDelRange.aStart.SetTab( aDelRange.aEnd.Tab() );
                 break;
                 default:
@@ -4271,13 +4292,13 @@ bool ScChangeTrack::Reject(
                     {
                         switch ( pDel->GetType() )
                         {
-                            case SC_CAT_DELETE_COLS :
+                            case ScChangeActionType::DeleteColumns :
                                 aDelRange.aStart.IncCol( -1 );
                             break;
-                            case SC_CAT_DELETE_ROWS :
+                            case ScChangeActionType::DeleteRows :
                                 aDelRange.aStart.IncRow( -1 );
                             break;
-                            case SC_CAT_DELETE_TABS :
+                            case ScChangeActionType::DeleteSheets :
                                 aDelRange.aStart.IncTab( -1 );
                             break;
                             default:
@@ -4307,7 +4328,7 @@ bool ScChangeTrack::Reject(
             Append( pReject );
         }
     }
-    else if ( pAct->GetType() == SC_CAT_MOVE )
+    else if ( pAct->GetType() == ScChangeActionType::Move )
     {
         if ( pAct->HasDependent() && !bRecursion )
         {
@@ -4333,7 +4354,7 @@ bool ScChangeTrack::Reject(
             }
         }
     }
-    else if ( pAct->GetType() == SC_CAT_CONTENT )
+    else if ( pAct->GetType() == ScChangeActionType::Content )
     {
         ScRange aRange;
         ScChangeActionContent* pReject;
@@ -4435,9 +4456,9 @@ ScChangeTrack* ScChangeTrack::Clone( ScDocument& rDocument ) const
 
         switch ( pAction->GetType() )
         {
-            case SC_CAT_INSERT_COLS:
-            case SC_CAT_INSERT_ROWS:
-            case SC_CAT_INSERT_TABS:
+            case ScChangeActionType::InsertColumns:
+            case ScChangeActionType::InsertRows:
+            case ScChangeActionType::InsertSheets:
             {
                 bool bEndOfList = static_cast<const ScChangeActionIns*>(pAction)->IsEndOfList();
                 pClonedAction = new ScChangeActionIns(
@@ -4452,19 +4473,19 @@ ScChangeTrack* ScChangeTrack::Clone( ScDocument& rDocument ) const
                     bEndOfList );
             }
             break;
-            case SC_CAT_DELETE_COLS:
-            case SC_CAT_DELETE_ROWS:
-            case SC_CAT_DELETE_TABS:
+            case ScChangeActionType::DeleteColumns:
+            case ScChangeActionType::DeleteRows:
+            case ScChangeActionType::DeleteSheets:
                 {
                     const ScChangeActionDel& rDelete = dynamic_cast<const ScChangeActionDel&>(*pAction);
 
                     SCCOLROW nD = 0;
                     ScChangeActionType eType = pAction->GetType();
-                    if ( eType == SC_CAT_DELETE_COLS )
+                    if ( eType == ScChangeActionType::DeleteColumns )
                     {
                         nD = static_cast< SCCOLROW >( rDelete.GetDx() );
                     }
-                    else if ( eType == SC_CAT_DELETE_ROWS )
+                    else if ( eType == ScChangeActionType::DeleteRows )
                     {
                         nD = static_cast< SCCOLROW >( rDelete.GetDy() );
                     }
@@ -4482,7 +4503,7 @@ ScChangeTrack* ScChangeTrack::Clone( ScDocument& rDocument ) const
                         pClonedTrack.get() );
                 }
                 break;
-            case SC_CAT_MOVE:
+            case ScChangeActionType::Move:
                 {
                     auto pMove = dynamic_cast<const ScChangeActionMove*>(pAction);
                     assert(pMove && "ScChangeTrack::Clone: pMove is null!");
@@ -4499,7 +4520,7 @@ ScChangeTrack* ScChangeTrack::Clone( ScDocument& rDocument ) const
                         pClonedTrack.get() );
                 }
                 break;
-            case SC_CAT_CONTENT:
+            case ScChangeActionType::Content:
                 {
                     const ScChangeActionContent& rContent = dynamic_cast<const ScChangeActionContent&>(*pAction);
                     const ScCellValue& rOldCell = rContent.GetOldCell();
@@ -4530,7 +4551,7 @@ ScChangeTrack* ScChangeTrack::Clone( ScDocument& rDocument ) const
                     pClonedAction = pClonedContent;
                 }
                 break;
-            case SC_CAT_REJECT:
+            case ScChangeActionType::Reject:
                 {
                     pClonedAction = new ScChangeActionReject(
                         pAction->GetActionNumber(),
@@ -4676,7 +4697,7 @@ void ScChangeTrack::MergeActionState( ScChangeAction* pAct, const ScChangeAction
 /// Get info about a single ScChangeAction element.
 static void lcl_getTrackedChange(ScDocument& rDoc, int nIndex, const ScChangeAction* pAction, tools::JsonWriter& rRedlines)
 {
-    if (pAction->GetType() != SC_CAT_CONTENT)
+    if (pAction->GetType() != ScChangeActionType::Content)
         return;
 
     auto redlinesNode = rRedlines.startStruct();

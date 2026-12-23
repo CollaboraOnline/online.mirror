@@ -956,7 +956,7 @@ ScXMLContentChangeContext::ScXMLContentChangeContext(  ScXMLImport& rImport,
         }
     }
 
-    pChangeTrackingImportHelper->StartChangeAction(SC_CAT_CONTENT);
+    pChangeTrackingImportHelper->StartChangeAction(ScChangeActionType::Content);
     pChangeTrackingImportHelper->SetActionNumber(nActionNumber);
     pChangeTrackingImportHelper->SetActionState(nActionState);
     pChangeTrackingImportHelper->SetRejectingNumber(nRejectingNumber);
@@ -1009,7 +1009,7 @@ ScXMLInsertionContext::ScXMLInsertionContext( ScXMLImport& rImport,
     sal_Int32 nCount(1);
     sal_Int32 nTable(0);
     ScChangeActionState nActionState(SC_CAS_VIRGIN);
-    ScChangeActionType nActionType(SC_CAT_INSERT_COLS);
+    ScChangeActionType nActionType(ScChangeActionType::InsertColumns);
 
     if ( rAttrList.is() )
     {
@@ -1031,9 +1031,9 @@ ScXMLInsertionContext::ScXMLInsertionContext( ScXMLImport& rImport,
                 break;
             case XML_ELEMENT( TABLE, XML_TYPE ):
                 if (IsXMLToken( aIter, XML_ROW ))
-                    nActionType = SC_CAT_INSERT_ROWS;
+                    nActionType = ScChangeActionType::InsertRows;
                 else if (IsXMLToken( aIter, XML_TABLE ))
-                    nActionType = SC_CAT_INSERT_TABS;
+                    nActionType = ScChangeActionType::InsertSheets;
                 break;
             case XML_ELEMENT( TABLE, XML_POSITION ):
                 nPosition = aIter.toInt32();
@@ -1173,7 +1173,7 @@ ScXMLDeletionContext::ScXMLDeletionContext( ScXMLImport& rImport,
     sal_Int32 nMultiSpanned(0);
     sal_Int32 nTable(0);
     ScChangeActionState nActionState(SC_CAS_VIRGIN);
-    ScChangeActionType nActionType(SC_CAT_DELETE_COLS);
+    ScChangeActionType nActionType(ScChangeActionType::DeleteColumns);
 
     if ( rAttrList.is() )
     {
@@ -1196,9 +1196,9 @@ ScXMLDeletionContext::ScXMLDeletionContext( ScXMLImport& rImport,
                 break;
             case XML_ELEMENT( TABLE, XML_TYPE ):
                 if (IsXMLToken( aIter, XML_ROW ))
-                    nActionType = SC_CAT_DELETE_ROWS;
+                    nActionType = ScChangeActionType::DeleteRows;
                 else if (IsXMLToken( aIter, XML_TABLE ))
-                    nActionType = SC_CAT_DELETE_TABS;
+                    nActionType = ScChangeActionType::DeleteSheets;
                 break;
             case XML_ELEMENT( TABLE, XML_POSITION ):
                 nPosition = aIter.toInt32();
@@ -1284,7 +1284,7 @@ ScXMLMovementContext::ScXMLMovementContext( ScXMLImport& rImport,
         }
     }
 
-    pChangeTrackingImportHelper->StartChangeAction(SC_CAT_MOVE);
+    pChangeTrackingImportHelper->StartChangeAction(ScChangeActionType::Move);
     pChangeTrackingImportHelper->SetActionNumber(nActionNumber);
     pChangeTrackingImportHelper->SetActionState(nActionState);
     pChangeTrackingImportHelper->SetRejectingNumber(nRejectingNumber);
@@ -1357,7 +1357,7 @@ ScXMLRejectionContext::ScXMLRejectionContext( ScXMLImport& rImport,
         }
     }
 
-    pChangeTrackingImportHelper->StartChangeAction(SC_CAT_MOVE);
+    pChangeTrackingImportHelper->StartChangeAction(ScChangeActionType::Move);
     pChangeTrackingImportHelper->SetActionNumber(nActionNumber);
     pChangeTrackingImportHelper->SetActionState(nActionState);
     pChangeTrackingImportHelper->SetRejectingNumber(nRejectingNumber);

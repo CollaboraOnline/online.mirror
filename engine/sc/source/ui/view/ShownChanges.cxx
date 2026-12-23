@@ -51,13 +51,13 @@ void forEachShownChange(ScDocument& rDocument, SCTAB nTab, const ScRange& rArea,
         if (rBig.aStart.Tab() == nTab)
         {
             ScRange aRange = rBig.MakeRange(rDocument);
-            if (eType == SC_CAT_DELETE_ROWS)
+            if (eType == ScChangeActionType::DeleteRows)
                 aRange.aEnd.SetRow(aRange.aStart.Row());
-            else if (eType == SC_CAT_DELETE_COLS)
+            else if (eType == ScChangeActionType::DeleteColumns)
                 aRange.aEnd.SetCol(aRange.aStart.Col());
             show(*pAction, aRange, /*bMoveSource*/ false);
         }
-        if (eType == SC_CAT_MOVE)
+        if (eType == ScChangeActionType::Move)
         {
             const ScBigRange& rFrom
                 = static_cast<const ScChangeActionMove*>(pAction)->GetFromRange();

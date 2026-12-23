@@ -2977,7 +2977,7 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testPasteIntoEmptyCellIsTrackedChange)
     // - Actual  : 1
     CPPUNIT_ASSERT_EQUAL(static_cast<sal_uLong>(2), pChangeTrack->GetActionMax());
     const ScChangeAction* pAction = pChangeTrack->GetLast();
-    CPPUNIT_ASSERT_EQUAL(SC_CAT_CONTENT, pAction->GetType());
+    CPPUNIT_ASSERT_EQUAL(ScChangeActionType::Content, pAction->GetType());
     CPPUNIT_ASSERT_EQUAL(ScAddress(2, 2, 0), pAction->GetBigRange().aStart.MakeAddress(*pDoc));
 }
 

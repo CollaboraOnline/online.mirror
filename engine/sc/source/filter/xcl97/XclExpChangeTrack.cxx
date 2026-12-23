@@ -703,7 +703,7 @@ void XclExpChTrAction::AddDependentContents(
 
     rChangeTrack.GetDependents( const_cast<ScChangeAction*>(&rAction), aActionMap );
     for( const auto& rEntry : aActionMap )
-        if( rEntry.second->GetType() == SC_CAT_CONTENT )
+        if( rEntry.second->GetType() == ScChangeActionType::Content )
             SetAddAction( new XclExpChTrCellContent(
                 *static_cast<const ScChangeActionContent*>(rEntry.second), rRoot, rIdBuffer ) );
 }
@@ -1136,16 +1136,16 @@ XclExpChTrInsert::XclExpChTrInsert(
     nLength = 0x00000030;
     switch( rAction.GetType() )
     {
-        case SC_CAT_INSERT_COLS:    nOpCode = EXC_CHTR_OP_INSCOL;   break;
-        case SC_CAT_INSERT_ROWS:
+        case ScChangeActionType::InsertColumns:    nOpCode = EXC_CHTR_OP_INSCOL;   break;
+        case ScChangeActionType::InsertRows:
         {
             const ScChangeActionIns& rIns = static_cast<const ScChangeActionIns&>(rAction);
             mbEndOfList = rIns.IsEndOfList();
             nOpCode = EXC_CHTR_OP_INSROW;
         }
         break;
-        case SC_CAT_DELETE_COLS:    nOpCode = EXC_CHTR_OP_DELCOL;   break;
-        case SC_CAT_DELETE_ROWS:    nOpCode = EXC_CHTR_OP_DELROW;   break;
+        case ScChangeActionType::DeleteColumns:    nOpCode = EXC_CHTR_OP_DELCOL;   break;
+        case ScChangeActionType::DeleteRows:    nOpCode = EXC_CHTR_OP_DELROW;   break;
         default:
             OSL_FAIL( "XclExpChTrInsert::XclExpChTrInsert - unknown action" );
     }
@@ -1488,7 +1488,7 @@ XclExpChangeTrack::XclExpChangeTrack( const XclExpRoot& rRoot ) :
     const ScChangeAction* pScAction;
     for( pScAction = pTempChangeTrack->GetLast(); pScAction; pScAction = pScAction->GetPrev() )
     {
-        if( pScAction->GetType() == SC_CAT_INSERT_TABS )
+        if( pScAction->GetType() == ScChangeActionType::InsertSheets )
         {
             SCTAB nScTab = static_cast< SCTAB >( pScAction->GetBigRange().aStart.Tab() );
             pTabIdBuffer->InitFill( GetTabInfo().GetXclTab( nScTab ) );
@@ -1630,17 +1630,17 @@ void XclExpChangeTrack::PushActionRecord( const ScChangeAction& rAction )
     ScChangeTrack* pTempChangeTrack = xTempDoc->GetChangeTrack();
     switch( rAction.GetType() )
     {
-        case SC_CAT_CONTENT:
+        case ScChangeActionType::Content:
             pXclAction = new XclExpChTrCellContent( static_cast<const ScChangeActionContent&>(rAction), GetRoot(), *pTabIdBuffer );
         break;
-        case SC_CAT_INSERT_ROWS:
-        case SC_CAT_INSERT_COLS:
-        case SC_CAT_DELETE_ROWS:
-        case SC_CAT_DELETE_COLS:
+        case ScChangeActionType::InsertRows:
+        case ScChangeActionType::InsertColumns:
+        case ScChangeActionType::DeleteRows:
+        case ScChangeActionType::DeleteColumns:
             if (pTempChangeTrack)
                 pXclAction = new XclExpChTrInsert( rAction, GetRoot(), *pTabIdBuffer, *pTempChangeTrack );
         break;
-        case SC_CAT_INSERT_TABS:
+        case ScChangeActionType::InsertSheets:
         {
             pXclAction = new XclExpChTrInsertTab( rAction, GetRoot(), *pTabIdBuffer );
             XclExpChTrTabIdBuffer* pNewBuffer = new XclExpChTrTabIdBuffer( *pTabIdBuffer );
@@ -1649,7 +1649,7 @@ void XclExpChangeTrack::PushActionRecord( const ScChangeAction& rAction )
             pTabIdBuffer = pNewBuffer;
         }
         break;
-        case SC_CAT_MOVE:
+        case ScChangeActionType::Move:
             if (pTempChangeTrack)
                 pXclAction = new XclExpChTrMoveRange( static_cast<const ScChangeActionMove&>(rAction), GetRoot(), *pTabIdBuffer, *pTempChangeTrack );
         break;

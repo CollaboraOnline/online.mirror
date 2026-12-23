@@ -59,18 +59,18 @@ public:
     Color       GetColor() const { return nColor; }
 };
 
-enum ScChangeActionType
+enum class ScChangeActionType
 {
-    SC_CAT_NONE,
-    SC_CAT_INSERT_COLS,
-    SC_CAT_INSERT_ROWS,
-    SC_CAT_INSERT_TABS,
-    SC_CAT_DELETE_COLS,
-    SC_CAT_DELETE_ROWS,
-    SC_CAT_DELETE_TABS,
-    SC_CAT_MOVE,
-    SC_CAT_CONTENT,
-    SC_CAT_REJECT
+    None,
+    InsertColumns,
+    InsertRows,
+    InsertSheets,
+    DeleteColumns,
+    DeleteRows,
+    DeleteSheets,
+    Move,
+    Content,
+    Reject
 };
 
 enum ScChangeActionState
@@ -510,7 +510,7 @@ class ScChangeActionMove final : public ScChangeAction
     ScChangeActionMove( const ScRange& rFromRange,
         const ScRange& rToRange,
         ScChangeTrack* pTrackP )
-        : ScChangeAction( SC_CAT_MOVE, rToRange ),
+        : ScChangeAction( ScChangeActionType::Move, rToRange ),
             aFromRange( rFromRange ),
             pTrack( pTrackP ),
             nStartLastCut(0),

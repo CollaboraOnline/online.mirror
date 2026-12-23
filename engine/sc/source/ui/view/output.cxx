@@ -97,17 +97,17 @@ void ScActionColorChanger::Update( const ScChangeAction& rAction )
     Color nSetColor;
     switch (rAction.GetType())
     {
-        case SC_CAT_INSERT_COLS:
-        case SC_CAT_INSERT_ROWS:
-        case SC_CAT_INSERT_TABS:
+        case ScChangeActionType::InsertColumns:
+        case ScChangeActionType::InsertRows:
+        case ScChangeActionType::InsertSheets:
             nSetColor = rOpt.GetTrackInsertColor();
             break;
-        case SC_CAT_DELETE_COLS:
-        case SC_CAT_DELETE_ROWS:
-        case SC_CAT_DELETE_TABS:
+        case ScChangeActionType::DeleteColumns:
+        case ScChangeActionType::DeleteRows:
+        case ScChangeActionType::DeleteSheets:
             nSetColor = rOpt.GetTrackDeleteColor();
             break;
-        case SC_CAT_MOVE:
+        case ScChangeActionType::Move:
             nSetColor = rOpt.GetTrackMoveColor();
             break;
         default:
@@ -2175,7 +2175,7 @@ void ScOutputData::DrawRefMark( SCCOL nRefStartX, SCROW nRefStartY,
 
 void ScOutputData::DrawOneChange( SCCOL nRefStartX, SCROW nRefStartY,
                                 SCCOL nRefEndX, SCROW nRefEndY,
-                                const Color& rColor, sal_uInt16 nType )
+                                const Color& rColor, ScChangeActionType eType )
 {
     PutInOrder( nRefStartX, nRefEndX );
     PutInOrder( nRefStartY, nRefEndY );
@@ -2249,9 +2249,9 @@ void ScOutputData::DrawOneChange( SCCOL nRefStartX, SCROW nRefStartY,
     if ( nMaxX * nLayoutSign < nMinX * nLayoutSign || nMaxY < nMinY )
         return;
 
-    if ( nType == SC_CAT_DELETE_ROWS )
+    if ( eType == ScChangeActionType::DeleteRows )
         bLeft = bRight = bBottom = false;       //! thick lines???
-    else if ( nType == SC_CAT_DELETE_COLS )
+    else if ( eType == ScChangeActionType::DeleteColumns )
         bTop = bBottom = bRight = false;        //! thick lines???
 
     mpDev->SetLineColor( rColor );
@@ -2265,7 +2265,7 @@ void ScOutputData::DrawOneChange( SCCOL nRefStartX, SCROW nRefStartY,
         if (bTop)
         {
             mpDev->DrawLine( Point( nMinX,nMinY ), Point( nMaxX,nMinY ) );
-            if ( nType == SC_CAT_DELETE_ROWS )
+            if ( eType == ScChangeActionType::DeleteRows )
                 mpDev->DrawLine( Point( nMinX,nMinY+1 ), Point( nMaxX,nMinY+1 ) );
         }
         if (bBottom)
@@ -2273,7 +2273,7 @@ void ScOutputData::DrawOneChange( SCCOL nRefStartX, SCROW nRefStartY,
         if (bLeft)
         {
             mpDev->DrawLine( Point( nMinX,nMinY ), Point( nMinX,nMaxY ) );
-            if ( nType == SC_CAT_DELETE_COLS )
+            if ( eType == ScChangeActionType::DeleteColumns )
                 mpDev->DrawLine( Point( nMinX+nLayoutSign,nMinY ), Point( nMinX+nLayoutSign,nMaxY ) );
         }
         if (bRight)
@@ -2303,8 +2303,7 @@ void ScOutputData::DrawChangeTrack()
                                const ScRange& rRange = rChange.maRange;
                                DrawOneChange(rRange.aStart.Col(), rRange.aStart.Row(),
                                              rRange.aEnd.Col(), rRange.aEnd.Row(), rChange.maColor,
-                                             sal::static_int_cast<sal_uInt16>(
-                                                 rChange.mrAction.GetType()));
+                                             rChange.mrAction.GetType());
                            });
 }
 

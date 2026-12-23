@@ -66,6 +66,7 @@ class ScDrawStringsVars;
 #define SC_SCENARIO_VSPACE      50
 
 enum ScOutputType { OUTTYPE_WINDOW, OUTTYPE_PRINTER };
+enum class ScChangeActionType;
 
 class ClearableClipRegion;
 typedef std::unique_ptr<ClearableClipRegion, o3tl::default_delete<ClearableClipRegion>> ClearableClipRegionPtr;
@@ -483,7 +484,7 @@ public:
                                     const Color& rColor );
     void    DrawOneChange( SCCOL nRefStartX, SCROW nRefStartY,
                             SCCOL nRefEndX, SCROW nRefEndY,
-                            const Color& rColor, sal_uInt16 nType );
+                            const Color& rColor, ScChangeActionType eType );
     void    DrawChangeTrack();
     void    DrawClipMarks();
 

@@ -1427,9 +1427,9 @@ bool ScDocument::IsCellInChangeTrack(const ScAddress &cell,Color *pColCellBorder
             if ( rBig.aStart.Tab() == cell.Tab())
             {
                 ScRange aRange = rBig.MakeRange( *this );
-                if ( eType == SC_CAT_DELETE_ROWS )
+                if ( eType == ScChangeActionType::DeleteRows )
                     aRange.aEnd.SetRow( aRange.aStart.Row() );
-                else if ( eType == SC_CAT_DELETE_COLS )
+                else if ( eType == ScChangeActionType::DeleteColumns )
                     aRange.aEnd.SetCol( aRange.aStart.Col() );
                 if (ScViewUtil::IsActionShown( *pAction, *pSettings, *this ) )
                 {
@@ -1445,7 +1445,7 @@ bool ScDocument::IsCellInChangeTrack(const ScAddress &cell,Color *pColCellBorder
                     }
                 }
             }
-            if ( eType == SC_CAT_MOVE &&
+            if ( eType == ScChangeActionType::Move &&
                 static_cast<const ScChangeActionMove*>(pAction)->
                 GetFromRange().aStart.Tab() == cell.Col() )
             {
@@ -1494,19 +1494,19 @@ void ScDocument::GetCellChangeTrackNote( const ScAddress &aCellPos, OUString &aT
             if ( rBig.aStart.Tab() == aCellPos.Tab())
             {
                 ScRange aRange = rBig.MakeRange( *this );
-                if ( eType == SC_CAT_DELETE_ROWS )
+                if ( eType == ScChangeActionType::DeleteRows )
                     aRange.aEnd.SetRow( aRange.aStart.Row() );
-                else if ( eType == SC_CAT_DELETE_COLS )
+                else if ( eType == ScChangeActionType::DeleteColumns )
                     aRange.aEnd.SetCol( aRange.aStart.Col() );
                 if ( aRange.Contains( aCellPos ) )
                 {
                     pFound = pAction;       // the last wins
                     switch ( eType )
                     {
-                        case SC_CAT_CONTENT :
+                        case ScChangeActionType::Content :
                             pFoundContent = pAction;
                         break;
-                        case SC_CAT_MOVE :
+                        case ScChangeActionType::Move :
                             pFoundMove = pAction;
                         break;
                         default:
@@ -1514,7 +1514,7 @@ void ScDocument::GetCellChangeTrackNote( const ScAddress &aCellPos, OUString &aT
                     }
                 }
             }
-            if ( eType == SC_CAT_MOVE )
+            if ( eType == ScChangeActionType::Move )
             {
                 ScRange aRange =
                     static_cast<const ScChangeActionMove*>(pAction)->
@@ -1530,14 +1530,14 @@ void ScDocument::GetCellChangeTrackNote( const ScAddress &aCellPos, OUString &aT
     if ( !pFound )
         return;
 
-    if ( pFoundContent && pFound->GetType() != SC_CAT_CONTENT )
+    if ( pFoundContent && pFound->GetType() != ScChangeActionType::Content )
         pFound = pFoundContent;     // Content wins
-    if ( pFoundMove && pFound->GetType() != SC_CAT_MOVE &&
+    if ( pFoundMove && pFound->GetType() != ScChangeActionType::Move &&
             pFoundMove->GetActionNumber() >
             pFound->GetActionNumber() )
         pFound = pFoundMove;        // Move wins
     //  for deleted columns: arrow on left side of row
-    if ( pFound->GetType() == SC_CAT_DELETE_COLS )
+    if ( pFound->GetType() == ScChangeActionType::DeleteColumns )
         bLeftEdge = true;
     DateTime aDT = pFound->GetDateTime();
     aTrackText  = pFound->GetUser();

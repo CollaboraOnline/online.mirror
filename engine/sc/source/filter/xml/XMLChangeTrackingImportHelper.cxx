@@ -110,7 +110,7 @@ ScMyDelAction::~ScMyDelAction()
 }
 
 ScMyMoveAction::ScMyMoveAction()
-    : ScMyBaseAction(SC_CAT_MOVE)
+    : ScMyBaseAction(ScChangeActionType::Move)
 {
 }
 
@@ -119,7 +119,7 @@ ScMyMoveAction::~ScMyMoveAction()
 }
 
 ScMyContentAction::ScMyContentAction()
-    : ScMyBaseAction(SC_CAT_CONTENT)
+    : ScMyBaseAction(ScChangeActionType::Content)
 {
 }
 
@@ -128,7 +128,7 @@ ScMyContentAction::~ScMyContentAction()
 }
 
 ScMyRejAction::ScMyRejAction()
-    : ScMyBaseAction(SC_CAT_REJECT)
+    : ScMyBaseAction(ScChangeActionType::Reject)
 {
 }
 
@@ -152,31 +152,31 @@ void ScXMLChangeTrackingImportHelper::StartChangeAction(const ScChangeActionType
     OSL_ENSURE(!pCurrentAction, "a not inserted action");
     switch (nActionType)
     {
-        case SC_CAT_INSERT_COLS:
-        case SC_CAT_INSERT_ROWS:
-        case SC_CAT_INSERT_TABS:
+        case ScChangeActionType::InsertColumns:
+        case ScChangeActionType::InsertRows:
+        case ScChangeActionType::InsertSheets:
         {
             pCurrentAction = std::make_unique<ScMyInsAction>(nActionType);
         }
         break;
-        case SC_CAT_DELETE_COLS:
-        case SC_CAT_DELETE_ROWS:
-        case SC_CAT_DELETE_TABS:
+        case ScChangeActionType::DeleteColumns:
+        case ScChangeActionType::DeleteRows:
+        case ScChangeActionType::DeleteSheets:
         {
             pCurrentAction = std::make_unique<ScMyDelAction>(nActionType);
         }
         break;
-        case SC_CAT_MOVE:
+        case ScChangeActionType::Move:
         {
             pCurrentAction = std::make_unique<ScMyMoveAction>();
         }
         break;
-        case SC_CAT_CONTENT:
+        case ScChangeActionType::Content:
         {
             pCurrentAction = std::make_unique<ScMyContentAction>();
         }
         break;
-        case SC_CAT_REJECT:
+        case ScChangeActionType::Reject:
         {
             pCurrentAction = std::make_unique<ScMyRejAction>();
         }
@@ -218,7 +218,7 @@ void ScXMLChangeTrackingImportHelper::SetActionInfo(const ScMyActionInfo& aInfo)
 void ScXMLChangeTrackingImportHelper::SetPreviousChange(const sal_uInt32 nPreviousAction,
                             ScMyCellInfo* pCellInfo)
 {
-    OSL_ENSURE(pCurrentAction->nActionType == SC_CAT_CONTENT, "wrong action type");
+    OSL_ENSURE(pCurrentAction->nActionType == ScChangeActionType::Content, "wrong action type");
     ScMyContentAction* pAction = static_cast<ScMyContentAction*>(pCurrentAction.get());
     pAction->nPreviousAction = nPreviousAction;
     pAction->pCellInfo.reset( pCellInfo );
@@ -226,28 +226,28 @@ void ScXMLChangeTrackingImportHelper::SetPreviousChange(const sal_uInt32 nPrevio
 
 void ScXMLChangeTrackingImportHelper::SetPosition(const sal_Int32 nPosition, const sal_Int32 nCount, const sal_Int32 nTable)
 {
-    OSL_ENSURE(((pCurrentAction->nActionType != SC_CAT_MOVE) &&
-                (pCurrentAction->nActionType != SC_CAT_CONTENT) &&
-                (pCurrentAction->nActionType != SC_CAT_REJECT)), "wrong action type");
+    OSL_ENSURE(((pCurrentAction->nActionType != ScChangeActionType::Move) &&
+                (pCurrentAction->nActionType != ScChangeActionType::Content) &&
+                (pCurrentAction->nActionType != ScChangeActionType::Reject)), "wrong action type");
     OSL_ENSURE(nCount > 0, "wrong count");
     switch(pCurrentAction->nActionType)
     {
-        case SC_CAT_INSERT_COLS:
-        case SC_CAT_DELETE_COLS:
+        case ScChangeActionType::InsertColumns:
+        case ScChangeActionType::DeleteColumns:
         {
             pCurrentAction->aBigRange.Set(nPosition, ScBigRange::nRangeMin, nTable,
                                         nPosition + nCount - 1, ScBigRange::nRangeMax, nTable);
         }
         break;
-        case SC_CAT_INSERT_ROWS:
-        case SC_CAT_DELETE_ROWS:
+        case ScChangeActionType::InsertRows:
+        case ScChangeActionType::DeleteRows:
         {
             pCurrentAction->aBigRange.Set(ScBigRange::nRangeMin, nPosition, nTable,
                                         ScBigRange::nRangeMax, nPosition + nCount - 1, nTable);
         }
         break;
-        case SC_CAT_INSERT_TABS:
-        case SC_CAT_DELETE_TABS:
+        case ScChangeActionType::InsertSheets:
+        case ScChangeActionType::DeleteSheets:
         {
             pCurrentAction->aBigRange.Set(ScBigRange::nRangeMin, ScBigRange::nRangeMin, nPosition,
                                         ScBigRange::nRangeMax, ScBigRange::nRangeMax, nPosition + nCount - 1);
@@ -274,8 +274,9 @@ void ScXMLChangeTrackingImportHelper::SetMultiSpanned(const sal_Int16 nTempMulti
 {
     if (nTempMultiSpanned)
     {
-        OSL_ENSURE(((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-                    (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS)), "wrong action type");
+        OSL_ENSURE(((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns)
+                    || (pCurrentAction->nActionType == ScChangeActionType::DeleteRows)),
+                   "wrong action type");
         nMultiSpanned = nTempMultiSpanned;
         nMultiSpannedSlaveCount = 0;
     }
@@ -283,8 +284,8 @@ void ScXMLChangeTrackingImportHelper::SetMultiSpanned(const sal_Int16 nTempMulti
 
 void ScXMLChangeTrackingImportHelper::SetInsertionCutOff(const sal_uInt32 nID, const sal_Int32 nPosition)
 {
-    if ((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS))
+    if ((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pCurrentAction->nActionType == ScChangeActionType::DeleteRows))
     {
         static_cast<ScMyDelAction*>(pCurrentAction.get())->moInsCutOff.emplace( nID, nPosition );
     }
@@ -296,8 +297,8 @@ void ScXMLChangeTrackingImportHelper::SetInsertionCutOff(const sal_uInt32 nID, c
 
 void ScXMLChangeTrackingImportHelper::AddMoveCutOff(const sal_uInt32 nID, const sal_Int32 nStartPosition, const sal_Int32 nEndPosition)
 {
-    if ((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS))
+    if ((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pCurrentAction->nActionType == ScChangeActionType::DeleteRows))
     {
         static_cast<ScMyDelAction*>(pCurrentAction.get())->aMoveCutOffs.push_back(ScMyMoveCutOff(nID, nStartPosition, nEndPosition));
     }
@@ -309,7 +310,7 @@ void ScXMLChangeTrackingImportHelper::AddMoveCutOff(const sal_uInt32 nID, const 
 
 void ScXMLChangeTrackingImportHelper::SetMoveRanges(const ScBigRange& aSourceRange, const ScBigRange& aTargetRange)
 {
-    if (pCurrentAction->nActionType == SC_CAT_MOVE)
+    if (pCurrentAction->nActionType == ScChangeActionType::Move)
     {
          static_cast<ScMyMoveAction*>(pCurrentAction.get())->pMoveRanges.reset( new ScMyMoveRanges(aSourceRange, aTargetRange) );
     }
@@ -321,8 +322,8 @@ void ScXMLChangeTrackingImportHelper::SetMoveRanges(const ScBigRange& aSourceRan
 
 void ScXMLChangeTrackingImportHelper::GetMultiSpannedRange()
 {
-    if ((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS))
+    if ((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pCurrentAction->nActionType == ScChangeActionType::DeleteRows))
     {
         if (nMultiSpannedSlaveCount)
         {
@@ -344,12 +345,12 @@ void ScXMLChangeTrackingImportHelper::GetMultiSpannedRange()
 void ScXMLChangeTrackingImportHelper::AddGenerated(std::unique_ptr<ScMyCellInfo> pCellInfo, const ScBigRange& aBigRange)
 {
     ScMyGenerated aGenerated { aBigRange, 0, std::move(pCellInfo) };
-    if (pCurrentAction->nActionType == SC_CAT_MOVE)
+    if (pCurrentAction->nActionType == ScChangeActionType::Move)
     {
         static_cast<ScMyMoveAction*>(pCurrentAction.get())->aGeneratedList.push_back(std::move(aGenerated));
     }
-    else if ((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS))
+    else if ((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pCurrentAction->nActionType == ScChangeActionType::DeleteRows))
     {
         static_cast<ScMyDelAction*>(pCurrentAction.get())->aGeneratedList.push_back(std::move(aGenerated));
     }
@@ -367,8 +368,8 @@ void ScXMLChangeTrackingImportHelper::EndChangeAction()
         return;
     }
 
-    if ((pCurrentAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pCurrentAction->nActionType == SC_CAT_DELETE_ROWS))
+    if ((pCurrentAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pCurrentAction->nActionType == ScChangeActionType::DeleteRows))
         GetMultiSpannedRange();
 
     if  (pCurrentAction->nActionNumber > 0)
@@ -493,9 +494,9 @@ void ScXMLChangeTrackingImportHelper::SetDeletionDependencies(ScMyDelAction* pAc
 {
     if (!pAction->aGeneratedList.empty())
     {
-        OSL_ENSURE(((pAction->nActionType == SC_CAT_DELETE_COLS) ||
-            (pAction->nActionType == SC_CAT_DELETE_ROWS) ||
-            (pAction->nActionType == SC_CAT_DELETE_TABS)), "wrong action type");
+        OSL_ENSURE(((pAction->nActionType == ScChangeActionType::DeleteColumns) ||
+            (pAction->nActionType == ScChangeActionType::DeleteRows) ||
+            (pAction->nActionType == ScChangeActionType::DeleteSheets)), "wrong action type");
         if (pDelAct)
         {
             for (const ScMyGenerated & rGenerated : pAction->aGeneratedList)
@@ -508,9 +509,9 @@ void ScXMLChangeTrackingImportHelper::SetDeletionDependencies(ScMyDelAction* pAc
     }
     if (pAction->moInsCutOff)
     {
-        OSL_ENSURE(((pAction->nActionType == SC_CAT_DELETE_COLS) ||
-            (pAction->nActionType == SC_CAT_DELETE_ROWS) ||
-            (pAction->nActionType == SC_CAT_DELETE_TABS)), "wrong action type");
+        OSL_ENSURE(((pAction->nActionType == ScChangeActionType::DeleteColumns) ||
+            (pAction->nActionType == ScChangeActionType::DeleteRows) ||
+            (pAction->nActionType == ScChangeActionType::DeleteSheets)), "wrong action type");
         ScChangeAction* pChangeAction = pTrack->GetAction(pAction->moInsCutOff->nID);
         if (pChangeAction && pChangeAction->IsInsertType())
         {
@@ -526,14 +527,14 @@ void ScXMLChangeTrackingImportHelper::SetDeletionDependencies(ScMyDelAction* pAc
     if (pAction->aMoveCutOffs.empty())
         return;
 
-    OSL_ENSURE(((pAction->nActionType == SC_CAT_DELETE_COLS) ||
-        (pAction->nActionType == SC_CAT_DELETE_ROWS) ||
-        (pAction->nActionType == SC_CAT_DELETE_TABS)), "wrong action type");
+    OSL_ENSURE(((pAction->nActionType == ScChangeActionType::DeleteColumns) ||
+        (pAction->nActionType == ScChangeActionType::DeleteRows) ||
+        (pAction->nActionType == ScChangeActionType::DeleteSheets)), "wrong action type");
     for (auto it = pAction->aMoveCutOffs.crbegin(); it != pAction->aMoveCutOffs.crend(); ++it)
     {
         const ScMyMoveCutOff & rCutOff  = *it;
         ScChangeAction* pChangeAction = pTrack->GetAction(rCutOff.nID);
-        if (pChangeAction && (pChangeAction->GetType() == SC_CAT_MOVE))
+        if (pChangeAction && (pChangeAction->GetType() == ScChangeActionType::Move))
         {
             ScChangeActionMove* pMoveAction = static_cast<ScChangeActionMove*>(pChangeAction);
             if (pDelAct)
@@ -553,7 +554,7 @@ void ScXMLChangeTrackingImportHelper::SetMovementDependencies(ScMyMoveAction* pA
     if (pAction->aGeneratedList.empty())
         return;
 
-    if (pAction->nActionType == SC_CAT_MOVE)
+    if (pAction->nActionType == ScChangeActionType::Move)
     {
         if (pMoveAct)
         {
@@ -572,9 +573,9 @@ void ScXMLChangeTrackingImportHelper::SetContentDependencies(const ScMyContentAc
     if (!pActContent || !pAction->nPreviousAction)
         return;
 
-    OSL_ENSURE(pAction->nActionType == SC_CAT_CONTENT, "wrong action type");
+    OSL_ENSURE(pAction->nActionType == ScChangeActionType::Content, "wrong action type");
     ScChangeAction* pPrevAct = pTrack->GetAction(pAction->nPreviousAction);
-    if (!pPrevAct || pPrevAct->GetType() != SC_CAT_CONTENT)
+    if (!pPrevAct || pPrevAct->GetType() != ScChangeActionType::Content)
         return;
 
     ScChangeActionContent* pPrevActContent = static_cast<ScChangeActionContent*>(pPrevAct);
@@ -606,7 +607,7 @@ void ScXMLChangeTrackingImportHelper::SetDependencies(ScMyBaseAction* pAction, S
                 const ScMyDeleted & rDeleted  = *it;
                 pAct->SetDeletedInThis(rDeleted.nID, pTrack);
                 ScChangeAction* pDeletedAct = pTrack->GetAction(rDeleted.nID);
-                if ((pDeletedAct->GetType() == SC_CAT_CONTENT) && rDeleted.pCellInfo)
+                if ((pDeletedAct->GetType() == ScChangeActionType::Content) && rDeleted.pCellInfo)
                 {
                     ScChangeActionContent* pContentAct = static_cast<ScChangeActionContent*>(pDeletedAct);
                     if (rDeleted.pCellInfo)
@@ -623,12 +624,12 @@ void ScXMLChangeTrackingImportHelper::SetDependencies(ScMyBaseAction* pAction, S
             }
             pAction->aDeletedList.clear();
         }
-        if ((pAction->nActionType == SC_CAT_DELETE_COLS) ||
-            (pAction->nActionType == SC_CAT_DELETE_ROWS))
+        if ((pAction->nActionType == ScChangeActionType::DeleteColumns) ||
+            (pAction->nActionType == ScChangeActionType::DeleteRows))
             SetDeletionDependencies(static_cast<ScMyDelAction*>(pAction), static_cast<ScChangeActionDel*>(pAct));
-        else if (pAction->nActionType == SC_CAT_MOVE)
+        else if (pAction->nActionType == ScChangeActionType::Move)
             SetMovementDependencies(static_cast<ScMyMoveAction*>(pAction), static_cast<ScChangeActionMove*>(pAct));
-        else if (pAction->nActionType == SC_CAT_CONTENT)
+        else if (pAction->nActionType == ScChangeActionType::Content)
             SetContentDependencies(static_cast<ScMyContentAction*>(pAction), static_cast<ScChangeActionContent*>(pAct), rDoc);
     }
     else
@@ -727,35 +728,35 @@ void ScXMLChangeTrackingImportHelper::CreateChangeTrack(ScDocument* pDoc)
 
         switch (rAction->nActionType)
         {
-            case SC_CAT_INSERT_COLS:
-            case SC_CAT_INSERT_ROWS:
-            case SC_CAT_INSERT_TABS:
+            case ScChangeActionType::InsertColumns:
+            case ScChangeActionType::InsertRows:
+            case ScChangeActionType::InsertSheets:
             {
                 pAction = CreateInsertAction(static_cast<ScMyInsAction*>(rAction.get()));
             }
             break;
-            case SC_CAT_DELETE_COLS:
-            case SC_CAT_DELETE_ROWS:
-            case SC_CAT_DELETE_TABS:
+            case ScChangeActionType::DeleteColumns:
+            case ScChangeActionType::DeleteRows:
+            case ScChangeActionType::DeleteSheets:
             {
                 ScMyDelAction* pDelAct = static_cast<ScMyDelAction*>(rAction.get());
                 pAction = CreateDeleteAction(pDelAct);
                 CreateGeneratedActions(pDelAct->aGeneratedList, *pDoc);
             }
             break;
-            case SC_CAT_MOVE:
+            case ScChangeActionType::Move:
             {
                 ScMyMoveAction* pMovAct = static_cast<ScMyMoveAction*>(rAction.get());
                 pAction = CreateMoveAction(pMovAct);
                 CreateGeneratedActions(pMovAct->aGeneratedList, *pDoc);
             }
             break;
-            case SC_CAT_CONTENT:
+            case ScChangeActionType::Content:
             {
                 pAction = CreateContentAction(static_cast<ScMyContentAction*>(rAction.get()), *pDoc);
             }
             break;
-            case SC_CAT_REJECT:
+            case ScChangeActionType::Reject:
             {
                 pAction = CreateRejectionAction(static_cast<ScMyRejAction*>(rAction.get()));
             }
@@ -784,7 +785,7 @@ void ScXMLChangeTrackingImportHelper::CreateChangeTrack(ScDocument* pDoc)
     {
         SetDependencies(aItr->get(), *pDoc);
 
-        if ((*aItr)->nActionType == SC_CAT_CONTENT)
+        if ((*aItr)->nActionType == ScChangeActionType::Content)
             ++aItr;
         else
             aItr = aActions.erase(aItr);
@@ -792,7 +793,7 @@ void ScXMLChangeTrackingImportHelper::CreateChangeTrack(ScDocument* pDoc)
 
     for (const auto& rxAction : aActions)
     {
-        OSL_ENSURE(rxAction->nActionType == SC_CAT_CONTENT, "wrong action type");
+        OSL_ENSURE(rxAction->nActionType == ScChangeActionType::Content, "wrong action type");
         SetNewCell(static_cast<ScMyContentAction*>(rxAction.get()), *pDoc);
     }
     aActions.clear();

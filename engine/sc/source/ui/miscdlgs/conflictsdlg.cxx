@@ -254,7 +254,7 @@ void ScConflictsResolver::HandleAction( ScChangeAction* pAction, bool bIsSharedA
             ScConflictAction eConflictAction = pConflictEntry->meConflictAction;
             if ( eConflictAction == SC_CONFLICT_ACTION_KEEP_MINE )
             {
-                if ( pAction->GetType() == SC_CAT_CONTENT )
+                if ( pAction->GetType() == ScChangeActionType::Content )
                 {
                     if ( bHandleContentAction )
                     {
@@ -280,7 +280,7 @@ void ScConflictsResolver::HandleAction( ScChangeAction* pAction, bool bIsSharedA
             ScConflictAction eConflictAction = pConflictEntry->meConflictAction;
             if ( eConflictAction == SC_CONFLICT_ACTION_KEEP_MINE )
             {
-                if ( pAction->GetType() == SC_CAT_CONTENT )
+                if ( pAction->GetType() == ScChangeActionType::Content )
                 {
                     if ( bHandleContentAction )
                     {
@@ -299,7 +299,7 @@ void ScConflictsResolver::HandleAction( ScChangeAction* pAction, bool bIsSharedA
             }
             else if ( eConflictAction == SC_CONFLICT_ACTION_KEEP_OTHER )
             {
-                if ( pAction->GetType() == SC_CAT_CONTENT )
+                if ( pAction->GetType() == ScChangeActionType::Content )
                 {
                     if ( bHandleContentAction )
                     {
@@ -459,7 +459,7 @@ IMPL_LINK_NOARG(ScConflictsDlg, UpdateSelectionHdl, Timer *, void)
             if  (pUserData)
             {
                 ScChangeAction* pAction = static_cast< ScChangeAction* >( pUserData->pData );
-                if ( pAction && ( pAction->GetType() != SC_CAT_DELETE_TABS ) &&
+                if ( pAction && ( pAction->GetType() != ScChangeActionType::DeleteSheets ) &&
                      ( pAction->IsClickable() || pAction->IsVisible() ) )
                 {
                     aActions.push_back(pAction);
@@ -581,7 +581,7 @@ void ScConflictsDlg::UpdateView()
                     if (ScChangeAction* pAction = pSharedTrack->GetAction(aSharedAction))
                     {
                         // only display shared top content entries
-                        if ( pAction->GetType() == SC_CAT_CONTENT )
+                        if ( pAction->GetType() == ScChangeActionType::Content )
                         {
                             ScChangeActionContent* pNextContent = dynamic_cast<ScChangeActionContent&>(*pAction).GetNextContent();
                             if ( pNextContent && rConflictEntry.HasSharedAction( pNextContent->GetActionNumber() ) )
@@ -603,7 +603,7 @@ void ScConflictsDlg::UpdateView()
                     if (ScChangeAction* pAction = pOwnTrack->GetAction(aOwnAction))
                     {
                         // only display own top content entries
-                        if ( pAction->GetType() == SC_CAT_CONTENT )
+                        if ( pAction->GetType() == ScChangeActionType::Content )
                         {
                             ScChangeActionContent* pNextContent = dynamic_cast<ScChangeActionContent&>(*pAction).GetNextContent();
                             if ( pNextContent && rConflictEntry.HasOwnAction( pNextContent->GetActionNumber() ) )

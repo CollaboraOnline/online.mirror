@@ -307,15 +307,15 @@ OUString* ScAcceptChgDlg::MakeTypeString(ScChangeActionType eType)
     switch(eType)
     {
 
-        case SC_CAT_INSERT_COLS:    pStr=&aStrInsertCols;break;
-        case SC_CAT_INSERT_ROWS:    pStr=&aStrInsertRows;break;
-        case SC_CAT_INSERT_TABS:    pStr=&aStrInsertTabs;break;
-        case SC_CAT_DELETE_COLS:    pStr=&aStrDeleteCols;break;
-        case SC_CAT_DELETE_ROWS:    pStr=&aStrDeleteRows;break;
-        case SC_CAT_DELETE_TABS:    pStr=&aStrDeleteTabs;break;
-        case SC_CAT_MOVE:           pStr=&aStrMove;break;
-        case SC_CAT_CONTENT:        pStr=&aStrContent;break;
-        case SC_CAT_REJECT:         pStr=&aStrReject;break;
+        case ScChangeActionType::InsertColumns:    pStr=&aStrInsertCols;break;
+        case ScChangeActionType::InsertRows:    pStr=&aStrInsertRows;break;
+        case ScChangeActionType::InsertSheets:    pStr=&aStrInsertTabs;break;
+        case ScChangeActionType::DeleteColumns:    pStr=&aStrDeleteCols;break;
+        case ScChangeActionType::DeleteRows:    pStr=&aStrDeleteRows;break;
+        case ScChangeActionType::DeleteSheets:    pStr=&aStrDeleteTabs;break;
+        case ScChangeActionType::Move:           pStr=&aStrMove;break;
+        case ScChangeActionType::Content:        pStr=&aStrContent;break;
+        case ScChangeActionType::Reject:         pStr=&aStrReject;break;
         default:                    pStr=&aUnknown;break;
     }
     return pStr;
@@ -334,7 +334,7 @@ bool ScAcceptChgDlg::IsValidAction(const ScChangeAction* pScChangeAction)
     ScChangeActionType eType=pScChangeAction->GetType();
     OUString aDesc;
 
-    if(eType==SC_CAT_CONTENT)
+    if(eType==ScChangeActionType::Content)
     {
         if(!pScChangeAction->IsDialogParent())
             aDesc = pScChangeAction->GetDescription(*pDoc, true);
@@ -396,7 +396,7 @@ std::unique_ptr<weld::TreeIter> ScAcceptChgDlg::AppendChangeAction(
     pNewData->nCol  = aRef.aStart.Col();
     pNewData->nTable= aRef.aStart.Tab();
 
-    if(eType==SC_CAT_CONTENT)
+    if(eType==ScChangeActionType::Content)
     {
         if(pScChangeAction->IsDialogParent())
         {
@@ -561,7 +561,7 @@ std::unique_ptr<weld::TreeIter> ScAcceptChgDlg::AppendFilteredAction(
         pNewData->nCol  = aRef.aStart.Col();
         pNewData->nTable= aRef.aStart.Tab();
 
-        if(eType==SC_CAT_CONTENT)
+        if(eType==ScChangeActionType::Content)
         {
             if(pScChangeAction->IsDialogParent())
             {
@@ -874,7 +874,7 @@ IMPL_LINK( ScAcceptChgDlg, RejectHandle, SvxTPView*, pRef, void )
             if (pEntryData)
             {
                 ScChangeAction* pScChangeAction= static_cast<ScChangeAction*>(pEntryData->pData);
-                if (pScChangeAction->GetType()==SC_CAT_INSERT_TABS)
+                if (pScChangeAction->GetType()==ScChangeActionType::InsertSheets)
                     pViewData->SetTabNo(0);
                 pChanges->Reject(pScChangeAction);
             }
@@ -907,7 +907,7 @@ IMPL_LINK( ScAcceptChgDlg, AcceptHandle, SvxTPView*, pRef, void )
             {
                 ScChangeAction* pScChangeAction=
                         static_cast<ScChangeAction*>(pEntryData->pData);
-                if(pScChangeAction->GetType()==SC_CAT_CONTENT)
+                if(pScChangeAction->GetType()==ScChangeActionType::Content)
                 {
                     if(pEntryData->nInfo==RD_SPECIAL_CONTENT)
                         pChanges->SelectContent(pScChangeAction,true);
@@ -1061,7 +1061,7 @@ bool ScAcceptChgDlg::InsertContentChildren(ScChangeActionMap* pActionMap, const 
     // position don't insert the first dependent MatrixReference as the special
     // content (original value) but insert the predecessor of the MatrixOrigin
     // itself instead.
-    if ( pScChangeAction->GetType() == SC_CAT_CONTENT &&
+    if ( pScChangeAction->GetType() == ScChangeActionType::Content &&
             static_cast<const ScChangeActionContent*>(pScChangeAction)->IsMatrixOrigin() )
     {
         pActionMap->insert( ::std::make_pair( pScChangeAction->GetActionNumber(),
@@ -1224,15 +1224,15 @@ bool ScAcceptChgDlg::Expand(const ScChangeTrack* pChanges, const ScChangeAction*
 
         switch(pScChangeAction->GetType())
         {
-            case SC_CAT_CONTENT:
+            case ScChangeActionType::Content:
             {
                 InsertContentChildren(&aActionMap, rEntry);
                 bTheTestFlag=!bHasFilterEntry;
                 break;
             }
-            case SC_CAT_DELETE_COLS:
-            case SC_CAT_DELETE_ROWS:
-            case SC_CAT_DELETE_TABS:
+            case ScChangeActionType::DeleteColumns:
+            case ScChangeActionType::DeleteRows:
+            case ScChangeActionType::DeleteSheets:
             {
                 InsertDeletedChildren(pScChangeAction, &aActionMap, rEntry);
                 bTheTestFlag=!bHasFilterEntry;
@@ -1271,14 +1271,14 @@ IMPL_LINK(ScAcceptChgDlg, ExpandingHandle, const weld::TreeIter&, rEntry, bool)
 
                 switch (pScChangeAction->GetType())
                 {
-                    case SC_CAT_CONTENT:
+                    case ScChangeActionType::Content:
                     {
                         bTheTestFlag = InsertContentChildren( &aActionMap, rEntry );
                         break;
                     }
-                    case SC_CAT_DELETE_COLS:
-                    case SC_CAT_DELETE_ROWS:
-                    case SC_CAT_DELETE_TABS:
+                    case ScChangeActionType::DeleteColumns:
+                    case ScChangeActionType::DeleteRows:
+                    case ScChangeActionType::DeleteSheets:
                     {
                         bTheTestFlag = InsertDeletedChildren( pScChangeAction, &aActionMap, rEntry );
                         break;
@@ -1553,8 +1553,8 @@ IMPL_LINK_NOARG(ScAcceptChgDlg, UpdateSelectionHdl, Timer *, void)
             bAcceptFlag &= pEntryData->bIsAcceptable;
 
             const ScChangeAction* pScChangeAction = static_cast<ScChangeAction*>(pEntryData->pData);
-            if( pScChangeAction && (pScChangeAction->GetType() != SC_CAT_DELETE_TABS) &&
-                    (!pEntryData->bDisabled || pScChangeAction->IsVisible()) )
+            if (pScChangeAction && (pScChangeAction->GetType() != ScChangeActionType::DeleteSheets)
+                && (!pEntryData->bDisabled || pScChangeAction->IsVisible()))
             {
                 aActions.push_back(pScChangeAction);
             }

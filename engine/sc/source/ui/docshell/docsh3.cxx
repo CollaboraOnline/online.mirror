@@ -697,7 +697,7 @@ ScChangeAction* ScDocShell::GetChangeAction( const ScAddress& rPos )
     {
         ScChangeActionType eType = pAction->GetType();
         //! ScViewUtil::IsActionShown( *pAction, *pSettings, *pDoc )...
-        if ( pAction->IsVisible() && eType != SC_CAT_DELETE_TABS )
+        if ( pAction->IsVisible() && eType != ScChangeActionType::DeleteSheets )
         {
             if ( pAction->GetBigRange().aStart.Tab() == nTab )
             {
@@ -707,7 +707,7 @@ ScChangeAction* ScDocShell::GetChangeAction( const ScAddress& rPos )
                     pFound = pAction;       // the last one wins
                 }
             }
-            if ( pAction->GetType() == SC_CAT_MOVE )
+            if ( pAction->GetType() == ScChangeActionType::Move )
             {
                 ScRange aRange =
                     static_cast<const ScChangeActionMove*>(pAction)->
@@ -728,9 +728,9 @@ ScRange ScDocShell::GetChangeActionRange( const ScChangeAction& rAction, const S
 {
     ScRange aRange = rAction.GetBigRange().MakeRange( rDoc );
     // a deleted row or column is marked on the line that took its place
-    if ( rAction.GetType() == SC_CAT_DELETE_ROWS )
+    if ( rAction.GetType() == ScChangeActionType::DeleteRows )
         aRange.aEnd.SetRow( aRange.aStart.Row() );
-    else if ( rAction.GetType() == SC_CAT_DELETE_COLS )
+    else if ( rAction.GetType() == ScChangeActionType::DeleteColumns )
         aRange.aEnd.SetCol( aRange.aStart.Col() );
     return aRange;
 }
@@ -747,7 +747,8 @@ std::vector<ScChangeAction*> ScDocShell::GetPendingChangeActions( const ScRangeL
         // Sheet insertions and deletions have no cell to stand on, so only
         // the dialog and the all-at-once commands reach them.
         ScChangeActionType eType = pAction->GetType();
-        if (!pAction->IsDialogRoot() || eType == SC_CAT_INSERT_TABS || eType == SC_CAT_DELETE_TABS)
+        if (!pAction->IsDialogRoot() || eType == ScChangeActionType::InsertSheets
+            || eType == ScChangeActionType::DeleteSheets)
             continue;
         if (pRanges && !pRanges->Intersects( GetChangeActionRange( *pAction, *m_pDocument ) ))
             continue;
@@ -772,7 +773,7 @@ void ScDocShell::AcceptOrRejectChanges( const std::vector<ScChangeAction*>& rAct
             continue;
         if (!bAccept)
             bChanged |= pTrack->Reject( pAction );
-        else if (pAction->GetType() == SC_CAT_CONTENT)
+        else if (pAction->GetType() == ScChangeActionType::Content)
             bChanged |= pTrack->SelectContent( pAction );
         else
             bChanged |= pTrack->Accept( pAction );
@@ -1033,14 +1034,14 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
             ScChangeActionType eType = pThisAction->GetType();
             switch ( eType )
             {
-                case SC_CAT_INSERT_COLS :
-                case SC_CAT_INSERT_ROWS :
-                case SC_CAT_INSERT_TABS :
+                case ScChangeActionType::InsertColumns :
+                case ScChangeActionType::InsertRows :
+                case ScChangeActionType::InsertSheets :
                     pSourceTrack->AppendInsert( pThisAction->GetBigRange().MakeRange( GetDocument() ) );
                 break;
-                case SC_CAT_DELETE_COLS :
-                case SC_CAT_DELETE_ROWS :
-                case SC_CAT_DELETE_TABS :
+                case ScChangeActionType::DeleteColumns :
+                case ScChangeActionType::DeleteRows :
+                case ScChangeActionType::DeleteSheets :
                 {
                     const ScChangeActionDel* pDel = static_cast<const ScChangeActionDel*>(pThisAction);
                     if ( pDel->IsTopDelete() && !pDel->IsTabDeleteCol() )
@@ -1051,7 +1052,7 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                     }
                 }
                 break;
-                case SC_CAT_MOVE :
+                case ScChangeActionType::Move :
                 {
                     const ScChangeActionMove* pMove = static_cast<const ScChangeActionMove*>(pThisAction);
                     pSourceTrack->AppendMove( pMove->GetFromRange().MakeRange( GetDocument() ),
@@ -1108,7 +1109,7 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                 //! ??? save action somewhere else  ???
 #if OSL_DEBUG_LEVEL > 0
                 OUString aValue;
-                if ( eSourceType == SC_CAT_CONTENT )
+                if ( eSourceType == ScChangeActionType::Content )
                     aValue = static_cast<const ScChangeActionContent*>(pSourceAction)->GetNewString( *m_pDocument );
                 SAL_WARN( "sc", aValue << " omitted");
 #endif
@@ -1163,7 +1164,7 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                     rMarkData.SelectOneTable( aSourceRange.aStart.Tab() );
                     switch ( eSourceType )
                     {
-                        case SC_CAT_CONTENT:
+                        case ScChangeActionType::Content:
                         {
                             //! Test if it was at the very bottom in the document, then automatic
                             //! row insert ???
@@ -1198,23 +1199,23 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                             }
                         }
                         break;
-                        case SC_CAT_INSERT_TABS :
+                        case ScChangeActionType::InsertSheets :
                         {
                             OUString aName;
                             m_pDocument->CreateValidTabName( aName );
                             (void)GetDocFunc().InsertTable( aSourceRange.aStart.Tab(), aName, true, false );
                         }
                         break;
-                        case SC_CAT_INSERT_ROWS:
+                        case ScChangeActionType::InsertRows:
                             (void)GetDocFunc().InsertCells( aSourceRange, nullptr, INS_INSROWS_BEFORE, true, false );
                         break;
-                        case SC_CAT_INSERT_COLS:
+                        case ScChangeActionType::InsertColumns:
                             (void)GetDocFunc().InsertCells( aSourceRange, nullptr, INS_INSCOLS_BEFORE, true, false );
                         break;
-                        case SC_CAT_DELETE_TABS :
+                        case ScChangeActionType::DeleteSheets :
                             (void)GetDocFunc().DeleteTable( aSourceRange.aStart.Tab(), true );
                         break;
-                        case SC_CAT_DELETE_ROWS:
+                        case ScChangeActionType::DeleteRows:
                         {
                             const ScChangeActionDel* pDel = static_cast<const ScChangeActionDel*>(pSourceAction);
                             if ( pDel->IsTopDelete() )
@@ -1234,7 +1235,7 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                             }
                         }
                         break;
-                        case SC_CAT_DELETE_COLS:
+                        case ScChangeActionType::DeleteColumns:
                         {
                             const ScChangeActionDel* pDel = static_cast<const ScChangeActionDel*>(pSourceAction);
                             if ( pDel->IsTopDelete() && !pDel->IsTabDeleteCol() )
@@ -1244,7 +1245,7 @@ void ScDocShell::MergeDocument( ScDocument& rOtherDoc, bool bShared, bool bCheck
                             }
                         }
                         break;
-                        case SC_CAT_MOVE :
+                        case ScChangeActionType::Move :
                         {
                             const ScChangeActionMove* pMove = static_cast<const ScChangeActionMove*>(pSourceAction);
                             ScRange aFromRange( pMove->GetFromRange().MakeRange( GetDocument() ) );
