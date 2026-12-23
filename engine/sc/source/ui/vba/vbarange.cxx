@@ -1412,8 +1412,7 @@ static uno::Reference< XCollection >
 lcl_setupBorders( const uno::Reference< excel::XRange >& xParentRange, const uno::Reference<cpo::uno::XComponentContext>& xContext,  const uno::Reference< table::XCellRange >& xRange  )
 {
     uno::Reference< XHelperInterface > xParent( xParentRange, uno::UNO_QUERY_THROW );
-    ScDocument& rDoc = getDocumentFromRange(xRange);
-    ScVbaPalette aPalette( rDoc.GetDocumentShell() );
+    ScVbaPalette aPalette( getDocShellFromRange(xRange) );
     uno::Reference< XCollection > borders( new ScVbaBorders( xParent, xContext, xRange, aPalette ) );
     return borders;
 }
@@ -2171,13 +2170,12 @@ uno::Reference < excel::XFont >
 ScVbaRange::Font()
 {
     uno::Reference< beans::XPropertySet > xProps(mxRange, ::uno::UNO_QUERY );
-    ScDocument& rDoc = getScDocument();
     if ( mxRange.is() )
         xProps.set(mxRange, ::uno::UNO_QUERY );
     else if ( mxRanges.is() )
         xProps.set(mxRanges, ::uno::UNO_QUERY );
 
-    ScVbaPalette aPalette( rDoc.GetDocumentShell() );
+    ScVbaPalette aPalette( getScDocShell() );
     ScCellRangeObj* pRangeObj = nullptr;
     try
     {
@@ -2729,7 +2727,7 @@ ScVbaRange::getWrapText()
 uno::Reference< excel::XInterior > ScVbaRange::Interior( )
 {
     uno::Reference< beans::XPropertySet > xProps( mxRange, uno::UNO_QUERY_THROW );
-    return new ScVbaInterior ( this, mxContext, xProps, &getScDocument() );
+    return new ScVbaInterior ( this, mxContext, xProps, getScDocShell() );
 }
 uno::Reference< excel::XRange >
 ScVbaRange::Range( const cpo::uno::Any &Cell1, const cpo::uno::Any &Cell2 )
@@ -3708,9 +3706,8 @@ ScVbaRange::characters( const cpo::uno::Any& Start, const cpo::uno::Any& Length 
     if ( !isSingleCellRange() )
         throw cpo::uno::RuntimeException(u"Can't create Characters property for multicell range "_ustr );
     uno::Reference< text::XSimpleText > xSimple(mxRange->getCellByPosition(0,0) , uno::UNO_QUERY_THROW );
-    ScDocument& rDoc = getDocumentFromRange(mxRange);
 
-    ScVbaPalette aPalette( rDoc.GetDocumentShell() );
+    ScVbaPalette aPalette( getDocShellFromRange(mxRange) );
     return new ScVbaCharacters( this, mxContext, aPalette, xSimple, Start, Length );
 }
 

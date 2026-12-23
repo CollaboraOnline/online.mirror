@@ -1681,11 +1681,7 @@ OUString
     SolarMutexGuard g;
 
     OUString aName = ScResId(STR_ACC_DOC_SPREADSHEET);
-    ScDocument* pScDoc = GetDocument();
-    if (!pScDoc)
-        return aName;
-
-    ScDocShell* pObjSh = pScDoc->GetDocumentShell();
+    ScDocShell* pObjSh = GetDocShell();
     if (!pObjSh)
         return aName;
 
@@ -2069,6 +2065,11 @@ const OUString & ScAccessibleDocument::GetCurrentCellDescription()
 ScDocument *ScAccessibleDocument::GetDocument() const
 {
     return mpViewShell ? &mpViewShell->GetViewData().GetDocument() : nullptr;
+}
+
+ScDocShell* ScAccessibleDocument::GetDocShell() const
+{
+    return mpViewShell ? mpViewShell->GetViewData().GetDocShell() : nullptr;
 }
 
 ScAddress   ScAccessibleDocument::GetCurCellAddress() const

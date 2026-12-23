@@ -28,14 +28,14 @@
 
 #include <tools/color.hxx>
 
-class ScDocument;
+class ScDocShell;
 
 typedef InheritedHelperInterfaceWeakImpl< ov::excel::XInterior > ScVbaInterior_BASE;
 
 class ScVbaInterior final :  public ScVbaInterior_BASE
 {
     cpo::uno::Reference< css::beans::XPropertySet > m_xProps;
-    ScDocument* m_pScDoc;
+    ScDocShell* m_pDocShell;
     Color m_aPattColor;
     sal_Int32 m_nPattern;
 
@@ -56,7 +56,7 @@ class ScVbaInterior final :  public ScVbaInterior_BASE
 public:
         /// @throws css::lang::IllegalArgumentException
         ScVbaInterior( const cpo::uno::Reference< ov::XHelperInterface >& xParent,  const cpo::uno::Reference< cpo::uno::XComponentContext >& xContext,
-                 cpo::uno::Reference< css::beans::XPropertySet > xProps, ScDocument* pScDoc = nullptr);
+                 cpo::uno::Reference< css::beans::XPropertySet > xProps, ScDocShell* pDocShell = nullptr);
 
     virtual cpo::uno::Any getColor() override ;
     virtual void setColor( const cpo::uno::Any& _color ) override ;

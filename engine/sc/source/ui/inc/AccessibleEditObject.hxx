@@ -33,6 +33,7 @@ namespace accessibility
     class AccessibleTextHelper;
 }
 class EditView;
+class ScDocShell;
 class ScTextWnd;
 namespace vcl { class Window; }
 
@@ -159,7 +160,7 @@ private:
     bool IsDefunc(sal_Int64 nParentStates);
 
     void CreateTextHelper();
-    ScDocument *m_pScDoc;
+    ScDocShell* m_pDocShell;
     ScAddress m_curCellAddress;
 
     ///=====  XAccessibleComponent  ============================================

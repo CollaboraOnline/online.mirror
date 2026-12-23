@@ -115,6 +115,7 @@ public:
 
     const ScPreviewLocationData& GetLocationData();
     ScDocument&     GetDocument();
+    ScDocShell*     GetDocShell() { return pDocShell; }
     ScPreview*      GetPreview() { return pPreview; }
 };
 

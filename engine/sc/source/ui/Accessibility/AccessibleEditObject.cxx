@@ -66,7 +66,7 @@ ScAccessibleEditObject::ScAccessibleEditObject(const rtl::Reference<comphelper::
     , mpTextWnd(nullptr)
     , meObjectType(eObjectType)
     , mbHasFocus(false)
-    , m_pScDoc(nullptr)
+    , m_pDocShell(nullptr)
 {
     InitAcc(rpParent, pEditView, rName, rDescription);
 }
@@ -78,7 +78,7 @@ ScAccessibleEditObject::ScAccessibleEditObject(EditObjectType eObjectType)
     , mpTextWnd(nullptr)
     , meObjectType(eObjectType)
     , mbHasFocus(false)
-    , m_pScDoc(nullptr)
+    , m_pDocShell(nullptr)
 {
 }
 
@@ -99,7 +99,7 @@ void ScAccessibleEditObject::InitAcc(
         const ScAccessibleDocument* pAccDoc = static_cast<ScAccessibleDocument*>(rpParent.get());
         if (pAccDoc)
         {
-            m_pScDoc = pAccDoc->GetDocument();
+            m_pDocShell = pAccDoc->GetDocShell();
             m_curCellAddress =pAccDoc->GetCurCellAddress();
         }
     }
@@ -366,31 +366,27 @@ sal_Int32 ScAccessibleEditObject::GetFgBgColor( const OUString &strPropColor)
 {
     SolarMutexGuard aGuard;
     sal_Int32 nColor(0);
-    if (m_pScDoc)
+    if (m_pDocShell)
     {
-        ScDocShell* pObjSh = m_pScDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = m_pDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(m_curCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(m_curCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(m_curCellAddress.Col(), m_curCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(m_curCellAddress.Col(), m_curCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
+                        if (xCellProps.is())
                         {
-                            uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
-                            if (xCellProps.is())
-                            {
-                                cpo::uno::Any aAny = xCellProps->getPropertyValue(strPropColor);
-                                aAny >>= nColor;
-                            }
+                            cpo::uno::Any aAny = xCellProps->getPropertyValue(strPropColor);
+                            aAny >>= nColor;
                         }
                     }
                 }

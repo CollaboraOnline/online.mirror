@@ -1493,9 +1493,7 @@ OUString ScAccessibleDocumentPagePreview::getAccessibleName()
     SolarMutexGuard g;
 
     OUString aName = ScResId(STR_ACC_DOC_SPREADSHEET);
-    ScDocument& rScDoc = mpViewShell->GetDocument();
-
-    ScDocShell* pObjSh = rScDoc.GetDocumentShell();
+    ScDocShell* pObjSh = mpViewShell->GetDocShell();
     if (!pObjSh)
         return aName;
 

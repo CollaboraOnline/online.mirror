@@ -209,6 +209,7 @@ private:
     tools::Rectangle GetVisibleArea_Impl();
 public:
     ScDocument *GetDocument() const ;
+    ScDocShell* GetDocShell() const;
     ScAddress   GetCurCellAddress() const;
 
     virtual sal_Int32 getForeground(  ) override;

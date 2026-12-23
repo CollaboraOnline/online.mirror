@@ -965,7 +965,7 @@ ScDocShell* ScAccessiblePreviewCellTextData::GetDocShell(ScPreviewShell* pViewSh
 {
     ScDocShell* pDocSh = nullptr;
     if (pViewShell)
-        pDocSh = pViewShell->GetDocument().GetDocumentShell();
+        pDocSh = pViewShell->GetDocShell();
     return pDocSh;
 }
 
@@ -1064,7 +1064,7 @@ ScDocShell* ScAccessiblePreviewHeaderCellTextData::GetDocShell(ScPreviewShell* p
 {
     ScDocShell* pDocSh = nullptr;
     if (pViewShell)
-        pDocSh = pViewShell->GetDocument().GetDocumentShell();
+        pDocSh = pViewShell->GetDocShell();
     return pDocSh;
 }
 
@@ -1078,7 +1078,7 @@ ScAccessibleHeaderTextData::ScAccessibleHeaderTextData(ScPreviewShell* pViewShel
     meAdjust(eAdjust)
 {
     if (pViewShell)
-        mpDocSh = pViewShell->GetDocument().GetDocumentShell();
+        mpDocSh = pViewShell->GetDocShell();
     if (mpDocSh)
         mpDocSh->GetDocument().AddUnoObject(*this);
 }
@@ -1198,7 +1198,7 @@ ScAccessibleNoteTextData::ScAccessibleNoteTextData(ScPreviewShell* pViewShell,
     mbDataValid(false)
 {
     if (pViewShell)
-        mpDocSh = pViewShell->GetDocument().GetDocumentShell();
+        mpDocSh = pViewShell->GetDocShell();
     if (mpDocSh)
         mpDocSh->GetDocument().AddUnoObject(*this);
 }

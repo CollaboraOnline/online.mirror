@@ -51,13 +51,11 @@ uno::Reference< excel::XCharacters >
 ScVbaTextBoxShape::characters( const cpo::uno::Any& Start, const cpo::uno::Any& Length )
 {
     ScDocShell* pDocShell = excel::getDocShell( m_xModel );
-    ScDocument* pDoc = pDocShell ? &pDocShell->GetDocument() : nullptr;
-
-    if ( !pDoc )
+    if ( !pDocShell )
         throw cpo::uno::RuntimeException(u"Failed to access document from shell"_ustr );
     uno::Reference< text::XSimpleText > xSimple( m_xTextRange, uno::UNO_QUERY_THROW );
 
-    ScVbaPalette aPalette( pDoc->GetDocumentShell() );
+    ScVbaPalette aPalette( pDocShell );
     return  new ScVbaCharacters( this, mxContext, aPalette, xSimple, Start, Length, true );
 }
 

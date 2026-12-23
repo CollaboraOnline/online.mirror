@@ -28,7 +28,6 @@
 
 #include "vbainterior.hxx"
 #include "vbapalette.hxx"
-#include <document.hxx>
 #include <docsh.hxx>
 #include <utility>
 #include <frozen/bits/defines.h>
@@ -67,7 +66,7 @@ constexpr auto aPatternMap = frozen::make_map<sal_Int32, sal_Int32>({
     { xlPatternVertical, 6 }
 });
 
-ScVbaInterior::ScVbaInterior( const uno::Reference< XHelperInterface >& xParent, const uno::Reference< cpo::uno::XComponentContext >& xContext, uno::Reference< beans::XPropertySet >   xProps, ScDocument* pScDoc ) : ScVbaInterior_BASE( xParent, xContext ), m_xProps(std::move(xProps)), m_pScDoc( pScDoc )
+ScVbaInterior::ScVbaInterior( const uno::Reference< XHelperInterface >& xParent, const uno::Reference< cpo::uno::XComponentContext >& xContext, uno::Reference< beans::XPropertySet >   xProps, ScDocShell* pDocShell ) : ScVbaInterior_BASE( xParent, xContext ), m_xProps(std::move(xProps)), m_pDocShell( pDocShell )
 {
     // auto color
     m_aPattColor = Color(0);
@@ -129,10 +128,9 @@ ScVbaInterior::SetMixedColor()
 uno::Reference< container::XIndexAccess >
 ScVbaInterior::getPalette() const
 {
-    if ( !m_pScDoc )
+    if ( !m_pDocShell )
         throw cpo::uno::RuntimeException();
-    ScDocShell* pShell = m_pScDoc->GetDocumentShell();
-    ScVbaPalette aPalette( pShell );
+    ScVbaPalette aPalette( m_pDocShell );
     return aPalette.getPalette();
 }
 
