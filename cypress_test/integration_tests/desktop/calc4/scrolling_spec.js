@@ -173,8 +173,10 @@ describe(['tagdesktop', 'tagnextcloud', 'tagproxy'], 'Scroll through document', 
 				// We should have initiated a selection by now. Move the mouse to where the horizontal scroll bar must be (this tests a fix).
 				cy.cGet('body').realMouseMove(horizontalCenter, bottom - 5);
 
-				// Wait for autoscroll to start at the edge before moving outside
-				helper.processToIdle(this.win);
+				// Wait for autoscroll to start at the edge before moving outside. This waits for the
+				// autoscroll timer alone, because each step of the autoscroll restarts a timer of the
+				// text input that processToIdle() also waits for.
+				cy.waitUntil(() => this.win.app.timerRegistry.hasActive('autoscroll'), { interval: 50 });
 
 				// Move the mouse pointer outside the document (button still held). The
 				// edge autoscroll timer now scrolls the view on its own, and the drag
