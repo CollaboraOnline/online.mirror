@@ -6356,7 +6356,8 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
     }
 
     // The undo of a scene keeps the attributes of all the objects in it. The attribute can change
-    // the size of the 3D content, and the scene fits its frame to the new size.
+    // the size of the 3D content or the way the camera sees it, and the scene fits its frame to
+    // what it shows then.
     SdrModel& rModel(aObjects.front()->getSdrModelFromSdrObject());
     rModel.BegUndo(SvxResId(STR_EditSetAttributes)
                        .replaceFirst("%1", aObjects.size() == 1
@@ -6367,7 +6368,7 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoGeoObject(*pObject));
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         {
-            const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
+            const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject, true);
             pObject->SetMergedItem(rItem);
         }
         pObject->SetChanged();

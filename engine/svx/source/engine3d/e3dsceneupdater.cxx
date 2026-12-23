@@ -18,14 +18,64 @@
  */
 
 #include <svx/e3dsceneupdater.hxx>
+#include <basegfx/numeric/ftools.hxx>
+#include <basegfx/point/b2dpoint.hxx>
+#include <basegfx/point/b3dpoint.hxx>
 #include <drawinglayer/geometry/viewinformation3d.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/sdr/contact/viewcontactofe3dscene.hxx>
 
+namespace
+{
+bool isPerspective(const drawinglayer::geometry::ViewInformation3D& rView)
+{
+    return rView.getProjection().get(3, 2) != 0.0;
+}
 
-E3DModifySceneSnapRectUpdater::E3DModifySceneSnapRectUpdater(const SdrObject* pObject)
+bool isSameCamera(const drawinglayer::geometry::ViewInformation3D& rOne,
+                  const drawinglayer::geometry::ViewInformation3D& rOther)
+{
+    return rOne.getOrientation() == rOther.getOrientation()
+           && isPerspective(rOne) == isPerspective(rOther);
+}
+
+/// How the part of the content nearest to the camera lies in the view, whose sides go from 0 to 1.
+struct NearestPart
+{
+    /// where its middle lies
+    basegfx::B2DPoint maMiddle;
+    /// how much of the view one unit of the scene takes there, to the right and up
+    double mfUnitX;
+    double mfUnitY;
+};
+
+/// Nothing where a camera with perspective stands inside the content or behind it.
+std::optional<NearestPart> nearestPartOf(const drawinglayer::geometry::ViewInformation3D& rView,
+                                         const basegfx::B3DRange& rContent)
+{
+    basegfx::B3DRange aContent(rContent);
+    aContent.transform(rView.getOrientation() * rView.getObjectTransformation());
+    // the camera looks along the negative Z axis
+    if (isPerspective(rView) && !basegfx::fTools::less(aContent.getMaxZ(), 0.0))
+        return {};
+
+    const basegfx::B3DHomMatrix aCameraToView(rView.getDeviceToView() * rView.getProjection());
+    const basegfx::B3DPoint aMiddle(aContent.getCenter().getX(), aContent.getCenter().getY(),
+                                    aContent.getMaxZ());
+    const basegfx::B3DPoint aSeen(aCameraToView * aMiddle);
+    const basegfx::B3DPoint aSeenAside(
+        aCameraToView
+        * basegfx::B3DPoint(aMiddle.getX() + 1.0, aMiddle.getY() + 1.0, aMiddle.getZ()));
+    return NearestPart{ basegfx::B2DPoint(aSeen.getX(), aSeen.getY()),
+                        aSeenAside.getX() - aSeen.getX(), aSeenAside.getY() - aSeen.getY() };
+}
+}
+
+E3DModifySceneSnapRectUpdater::E3DModifySceneSnapRectUpdater(const SdrObject* pObject,
+                                                             bool bFollowCamera)
 :   mpScene(nullptr)
+,   mbFollowCamera(bFollowCamera)
 {
     // Secure old 3D transformation stack before modification
     const E3dObject* pE3dObject = DynCastE3dObject(pObject);
@@ -82,6 +132,40 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
             mpViewInformation3D->getExtendedInformationSequence());
     }
 
+    if (mbFollowCamera)
+    {
+        const drawinglayer::geometry::ViewInformation3D& rNewView
+            = rVCScene.getViewInformation3D(aAllContentRange);
+        if (!isSameCamera(*mpViewInformation3D, rNewView))
+        {
+            const std::optional<NearestPart> oOld
+                = nearestPartOf(*mpViewInformation3D, aAllContentRange);
+            const std::optional<NearestPart> oNew = nearestPartOf(rNewView, aAllContentRange);
+            if (!oOld || !oNew)
+                return;
+
+            // The content fills the new view, so the size of its nearest part in the view gives the
+            // size of the whole view on the page. Rounding to the nearest number keeps the
+            // rectangle from growing with each change.
+            const tools::Rectangle aOldRect(mpScene->GetSnapRect());
+            const double fWidth(aOldRect.getOpenWidth() * oOld->mfUnitX / oNew->mfUnitX);
+            const double fHeight(aOldRect.getOpenHeight() * oOld->mfUnitY / oNew->mfUnitY);
+            const double fLeft(aOldRect.Left() + aOldRect.getOpenWidth() * oOld->maMiddle.getX()
+                               - fWidth * oNew->maMiddle.getX());
+            const double fTop(aOldRect.Top() + aOldRect.getOpenHeight() * oOld->maMiddle.getY()
+                              - fHeight * oNew->maMiddle.getY());
+            const tools::Rectangle aRect(
+                basegfx::fround(fLeft), basegfx::fround(fTop), basegfx::fround(fLeft + fWidth),
+                basegfx::fround(fTop + fHeight));
+            if (aOldRect != aRect)
+            {
+                mpScene->SetSnapRect(aRect);
+                mpScene->InvalidateBoundVolume();
+            }
+            return;
+        }
+    }
+
     // transform content range to scene-relative coordinates using old 3d transformation stack
     aAllContentRange.transform(mpViewInformation3D->getObjectToView());
 
@@ -93,10 +177,13 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
     // transform to 2D world coordinates using scene's 2D transformation
     aSnapRange.transform(rVCScene.getObjectTransformation());
 
-    // snap to (old) integer
-    const tools::Rectangle aNewSnapRect(
-        sal_Int32(floor(aSnapRange.getMinX())), sal_Int32(floor(aSnapRange.getMinY())),
-        sal_Int32(ceil(aSnapRange.getMaxX())), sal_Int32(ceil(aSnapRange.getMaxY())));
+    // snap to (old) integer. A number that is whole up to the errors of the calculation stays as it
+    // is, so a rectangle whose content did not change keeps its size.
+    constexpr double fError = 1e-6;
+    const tools::Rectangle aNewSnapRect(sal_Int32(floor(aSnapRange.getMinX() + fError)),
+                                        sal_Int32(floor(aSnapRange.getMinY() + fError)),
+                                        sal_Int32(ceil(aSnapRange.getMaxX() - fError)),
+                                        sal_Int32(ceil(aSnapRange.getMaxY() - fError)));
 
     // set as new SnapRect and invalidate bound volume
     if(mpScene->GetSnapRect() != aNewSnapRect)

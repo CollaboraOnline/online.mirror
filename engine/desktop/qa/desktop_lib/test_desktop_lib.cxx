@@ -149,6 +149,7 @@
 #include <svx/scene3d.hxx>
 #include <svx/svx3ditems.hxx>
 #include <basegfx/matrix/b3dhommatrix.hxx>
+#include <basegfx/numeric/ftools.hxx>
 
 #include <cppunit/TestAssert.h>
 #include <vcl/BitmapTools.hxx>
@@ -501,6 +502,8 @@ public:
     void testSetObjectVerticalSmoothness();
     void testSetObjectSurface();
     void testSetObjectCamera();
+    void testFrameFitsWhatTheCameraSees();
+    void testBoxKeepsItsProportionsInTheFrame();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -716,6 +719,8 @@ public:
     CPPUNIT_TEST(testSetObjectVerticalSmoothness);
     CPPUNIT_TEST(testSetObjectSurface);
     CPPUNIT_TEST(testSetObjectCamera);
+    CPPUNIT_TEST(testFrameFitsWhatTheCameraSees);
+    CPPUNIT_TEST(testBoxKeepsItsProportionsInTheFrame);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9989,6 +9994,111 @@ void DesktopKitTest::testSetObjectCamera()
     undo();
     CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
     CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+}
+
+void DesktopKitTest::testFrameFitsWhatTheCameraSees()
+{
+    // a scene that is leant back, so the camera sees its front from the side and its top as well
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    basegfx::B3DHomMatrix aLean;
+    aLean.rotate(basegfx::deg2rad(30.0), 0.0, 0.0);
+    pScene->SetTransform(aLean * pScene->GetTransform());
+
+    auto post = [pDocument](const char* pCommand)
+    {
+        pDocument->postUnoCommand(pCommand, "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    // each step of the way can round the frame
+    auto checkFrame = [pScene](const tools::Rectangle& rExpected)
+    {
+        const tools::Rectangle aFrame(pScene->GetSnapRect());
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rExpected.Left()), double(aFrame.Left()), 3.0);
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rExpected.Top()), double(aFrame.Top()), 3.0);
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rExpected.Right()), double(aFrame.Right()), 3.0);
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rExpected.Bottom()), double(aFrame.Bottom()), 3.0);
+    };
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+    const tools::Rectangle aNear(pScene->GetSnapRect());
+
+    // From farther away the parts behind the front look larger. The front is as wide as before, and
+    // the frame grows in height to hold what is behind it.
+    pDocument->setObjectCameraDistance(aSceneId.getStr(), 50000);
+    Scheduler::ProcessEventsToIdle();
+    const tools::Rectangle aFar(pScene->GetSnapRect());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(double(aNear.GetWidth()), double(aFar.GetWidth()), 2.0);
+    CPPUNIT_ASSERT_GREATER(aNear.GetHeight() + 100, aFar.GetHeight());
+
+    // One undo step brings the frame back, and redo fits it again.
+    post(".uno:Undo");
+    CPPUNIT_ASSERT_EQUAL(aNear, pScene->GetSnapRect());
+    post(".uno:Redo");
+    checkFrame(aFar);
+
+    // In a parallel projection nothing behind the front looks smaller.
+    pDocument->setObjectPerspective(aSceneId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    const tools::Rectangle aParallel(pScene->GetSnapRect());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(double(aFar.GetWidth()), double(aParallel.GetWidth()), 4.0);
+    CPPUNIT_ASSERT_GREATER(aFar.GetHeight() + 100, aParallel.GetHeight());
+
+    // The way back leads to the same frame.
+    pDocument->setObjectPerspective(aSceneId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    checkFrame(aFar);
+}
+
+void DesktopKitTest::testBoxKeepsItsProportionsInTheFrame()
+{
+    // A box 20 mm wide is turned by 45 degrees and shows one edge to the camera. The edge is 10 mm
+    // in front of the middle. The top and the bottom of the box are level with the middle, 20 mm
+    // apart, so the frame of the box is
+    //   20 mm wide, the length of the edge, and
+    //   20 mm * (camera to edge) / (camera to middle) high.
+    COKitDocumentImpl* pDocument = loadDoc("3d-turned-box.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+
+    auto checkCamera = [pScene](double fToTheMiddle)
+    {
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(fToTheMiddle, pScene->GetCameraSet().GetVRP().getZ(), 1.0);
+    };
+    auto checkFrame = [pScene](double fWidth, double fHeight)
+    {
+        Scheduler::ProcessEventsToIdle();
+        const tools::Rectangle aFrame(pScene->GetSnapRect());
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(fWidth, double(aFrame.getOpenWidth()), 5.0);
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(fHeight, double(aFrame.getOpenHeight()), 5.0);
+    };
+
+    // The camera is 20 mm from the middle and 10 mm from the edge: 20 * 10 / 20 = 10 mm.
+    checkCamera(2000);
+    checkFrame(2000, 1000);
+
+    // A parallel projection shows the real height: 20 mm, a square.
+    pDocument->setObjectPerspective(aSceneId.getStr(), false);
+    checkFrame(2000, 2000);
+    pDocument->setObjectPerspective(aSceneId.getStr(), true);
+    checkFrame(2000, 1000);
+
+    // A distance larger by 20 mm puts the camera 40 mm from the middle: 20 * 30 / 40 = 15 mm.
+    pDocument->setObjectCameraDistance(aSceneId.getStr(), 3000);
+    checkCamera(4000);
+    checkFrame(2000, 1500);
+    pDocument->setObjectCameraDistance(aSceneId.getStr(), 1000);
+    checkFrame(2000, 1000);
+
+    // A focal length of 52.5 mm in place of 17.5 mm puts the camera in the same place.
+    pDocument->setObjectFocalLength(aSceneId.getStr(), 5250);
+    checkCamera(4000);
+    checkFrame(2000, 1500);
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

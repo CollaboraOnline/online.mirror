@@ -1617,7 +1617,8 @@ struct COKitDocument
     virtual void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) = 0;
 
     /**
-     * Sets whether 3D objects are seen in perspective, as one undo step.
+     * Sets whether 3D objects are seen in perspective, as one undo step. The front of the scene
+     * keeps its size on the page, and the frame of the scene fits what is seen then.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
      * @param bPerspective true for a perspective, false for a parallel projection.
@@ -1628,8 +1629,9 @@ struct COKitDocument
 
     /**
      * Sets the distance of the camera that 3D objects are seen through, on the page the view shows,
-     * as one undo step. The scene keeps its size on the page, and a larger distance makes the
-     * perspective weaker. The value belongs to the outermost 3D scene each object lies in.
+     * as one undo step. A larger distance makes the perspective weaker. The front of the scene
+     * keeps its size on the page, and the frame of the scene fits what is seen then. The value
+     * belongs to the outermost 3D scene each object lies in.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
      * @param nDistance the distance in hundredths of a millimetre, from 100 to 100000.
@@ -1641,9 +1643,9 @@ struct COKitDocument
 
     /**
      * Sets the focal length of the camera that 3D objects are seen through, on the page the view
-     * shows, as one undo step. The scene keeps its size on the page, and a larger focal length
-     * makes the perspective weaker. The value belongs to the outermost 3D scene each object lies
-     * in.
+     * shows, as one undo step. A larger focal length makes the perspective weaker. The front of the
+     * scene keeps its size on the page, and the frame of the scene fits what is seen then. The
+     * value belongs to the outermost 3D scene each object lies in.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
      * @param nLength the focal length in hundredths of a millimetre, from 500 to 100000.

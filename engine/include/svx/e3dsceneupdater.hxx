@@ -41,6 +41,11 @@ class E3dScene;
    transformation stack and the possibly modified 3D content and to
    use it. This is only desirable if changes to the scene's content
    are intended to change the scene's 2D geometry attributes
+
+   A change of the camera or of the projection changes the proportions of
+   what the scene shows. With bFollowCamera the 2D geometry follows such a
+   change too: the part of the content nearest to the camera keeps its size
+   and its place in 2D, and the rest is fitted around it
 */
 class SVXCORE_DLLPUBLIC E3DModifySceneSnapRectUpdater
 {
@@ -54,9 +59,12 @@ class SVXCORE_DLLPUBLIC E3DModifySceneSnapRectUpdater
     // mpScene is not zero
     std::optional<drawinglayer::geometry::ViewInformation3D> mpViewInformation3D;
 
+    // whether the 2D geometry follows a change of the camera or of the projection
+    bool mbFollowCamera;
+
 public:
     // the constructor evaluates and sets the members at construction time
-    E3DModifySceneSnapRectUpdater(const SdrObject* mpObject);
+    E3DModifySceneSnapRectUpdater(const SdrObject* mpObject, bool bFollowCamera = false);
 
     // the destructor will take action if mpScene is not zero and modify the
     // 2D geometry of the target scene
