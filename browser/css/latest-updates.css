@@ -11,11 +11,7 @@
 
 /* The picture is 230px high, or lower in a low window, so the dialog fits with no scrolling. */
 #modal-dialog-latest-updates {
-	--latest-updates-media-height: clamp(
-		0px,
-		calc(var(--dialog-available-height) - 400px),
-		230px
-	);
+	--latest-updates-media-height: min(calc(var(--dialog-available-height) - 400px), 230px);
 	/* The border follows the corners of the dialog. */
 	border-radius: var(--border-radius-large);
 	background: var(--color-background-lighter);
