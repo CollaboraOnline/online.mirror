@@ -280,6 +280,8 @@ void BulletList::apply( const BulletList& rSource )
         msBulletChar = rSource.msBulletChar;
     if ( rSource.mnStartAt.hasValue() )
         mnStartAt = rSource.mnStartAt;
+    if ( rSource.mnParentNumbering.hasValue() )
+        mnParentNumbering = rSource.mnParentNumbering;
     if ( rSource.mnNumberingType.hasValue() )
         mnNumberingType = rSource.mnNumberingType;
     if ( rSource.msNumberingPrefix.hasValue() )
@@ -307,6 +309,8 @@ void BulletList::pushToPropMap( const ::oox::core::XmlFilterBase* pFilterBase, P
         rPropMap.setAnyProperty( PROP_Suffix, msNumberingSuffix);
     if( mnStartAt.hasValue() )
         rPropMap.setAnyProperty( PROP_StartWith, mnStartAt);
+    if( mnParentNumbering.hasValue() )
+        rPropMap.setAnyProperty( PROP_ParentNumbering, mnParentNumbering);
     rPropMap.setProperty( PROP_Adjust, HoriOrientation::LEFT);
 
     if( mnNumberingType.hasValue() )

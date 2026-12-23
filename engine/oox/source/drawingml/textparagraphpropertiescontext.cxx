@@ -326,6 +326,15 @@ ContextHandlerRef TextParagraphPropertiesContext::onCreateContext( sal_Int32 aEl
             return new TextTabStopListContext( *this, maTabList );
         case A_TOKEN( defRPr ):         // CT_TextCharacterProperties
             return new TextCharacterPropertiesContext( *this, rAttribs, mrTextParagraphProperties.getTextCharacterProperties() );
+        case A_TOKEN( extLst ):         // CT_OfficeArtExtensionList
+        case A_TOKEN( ext ):            // CT_OfficeArtExtension
+            return this;
+        case OOX_TOKEN( coext, displayLevels ):
+            // A level shows its own number alone unless the extension says how many numbers
+            // it shows. The count is kept as a short, and is 1 at the least.
+            mrBulletList.setParentNumbering(
+                std::clamp<sal_Int32>( rAttribs.getInteger( XML_val, 1 ), 1, 32767 ) );
+            break;
         case W_TOKEN( jc ):
             {
                 std::optional< OUString > oParaAdjust = rAttribs.getString( W_TOKEN(val) );

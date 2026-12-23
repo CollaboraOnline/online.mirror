@@ -614,6 +614,13 @@ public:
     */
     bool WriteParagraphNumbering(const cpo::uno::Reference< css::beans::XPropertySet >& rXPropSet, float fFirstCharHeight,
                                   sal_Int16 nLevel, bool bAutoColorIsTextColor = false );
+    /** Writes the extension that says how many numbers the level nLevel shows, a count that
+        DrawingML has no element for. bIsMasterLevel marks one of the nine outline levels of
+        a master slide, which needs no extension for a count of one.
+    */
+    void WriteParagraphNumberingExtension(
+        const cpo::uno::Reference<css::beans::XPropertySet>& rXPropSet, sal_Int16 nLevel,
+        bool bIsMasterLevel);
     /// Writes nElement (spcBef or spcAft) with a spacing of nMargin in 1/100 mm
     void WriteParagraphSpacing(sal_Int32 nElement, sal_Int32 nMargin);
     /** Opens the level nElement (lvl1pPr to lvl9pPr) of a list style and writes the paragraph

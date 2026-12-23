@@ -107,6 +107,11 @@ void TextListStyle::pushToNumberingRules(const uno::Reference<container::XIndexR
             aMap[u"FirstLineOffset"_ustr] <<= nFirstLineIndentation;
             bChanged = true;
         }
+        if (rLevel.getBulletList().mnParentNumbering.hasValue())
+        {
+            aMap[u"ParentNumbering"_ustr] = rLevel.getBulletList().mnParentNumbering;
+            bChanged = true;
+        }
 
         if (bChanged)
         {

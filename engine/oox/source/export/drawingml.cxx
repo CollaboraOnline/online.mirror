@@ -3790,6 +3790,63 @@ bool DrawingML::WriteParagraphNumbering(const Reference< XPropertySet >& rXPropS
     return true;
 }
 
+void DrawingML::WriteParagraphNumberingExtension(const Reference<XPropertySet>& rXPropSet,
+                                                 sal_Int16 nLevel, bool bIsMasterLevel)
+{
+    // The first level shows one number and nothing else, because it has no parent level, so
+    // there is nothing for the extension to say about it.
+    if (nLevel <= 0)
+        return;
+
+    // The count belongs with a number, so only a level whose number shows writes it.
+    bool bIsNumber = true;
+    if (GetProperty(rXPropSet, u"NumberingIsNumber"_ustr))
+        mAny >>= bIsNumber;
+    if (!bIsNumber)
+        return;
+
+    if (!GetProperty(rXPropSet, u"NumberingRules"_ustr))
+        return;
+
+    Reference<XIndexAccess> xRules;
+    if (!(mAny >>= xRules) || nLevel >= xRules->getCount())
+        return;
+
+    Sequence<PropertyValue> aLevel;
+    if (!(xRules->getByIndex(nLevel) >>= aLevel))
+        return;
+
+    sal_Int16 nParentNumbering = 1;
+    SvxNumType nNumberingType = SVX_NUM_NUMBER_NONE;
+    for (const PropertyValue& rProperty : aLevel)
+    {
+        if (rProperty.Name == "ParentNumbering")
+            rProperty.Value >>= nParentNumbering;
+        else if (rProperty.Name == "NumberingType")
+        {
+            sal_Int16 nType = 0;
+            if (rProperty.Value >>= nType)
+                nNumberingType = static_cast<SvxNumType>(nType);
+        }
+    }
+
+    // A character bullet or a picture bullet writes no number, so there is nothing to count.
+    // A master level that shows one number is left out too, because that is how a reader takes
+    // a level with no extension. Everywhere else the count is written even when it is one, so
+    // that it overrides the count of the level it stands on.
+    if (nParentNumbering < 1 || (bIsMasterLevel && nParentNumbering == 1)
+        || GetAutoNumType(nNumberingType, false, false, false).isEmpty())
+        return;
+
+    const OUString sCoextNamespace = mpFB->getNamespaceURL(OOX_NS(coext));
+    mpFS->startElementNS(XML_a, XML_extLst);
+    mpFS->startElementNS(XML_a, XML_ext, XML_uri, sCoextNamespace);
+    mpFS->singleElement(FSNS(XML_coext, XML_displayLevels), FSNS(XML_xmlns, XML_coext),
+                        sCoextNamespace, XML_val, OString::number(nParentNumbering));
+    mpFS->endElementNS(XML_a, XML_ext);
+    mpFS->endElementNS(XML_a, XML_extLst);
+}
+
 void DrawingML::WriteParagraphTabStops(const Reference<XPropertySet>& rXPropSet)
 {
     cpo::uno::Sequence<css::style::TabStop> aTabStops;
@@ -4127,8 +4184,14 @@ bool DrawingML::WriteParagraphProperties(const Reference<XTextContent>& rParagra
             bLstStyle = true;
             break;
     }
+    // The extension is the last child of the element. A level of a list style stays open for its
+    // default run properties, so the extension of a level is written after those.
     if( !bLstStyle )
+    {
+        if (bWriteNumbering)
+            WriteParagraphNumberingExtension(rXPropSet, nLevel, false);
         mpFS->endElementNS( XML_a, nElement );
+    }
 
     return true;
 }
@@ -4205,6 +4268,7 @@ void DrawingML::WriteListStyleLevel(const Reference<XPropertySet>& rXStyle, sal_
     WriteListStyleLevelProperties(rXStyle, nElement, nLevel);
     WriteRunInput aInput;
     WriteRunProperties(rXStyle, XML_defRPr, aInput);
+    WriteParagraphNumberingExtension(rXStyle, nLevel, true);
     mpFS->endElementNS(XML_a, nElement);
 }
 
@@ -4254,6 +4318,14 @@ void DrawingML::WriteLstStyle(const cpo::uno::Reference<css::text::XTextContent>
         WriteRunProperties(xFirstRunPropSet, XML_defRPr, aInput);
         rbOverridingCharHeight = aInput.bOverridingCharHeight;
         rnCharHeight = aInput.nCharHeight;
+
+        Reference<XPropertySet> xParagraphPropSet(rParagraph, UNO_QUERY);
+        if (xParagraphPropSet.is() && GetProperty(xParagraphPropSet, u"NumberingLevel"_ustr))
+        {
+            sal_Int16 nLevel = -1;
+            mAny >>= nLevel;
+            WriteParagraphNumberingExtension(xParagraphPropSet, nLevel, false);
+        }
 
         mpFS->endElementNS(XML_a, nElement);
     }
