@@ -23,6 +23,8 @@
 #include <address.hxx>
 #include <com/sun/star/accessibility/XAccessibleValue.hpp>
 
+class ScDocShell;
+
 class ScAccessibleCellBase
     : public cppu::ImplInheritanceHelper<ScAccessibleContextBase,
                                          css::accessibility::XAccessibleValue>
@@ -30,7 +32,7 @@ class ScAccessibleCellBase
 public:
     ScAccessibleCellBase(
         const cpo::uno::Reference<css::accessibility::XAccessible>& rxParent,
-        ScDocument* pDoc,
+        ScDocShell* pDocShell,
         const ScAddress& rCellAddress,
         sal_Int64 nIndex);
 protected:
@@ -81,7 +83,7 @@ public:
 protected:
     ScAddress maCellAddress;
 
-    ScDocument* mpDoc;
+    ScDocShell* mpDocShell;
 
     sal_Int64 mnIndex;
 

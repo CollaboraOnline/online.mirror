@@ -27,6 +27,7 @@
 #include <prevwsh.hxx>
 #include <prevloc.hxx>
 #include <document.hxx>
+#include <docsh.hxx>
 #include <svx/AccessibleTextHelper.hxx>
 #include <editeng/brushitem.hxx>
 #include <vcl/window.hxx>
@@ -42,7 +43,7 @@ using namespace ::cpo;
 ScAccessiblePreviewCell::ScAccessiblePreviewCell(
     const rtl::Reference<ScAccessiblePreviewTable>& rParent, ScPreviewShell* pViewShell,
     const ScAddress& rCellAddress, sal_Int32 nIndex)
-    : ScAccessibleCellBase(rParent, (pViewShell ? &pViewShell->GetDocument() : nullptr),
+    : ScAccessibleCellBase(rParent, (pViewShell ? pViewShell->GetDocShell() : nullptr),
                            rCellAddress, nIndex)
     , mpViewShell(pViewShell)
 {
@@ -207,7 +208,7 @@ tools::Rectangle ScAccessiblePreviewCell::GetBoundingBox()
 
 bool ScAccessiblePreviewCell::IsDefunc(sal_Int64 nParentStates)
 {
-    return ScAccessibleContextBase::IsDefunc() || (mpDoc == nullptr) || (mpViewShell == nullptr) || !getAccessibleParent().is() ||
+    return ScAccessibleContextBase::IsDefunc() || (mpDocShell == nullptr) || (mpViewShell == nullptr) || !getAccessibleParent().is() ||
          (nParentStates & AccessibleStateType::DEFUNC);
 }
 
@@ -222,9 +223,9 @@ bool ScAccessiblePreviewCell::IsOpaque() const
     //! could be moved to ScAccessibleCellBase
 
     bool bOpaque(true);
-    if (mpDoc)
+    if (mpDocShell)
     {
-        const SvxBrushItem& rItem = mpDoc->GetAttr(maCellAddress, ATTR_BACKGROUND);
+        const SvxBrushItem& rItem = mpDocShell->GetDocument().GetAttr(maCellAddress, ATTR_BACKGROUND);
         bOpaque = rItem.GetColor() != COL_TRANSPARENT;
     }
     return bOpaque;

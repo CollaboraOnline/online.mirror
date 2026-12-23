@@ -134,8 +134,6 @@ private:
     bool IsFocused() const;
     bool IsSelected();
 
-    static ScDocument* GetDocument(ScTabViewShell* mpViewShell);
-
     ::std::unique_ptr< SvxEditSource > CreateEditSource(ScTabViewShell* pViewShell, ScAddress aCell, ScSplitPos eSplitPos);
 
     void FillDependents(utl::AccessibleRelationSetHelper* pRelationSet);

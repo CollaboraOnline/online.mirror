@@ -29,6 +29,7 @@
 #include <tabvwsh.hxx>
 #include <comphelper/sequence.hxx>
 #include <document.hxx>
+#include <docsh.hxx>
 #include <attrib.hxx>
 #include <editsrc.hxx>
 #include <dociter.hxx>
@@ -72,7 +73,7 @@ ScAccessibleCell::ScAccessibleCell(
         ScSplitPos eSplitPos,
         ScAccessibleDocument* pAccDoc)
     :
-    ScAccessibleCellBase(rxParent, GetDocument(pViewShell), rCellAddress, nIndex),
+    ScAccessibleCellBase(rxParent, pViewShell ? pViewShell->GetViewData().GetDocShell() : nullptr, rCellAddress, nIndex),
         ::accessibility::AccessibleStaticTextBase(CreateEditSource(pViewShell, rCellAddress, eSplitPos)),
     mpViewShell(pViewShell),
     mpAccDoc(pAccDoc),
@@ -187,9 +188,9 @@ tools::Rectangle ScAccessibleCell::GetBoundingBox()
             text is rotated, because rotation is not taken into account when
             calculating the visible part of the text. In these cases we will
             simply expand the cell size to the width of the unrotated text. */
-        if (mpDoc)
+        if (mpDocShell)
         {
-            const ScRotateValueItem& rItem = mpDoc->GetAttr( maCellAddress, ATTR_ROTATE_VALUE );
+            const ScRotateValueItem& rItem = mpDocShell->GetDocument().GetAttr( maCellAddress, ATTR_ROTATE_VALUE );
             if (rItem.GetValue() != 0_deg100)
             {
                 tools::Rectangle aParaRect = GetParagraphBoundingBox();
@@ -292,7 +293,7 @@ uno::Reference<XAccessibleRelationSet>
 
 bool ScAccessibleCell::IsDefunc(sal_Int64 nParentStates)
 {
-    return ScAccessibleContextBase::IsDefunc() || (mpDoc == nullptr) || (mpViewShell == nullptr) || !getAccessibleParent().is() ||
+    return ScAccessibleContextBase::IsDefunc() || (mpDocShell == nullptr) || (mpViewShell == nullptr) || !getAccessibleParent().is() ||
          (nParentStates & AccessibleStateType::DEFUNC);
 }
 
@@ -300,10 +301,10 @@ bool ScAccessibleCell::IsEditable(sal_Int64 nParentStates)
 {
     bool bEditable(true);
     if ( !(nParentStates & AccessibleStateType::EDITABLE) &&
-        mpDoc)
+        mpDocShell)
     {
         // here I have to test whether the protection of the table should influence this cell.
-        const ScProtectionAttr& rItem = mpDoc->GetAttr(maCellAddress, ATTR_PROTECTION);
+        const ScProtectionAttr& rItem = mpDocShell->GetDocument().GetAttr(maCellAddress, ATTR_PROTECTION);
         bEditable = !rItem.GetProtection();
     }
     return bEditable;
@@ -313,9 +314,9 @@ bool ScAccessibleCell::IsOpaque() const
 {
     // test whether there is a background color
     bool bOpaque(true);
-    if (mpDoc)
+    if (mpDocShell)
     {
-        const SvxBrushItem& rItem = mpDoc->GetAttr(maCellAddress, ATTR_BACKGROUND);
+        const SvxBrushItem& rItem = mpDocShell->GetDocument().GetAttr(maCellAddress, ATTR_BACKGROUND);
         bOpaque = rItem.GetColor() != COL_TRANSPARENT;
     }
     return bOpaque;
@@ -350,14 +351,6 @@ bool ScAccessibleCell::IsSelected()
     return bResult;
 }
 
-ScDocument* ScAccessibleCell::GetDocument(ScTabViewShell* pViewShell)
-{
-    ScDocument* pDoc = nullptr;
-    if (pViewShell)
-        pDoc = &pViewShell->GetViewData().GetDocument();
-    return pDoc;
-}
-
 ::std::unique_ptr< SvxEditSource > ScAccessibleCell::CreateEditSource(ScTabViewShell* pViewShell, ScAddress aCell, ScSplitPos eSplitPos)
 {
     if (IsFormulaMode())
@@ -371,18 +364,19 @@ ScDocument* ScAccessibleCell::GetDocument(ScTabViewShell* pViewShell)
 
 void ScAccessibleCell::FillDependents(utl::AccessibleRelationSetHelper* pRelationSet)
 {
-    if (!mpDoc)
+    if (!mpDocShell)
         return;
 
-    ScRange aRange(0, 0, maCellAddress.Tab(), mpDoc->MaxCol(), mpDoc->MaxRow(), maCellAddress.Tab());
-    ScCellIterator aCellIter(*mpDoc, aRange);
+    ScDocument& rDoc = mpDocShell->GetDocument();
+    ScRange aRange(0, 0, maCellAddress.Tab(), rDoc.MaxCol(), rDoc.MaxRow(), maCellAddress.Tab());
+    ScCellIterator aCellIter(rDoc, aRange);
 
     for (bool bHasCell = aCellIter.first(); bHasCell; bHasCell = aCellIter.next())
     {
         if (aCellIter.getType() == CELLTYPE_FORMULA)
         {
             bool bFound = false;
-            ScDetectiveRefIter aIter(*mpDoc, aCellIter.getFormulaCell());
+            ScDetectiveRefIter aIter(rDoc, aCellIter.getFormulaCell());
             ScRange aRef;
             while ( !bFound && aIter.GetNextRef( aRef ) )
             {
@@ -397,14 +391,15 @@ void ScAccessibleCell::FillDependents(utl::AccessibleRelationSetHelper* pRelatio
 
 void ScAccessibleCell::FillPrecedents(utl::AccessibleRelationSetHelper* pRelationSet)
 {
-    if (!mpDoc)
+    if (!mpDocShell)
         return;
 
-    ScRefCellValue aCell(*mpDoc, maCellAddress);
+    ScDocument& rDoc = mpDocShell->GetDocument();
+    ScRefCellValue aCell(rDoc, maCellAddress);
     if (aCell.getType() == CELLTYPE_FORMULA)
     {
         ScFormulaCell* pCell = aCell.getFormula();
-        ScDetectiveRefIter aIter(*mpDoc, pCell);
+        ScDetectiveRefIter aIter(rDoc, pCell);
         ScRange aRef;
         while ( aIter.GetNextRef( aRef ) )
         {
@@ -493,7 +488,7 @@ OUString ScAccessibleCell::getExtendedAttributes()
             getShadowAttrs() + //the string returned contains the spliter ";"
             getBorderAttrs();//the string returned contains the spliter ";"
         //end of cell attributes
-        if( mpDoc )
+        if( mpDocShell )
         {
             strFor += "isdropdown:";
             if( IsDropdown() )
@@ -515,7 +510,7 @@ cpo::uno::Sequence< beans::PropertyValue > ScAccessibleCell::getCharacterAttribu
 
     cpo::uno::Sequence< beans::PropertyValue > aAttribs = AccessibleStaticTextBase::getCharacterAttributes( nIndex, aRequestedAttributes );
 
-    sal_uInt16 nParaIndent = mpDoc->GetAttr( maCellAddress, ATTR_INDENT ).GetValue();
+    sal_uInt16 nParaIndent = mpDocShell->GetDocument().GetAttr( maCellAddress, ATTR_INDENT ).GetValue();
     if (nParaIndent > 0)
     {
         auto [begin, end] = asNonConstRange(aAttribs);
@@ -539,30 +534,31 @@ bool ScAccessibleCell::IsFormulaMode()
 
 bool ScAccessibleCell::IsDropdown() const
 {
+    ScDocument& rDoc = mpDocShell->GetDocument();
     sal_uInt16 nPosX = maCellAddress.Col();
     sal_uInt16 nPosY = sal_uInt16(maCellAddress.Row());
     sal_uInt16 nTab = maCellAddress.Tab();
-    sal_uInt32 nValidation = mpDoc->GetAttr( nPosX, nPosY, nTab, ATTR_VALIDDATA ).GetValue();
+    sal_uInt32 nValidation = rDoc.GetAttr( nPosX, nPosY, nTab, ATTR_VALIDDATA ).GetValue();
     if( nValidation )
     {
-        const ScValidationData* pData = mpDoc->GetValidationEntry( nValidation );
+        const ScValidationData* pData = rDoc.GetValidationEntry( nValidation );
         if( pData && pData->HasSelectionList() )
             return true;
     }
-    const ScMergeFlagAttr& rAttr = mpDoc->GetAttr( nPosX, nPosY, nTab, ATTR_MERGE_FLAG );
+    const ScMergeFlagAttr& rAttr = rDoc.GetAttr( nPosX, nPosY, nTab, ATTR_MERGE_FLAG );
     if (rAttr.HasAutoFilter())
     {
         return true;
     }
     else
     {
-        sal_uInt16 nTabCount = mpDoc->GetTableCount();
-        if ( nTab+1<nTabCount && mpDoc->IsScenario(nTab+1) && !mpDoc->IsScenario(nTab) )
+        sal_uInt16 nTabCount = rDoc.GetTableCount();
+        if ( nTab+1<nTabCount && rDoc.IsScenario(nTab+1) && !rDoc.IsScenario(nTab) )
         {
             SCTAB i;
-            ScMarkData aMarks(mpDoc->GetSheetLimits());
-            for (i=nTab+1; i<nTabCount && mpDoc->IsScenario(i); i++)
-                mpDoc->MarkScenario( i, nTab, aMarks, false, ScScenarioFlags::ShowFrame );
+            ScMarkData aMarks(rDoc.GetSheetLimits());
+            for (i=nTab+1; i<nTabCount && rDoc.IsScenario(i); i++)
+                rDoc.MarkScenario( i, nTab, aMarks, false, ScScenarioFlags::ShowFrame );
             ScRangeList aRanges;
             aMarks.FillRangeListWithMarks( &aRanges, false );
             bool bHasScenario;
@@ -570,7 +566,7 @@ bool ScAccessibleCell::IsDropdown() const
             for (i=0; i<nRangeCount; i++)
             {
                 ScRange aRange = aRanges[i];
-                mpDoc->ExtendTotalMerge( aRange );
+                rDoc.ExtendTotalMerge( aRange );
                 bool bTextBelow = ( aRange.aStart.Row() == 0 );
                 // MT IA2: Not used: bool bIsInScen = false;
                 if ( bTextBelow )

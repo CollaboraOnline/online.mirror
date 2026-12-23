@@ -47,11 +47,11 @@ using namespace ::cpo;
 #define DEFAULT_LINE_WIDTH 2
 
 ScAccessibleCellBase::ScAccessibleCellBase(const uno::Reference<XAccessible>& rxParent,
-                                           ScDocument* pDoc, const ScAddress& rCellAddress,
+                                           ScDocShell* pDocShell, const ScAddress& rCellAddress,
                                            sal_Int64 nIndex)
     : ImplInheritanceHelper(rxParent, AccessibleRole::TABLE_CELL)
     , maCellAddress(rCellAddress)
-    , mpDoc(pDoc)
+    , mpDocShell(pDocShell)
     , mnIndex(nIndex)
 {
 }
@@ -68,12 +68,13 @@ bool ScAccessibleCellBase::isVisible()
     ensureAlive();
     // test whether the cell is hidden (column/row - hidden/filtered)
     bool bVisible(true);
-    if (mpDoc)
+    if (mpDocShell)
     {
-        bool bColHidden = mpDoc->ColHidden(maCellAddress.Col(), maCellAddress.Tab());
-        bool bRowHidden = mpDoc->RowHidden(maCellAddress.Row(), maCellAddress.Tab());
-        bool bColFiltered = mpDoc->ColFiltered(maCellAddress.Col(), maCellAddress.Tab());
-        bool bRowFiltered = mpDoc->RowFiltered(maCellAddress.Row(), maCellAddress.Tab());
+        const ScDocument& rDoc = mpDocShell->GetDocument();
+        bool bColHidden = rDoc.ColHidden(maCellAddress.Col(), maCellAddress.Tab());
+        bool bRowHidden = rDoc.RowHidden(maCellAddress.Row(), maCellAddress.Tab());
+        bool bColFiltered = rDoc.ColFiltered(maCellAddress.Col(), maCellAddress.Tab());
+        bool bRowFiltered = rDoc.RowFiltered(maCellAddress.Row(), maCellAddress.Tab());
 
         if (bColHidden || bColFiltered || bRowHidden || bRowFiltered)
             bVisible = false;
@@ -86,31 +87,27 @@ sal_Int32 ScAccessibleCellBase::getForeground()
     SolarMutexGuard aGuard;
     ensureAlive();
     sal_Int32 nColor(0);
-    if (mpDoc)
+    if (mpDocShell)
     {
-        ScDocShell* pObjSh = mpDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = mpDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
+                        if (xCellProps.is())
                         {
-                            uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
-                            if (xCellProps.is())
-                            {
-                                cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_CCOLOR);
-                                aAny >>= nColor;
-                            }
+                            cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_CCOLOR);
+                            aAny >>= nColor;
                         }
                     }
                 }
@@ -126,31 +123,27 @@ sal_Int32 ScAccessibleCellBase::getBackground()
     ensureAlive();
     sal_Int32 nColor(0);
 
-    if (mpDoc)
+    if (mpDocShell)
     {
-        ScDocShell* pObjSh = mpDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = mpDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
+                        if (xCellProps.is())
                         {
-                            uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
-                            if (xCellProps.is())
-                            {
-                                cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_CELLBACK);
-                                aAny >>= nColor;
-                            }
+                            cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_CELLBACK);
+                            aAny >>= nColor;
                         }
                     }
                 }
@@ -193,9 +186,9 @@ cpo::uno::Any
     SolarMutexGuard aGuard;
     ensureAlive();
     cpo::uno::Any aAny;
-    if (mpDoc)
+    if (mpDocShell)
     {
-        aAny <<= mpDoc->GetValue(maCellAddress);
+        aAny <<= mpDocShell->GetDocument().GetValue(maCellAddress);
     }
     return aAny;
 }
@@ -207,7 +200,7 @@ bool
     ensureAlive();
     double fValue = 0;
     bool bResult = false;
-    if((aNumber >>= fValue) && mpDoc && mpDoc->GetDocumentShell())
+    if((aNumber >>= fValue) && mpDocShell)
     {
         sal_Int64 nParentStates = 0;
         if (getAccessibleParent().is())
@@ -217,8 +210,7 @@ bool
         }
         if (IsEditable(nParentStates))
         {
-            ScDocShell* pDocShell = mpDoc->GetDocumentShell();
-            bResult = pDocShell->GetDocFunc().SetValueCell(maCellAddress, fValue, false);
+            bResult = mpDocShell->GetDocFunc().SetValueCell(maCellAddress, fValue, false);
         }
     }
     return bResult;
@@ -253,36 +245,32 @@ OUString ScAccessibleCellBase::GetNote() const
     SolarMutexGuard aGuard;
     ensureAlive();
     OUString sNote;
-    if (mpDoc)
+    if (mpDocShell)
     {
-        ScDocShell* pObjSh = mpDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = mpDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference <sheet::XSheetAnnotationAnchor> xAnnotationAnchor ( xCell, uno::UNO_QUERY);
+                        if(xAnnotationAnchor.is())
                         {
-                            uno::Reference <sheet::XSheetAnnotationAnchor> xAnnotationAnchor ( xCell, uno::UNO_QUERY);
-                            if(xAnnotationAnchor.is())
+                            uno::Reference <sheet::XSheetAnnotation> xSheetAnnotation = xAnnotationAnchor->getAnnotation();
+                            if (xSheetAnnotation.is())
                             {
-                                uno::Reference <sheet::XSheetAnnotation> xSheetAnnotation = xAnnotationAnchor->getAnnotation();
-                                if (xSheetAnnotation.is())
+                                uno::Reference <text::XSimpleText> xText (xSheetAnnotation, uno::UNO_QUERY);
+                                if (xText.is())
                                 {
-                                    uno::Reference <text::XSimpleText> xText (xSheetAnnotation, uno::UNO_QUERY);
-                                    if (xText.is())
-                                    {
-                                        sNote = xText->getString();
-                                    }
+                                    sNote = xText->getString();
                                 }
                             }
                         }
@@ -299,31 +287,27 @@ OUString ScAccessibleCellBase::getShadowAttrs() const
     SolarMutexGuard aGuard;
     ensureAlive();
     table::ShadowFormat aShadowFmt;
-    if (mpDoc)
+    if (mpDocShell)
     {
-        ScDocShell* pObjSh = mpDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = mpDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
+                        if (xCellProps.is())
                         {
-                            uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
-                            if (xCellProps.is())
-                            {
-                                cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_SHADOW);
-                                aAny >>= aShadowFmt;
-                            }
+                            cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_SHADOW);
+                            aAny >>= aShadowFmt;
                         }
                     }
                 }
@@ -382,37 +366,33 @@ OUString ScAccessibleCellBase::getBorderAttrs()
     table::BorderLine aBottomBorder;
     table::BorderLine aLeftBorder;
     table::BorderLine aRightBorder;
-    if (mpDoc)
+    if (mpDocShell)
     {
-        ScDocShell* pObjSh = mpDoc->GetDocumentShell();
-        if ( pObjSh )
+        ScModelObj* pSpreadDoc = mpDocShell->GetModel();
+        if ( pSpreadDoc )
         {
-            ScModelObj* pSpreadDoc = pObjSh->GetModel();
-            if ( pSpreadDoc )
+            uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
+            uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
+            if ( xIndex.is() )
             {
-                uno::Reference<sheet::XSpreadsheets> xSheets = pSpreadDoc->getSheets();
-                uno::Reference<container::XIndexAccess> xIndex( xSheets, uno::UNO_QUERY );
-                if ( xIndex.is() )
+                cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
+                uno::Reference<sheet::XSpreadsheet> xTable;
+                if (aTable>>=xTable)
                 {
-                    cpo::uno::Any aTable = xIndex->getByIndex(maCellAddress.Tab());
-                    uno::Reference<sheet::XSpreadsheet> xTable;
-                    if (aTable>>=xTable)
+                    uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
+                    if (xCell.is())
                     {
-                        uno::Reference<table::XCell> xCell = xTable->getCellByPosition(maCellAddress.Col(), maCellAddress.Row());
-                        if (xCell.is())
+                        uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
+                        if (xCellProps.is())
                         {
-                            uno::Reference<beans::XPropertySet> xCellProps(xCell, uno::UNO_QUERY);
-                            if (xCellProps.is())
-                            {
-                                cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_TOPBORDER);
-                                aAny >>= aTopBorder;
-                                aAny = xCellProps->getPropertyValue(SC_UNONAME_BOTTBORDER);
-                                aAny >>= aBottomBorder;
-                                aAny = xCellProps->getPropertyValue(SC_UNONAME_LEFTBORDER);
-                                aAny >>= aLeftBorder;
-                                aAny = xCellProps->getPropertyValue(SC_UNONAME_RIGHTBORDER);
-                                aAny >>= aRightBorder;
-                            }
+                            cpo::uno::Any aAny = xCellProps->getPropertyValue(SC_UNONAME_TOPBORDER);
+                            aAny >>= aTopBorder;
+                            aAny = xCellProps->getPropertyValue(SC_UNONAME_BOTTBORDER);
+                            aAny >>= aBottomBorder;
+                            aAny = xCellProps->getPropertyValue(SC_UNONAME_LEFTBORDER);
+                            aAny >>= aLeftBorder;
+                            aAny = xCellProps->getPropertyValue(SC_UNONAME_RIGHTBORDER);
+                            aAny >>= aRightBorder;
                         }
                     }
                 }
@@ -421,7 +401,7 @@ OUString ScAccessibleCellBase::getBorderAttrs()
     }
 
     Color aColor;
-    bool bIn = mpDoc && mpDoc->IsCellInChangeTrack(maCellAddress,&aColor);
+    bool bIn = mpDocShell && mpDocShell->GetDocument().IsCellInChangeTrack(maCellAddress,&aColor);
     if (bIn)
     {
         aTopBorder.Color = sal_Int32(aColor);
@@ -527,10 +507,10 @@ OUString ScAccessibleCellBase::GetAllDisplayNote() const
 {
     OUString strNote;
     OUString strTrackText;
-    if (mpDoc)
+    if (mpDocShell)
     {
         bool bLeftedge = false;
-        mpDoc->GetCellChangeTrackNote(maCellAddress,strTrackText,bLeftedge);
+        mpDocShell->GetDocument().GetCellChangeTrackNote(maCellAddress,strTrackText,bLeftedge);
     }
     if (!strTrackText.isEmpty())
     {
