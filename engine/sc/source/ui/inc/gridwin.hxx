@@ -22,6 +22,7 @@
 #include <COKit/COKitTypesFwd.hxx>
 #include <vcl/DocWindow.hxx>
 #include <vcl/transfer.hxx>
+#include <scdllapi.h>
 #include "viewutil.hxx"
 #include "viewdata.hxx"
 #include "cbutton.hxx"
@@ -385,7 +386,7 @@ public:
     virtual void dispose() override;
 
     virtual void    KeyInput(const KeyEvent& rKEvt) override;
-    rtl::Reference<sdr::overlay::OverlayManager> getOverlayManager() const;
+    SC_DLLPUBLIC rtl::Reference<sdr::overlay::OverlayManager> getOverlayManager() const;
 
     virtual OUString GetSurroundingText() const override;
     virtual Selection GetSurroundingTextSelection() const override;
@@ -506,7 +507,7 @@ public:
     void            HideNoteOverlay();
 
     /// MapMode for the drawinglayer objects.
-    MapMode         GetDrawMapMode( bool bForce = false );
+    SC_DLLPUBLIC MapMode GetDrawMapMode( bool bForce = false );
 
     void            StopMarking();
     void            UpdateInputContext();

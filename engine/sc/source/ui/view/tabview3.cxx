@@ -2467,6 +2467,11 @@ drawinglayer::primitive2d::Primitive2DContainer ScTextEditOverlayObject::getOver
 
     // create text edit background based on pixel coordinates
     // of involved Cells and append
+    // The edit overlay is tied to the grid window, which is shared when
+    // formula editing switches sheets. Keep the edit-cell background on
+    // the formula sheet only.
+    if (!ScModule::get()->IsFormulaMode()
+        || rScViewData.CurrentTabForData() == rScViewData.GetRefTabNo())
     {
         const SCCOL nCol1(rScViewData.GetEditStartCol());
         const SCROW nRow1(rScViewData.GetEditStartRow());

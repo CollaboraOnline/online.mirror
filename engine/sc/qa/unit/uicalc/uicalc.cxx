@@ -10,6 +10,12 @@
 #include "../helper/qahelper.hxx"
 #include <COKit/COKit.hxx>
 #include <drawview.hxx>
+#include <vcl/virdev.hxx>
+#include <vcl/region.hxx>
+#include <vcl/BitmapReadAccess.hxx>
+#include <svx/sdr/overlay/overlaymanager.hxx>
+#include <gridwin.hxx>
+#include <editeng/editeng.hxx>
 #include <docuno.hxx>
 #include <drwlayer.hxx>
 #include <unotools/syslocaleoptions.hxx>
@@ -48,6 +54,218 @@ public:
 ScUiCalcTest::ScUiCalcTest()
     : ScModelTestBase(u"sc/qa/unit/uicalc/data"_ustr)
 {
+}
+
+static Bitmap lcl_renderOverlayManager(ScGridWindow& rGridWindow, const Color& rCanvasColor)
+{
+    const Size aSize(rGridWindow.GetOutputSizePixel());
+    CPPUNIT_ASSERT(aSize.Width() > 0);
+    CPPUNIT_ASSERT(aSize.Height() > 0);
+
+    ScopedVclPtrInstance<VirtualDevice> xDevice(*rGridWindow.GetOutDev(),
+                                                DeviceFormat::WITHOUT_ALPHA);
+    xDevice->SetOutputSizePixel(aSize);
+    const MapMode aDrawMapMode(rGridWindow.GetDrawMapMode());
+    const tools::Rectangle aPixelArea(Point(), aSize);
+    const tools::Rectangle aLogicalArea(rGridWindow.PixelToLogic(aPixelArea, aDrawMapMode));
+    xDevice->SetMapMode(aDrawMapMode);
+    xDevice->SetDrawMode(rGridWindow.GetOutDev()->GetDrawMode());
+    xDevice->SetSettings(rGridWindow.GetOutDev()->GetSettings());
+    xDevice->SetBackground(Wallpaper(rCanvasColor));
+    xDevice->Erase();
+
+    const MapMode aOriginalMapMode(rGridWindow.GetMapMode());
+    rGridWindow.SetMapMode(aDrawMapMode);
+    rtl::Reference<sdr::overlay::OverlayManager> xOverlayManager = rGridWindow.getOverlayManager();
+    CPPUNIT_ASSERT(xOverlayManager);
+    xOverlayManager->completeRedraw(vcl::Region(aLogicalArea), xDevice.get());
+    rGridWindow.SetMapMode(aOriginalMapMode);
+    // Pixel probes use GetScrPos() coordinates; extract the backing bitmap in
+    // pixel mode after rendering in the grid window's drawing map mode.
+    xDevice->SetMapMode(MapMode(MapUnit::MapPixel));
+    const Bitmap aBitmap(xDevice->GetBitmap(Point(), aSize));
+    const Size aBitmapSize(aBitmap.GetSizePixel());
+    CPPUNIT_ASSERT_EQUAL(aSize.Width(), aBitmapSize.Width());
+    CPPUNIT_ASSERT_EQUAL(aSize.Height(), aBitmapSize.Height());
+    return aBitmap;
+}
+
+static tools::Rectangle lcl_getCellRect(ScViewData& rViewData, ScGridWindow& rGridWindow,
+                                        ScSplitPos eSplit, SCCOL nCol, SCROW nRow,
+                                        const char* pDescription)
+{
+    const Point aTopLeft(rViewData.GetScrPos(nCol, nRow, eSplit));
+    const Point aNextCell(rViewData.GetScrPos(nCol + 1, nRow + 1, eSplit));
+    CPPUNIT_ASSERT(aNextCell.X() > aTopLeft.X());
+    CPPUNIT_ASSERT(aNextCell.Y() > aTopLeft.Y());
+    CPPUNIT_ASSERT(aTopLeft.X() >= 0);
+    CPPUNIT_ASSERT(aTopLeft.Y() >= 0);
+    CPPUNIT_ASSERT_MESSAGE(pDescription, aNextCell.X() <= rGridWindow.GetOutputSizePixel().Width());
+    CPPUNIT_ASSERT_MESSAGE(pDescription,
+                           aNextCell.Y() <= rGridWindow.GetOutputSizePixel().Height());
+    return tools::Rectangle(aTopLeft, Point(aNextCell.X() - 1, aNextCell.Y() - 1));
+}
+
+static Color lcl_getPixel(const Bitmap& rBitmap, const Point& rPoint)
+{
+    const Size aBitmapSize(rBitmap.GetSizePixel());
+    CPPUNIT_ASSERT(rPoint.X() >= 0);
+    CPPUNIT_ASSERT(rPoint.X() < aBitmapSize.Width());
+    CPPUNIT_ASSERT(rPoint.Y() >= 0);
+    CPPUNIT_ASSERT(rPoint.Y() < aBitmapSize.Height());
+    BitmapScopedReadAccess pAccess(rBitmap);
+    return pAccess->GetPixel(rPoint.Y(), rPoint.X());
+}
+
+static bool lcl_hasInkInsideCell(const Bitmap& rBitmap, const tools::Rectangle& rCell,
+                                 const Color& rBackground)
+{
+    BitmapScopedReadAccess pAccess(rBitmap);
+    for (tools::Long nY = rCell.Top() + 2; nY < rCell.Bottom() - 2; ++nY)
+    {
+        for (tools::Long nX = rCell.Left() + 2; nX < rCell.Right() - 2; ++nX)
+        {
+            if (pAccess->GetPixel(nY, nX) != rBackground)
+                return true;
+        }
+    }
+    return false;
+}
+
+CPPUNIT_TEST_FIXTURE(ScUiCalcTest, testTdf173686FormulaEditOverlay)
+{
+    createScDoc();
+    ScDocument& rDoc = *getScDoc();
+    ScModelObj* pModelObj = comphelper::getFromUnoTunnel<ScModelObj>(mxComponent);
+    CPPUNIT_ASSERT(pModelObj);
+    // Create the sheet through the document API so its tab-control page is
+    // inserted as well; ScDocument::MakeTable() only adds model data.
+    pModelObj->getSheets()->insertNewByName(u"Sheet2"_ustr, 1);
+    CPPUNIT_ASSERT_EQUAL(SCTAB(2), rDoc.GetTableCount());
+
+    // Make A and E wide enough that the formula text stays well left of the
+    // right-aligned values used as pixel probes. Width is 5 cm (2835 twips).
+    rDoc.SetColWidth(0, 0, 2835);
+    rDoc.SetColWidth(0, 1, 2835);
+    rDoc.SetColWidth(4, 0, 2835);
+    rDoc.SetColWidth(4, 1, 2835);
+    rDoc.SetValue(ScAddress(0, 0, 0), 100.0);
+    rDoc.SetString(ScAddress(0, 1, 1), u"=$Sheet1.A1"_ustr);
+    rDoc.SetValue(ScAddress(4, 24, 0), 100.0);
+    rDoc.SetString(ScAddress(4, 24, 1), u"=$Sheet1.E25"_ustr);
+    rDoc.SetString(ScAddress(4, 30, 1), u"=$Sheet1.E25"_ustr);
+    CPPUNIT_ASSERT(!rDoc.GetFormula(0, 1, 1).isEmpty());
+    CPPUNIT_ASSERT(!rDoc.GetFormula(4, 24, 1).isEmpty());
+    CPPUNIT_ASSERT(!rDoc.GetFormula(4, 30, 1).isEmpty());
+
+    ScTabViewShell* pViewShell = getViewShell();
+    ScViewData& rViewData = pViewShell->GetViewData();
+
+    const Color aCanvasColor(0xA5, 0x37, 0xC1);
+    const ScSplitPos eSplit = rViewData.GetActivePart();
+    auto lSelectSheet = [&](SCTAB nTab)
+    {
+        // Use the tab-page selection path called by both the UI and setPart().
+        pViewShell->SelectTabPage(nTab + 1);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto lBeginFormulaEdit
+        = [&](const OUString& rCell, const OUString& rFormula, SCCOL nColumn, SCROW nRow)
+    {
+        lSelectSheet(1);
+        CPPUNIT_ASSERT_EQUAL(SCTAB(1), rViewData.CurrentTabForData());
+        goToCell(rCell);
+        CPPUNIT_ASSERT_EQUAL(nColumn, rViewData.GetCurX());
+        CPPUNIT_ASSERT_EQUAL(nRow, rViewData.GetCurY());
+        pModelObj->postKeyEvent(COKitKeyEventType::DOWN, 0, awt::Key::F2);
+        pModelObj->postKeyEvent(COKitKeyEventType::UP, 0, awt::Key::F2);
+        Scheduler::ProcessEventsToIdle();
+
+        CPPUNIT_ASSERT(rViewData.HasEditView(rViewData.GetActivePart()));
+        const OUString* pEditString = pViewShell->GetEditString();
+        CPPUNIT_ASSERT(pEditString);
+        CPPUNIT_ASSERT_EQUAL(rFormula, *pEditString);
+    };
+    auto lSwitchToReferenceSheet = [&]()
+    {
+        lSelectSheet(0);
+        CPPUNIT_ASSERT(rViewData.HasEditView(rViewData.GetActivePart()));
+        CPPUNIT_ASSERT_EQUAL(SCTAB(1), rViewData.GetRefTabNo());
+        CPPUNIT_ASSERT_EQUAL(SCTAB(0), rViewData.CurrentTabForData());
+    };
+    auto lEscapeEdit = [&]()
+    {
+        pModelObj->postKeyEvent(COKitKeyEventType::DOWN, 0, awt::Key::ESCAPE);
+        pModelObj->postKeyEvent(COKitKeyEventType::UP, 0, awt::Key::ESCAPE);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto lAssertOverlayDoesNotCover
+        = [&](const char* pDescription, SCCOL nTargetCol, SCROW nTargetRow)
+    {
+        ScGridWindow* pGridWindow = rViewData.GetActiveWin();
+        CPPUNIT_ASSERT(pGridWindow);
+        const Bitmap aOverlay(lcl_renderOverlayManager(*pGridWindow, aCanvasColor));
+        const tools::Rectangle aCell = lcl_getCellRect(rViewData, *pGridWindow, eSplit, nTargetCol,
+                                                       nTargetRow, pDescription);
+        EditView* pEditView = rViewData.GetEditView(rViewData.GetActivePart());
+        CPPUNIT_ASSERT(pEditView);
+        const Size aTextSize = pEditView->GetOutputDevice().LogicToPixel(
+            Size(pEditView->getEditEngine().CalcTextWidth(), 0));
+        // The right-side probe must lie beyond the actual formula text width.
+        CPPUNIT_ASSERT_MESSAGE(pDescription, aCell.Right() - 8 - aCell.Left() > aTextSize.Width());
+        // Eight pixels inside the cell avoids its grid/reference outline; at
+        // this right edge, the numeric value is right-aligned and formula text
+        // in the 5 cm cell ends well to the left.
+        const Point aValueProbe(aCell.Right() - 8, aCell.Top() + aCell.GetHeight() / 2);
+        CPPUNIT_ASSERT_EQUAL_MESSAGE(pDescription, aCanvasColor,
+                                     lcl_getPixel(aOverlay, aValueProbe));
+    };
+
+    // A2 is the non-overlap control for the referenced A1 value.
+    lBeginFormulaEdit(u"$A$2"_ustr, u"=$Sheet1.A1"_ustr, 0, 1);
+    lSwitchToReferenceSheet();
+    lAssertOverlayDoesNotCover("Sheet1.A1 below Sheet2.A2 edit", 0, 0);
+    lEscapeEdit();
+
+    // Keep the duplicate's referenced cell visible in the short test window.
+    lSelectSheet(0);
+    goToCell(u"$E$25"_ustr);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(SCCOL(4), rViewData.GetCurX());
+    CPPUNIT_ASSERT_EQUAL(SCROW(24), rViewData.GetCurY());
+
+    // E31 is the duplicate report's non-overlap control for Sheet1.E25.
+    lBeginFormulaEdit(u"$E$31"_ustr, u"=$Sheet1.E25"_ustr, 4, 30);
+    lSwitchToReferenceSheet();
+    lAssertOverlayDoesNotCover("Sheet1.E25 below Sheet2.E31 edit", 4, 24);
+    lEscapeEdit();
+
+    // Editing the coincident E25 must not paint its background over Sheet1.E25.
+    lBeginFormulaEdit(u"$E$25"_ustr, u"=$Sheet1.E25"_ustr, 4, 24);
+    lSwitchToReferenceSheet();
+    lAssertOverlayDoesNotCover("Sheet1.E25 below Sheet2.E25 edit", 4, 24);
+
+    // Return to the formula sheet: edit mode, formula text, and its background
+    // must still be painted there.
+    lSelectSheet(1);
+    CPPUNIT_ASSERT(rViewData.HasEditView(rViewData.GetActivePart()));
+    CPPUNIT_ASSERT_EQUAL(rViewData.GetRefTabNo(), rViewData.CurrentTabForData());
+    const OUString* pEditString = pViewShell->GetEditString();
+    CPPUNIT_ASSERT(pEditString);
+    CPPUNIT_ASSERT_EQUAL(u"=$Sheet1.E25"_ustr, *pEditString);
+
+    ScGridWindow* pGridWindow = rViewData.GetActiveWin();
+    CPPUNIT_ASSERT(pGridWindow);
+    const Bitmap aFormulaSheetOverlay(lcl_renderOverlayManager(*pGridWindow, aCanvasColor));
+    const tools::Rectangle aFormulaCell
+        = lcl_getCellRect(rViewData, *pGridWindow, eSplit, 4, 24, "Formula-sheet E25");
+    const Point aValueProbe(aFormulaCell.Right() - 8,
+                            aFormulaCell.Top() + aFormulaCell.GetHeight() / 2);
+    const Color aEditBackground
+        = rViewData.GetEditView(rViewData.GetActivePart())->GetBackgroundColor();
+    CPPUNIT_ASSERT_EQUAL(aEditBackground, lcl_getPixel(aFormulaSheetOverlay, aValueProbe));
+    CPPUNIT_ASSERT(lcl_hasInkInsideCell(aFormulaSheetOverlay, aFormulaCell, aEditBackground));
+    lEscapeEdit();
 }
 
 CPPUNIT_TEST_FIXTURE(ScUiCalcTest, testTdf142854_GridVisibilityImportXlsxInHeadlessMode)
