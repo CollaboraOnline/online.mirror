@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <stdexcept>
 
 namespace os = orcus::spreadsheet;
 
@@ -275,7 +276,7 @@ os::iface::import_auto_filter_node* ScOrcusAutoFilter::start_node(os::auto_filte
 {
     auto func = [this](std::vector<ScQueryEntry> aEntries, bool bHasRegex) {
         if (!mxData)
-            return;
+            throw std::runtime_error("auto filter has no database range");
 
         ScQueryParam aParam;
 
@@ -295,7 +296,7 @@ os::iface::import_auto_filter_node* ScOrcusAutoFilter::start_node(os::auto_filte
 void ScOrcusAutoFilter::commit()
 {
     if (!mxData)
-        return;
+        throw std::runtime_error("auto filter has no database range");
 
     auto& rDoc = mrDoc.getDoc();
     rDoc.SetAnonymousDBData(mnTab, std::move(mxData));
