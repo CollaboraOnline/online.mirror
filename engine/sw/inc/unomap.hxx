@@ -233,6 +233,18 @@ class SfxItemPropertySet;
 #define WID_TOC_NEWLINE                         1062
 #define WID_TOC_PARAGRAPH_OUTLINE_LEVEL         1063
 #define WID_CREATE_FROM_PARAGRAPH_STYLE         1064
+#define WID_PARA_LEV11                          8100
+#define WID_PARA_LEV12                          8101
+#define WID_PARA_LEV13                          8102
+#define WID_PARA_LEV14                          8103
+#define WID_PARA_LEV15                          8104
+#define WID_PARA_LEV16                          8105
+#define WID_PARA_LEV17                          8106
+#define WID_PARA_LEV18                          8107
+#define WID_PARA_LEV19                          8108
+#define WID_PARA_LEV20                          8109
+#define WID_PARA_LEV21                          8110
+#define WID_PARA_LEV22                          8111
 
 // Text document
 #define WID_DOC_CHAR_COUNT                      1000

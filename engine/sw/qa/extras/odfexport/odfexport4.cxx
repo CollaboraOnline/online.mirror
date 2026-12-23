@@ -12,18 +12,26 @@
 #include <editeng/boxitem.hxx>
 
 #include <com/sun/star/awt/FontSlant.hpp>
+#include <com/sun/star/beans/PropertyValue.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/lang/Locale.hpp>
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
 #include <com/sun/star/beans/XPropertyState.hpp>
 #include <com/sun/star/container/XEnumerationAccess.hpp>
+#include <com/sun/star/container/XNameContainer.hpp>
 #include <com/sun/star/container/XIndexAccess.hpp>
+#include <com/sun/star/style/XStyle.hpp>
 #include <com/sun/star/style/VerticalAlignment.hpp>
 #include <com/sun/star/style/XStyleFamiliesSupplier.hpp>
+#include <com/sun/star/text/BibliographyDataType.hpp>
+#include <com/sun/star/text/ControlCharacter.hpp>
 #include <com/sun/star/text/ColumnSeparatorStyle.hpp>
 #include <com/sun/star/text/SectionFileLink.hpp>
 #include <com/sun/star/text/XDocumentIndex.hpp>
 #include <com/sun/star/text/XDocumentIndexesSupplier.hpp>
+#include <com/sun/star/text/XText.hpp>
+#include <com/sun/star/text/XTextContent.hpp>
+#include <com/sun/star/text/XTextCursor.hpp>
 #include <com/sun/star/text/XTextColumns.hpp>
 #include <com/sun/star/text/XTextDocument.hpp>
 #include <com/sun/star/text/XTextField.hpp>
@@ -56,6 +64,7 @@
 #include <editeng/colritem.hxx>
 #include <IDocumentFieldsAccess.hxx>
 #include <IDocumentLayoutAccess.hxx>
+#include <doctxm.hxx>
 #include <IDocumentLinksAdministration.hxx>
 #include <sfx2/linkmgr.hxx>
 #include <officecfg/Office/Common.hxx>
@@ -108,6 +117,86 @@ CPPUNIT_TEST_FIXTURE(Test, tdf150927)
     assertXPath(
         pXmlDoc,
         "/office:document-styles/office:automatic-styles/style:style[@style:family='table']", 2);
+}
+
+CPPUNIT_TEST_FIXTURE(Test, testTdf64891BibliographyStyles)
+{
+    createSwDoc();
+
+    uno::Reference<lang::XMultiServiceFactory> xFactory(mxComponent, uno::UNO_QUERY_THROW);
+    uno::Reference<container::XNameAccess> xStyleFamilies(
+        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()->getStyleFamilies());
+    uno::Reference<container::XNameContainer> xParagraphStyles;
+    xStyleFamilies->getByName(u"ParagraphStyles"_ustr) >>= xParagraphStyles;
+    CPPUNIT_ASSERT(xParagraphStyles.is());
+
+    const sal_uInt16 nFormMax = SwForm::GetFormMaxLevel(TOX_AUTHORITIES);
+    for (sal_uInt16 nLevel = 0; nLevel < nFormMax; ++nLevel)
+    {
+        const OUString aStyleName = u"BiblioLevel"_ustr + OUString::number(nLevel);
+        uno::Reference<style::XStyle> xStyle(
+            xFactory->createInstance(u"com.sun.star.style.ParagraphStyle"_ustr),
+            uno::UNO_QUERY_THROW);
+        xParagraphStyles->insertByName(aStyleName, uno::Any(xStyle));
+    }
+
+    // Add a bibliography entry with a non-article type, as in the bug report.
+    uno::Reference<beans::XPropertySet> xField(
+        xFactory->createInstance(u"com.sun.star.text.TextField.Bibliography"_ustr),
+        uno::UNO_QUERY_THROW);
+    uno::Sequence<beans::PropertyValue> aFields(2);
+    beans::PropertyValue* pFields = aFields.getArray();
+    pFields[0].Name = u"BibiliographicType"_ustr;
+    pFields[0].Value <<= text::BibliographyDataType::BOOK;
+    pFields[1].Name = u"Identifier"_ustr;
+    pFields[1].Value <<= u"Test"_ustr;
+    xField->setPropertyValue(u"Fields"_ustr, uno::Any(aFields));
+
+    uno::Reference<text::XTextDocument> xTextDocument(mxComponent, uno::UNO_QUERY_THROW);
+    uno::Reference<text::XText> xText = xTextDocument->getText();
+    uno::Reference<text::XTextCursor> xCursor = xText->createTextCursor();
+    uno::Reference<text::XTextContent> xFieldContent(xField, uno::UNO_QUERY_THROW);
+    xText->insertTextContent(xCursor, xFieldContent, false);
+    xCursor->gotoEnd(false);
+    xText->insertControlCharacter(xCursor, text::ControlCharacter::APPEND_PARAGRAPH, false);
+
+    uno::Reference<text::XTextContent> xBibliography(
+        xFactory->createInstance(u"com.sun.star.text.Bibliography"_ustr), uno::UNO_QUERY_THROW);
+    xText->insertTextContent(xCursor, xBibliography, false);
+    uno::Reference<text::XDocumentIndex> xIndex(xBibliography, uno::UNO_QUERY_THROW);
+    xIndex->update();
+
+    auto findBibliography = [this]() -> SwTOXBaseSection* {
+        for (SwSectionFormat* pFormat : getSwDoc()->GetSections())
+        {
+            SwSection* pSection = pFormat->GetSection();
+            if (pSection && pSection->GetType() == SectionType::ToxContent)
+                return static_cast<SwTOXBaseSection*>(pSection);
+        }
+        return nullptr;
+    };
+    SwTOXBaseSection* pTOX = findBibliography();
+    CPPUNIT_ASSERT(pTOX);
+
+    SwForm aForm(pTOX->GetTOXForm());
+    for (sal_uInt16 nLevel = 0; nLevel < nFormMax; ++nLevel)
+    {
+        const OUString aStyleName = u"BiblioLevel"_ustr + OUString::number(nLevel);
+        aForm.SetTemplate(nLevel, UIName(aStyleName));
+    }
+    pTOX->SetTOXForm(aForm);
+
+    // Save/reopen with a unique paragraph style assigned to the heading and each entry type.
+    saveAndReload(TestFilter::ODT);
+
+    pTOX = findBibliography();
+    CPPUNIT_ASSERT(pTOX);
+    const SwForm& rForm = pTOX->GetTOXForm();
+    for (sal_uInt16 nLevel = 0; nLevel < nFormMax; ++nLevel)
+    {
+        const OUString aExpected = u"BiblioLevel"_ustr + OUString::number(nLevel);
+        CPPUNIT_ASSERT_EQUAL(aExpected, rForm.GetTemplate(nLevel).toString());
+    }
 }
 
 CPPUNIT_TEST_FIXTURE(Test, testPersonalMetaData)

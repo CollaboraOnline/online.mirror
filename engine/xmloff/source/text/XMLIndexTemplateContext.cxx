@@ -373,17 +373,18 @@ const SvXMLEnumMapEntry<sal_uInt16> aLevelNameBibliographyMap[] =
     { XML_TOKEN_INVALID, 0 }
 };
 
-// TODO: replace with real property names, when available
 constexpr OUString aLevelStylePropNameBibliographyMapArray[] =
 {
-    u""_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel1"_ustr,
-    u"ParaStyleLevel1"_ustr, u""_ustr };
+    u""_ustr, u"ParaStyleLevel1"_ustr, u"ParaStyleLevel2"_ustr,
+    u"ParaStyleLevel3"_ustr, u"ParaStyleLevel4"_ustr, u"ParaStyleLevel5"_ustr,
+    u"ParaStyleLevel6"_ustr, u"ParaStyleLevel7"_ustr, u"ParaStyleLevel8"_ustr,
+    u"ParaStyleLevel9"_ustr, u"ParaStyleLevel10"_ustr, u"ParaStyleLevel11"_ustr,
+    u"ParaStyleLevel12"_ustr, u"ParaStyleLevel13"_ustr, u"ParaStyleLevel14"_ustr,
+    u"ParaStyleLevel15"_ustr, u"ParaStyleLevel16"_ustr, u"ParaStyleLevel17"_ustr,
+    u"ParaStyleLevel18"_ustr, u"ParaStyleLevel19"_ustr, u"ParaStyleLevel20"_ustr,
+    u"ParaStyleLevel21"_ustr, u"ParaStyleLevel22"_ustr,
+    u""_ustr
+};
 std::span<const OUString> const aLevelStylePropNameBibliographyMap = aLevelStylePropNameBibliographyMapArray;
 
 const bool aAllowedTokenTypesBibliography[] =

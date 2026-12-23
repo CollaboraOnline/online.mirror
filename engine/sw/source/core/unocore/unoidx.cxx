@@ -511,6 +511,13 @@ SwXDocumentIndex::getPropertySetInfo()
     return xRef;
 }
 
+static sal_uInt16 lcl_GetParaStyleTemplateIndex(sal_uInt16 nWID)
+{
+    if (nWID <= WID_PARA_LEV10)
+        return nWID - WID_PARA_LEV1;
+    return nWID - WID_PARA_LEV11 + 10;
+}
+
 void
 SwXDocumentIndex::setPropertyValue(
         const OUString& rPropertyName, const cpo::uno::Any& rValue)
@@ -815,6 +822,18 @@ SwXDocumentIndex::setPropertyValue(
         case WID_PARA_LEV8:
         case WID_PARA_LEV9:
         case WID_PARA_LEV10:
+        case WID_PARA_LEV11:
+        case WID_PARA_LEV12:
+        case WID_PARA_LEV13:
+        case WID_PARA_LEV14:
+        case WID_PARA_LEV15:
+        case WID_PARA_LEV16:
+        case WID_PARA_LEV17:
+        case WID_PARA_LEV18:
+        case WID_PARA_LEV19:
+        case WID_PARA_LEV20:
+        case WID_PARA_LEV21:
+        case WID_PARA_LEV22:
         {
             bForm = true;
             // in sdbcx::Index Label 1 begins at Pos 2 otherwise at Pos 1
@@ -822,7 +841,7 @@ SwXDocumentIndex::setPropertyValue(
             UIName aString;
             SwStyleNameMapper::FillUIName( ProgName(lcl_AnyToType<OUString>(rValue)),
                 aString, SwGetPoolIdFromName::TxtColl);
-            aForm.SetTemplate(nLPos + pEntry->nWID - WID_PARA_LEV1, aString );
+            aForm.SetTemplate(nLPos + lcl_GetParaStyleTemplateIndex(pEntry->nWID), aString);
         }
         break;
         default:
@@ -1159,12 +1178,24 @@ SwXDocumentIndex::getPropertyValue(const OUString& rPropertyName)
             case WID_PARA_LEV8:
             case WID_PARA_LEV9:
             case WID_PARA_LEV10:
+            case WID_PARA_LEV11:
+            case WID_PARA_LEV12:
+            case WID_PARA_LEV13:
+            case WID_PARA_LEV14:
+            case WID_PARA_LEV15:
+            case WID_PARA_LEV16:
+            case WID_PARA_LEV17:
+            case WID_PARA_LEV18:
+            case WID_PARA_LEV19:
+            case WID_PARA_LEV20:
+            case WID_PARA_LEV21:
+            case WID_PARA_LEV22:
             {
                 // in sdbcx::Index Label 1 begins at Pos 2 otherwise at Pos 1
                 const sal_uInt16 nLPos = pTOXBase->GetType() == TOX_INDEX ? 2 : 1;
                 ProgName aString;
                 SwStyleNameMapper::FillProgName(
-                        rForm.GetTemplate(nLPos + pEntry->nWID - WID_PARA_LEV1),
+                        rForm.GetTemplate(nLPos + lcl_GetParaStyleTemplateIndex(pEntry->nWID)),
                         aString,
                         SwGetPoolIdFromName::TxtColl);
                 aRet <<= aString.toString();

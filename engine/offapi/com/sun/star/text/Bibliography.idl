@@ -32,6 +32,54 @@ published service Bibliography
     /** contains the name of the sort algorithm that is used to sort the entries.
      */
     [property] string SortAlgorithm;
+    /** contains the name of the paragraph style applied to the 11th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel11;
+    /** contains the name of the paragraph style applied to the 12th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel12;
+    /** contains the name of the paragraph style applied to the 13th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel13;
+    /** contains the name of the paragraph style applied to the 14th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel14;
+    /** contains the name of the paragraph style applied to the 15th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel15;
+    /** contains the name of the paragraph style applied to the 16th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel16;
+    /** contains the name of the paragraph style applied to the 17th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel17;
+    /** contains the name of the paragraph style applied to the 18th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel18;
+    /** contains the name of the paragraph style applied to the 19th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel19;
+    /** contains the name of the paragraph style applied to the 20th level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel20;
+    /** contains the name of the paragraph style applied to the 21st level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel21;
+    /** contains the name of the paragraph style applied to the 22nd level.
+     * @since LibreOffice 27.8
+     */
+    [optional, property] string ParaStyleLevel22;
 };
 
 
