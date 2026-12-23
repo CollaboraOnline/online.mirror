@@ -456,6 +456,7 @@ ParaTabStops
 ParaTabStopDefaultDistance
 ParaTopMargin
 ParentLabelLayout
+ParentNumbering
 Path
 PercentageNumberFormat
 PersistName

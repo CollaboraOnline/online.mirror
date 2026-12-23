@@ -43,6 +43,8 @@ public:
         float fCharacterSize ) const;
     void setBulletChar( const OUString & sChar );
     void setStartAt( sal_Int32 nStartAt ){ mnStartAt <<= static_cast< sal_Int16 >( nStartAt ); }
+    void setParentNumbering( sal_Int32 nParentNumbering )
+        { mnParentNumbering <<= static_cast< sal_Int16 >( nParentNumbering ); }
     void setType( sal_Int32 nType );
     void setNone( );
     void setSuffixParenBoth();
@@ -63,6 +65,10 @@ public:
     ::oox::drawingml::TextFont  maBulletFont;
     cpo::uno::Any               msBulletChar;
     cpo::uno::Any               mnStartAt;
+    /** How many numbers this level shows. A value of 1 means the level shows its own number
+        alone. On the second level, a value of 2 means the level shows the number of the
+        parent level and then its own, so it reads 1.1. */
+    cpo::uno::Any               mnParentNumbering;
     cpo::uno::Any               mnNumberingType;
     cpo::uno::Any               msNumberingPrefix;
     cpo::uno::Any               msNumberingSuffix;

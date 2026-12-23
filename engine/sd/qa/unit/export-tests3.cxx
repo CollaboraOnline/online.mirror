@@ -9,6 +9,8 @@
 
 #include <sal/config.h>
 
+#include <vector>
+
 #include "sdmodeltestbase.hxx"
 #include <sdpage.hxx>
 #include <sdtiledrenderingtest.hxx>
@@ -46,6 +48,9 @@
 #include <com/sun/star/text/WritingMode2.hpp>
 #include <com/sun/star/text/XTextColumns.hpp>
 #include <com/sun/star/style/NumberingType.hpp>
+#include <com/sun/star/drawing/XShapes.hpp>
+#include <com/sun/star/text/XTextRange.hpp>
+#include <xmloff/autolayout.hxx>
 
 #include <svx/svdotable.hxx>
 #include <vcl/filter/PDFiumLibrary.hxx>
@@ -626,15 +631,33 @@ CPPUNIT_TEST_FIXTURE(SdExportTest3, testTdf126761)
     CPPUNIT_ASSERT_EQUAL(sal_uInt32(1), nCharUnderline);
 }
 
-CPPUNIT_TEST_FIXTURE(SdExportTest3, testNumberingFallsBackToOneLevelOverPptx)
+namespace
 {
-    // PPTX has no way to say that a level shows the levels above it, so a level saved there
-    // comes back showing its own number alone, which still reads as a list.
-    createSdImpressDoc();
+/// Where the extension of the second outline level sits in the markup of a master slide.
+constexpr OString aSecondLevelExtensionPath
+    = "/p:sldMaster/p:txStyles/p:bodyStyle/a:lvl2pPr/a:extLst/a:ext/coextml:displayLevels"_ostr;
+
+/// Where the extension of the second paragraph of a slide sits in the markup.
+constexpr OString aParagraphExtensionPath
+    = "//p:txBody/a:p[2]/a:pPr/a:extLst/a:ext/coextml:displayLevels"_ostr;
+
+/// Where the extension of the first paragraph of a slide would sit in the markup.
+constexpr OString aFirstParagraphExtensionPath
+    = "//p:txBody/a:p[1]/a:pPr/a:extLst/a:ext/coextml:displayLevels"_ostr;
+
+/// Where the extension of the second level sits in the list style of a placeholder.
+constexpr OString aListStyleExtensionPath
+    = "//a:lstStyle/a:lvl2pPr/a:extLst/a:ext/coextml:displayLevels"_ostr;
+
+/// Gives the second outline level of the default master the bullet nNumberingType, and makes
+/// the level show nShowLevels numbers.
+void setSecondOutlineLevelNumbering(const uno::Reference<lang::XComponent>& xComponent,
+                                    sal_Int16 nShowLevels,
+                                    sal_Int16 nNumberingType = style::NumberingType::ARABIC)
+{
     uno::Reference<container::XNameAccess> xStyles(
-        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
-            ->getStyleFamilies()
-            ->getByName(u"Default"_ustr),
+        xComponent.queryThrow<style::XStyleFamiliesSupplier>()->getStyleFamilies()->getByName(
+            u"Default"_ustr),
         uno::UNO_QUERY_THROW);
     uno::Reference<beans::XPropertySet> xOutline1(xStyles->getByName(u"outline1"_ustr),
                                                   uno::UNO_QUERY_THROW);
@@ -645,27 +668,268 @@ CPPUNIT_TEST_FIXTURE(SdExportTest3, testNumberingFallsBackToOneLevelOverPptx)
     for (auto& rProp : asNonConstRange(aLevel))
     {
         if (rProp.Name == "NumberingType")
-            rProp.Value <<= sal_Int16(style::NumberingType::ARABIC);
+            rProp.Value <<= nNumberingType;
         else if (rProp.Name == "ParentNumbering")
-            rProp.Value <<= sal_Int16(2);
+            rProp.Value <<= nShowLevels;
     }
     xRules->replaceByIndex(1, uno::Any(aLevel));
     xOutline1->setPropertyValue(u"NumberingRules"_ustr, uno::Any(xRules));
+}
+
+/// Returns how many numbers the second outline level of the default master shows.
+sal_Int16 getSecondOutlineLevelNumbering(const uno::Reference<lang::XComponent>& xComponent)
+{
+    uno::Reference<container::XNameAccess> xStyles(
+        xComponent.queryThrow<style::XStyleFamiliesSupplier>()->getStyleFamilies()->getByName(
+            u"Default"_ustr),
+        uno::UNO_QUERY_THROW);
+    uno::Reference<beans::XPropertySet> xOutline1(xStyles->getByName(u"outline1"_ustr),
+                                                  uno::UNO_QUERY_THROW);
+    uno::Reference<container::XIndexAccess> xRules(
+        xOutline1->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
+    comphelper::SequenceAsHashMap aLevel(xRules->getByIndex(1));
+    return aLevel.getUnpackedValueOrDefault(u"ParentNumbering"_ustr, sal_Int16(0));
+}
+
+/// Returns the paragraph nParagraph of the first shape of the first slide that holds two.
+uno::Reference<beans::XPropertySet>
+getParagraph(const uno::Reference<lang::XComponent>& xComponent, sal_Int32 nParagraph)
+{
+    uno::Reference<drawing::XShapes> xShapes(
+        xComponent.queryThrow<drawing::XDrawPagesSupplier>()->getDrawPages()->getDrawPageByIndex(
+            0),
+        uno::UNO_QUERY_THROW);
+    for (sal_Int32 nShape = 0; nShape < xShapes->getCount(); ++nShape)
+    {
+        uno::Reference<container::XEnumerationAccess> xText(xShapes->getByIndex(nShape),
+                                                            uno::UNO_QUERY);
+        if (!xText.is())
+            continue;
+        std::vector<uno::Reference<beans::XPropertySet>> aParagraphs;
+        uno::Reference<container::XEnumeration> xEnumeration(xText->createEnumeration());
+        while (xEnumeration->hasMoreElements())
+            aParagraphs.emplace_back(xEnumeration->nextElement(), uno::UNO_QUERY_THROW);
+        if (aParagraphs.size() > 1)
+            return aParagraphs.at(nParagraph);
+    }
+    CPPUNIT_FAIL("the first slide holds no shape with two paragraphs");
+}
+
+/// Puts two paragraphs in the outline placeholder of the first slide and returns the second
+/// one, which stands at the second outline level.
+uno::Reference<beans::XPropertySet>
+addSecondLevelParagraph(const uno::Reference<lang::XComponent>& xComponent)
+{
+    uno::Reference<drawing::XDrawPage> xPage
+        = xComponent.queryThrow<drawing::XDrawPagesSupplier>()->getDrawPages()->getDrawPageByIndex(
+            0);
+    xPage.queryThrow<beans::XPropertySet>()->setPropertyValue(
+        u"Layout"_ustr, uno::Any(sal_Int16(AUTOLAYOUT_TITLE_CONTENT)));
+    uno::Reference<drawing::XShapes> xShapes(xPage, uno::UNO_QUERY_THROW);
+    xShapes->getByIndex(1).queryThrow<text::XTextRange>()->setString(u"one\ntwo"_ustr);
+
+    uno::Reference<beans::XPropertySet> xParagraph = getParagraph(xComponent, 1);
+    xParagraph->setPropertyValue(u"NumberingLevel"_ustr, uno::Any(sal_Int16(1)));
+    return xParagraph;
+}
+
+/// Returns the paragraph nParagraph of the outline placeholder of the first master slide.
+uno::Reference<beans::XPropertySet>
+getMasterOutlineParagraph(const uno::Reference<lang::XComponent>& xComponent,
+                          sal_Int32 nParagraph)
+{
+    uno::Reference<drawing::XShapes> xShapes(xComponent.queryThrow<drawing::XMasterPagesSupplier>()
+                                                 ->getMasterPages()
+                                                 ->getDrawPageByIndex(0),
+                                             uno::UNO_QUERY_THROW);
+    for (sal_Int32 nShape = 0; nShape < xShapes->getCount(); ++nShape)
+    {
+        uno::Reference<drawing::XShape> xShape(xShapes->getByIndex(nShape), uno::UNO_QUERY);
+        if (!xShape.is() || xShape->getShapeType() != u"com.sun.star.presentation.OutlinerShape")
+            continue;
+        uno::Reference<container::XEnumerationAccess> xText(xShape, uno::UNO_QUERY_THROW);
+        uno::Reference<container::XEnumeration> xEnumeration(xText->createEnumeration());
+        for (sal_Int32 nIndex = 0; xEnumeration->hasMoreElements(); ++nIndex)
+        {
+            uno::Any aParagraph(xEnumeration->nextElement());
+            if (nIndex == nParagraph)
+                return uno::Reference<beans::XPropertySet>(aParagraph, uno::UNO_QUERY_THROW);
+        }
+    }
+    CPPUNIT_FAIL("the first master slide holds no outline placeholder with that paragraph");
+}
+
+/// Gives one paragraph a numbering rule of its own, where the level nLevel shows
+/// nShowNumbers numbers.
+void setParagraphNumbering(const uno::Reference<beans::XPropertySet>& xParagraph, sal_Int16 nLevel,
+                           sal_Int16 nShowNumbers)
+{
+    uno::Reference<container::XIndexReplace> xRules(
+        xParagraph->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
+    uno::Sequence<beans::PropertyValue> aLevel;
+    xRules->getByIndex(nLevel) >>= aLevel;
+    for (auto& rProp : asNonConstRange(aLevel))
+    {
+        if (rProp.Name == "NumberingType")
+            rProp.Value <<= sal_Int16(style::NumberingType::ARABIC);
+        else if (rProp.Name == "ParentNumbering")
+            rProp.Value <<= nShowNumbers;
+    }
+    xRules->replaceByIndex(nLevel, uno::Any(aLevel));
+    xParagraph->setPropertyValue(u"NumberingRules"_ustr, uno::Any(xRules));
+    xParagraph->setPropertyValue(u"NumberingLevel"_ustr, uno::Any(nLevel));
+    xParagraph->setPropertyValue(u"NumberingIsNumber"_ustr, uno::Any(true));
+}
+
+/// Returns how many numbers the second level of the paragraph's own rule shows.
+sal_Int16 getParagraphNumbering(const uno::Reference<beans::XPropertySet>& xParagraph)
+{
+    uno::Reference<container::XIndexAccess> xRules(
+        xParagraph->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
+    comphelper::SequenceAsHashMap aLevel(xRules->getByIndex(1));
+    return aLevel.getUnpackedValueOrDefault(u"ParentNumbering"_ustr, sal_Int16(0));
+}
+}
+
+// A level keeps the count of numbers it shows over PPTX, up to the depth of a whole list.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testNumberingKeepsItsCountOverPptx)
+{
+    for (sal_Int16 nShowNumbers : { sal_Int16(2), sal_Int16(10) })
+    {
+        // Given a presentation whose second outline level reads as 1.1:
+        createSdImpressDoc();
+        setSecondOutlineLevelNumbering(mxComponent, nShowNumbers);
+
+        saveAndReload(TestFilter::PPTX);
+
+        // PPTX has no element that says how many numbers a level shows, so the level writes
+        // an extension in the coext namespace.
+        xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
+        assertXPath(pXmlDoc, aSecondLevelExtensionPath, "val",
+                    OUString::number(nShowNumbers));
+
+        // The reloaded level still shows the same count.
+        CPPUNIT_ASSERT_EQUAL(nShowNumbers, getSecondOutlineLevelNumbering(mxComponent));
+    }
+}
+
+// A level that shows only its own number does not need the extension, so none is written.
+// The level comes back showing one level, which is how any file without the extension loads.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testNumberingShowsOneLevelOverPptx)
+{
+    createSdImpressDoc();
+    setSecondOutlineLevelNumbering(mxComponent, 1);
 
     saveAndReload(TestFilter::PPTX);
 
-    uno::Reference<container::XNameAccess> xReloadedStyles(
-        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
-            ->getStyleFamilies()
-            ->getByName(u"Default"_ustr),
-        uno::UNO_QUERY_THROW);
-    uno::Reference<beans::XPropertySet> xReloadedOutline1(
-        xReloadedStyles->getByName(u"outline1"_ustr), uno::UNO_QUERY_THROW);
-    uno::Reference<container::XIndexAccess> xReloadedRules(
-        xReloadedOutline1->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
-    comphelper::SequenceAsHashMap aReloadedLevel(xReloadedRules->getByIndex(1));
-    CPPUNIT_ASSERT_EQUAL(sal_Int16(1), aReloadedLevel.getUnpackedValueOrDefault(
-                                           u"ParentNumbering"_ustr, sal_Int16(0)));
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
+    assertXPath(pXmlDoc, aSecondLevelExtensionPath, 0);
+
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(1), getSecondOutlineLevelNumbering(mxComponent));
+}
+
+// A level with a character bullet writes no number, so it writes no extension either.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testBulletedLevelWritesNoNumberingExtension)
+{
+    createSdImpressDoc();
+    setSecondOutlineLevelNumbering(mxComponent, 2, style::NumberingType::CHAR_SPECIAL);
+
+    saveAndReload(TestFilter::PPTX);
+
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
+    assertXPath(pXmlDoc, "/p:sldMaster/p:txStyles/p:bodyStyle/a:lvl2pPr/a:buChar", 1);
+    assertXPath(pXmlDoc, aSecondLevelExtensionPath, 0);
+}
+
+// A paragraph with a count of its own keeps it over PPTX, where the master slide holds
+// another count.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testParagraphShowsItsOwnCountOverPptx)
+{
+    // Given a second-level paragraph that reads 1.1, under a master whose second level shows
+    // one number:
+    createSdImpressDoc();
+    setParagraphNumbering(addSecondLevelParagraph(mxComponent), 1, 2);
+
+    saveAndReload(TestFilter::PPTX);
+
+    // The paragraph states its own count, because the master level does not hold it.
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slides/slide1.xml"_ustr);
+    assertXPath(pXmlDoc, aParagraphExtensionPath, "val", u"2");
+
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(2), getParagraphNumbering(getParagraph(mxComponent, 1)));
+}
+
+// A paragraph that shows fewer numbers than its outline level keeps its own count over PPTX.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testParagraphShowsFewerNumbersThanItsLevelOverPptx)
+{
+    // Given a master whose second outline level reads 1.1, and a paragraph of that level that
+    // shows its own number alone:
+    createSdImpressDoc();
+    setSecondOutlineLevelNumbering(mxComponent, 2);
+    setParagraphNumbering(addSecondLevelParagraph(mxComponent), 1, 1);
+
+    saveAndReload(TestFilter::PPTX);
+
+    // The paragraph states its count of one, so the count of the master level does not reach
+    // it on the way back.
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slides/slide1.xml"_ustr);
+    assertXPath(pXmlDoc, aParagraphExtensionPath, "val", u"1");
+
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(1), getParagraphNumbering(getParagraph(mxComponent, 1)));
+}
+
+// A first-level paragraph shows one number and nothing else, so it writes no extension.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testFirstLevelParagraphWritesNoNumberingExtension)
+{
+    // Given a numbered paragraph that stands at the first outline level:
+    createSdImpressDoc();
+    addSecondLevelParagraph(mxComponent);
+    setParagraphNumbering(getParagraph(mxComponent, 0), 0, 1);
+
+    saveAndReload(TestFilter::PPTX);
+
+    // It writes its number and leaves the count out, since the first level has no parent level
+    // to count.
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slides/slide1.xml"_ustr);
+    assertXPath(pXmlDoc, "//p:txBody/a:p[1]/a:pPr/a:buAutoNum", 1);
+    assertXPath(pXmlDoc, aFirstParagraphExtensionPath, 0);
+}
+
+// The list style of a master's outline placeholder keeps the count of a level over PPTX.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testListStyleOfMasterKeepsItsCountOverPptx)
+{
+    // Given a master whose outline placeholder reads 1.1 on its second level:
+    createSdImpressDoc();
+    setParagraphNumbering(getMasterOutlineParagraph(mxComponent, 1), 1, 2);
+
+    saveAndReload(TestFilter::PPTX);
+
+    // The list style of the placeholder holds the count, after the default run properties of
+    // the level, where the format wants the extension.
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
+    assertXPath(pXmlDoc, aListStyleExtensionPath, "val", u"2");
+    assertXPath(pXmlDoc, "//a:lstStyle/a:lvl2pPr/a:extLst/preceding-sibling::a:defRPr", 1);
+
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(2),
+                         getParagraphNumbering(getMasterOutlineParagraph(mxComponent, 1)));
+}
+
+// A level whose number is switched off writes no count, since no number shows.
+CPPUNIT_TEST_FIXTURE(SdExportTest3, testLevelWithoutANumberWritesNoNumberingExtension)
+{
+    // Given a master whose second outline level reads 1.1, with its number switched off:
+    createSdImpressDoc();
+    uno::Reference<beans::XPropertySet> xParagraph = getMasterOutlineParagraph(mxComponent, 1);
+    setParagraphNumbering(xParagraph, 1, 2);
+    xParagraph->setPropertyValue(u"NumberingIsNumber"_ustr, uno::Any(false));
+
+    saveAndReload(TestFilter::PPTX);
+
+    // The list style of the placeholder says that the level shows no bullet, and says nothing
+    // about a count.
+    xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
+    assertXPath(pXmlDoc, "//a:lstStyle/a:lvl2pPr/a:buNone", 1);
+    assertXPath(pXmlDoc, aListStyleExtensionPath, 0);
 }
 
 // A level that shows the levels above it keeps that setting over a save and a reload.
@@ -673,43 +937,12 @@ CPPUNIT_TEST_FIXTURE(SdExportTest3, testNumberingShowsUpperLevels)
 {
     // Given a presentation whose second outline level reads as 1.1:
     createSdImpressDoc();
-
-    uno::Reference<container::XNameAccess> xStyles(
-        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
-            ->getStyleFamilies()
-            ->getByName(u"Default"_ustr),
-        uno::UNO_QUERY_THROW);
-    uno::Reference<beans::XPropertySet> xOutline1(xStyles->getByName(u"outline1"_ustr),
-                                                  uno::UNO_QUERY_THROW);
-    uno::Reference<container::XIndexReplace> xRules(
-        xOutline1->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
-    uno::Sequence<beans::PropertyValue> aLevel;
-    xRules->getByIndex(1) >>= aLevel;
-    for (auto& rProp : asNonConstRange(aLevel))
-    {
-        if (rProp.Name == "NumberingType")
-            rProp.Value <<= sal_Int16(style::NumberingType::ARABIC);
-        else if (rProp.Name == "ParentNumbering")
-            rProp.Value <<= sal_Int16(2);
-    }
-    xRules->replaceByIndex(1, uno::Any(aLevel));
-    xOutline1->setPropertyValue(u"NumberingRules"_ustr, uno::Any(xRules));
+    setSecondOutlineLevelNumbering(mxComponent, 2);
 
     saveAndReload(TestFilter::ODP);
 
     // The reloaded level still shows the level above it.
-    uno::Reference<container::XNameAccess> xReloadedStyles(
-        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
-            ->getStyleFamilies()
-            ->getByName(u"Default"_ustr),
-        uno::UNO_QUERY_THROW);
-    uno::Reference<beans::XPropertySet> xReloadedOutline1(
-        xReloadedStyles->getByName(u"outline1"_ustr), uno::UNO_QUERY_THROW);
-    uno::Reference<container::XIndexAccess> xReloadedRules(
-        xReloadedOutline1->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
-    comphelper::SequenceAsHashMap aReloadedLevel(xReloadedRules->getByIndex(1));
-    CPPUNIT_ASSERT_EQUAL(sal_Int16(2), aReloadedLevel.getUnpackedValueOrDefault(
-                                           u"ParentNumbering"_ustr, sal_Int16(0)));
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(2), getSecondOutlineLevelNumbering(mxComponent));
 }
 
 CPPUNIT_PLUGIN_IMPLEMENT();
