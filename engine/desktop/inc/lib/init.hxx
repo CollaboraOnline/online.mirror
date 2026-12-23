@@ -291,6 +291,9 @@ namespace desktop {
         void setObjectLightingInverted(const char* pObjectIds, bool bInverted) override;
         void setObjectBackFaces(const char* pObjectIds, bool bShown) override;
         void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) override;
+        void setObjectPerspective(const char* pObjectIds, bool bPerspective) override;
+        void setObjectCameraDistance(const char* pObjectIds, int nDistance) override;
+        void setObjectFocalLength(const char* pObjectIds, int nLength) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,

@@ -1617,6 +1617,43 @@ struct COKitDocument
     virtual void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) = 0;
 
     /**
+     * Sets whether 3D objects are seen in perspective, as one undo step.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param bPerspective true for a perspective, false for a parallel projection.
+     *
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectPerspective(const char* pObjectIds, bool bPerspective) = 0;
+
+    /**
+     * Sets the distance of the camera that 3D objects are seen through, on the page the view shows,
+     * as one undo step. The scene keeps its size on the page, and a larger distance makes the
+     * perspective weaker. The value belongs to the outermost 3D scene each object lies in.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nDistance the distance in hundredths of a millimetre, from 100 to 100000.
+     *
+     * Nothing changes for a value outside that range, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectCameraDistance(const char* pObjectIds, int nDistance) = 0;
+
+    /**
+     * Sets the focal length of the camera that 3D objects are seen through, on the page the view
+     * shows, as one undo step. The scene keeps its size on the page, and a larger focal length
+     * makes the perspective weaker. The value belongs to the outermost 3D scene each object lies
+     * in.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nLength the focal length in hundredths of a millimetre, from 500 to 100000.
+     *
+     * Nothing changes for a value outside that range, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectFocalLength(const char* pObjectIds, int nLength) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

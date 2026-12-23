@@ -500,6 +500,7 @@ public:
     void testSetObjectSmoothness();
     void testSetObjectVerticalSmoothness();
     void testSetObjectSurface();
+    void testSetObjectCamera();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -714,6 +715,7 @@ public:
     CPPUNIT_TEST(testSetObjectSmoothness);
     CPPUNIT_TEST(testSetObjectVerticalSmoothness);
     CPPUNIT_TEST(testSetObjectSurface);
+    CPPUNIT_TEST(testSetObjectCamera);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9929,6 +9931,64 @@ void DesktopKitTest::testSetObjectSurface()
     CPPUNIT_ASSERT(backsLitIn(pScene));
     undo();
     CPPUNIT_ASSERT(!backsLitIn(pScene));
+}
+
+void DesktopKitTest::testSetObjectCamera()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const E3dScene* pInnerScene = DynCastE3dScene(pScene->GetSubList()->GetObj(1));
+    CPPUNIT_ASSERT(pInnerScene);
+    const SdrObject* pCube = pInnerScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pCube));
+
+    auto undo = [pDocument]()
+    {
+        pDocument->postUnoCommand(".uno:Undo", "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto seenFrom = [pScene]() { return pScene->GetCameraSet().GetVRP().getZ(); };
+    const OString aCubeId(OString::number(pCube->GetUniqueID()));
+    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Perspective);
+    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
+    CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
+
+    // The projection belongs to the outermost scene.
+    pDocument->setObjectPerspective(aCubeId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Parallel);
+    undo();
+    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Perspective);
+
+    // A distance out of range changes nothing. A larger one moves the camera away, and one undo
+    // step brings it back.
+    const double fPlace = seenFrom();
+    pDocument->setObjectCameraDistance(aCubeId.getStr(), 99);
+    pDocument->setObjectCameraDistance(aCubeId.getStr(), 100001);
+    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
+    pDocument->setObjectCameraDistance(aCubeId.getStr(), 50000);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(50000.0, pScene->GetDistance());
+    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    undo();
+    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+
+    // The same holds for the focal length.
+    pDocument->setObjectFocalLength(aCubeId.getStr(), 499);
+    pDocument->setObjectFocalLength(aCubeId.getStr(), 100001);
+    CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
+    pDocument->setObjectFocalLength(aCubeId.getStr(), 50000);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(50000.0, pScene->GetFocalLength());
+    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    undo();
+    CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

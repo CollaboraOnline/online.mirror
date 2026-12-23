@@ -6510,6 +6510,43 @@ void COKitDocumentImpl::setObjectBackFaceLighting(const char* pObjectIds, bool b
 }
 
 /*
+    Sets whether the outermost 3D scenes that the 3D objects of those ids lie in are seen in
+    perspective or in a parallel projection, as setObjects3DItem describes.
+*/
+void COKitDocumentImpl::setObjectPerspective(const char* pObjectIds, bool bPerspective)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectPerspective");
+    setObjects3DItem(pObjectIds,
+                     Svx3DPerspectiveItem(bPerspective ? ProjectionType::Perspective
+                                                       : ProjectionType::Parallel),
+                     Target3D::OutermostScenes);
+}
+
+/*
+    Sets the distance of the camera of the outermost 3D scenes that the 3D objects of those ids lie
+    in, from 100 to 100000 hundredths of a millimetre, as setObjects3DValue describes. The camera
+    looks at the origin of the scene, so it needs some distance to have a direction.
+*/
+void COKitDocumentImpl::setObjectCameraDistance(const char* pObjectIds, int nDistance)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectCameraDistance");
+    setObjects3DValue(pObjectIds, nDistance, SDRATTR_3DSCENE_DISTANCE, 100, 100000,
+                      Target3D::OutermostScenes);
+}
+
+/*
+    Sets the focal length of the camera of the outermost 3D scenes that the 3D objects of those ids
+    lie in, from 500 to 100000 hundredths of a millimetre, as setObjects3DValue describes. The
+    camera takes no focal length under 500.
+*/
+void COKitDocumentImpl::setObjectFocalLength(const char* pObjectIds, int nLength)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectFocalLength");
+    setObjects3DValue(pObjectIds, nLength, SDRATTR_3DSCENE_FOCAL_LENGTH, 500, 100000,
+                      Target3D::OutermostScenes);
+}
+
+/*
     The object of that id drawn along a path, on the page the current view shows, where this view
     may change its points. Answers nothing for a read-only view, for an id that names no such
     object, for an object the view does not reach and for one held against being resized, and sets

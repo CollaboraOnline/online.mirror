@@ -83,10 +83,14 @@ ObjectContent::Scene3D sceneOf(const E3dScene& rScene)
 {
     const auto& rContact
         = static_cast<const sdr::contact::ViewContactOfE3dScene&>(rScene.GetViewContact());
-    return sceneOf(rContact.getViewInformation3D(), rContact.getSdrSceneAttribute(),
-                   rContact.getSdrLightingAttribute(),
-                   basegfx::utils::createScaleB2DHomMatrix(constTwipsPerUnit, constTwipsPerUnit)
-                       * rContact.getObjectTransformation());
+    ObjectContent::Scene3D aScene
+        = sceneOf(rContact.getViewInformation3D(), rContact.getSdrSceneAttribute(),
+                  rContact.getSdrLightingAttribute(),
+                  basegfx::utils::createScaleB2DHomMatrix(constTwipsPerUnit, constTwipsPerUnit)
+                      * rContact.getObjectTransformation());
+    aScene.mnDistance = static_cast<sal_Int32>(rScene.GetDistance());
+    aScene.mnFocalLength = static_cast<sal_Int32>(rScene.GetFocalLength());
+    return aScene;
 }
 
 OString hexOf(const basegfx::BColor& rColor)
@@ -132,6 +136,10 @@ void writeScene(tools::JsonWriter& rWriter, const ObjectContent::Scene3D& rScene
     putMatrix(rWriter, "projection", rScene.maProjection);
     putMatrix(rWriter, "deviceToView", rScene.maDeviceToView);
     rWriter.put("perspective", rScene.mbPerspective);
+    if (rScene.mnDistance)
+        rWriter.put("distance", rScene.mnDistance);
+    if (rScene.mnFocalLength)
+        rWriter.put("focalLength", rScene.mnFocalLength);
     rWriter.put("shadeMode", static_cast<sal_Int32>(rScene.meShadeMode));
     if (rScene.mbTwoSidedLighting)
         rWriter.put("twoSidedLighting", true);

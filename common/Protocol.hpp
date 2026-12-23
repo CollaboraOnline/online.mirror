@@ -486,7 +486,10 @@ namespace COOLProtocol
             tokens.equals(0, "setobjectsurface") ||
             tokens.equals(0, "setobjectlightinginverted") ||
             tokens.equals(0, "setobjectbackfaces") ||
-            tokens.equals(0, "setobjectbackfacelighting"))
+            tokens.equals(0, "setobjectbackfacelighting") ||
+            tokens.equals(0, "setobjectperspective") ||
+            tokens.equals(0, "setobjectcameradistance") ||
+            tokens.equals(0, "setobjectfocallength"))
         {
             return true;
         }

@@ -734,6 +734,9 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "setobjectlightinginverted") ||
                tokens.equals(0, "setobjectbackfaces") ||
                tokens.equals(0, "setobjectbackfacelighting") ||
+               tokens.equals(0, "setobjectperspective") ||
+               tokens.equals(0, "setobjectcameradistance") ||
+               tokens.equals(0, "setobjectfocallength") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -856,7 +859,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                  tokens.equals(0, "setobjectsurface") ||
                  tokens.equals(0, "setobjectlightinginverted") ||
                  tokens.equals(0, "setobjectbackfaces") ||
-                 tokens.equals(0, "setobjectbackfacelighting"))
+                 tokens.equals(0, "setobjectbackfacelighting") ||
+                 tokens.equals(0, "setobjectperspective") ||
+                 tokens.equals(0, "setobjectcameradistance") ||
+                 tokens.equals(0, "setobjectfocallength"))
         {
             return setObjects3DValue(tokens);
         }
@@ -2691,9 +2697,10 @@ bool ChildSession::convertObjects(const StringVector& tokens)
 bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
-    // The sweep angle comes in tenths of a degree, the depth in hundredths of a millimetre, the
-    // smoothness in both directions as a number of segments, the surface as its kind, a setting that
-    // is on or off as 1 or 0, the other settings in percent.
+    // The sweep angle comes in tenths of a degree, the depth, the distance of the camera and its
+    // focal length in hundredths of a millimetre, the smoothness in both directions as a number of
+    // segments, the surface as its kind, a setting that is on or off as 1 or 0, the other settings
+    // in percent.
     const std::string valueName = command == "setobjectsweepangle"           ? "angle"
                                   : command == "setobjectdepth"              ? "depth"
                                   : command == "setobjectsmoothness"         ? "segments"
@@ -2702,6 +2709,9 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
                                   : command == "setobjectlightinginverted"   ? "enabled"
                                   : command == "setobjectbackfaces"          ? "enabled"
                                   : command == "setobjectbackfacelighting"   ? "enabled"
+                                  : command == "setobjectperspective"        ? "enabled"
+                                  : command == "setobjectcameradistance"     ? "distance"
+                                  : command == "setobjectfocallength"        ? "length"
                                                                              : "percent";
     std::string objectIds;
     int value = 0;
@@ -2739,8 +2749,14 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
         getLOKitDocument()->setObjectLightingInverted(objectIds.c_str(), value != 0);
     else if (command == "setobjectbackfaces")
         getLOKitDocument()->setObjectBackFaces(objectIds.c_str(), value != 0);
-    else
+    else if (command == "setobjectbackfacelighting")
         getLOKitDocument()->setObjectBackFaceLighting(objectIds.c_str(), value != 0);
+    else if (command == "setobjectperspective")
+        getLOKitDocument()->setObjectPerspective(objectIds.c_str(), value != 0);
+    else if (command == "setobjectcameradistance")
+        getLOKitDocument()->setObjectCameraDistance(objectIds.c_str(), value);
+    else
+        getLOKitDocument()->setObjectFocalLength(objectIds.c_str(), value);
     return true;
 }
 

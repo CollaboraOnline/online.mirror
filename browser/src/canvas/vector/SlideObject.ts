@@ -295,6 +295,10 @@ namespace cool {
 		projection: number[];
 		deviceToView: number[];
 		perspective: boolean;
+		/// the distance and the focal length of the camera, in hundredths of a millimetre, for a
+		/// scene that is an object of the page
+		distance?: number;
+		focalLength?: number;
 		shadeMode: number;
 		twoSidedLighting?: boolean;
 		/// the slant of the plane a 3D shadow falls on, in radians: 0, where absent, for a plane

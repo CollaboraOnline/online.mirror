@@ -588,6 +588,10 @@ struct ObjectContent
         basegfx::B3DHomMatrix maDeviceToView;
         /// True for a projection with perspective, false for a parallel one.
         bool mbPerspective = false;
+        /// The distance and the focal length of the camera, in hundredths of a millimetre. Both are
+        /// 0 for a scene that is no object of the page.
+        sal_Int32 mnDistance = 0;
+        sal_Int32 mnFocalLength = 0;
         css::drawing::ShadeMode meShadeMode = css::drawing::ShadeMode_FLAT;
         bool mbTwoSidedLighting = false;
         /// The slant of the plane a 3D shadow falls on, in radians: 0 for a plane that faces the

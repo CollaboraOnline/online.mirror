@@ -24,7 +24,15 @@ interface Object3DSetting {
 	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
 	/// The name of the value in the message.
-	valueName: 'percent' | 'angle' | 'depth' | 'segments' | 'kind' | 'enabled';
+	valueName:
+		| 'percent'
+		| 'angle'
+		| 'depth'
+		| 'segments'
+		| 'kind'
+		| 'enabled'
+		| 'distance'
+		| 'length';
 	/// The number the tab shows for a 3D primitive that lies in that scene.
 	shown: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) => number;
 	/// Whether that kind of 3D primitive has the setting.
@@ -50,6 +58,9 @@ interface Object3DNumber extends Object3DSetting {
 	/// Whether the tab shows the setting on a slider, with no number and no unit. It shows it in
 	/// a number field where this is not set.
 	slider?: boolean;
+	/// Whether the setting belongs to the camera of the 3D scene. It belongs to the geometry of the
+	/// objects where this is not set.
+	ofTheCamera?: boolean;
 	scale: () => Object3DScale;
 	/// The whole number the message carries for the number the field shows.
 	sent: (shown: number) => number;
@@ -100,7 +111,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// turns its outline in, or a sphere has round its middle, from 2 to 256. It hides where
 	/// neither is selected, and its label names the direction where a sphere is selected. The
 	/// vertical smoothness is the number of segments a sphere has from its top to its bottom,
-	/// from 2 to 256. It hides where no sphere is selected.
+	/// from 2 to 256. It hides where no sphere is selected. The distance and the focal length of
+	/// the camera belong to the whole scene, so all 3D objects have them, and they change nothing in
+	/// a parallel projection. The camera needs some distance to look along, and its focal length is
+	/// at least half a centimetre.
 	private static readonly settings: Map<string, Object3DNumber> = new Map([
 		[
 			'object3d-edge-rounding',
@@ -157,27 +171,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 			{
 				message: 'setobjectdepth',
 				valueName: 'depth',
-				scale: () => {
-					const length = ImpressObject3DTab.lengthUnit();
-					const most = 100000 / length.size;
-					return {
-						unit: length.unit,
-						min: 0,
-						max: Math.floor(most * length.places) / length.places,
-						step: length.step,
-					};
-				},
-				shown: (primitive: cool.Primitive3D) => {
-					const length = ImpressObject3DTab.lengthUnit();
-					const depth = (primitive.depth ?? 0) / length.size;
-					return Math.round(depth * length.places) / length.places;
-				},
-				sent: (shown: number) =>
-					Math.round(shown * ImpressObject3DTab.lengthUnit().size),
-				kept: (typed: number) => {
-					const places = ImpressObject3DTab.lengthUnit().places;
-					return Math.round(typed * places) / places;
-				},
+				scale: () => ImpressObject3DTab.lengthScale(0, 100000),
+				shown: (primitive: cool.Primitive3D) =>
+					ImpressObject3DTab.shownLength(primitive.depth ?? 0),
+				sent: ImpressObject3DTab.sentLength,
+				kept: ImpressObject3DTab.keptLength,
 				belongsTo: (primitive: cool.Primitive3D) =>
 					primitive.type === 'extrude',
 				label: () => _('Depth'),
@@ -214,15 +212,50 @@ class ImpressObject3DTab implements NotebookbarTab {
 				label: () => _('Vertical Smoothness'),
 			},
 		],
+		[
+			'object3d-camera-distance',
+			{
+				message: 'setobjectcameradistance',
+				valueName: 'distance',
+				ofTheCamera: true,
+				scale: () => ImpressObject3DTab.lengthScale(100, 100000),
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.shownLength(scene?.distance ?? 0),
+				sent: ImpressObject3DTab.sentLength,
+				kept: ImpressObject3DTab.keptLength,
+				belongsTo: () => true,
+				idleOn: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					!scene?.perspective,
+				label: () => _('Distance'),
+			},
+		],
+		[
+			'object3d-focal-length',
+			{
+				message: 'setobjectfocallength',
+				valueName: 'length',
+				ofTheCamera: true,
+				scale: () => ImpressObject3DTab.lengthScale(500, 100000),
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.shownLength(scene?.focalLength ?? 0),
+				sent: ImpressObject3DTab.sentLength,
+				kept: ImpressObject3DTab.keptLength,
+				belongsTo: () => true,
+				idleOn: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					!scene?.perspective,
+				label: () => _('Focal Length'),
+			},
+		],
 	]);
 
-	/// The settings of the light on the faces, by the id of the check box or radio button. All 3D
-	/// objects have them. The surface says where the shading of an object comes from: from its own
-	/// shape, from each face alone, or from its middle as if it were a sphere. The own shape of a
-	/// cube and of a sphere is shaded from the middle too, so they show that choice as the first
-	/// one. A scene that shades all its faces flat, or not at all, makes no use of the surface nor
-	/// of the inverted lighting, and faces shaded alone cannot be inverted. The back of a face can
-	/// only be lit where it is drawn, and that light belongs to the whole scene.
+	/// The settings of the light on the faces and of the projection, by the id of the check box
+	/// or radio button. All 3D objects have them. The surface says where the shading of an
+	/// object comes from: from its own shape, from each face alone, or from its middle as if it
+	/// were a sphere. The own shape of a cube and of a sphere is shaded from the middle too, so
+	/// they show that choice as the first one. A scene that shades all its faces flat, or not
+	/// at all, makes no use of the surface nor of the inverted lighting, and faces shaded alone
+	/// cannot be inverted. The back of a face can only be lit where it is drawn, and that light
+	/// belongs to the whole scene.
 	private static readonly switches: Map<string, Object3DSwitch> = new Map([
 		['object3d-surface-natural', ImpressObject3DTab.surfaceChoice(0)],
 		['object3d-surface-faceted', ImpressObject3DTab.surfaceChoice(1)],
@@ -261,6 +294,16 @@ class ImpressObject3DTab implements NotebookbarTab {
 				idleOn: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
 					!primitive.surface?.doubleSided ||
 					scene?.shadeMode === cool.ShadeMode.Draft,
+			},
+		],
+		[
+			'object3d-perspective',
+			{
+				message: 'setobjectperspective',
+				valueName: 'enabled',
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					scene?.perspective ? 1 : 0,
+				belongsTo: () => true,
 			},
 		],
 	]);
@@ -310,6 +353,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 			this.getBackFacesGroup(),
 			{
 				id: 'object3d-back-faces-break',
+				type: 'separator',
+				orientation: 'vertical',
+			} as SeparatorWidgetJSON,
+			this.getCameraGroup(),
+			{
+				id: 'object3d-camera-break',
 				type: 'separator',
 				orientation: 'vertical',
 			} as SeparatorWidgetJSON,
@@ -412,6 +461,71 @@ class ImpressObject3DTab implements NotebookbarTab {
 							accessibility: { focusBack: true, combination: 'LB', de: null },
 							top: '1',
 							left: '0',
+						},
+					],
+				},
+			],
+		};
+	}
+
+	// How the 3D scene of the selected objects is seen. The distance and the focal length of the
+	// camera set how strong the perspective is, so they turn off in a parallel projection.
+	private getCameraGroup(): any {
+		return {
+			type: 'overflowgroup',
+			id: 'object3d-camera',
+			name: _('Camera'),
+			icon: 'lc_view3d.svg',
+			accessibility: { focusBack: true, combination: 'CA', de: null },
+			children: [
+				{
+					id: 'object3d-camera-fields',
+					type: 'grid',
+					children: [
+						{
+							id: 'object3d-perspective',
+							type: 'object3dswitch',
+							text: _('Perspective'),
+							tooltip: _('Show the parts that are farther away smaller'),
+							accessibility: { focusBack: true, combination: 'PE', de: null },
+							top: '0',
+							left: '0',
+						},
+						{
+							id: 'object3d-camera-distance',
+							type: 'object3dfield',
+							snapToStep: true,
+							labelledBy: 'object3d-camera-distance-label',
+							tooltip: _('A larger distance makes the perspective weaker'),
+							accessibility: { focusBack: true, combination: 'DI', de: null },
+							top: '0',
+							left: '1',
+						},
+						{
+							id: 'object3d-camera-distance-label',
+							type: 'fixedtext',
+							text: ImpressObject3DTab.labelOf('object3d-camera-distance'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-camera-distance'),
+							top: '1',
+							left: '1',
+						},
+						{
+							id: 'object3d-focal-length',
+							type: 'object3dfield',
+							snapToStep: true,
+							labelledBy: 'object3d-focal-length-label',
+							tooltip: _('A larger focal length makes the perspective weaker'),
+							accessibility: { focusBack: true, combination: 'FO', de: null },
+							top: '0',
+							left: '2',
+						},
+						{
+							id: 'object3d-focal-length-label',
+							type: 'fixedtext',
+							text: ImpressObject3DTab.labelOf('object3d-focal-length'),
+							visible: !ImpressObject3DTab.hiddenOf('object3d-focal-length'),
+							top: '1',
+							left: '2',
 						},
 					],
 				},
@@ -903,10 +1017,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return setting ? ImpressObject3DTab.stateOf(setting).hidden : false;
 	}
 
-	/// Whether a selected object has any of the settings.
+	/// Whether a selected object has any of the settings of the geometry.
 	private static hasGeometry(): boolean {
 		return Array.from(ImpressObject3DTab.settings.values()).some(
-			(setting) => !ImpressObject3DTab.stateOf(setting).hidden,
+			(setting) =>
+				!setting.ofTheCamera && !ImpressObject3DTab.stateOf(setting).hidden,
 		);
 	}
 
@@ -1080,6 +1195,35 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (unit === 'inch')
 			return { unit: '"', size: 2540, step: 0.1, places: 100 };
 		return { unit: 'cm', size: 1000, step: 0.1, places: 100 };
+	}
+
+	/// The scale of a length that goes from least to most, in hundredths of a millimetre.
+	private static lengthScale(least: number, most: number): Object3DScale {
+		const { unit, size, step, places } = ImpressObject3DTab.lengthUnit();
+		return {
+			unit: unit,
+			min: Math.ceil((least / size) * places) / places,
+			max: Math.floor((most / size) * places) / places,
+			step: step,
+		};
+	}
+
+	/// The number a field shows for a length in hundredths of a millimetre.
+	private static shownLength(length: number): number {
+		return ImpressObject3DTab.keptLength(
+			length / ImpressObject3DTab.lengthUnit().size,
+		);
+	}
+
+	/// The length in hundredths of a millimetre for the number a field shows.
+	private static sentLength(shown: number): number {
+		return Math.round(shown * ImpressObject3DTab.lengthUnit().size);
+	}
+
+	/// The number with only the decimals a field shows of a length.
+	private static keptLength(typed: number): number {
+		const places = ImpressObject3DTab.lengthUnit().places;
+		return Math.round(typed * places) / places;
 	}
 
 	/// What a field shows for the state, with the objects it shows it for, so a field is written

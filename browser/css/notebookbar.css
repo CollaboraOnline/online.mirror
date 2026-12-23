@@ -26,13 +26,15 @@
 }
 
 /* The numbers in the fields of the 3D tab line up at the end, next to their step buttons. */
-#object3d-geometry-fields .spinfield {
+#object3d-geometry-fields .spinfield,
+#object3d-camera-fields .spinfield {
 	text-align: end;
 	padding-inline-end: 4px;
 }
 
 /* The labels under the fields of the 3D tab sit in the middle of their column. */
-#object3d-geometry-fields .ui-text {
+#object3d-geometry-fields .ui-text,
+#object3d-camera-fields .ui-text {
 	justify-self: center;
 	text-align: center;
 }
