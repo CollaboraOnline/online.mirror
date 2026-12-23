@@ -35,7 +35,7 @@
 
 #include <oox/crypto/DocumentDecryption.hxx>
 
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <com/sun/star/beans/NamedValue.hpp>
 #include <o3tl/string_view.hxx>
 #include <utility>
@@ -50,7 +50,7 @@ using namespace ::com::sun::star::lang;
 using namespace ::cpo::uno;
 using namespace cpo::uno;
 using namespace ::com::sun::star::xml::sax;
-using namespace ::com::sun::star::uri;
+using namespace ::cpo::uri;
 
 using comphelper::IDocPasswordVerifier;
 using comphelper::DocPasswordVerifierResult;

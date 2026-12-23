@@ -1663,17 +1663,13 @@ module cpo {
      interface ::cpo::task::XInteractionContinuation;
     };
    };
-};
-module com {
- module sun {
-  module star {
    module uri {
     published interface XExternalUriReferenceTranslator {
      interface ::cpo::uno::XInterface;
      string translateToInternal([in] string externalUriReference);
      string translateToExternal([in] string internalUriReference);
     };
-    published service ExternalUriReferenceTranslator: ::com::sun::star::uri::XExternalUriReferenceTranslator;
+    published service ExternalUriReferenceTranslator: ::cpo::uri::XExternalUriReferenceTranslator;
     published enum RelativeUriExcessParentSegments {
      ERROR = 0,
      RETAIN = 1,
@@ -1682,24 +1678,24 @@ module com {
     published interface XUriReference;
     published interface XUriReferenceFactory {
      interface ::cpo::uno::XInterface;
-     ::com::sun::star::uri::XUriReference parse([in] string uriReference);
-     ::com::sun::star::uri::XUriReference makeAbsolute([in] ::com::sun::star::uri::XUriReference baseUriReference, [in] ::com::sun::star::uri::XUriReference uriReference, [in] boolean processAdditionalSpecialSegments, [in] ::com::sun::star::uri::RelativeUriExcessParentSegments excessParentSegments);
-     ::com::sun::star::uri::XUriReference makeRelative([in] ::com::sun::star::uri::XUriReference baseUriReference, [in] ::com::sun::star::uri::XUriReference uriReference, [in] boolean preferAuthorityOverRelativePath, [in] boolean preferAbsoluteOverRelativePath, [in] boolean encodeRetainedSpecialSegments);
+     ::cpo::uri::XUriReference parse([in] string uriReference);
+     ::cpo::uri::XUriReference makeAbsolute([in] ::cpo::uri::XUriReference baseUriReference, [in] ::cpo::uri::XUriReference uriReference, [in] boolean processAdditionalSpecialSegments, [in] ::cpo::uri::RelativeUriExcessParentSegments excessParentSegments);
+     ::cpo::uri::XUriReference makeRelative([in] ::cpo::uri::XUriReference baseUriReference, [in] ::cpo::uri::XUriReference uriReference, [in] boolean preferAuthorityOverRelativePath, [in] boolean preferAbsoluteOverRelativePath, [in] boolean encodeRetainedSpecialSegments);
     };
-    published service UriReferenceFactory: ::com::sun::star::uri::XUriReferenceFactory;
+    published service UriReferenceFactory: ::cpo::uri::XUriReferenceFactory;
     published interface XUriSchemeParser {
      interface ::cpo::uno::XInterface;
-     ::com::sun::star::uri::XUriReference parse([in] string scheme, [in] string schemeSpecificPart);
+     ::cpo::uri::XUriReference parse([in] string scheme, [in] string schemeSpecificPart);
     };
-    published service UriSchemeParser_vndDOTsunDOTstarDOTexpand: ::com::sun::star::uri::XUriSchemeParser {
+    published service UriSchemeParser_vndDOTsunDOTstarDOTexpand: ::cpo::uri::XUriSchemeParser {
     };
-    published service UriSchemeParser_vndDOTsunDOTstarDOTscript: ::com::sun::star::uri::XUriSchemeParser {
+    published service UriSchemeParser_vndDOTsunDOTstarDOTscript: ::cpo::uri::XUriSchemeParser {
     };
     published interface XVndSunStarPkgUrlReferenceFactory {
      interface ::cpo::uno::XInterface;
-     ::com::sun::star::uri::XUriReference createVndSunStarPkgUrlReference([in] ::com::sun::star::uri::XUriReference authority);
+     ::cpo::uri::XUriReference createVndSunStarPkgUrlReference([in] ::cpo::uri::XUriReference authority);
     };
-    published service VndSunStarPkgUrlReferenceFactory: ::com::sun::star::uri::XVndSunStarPkgUrlReferenceFactory;
+    published service VndSunStarPkgUrlReferenceFactory: ::cpo::uri::XVndSunStarPkgUrlReferenceFactory;
     published interface XUriReference {
      interface ::cpo::uno::XInterface;
      string getUriReference();
@@ -1721,17 +1717,25 @@ module com {
      void clearFragment();
     };
    };
+};
+module com {
+ module sun {
+  module star {
    module util {
     published interface XMacroExpander;
    };
+  };
+ };
+};
+module cpo {
    module uri {
     published interface XVndSunStarExpandUrl {
      interface ::cpo::uno::XInterface;
      string expand([in] ::com::sun::star::util::XMacroExpander expander) raises (::com::sun::star::lang::IllegalArgumentException);
     };
     published interface XVndSunStarExpandUrlReference {
-     interface ::com::sun::star::uri::XUriReference;
-     interface ::com::sun::star::uri::XVndSunStarExpandUrl;
+     interface ::cpo::uri::XUriReference;
+     interface ::cpo::uri::XVndSunStarExpandUrl;
     };
     published interface XVndSunStarScriptUrl {
      interface ::cpo::uno::XInterface;
@@ -1742,10 +1746,14 @@ module com {
      void setParameter([in] string key, [in] string value) raises (::com::sun::star::lang::IllegalArgumentException);
     };
     published interface XVndSunStarScriptUrlReference {
-     interface ::com::sun::star::uri::XUriReference;
-     interface ::com::sun::star::uri::XVndSunStarScriptUrl;
+     interface ::cpo::uri::XUriReference;
+     interface ::cpo::uri::XVndSunStarScriptUrl;
     };
    };
+};
+module com {
+ module sun {
+  module star {
    module util {
     published interface XMacroExpander {
      interface ::cpo::uno::XInterface;

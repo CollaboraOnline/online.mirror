@@ -19,7 +19,7 @@
 #include <frozen/unordered_map.h>
 
 #include <com/sun/star/svg/XSVGWriter.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <com/sun/star/xml/sax/InputSource.hpp>
 #include <com/sun/star/xml/sax/Parser.hpp>
 #include <com/sun/star/xml/sax/Writer.hpp>

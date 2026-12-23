@@ -28,9 +28,9 @@
 #include <com/sun/star/document/XStorageBasedDocument.hpp>
 #include <com/sun/star/media/ZoomLevel.hpp>
 #include <com/sun/star/ucb/XCommandEnvironment.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XUriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XUriReferenceFactory.hpp>
 #include <com/sun/star/text/GraphicCrop.hpp>
 
 #include <sal/log.hxx>

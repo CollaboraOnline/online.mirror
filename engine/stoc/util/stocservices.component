@@ -24,22 +24,22 @@
   </implementation>
   <implementation name="com.sun.star.comp.uri.ExternalUriReferenceTranslator"
     constructor="com_sun_star_comp_uri_ExternalUriReferenceTranslator_get_implementation">
-    <service name="com.sun.star.uri.ExternalUriReferenceTranslator"/>
+    <service name="cpo.uri.ExternalUriReferenceTranslator"/>
   </implementation>
   <implementation name="com.sun.star.comp.uri.UriReferenceFactory"
     constructor="com_sun_star_comp_uri_UriReferenceFactory_get_implementation">
-    <service name="com.sun.star.uri.UriReferenceFactory"/>
+    <service name="cpo.uri.UriReferenceFactory"/>
   </implementation>
   <implementation name="com.sun.star.comp.uri.UriSchemeParser_vndDOTsunDOTstarDOTexpand"
     constructor="com_sun_star_comp_uri_UriSchemeParser_vndDOTsunDOTstarDOTexpand_get_implementation">
-    <service name="com.sun.star.uri.UriSchemeParser_vndDOTsunDOTstarDOTexpand"/>
+    <service name="cpo.uri.UriSchemeParser_vndDOTsunDOTstarDOTexpand"/>
   </implementation>
   <implementation name="com.sun.star.comp.uri.UriSchemeParser_vndDOTsunDOTstarDOTscript"
     constructor="com_sun_star_comp_uri_UriSchemeParser_vndDOTsunDOTstarDOTscript_get_implementation">
-    <service name="com.sun.star.uri.UriSchemeParser_vndDOTsunDOTstarDOTscript"/>
+    <service name="cpo.uri.UriSchemeParser_vndDOTsunDOTstarDOTscript"/>
   </implementation>
   <implementation name="com.sun.star.comp.uri.VndSunStarPkgUrlReferenceFactory"
     constructor="com_sun_star_comp_uri_VndSunStarPkgUrlReferenceFactory_get_implementation">
-    <service name="com.sun.star.uri.VndSunStarPkgUrlReferenceFactory"/>
+    <service name="cpo.uri.VndSunStarPkgUrlReferenceFactory"/>
   </implementation>
 </component>

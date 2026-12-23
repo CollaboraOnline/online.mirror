@@ -76,7 +76,7 @@ class Loader(XImplementationLoader, XServiceInfo, unohelper.Base):
         protocol, dependent = splitUrl(url)
         if "vnd.sun.star.expand" == protocol:
             exp = self.ctx.getValueByName("/singletons/com.sun.star.util.theMacroExpander")
-            fac = self.ctx.ServiceManager.createInstanceWithContext("com.sun.star.uri.UriReferenceFactory", self.ctx)
+            fac = self.ctx.ServiceManager.createInstanceWithContext("cpo.uri.UriReferenceFactory", self.ctx)
             ref = fac.parse(url)
             url = ref.expand(exp)
             protocol, dependent = splitUrl(url)

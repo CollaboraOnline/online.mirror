@@ -34,8 +34,8 @@
 #include <com/sun/star/io/XActiveDataSink.hpp>
 #include <com/sun/star/io/XSeekable.hpp>
 #include <com/sun/star/lang/IllegalArgumentException.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
 #include <com/sun/star/ucb/PostCommandArgument2.hpp>
 #include <officecfg/Office/Common.hxx>
 #include <ucbhelper/content.hxx>
@@ -51,8 +51,8 @@ namespace utl::MediaDescriptor {
 namespace {
 
 OUString removeFragment(OUString const & uri) {
-    cpo::uno::Reference< css::uri::XUriReference > ref(
-        css::uri::UriReferenceFactory::create(
+    cpo::uno::Reference< cpo::uri::XUriReference > ref(
+        cpo::uri::UriReferenceFactory::create(
             comphelper::getProcessComponentContext())->
         parse(uri));
     if (ref.is()) {

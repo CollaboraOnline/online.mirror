@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
    creates URI references.
@@ -34,7 +34,7 @@ published interface XUriReferenceFactory: cpo::uno::XInterface {
 
        @returns
        an object that supports
-       com::sun::star::uri::XUriReference (and possibly also
+       cpo::uri::XUriReference (and possibly also
        additional, scheme-specific interfaces), if the given input can be parsed
        into a URI reference; otherwise, `NULL` is returned.
      */
@@ -70,7 +70,7 @@ published interface XUriReferenceFactory: cpo::uno::XInterface {
 
        @returns
        a fresh object that supports
-       com::sun::star::uri::XUriReference (and possibly also
+       cpo::uri::XUriReference (and possibly also
        additional, scheme-specific interfaces), if the given
        <code>uriReference</code> can be resolved
        to an absolute URI reference, relative to the given
@@ -127,7 +127,7 @@ published interface XUriReferenceFactory: cpo::uno::XInterface {
 
        @returns
        a fresh object that supports
-       com::sun::star::uri::XUriReference, if the given
+       cpo::uri::XUriReference, if the given
        <code>uriReference</code> is either already relative, or has a relative
        path, or is of a different scheme than the given
        <code>baseUriReference</code>, or can be changed to a relative URI
@@ -144,6 +144,6 @@ published interface XUriReferenceFactory: cpo::uno::XInterface {
         [in] boolean encodeRetainedSpecialSegments);
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

@@ -46,8 +46,8 @@
 #include <com/sun/star/lang/NullPointerException.hpp>
 #include <com/sun/star/script/XEventAttacherManager.hpp>
 #include <com/sun/star/script/XScriptEventsSupplier.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrlReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrlReference.hpp>
 
 #include <comphelper/namedvaluecollection.hxx>
 #include <comphelper/evtmethodhelper.hxx>
@@ -114,9 +114,9 @@ namespace pcr
     using ::com::sun::star::frame::XModel;
     using ::com::sun::star::frame::XController;
     using ::cpo::uno::UNO_SET_THROW;
-    using com::sun::star::uri::UriReferenceFactory;
-    using com::sun::star::uri::XUriReferenceFactory;
-    using com::sun::star::uri::XVndSunStarScriptUrlReference;
+    using cpo::uri::UriReferenceFactory;
+    using cpo::uri::XUriReferenceFactory;
+    using cpo::uri::XVndSunStarScriptUrlReference;
 
     namespace PropertyControlType = css::inspection::PropertyControlType;
     namespace PropertyAttribute = css::beans::PropertyAttribute;

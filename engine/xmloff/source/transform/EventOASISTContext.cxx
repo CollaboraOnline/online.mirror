@@ -30,8 +30,8 @@
 #include <o3tl/string_view.hxx>
 
 // Used to parse Scripting Framework URLs
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
 #include <comphelper/processfactory.hxx>
 
 #include <unordered_map>
@@ -129,9 +129,9 @@ static bool ParseURL(
 {
     const Reference< cpo::uno::XComponentContext >& xContext = ::comphelper::getProcessComponentContext();
 
-    Reference< css::uri::XUriReferenceFactory > xFactory = css::uri::UriReferenceFactory::create(xContext);
+    Reference< cpo::uri::XUriReferenceFactory > xFactory = cpo::uri::UriReferenceFactory::create(xContext);
 
-    Reference< css::uri::XVndSunStarScriptUrl > xUrl ( xFactory->parse( rAttrValue ), UNO_QUERY );
+    Reference< cpo::uri::XVndSunStarScriptUrl > xUrl ( xFactory->parse( rAttrValue ), UNO_QUERY );
 
     if ( xUrl.is() )
     {

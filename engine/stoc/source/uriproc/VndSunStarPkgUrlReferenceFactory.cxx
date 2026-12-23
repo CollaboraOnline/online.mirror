@@ -21,9 +21,9 @@
 #include <cpo/uno/Reference.hxx>
 #include <cpo/uno/RuntimeException.hpp>
 #include <cpo/uno/Sequence.hxx>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XVndSunStarPkgUrlReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XVndSunStarPkgUrlReferenceFactory.hpp>
 #include <cppuhelper/implbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <cppuhelper/weak.hxx>
@@ -41,7 +41,7 @@ namespace {
 
 class Factory:
     public cppu::WeakImplHelper<
-        css::lang::XServiceInfo, css::uri::XVndSunStarPkgUrlReferenceFactory>
+        css::lang::XServiceInfo, cpo::uri::XVndSunStarPkgUrlReferenceFactory>
 {
 public:
     explicit Factory(
@@ -58,9 +58,9 @@ public:
     virtual cpo::uno::Sequence< OUString >
     getSupportedServiceNames() override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     createVndSunStarPkgUrlReference(
-        cpo::uno::Reference< css::uri::XUriReference > const & authority) override;
+        cpo::uno::Reference< cpo::uri::XUriReference > const & authority) override;
 
 private:
     virtual ~Factory() override {}
@@ -80,13 +80,13 @@ bool Factory::supportsService(OUString const & serviceName)
 
 cpo::uno::Sequence< OUString > Factory::getSupportedServiceNames()
 {
-    cpo::uno::Sequence< OUString > s { u"com.sun.star.uri.VndSunStarPkgUrlReferenceFactory"_ustr };
+    cpo::uno::Sequence< OUString > s { u"cpo.uri.VndSunStarPkgUrlReferenceFactory"_ustr };
     return s;
 }
 
-cpo::uno::Reference< css::uri::XUriReference >
+cpo::uno::Reference< cpo::uri::XUriReference >
 Factory::createVndSunStarPkgUrlReference(
-    cpo::uno::Reference< css::uri::XUriReference > const & authority)
+    cpo::uno::Reference< cpo::uri::XUriReference > const & authority)
 {
     if (!authority.is()) {
         throw cpo::uno::RuntimeException(
@@ -99,12 +99,12 @@ Factory::createVndSunStarPkgUrlReference(
             rtl::Uri::encode(
                 authority->getUriReference(), rtl_UriCharClassRegName,
                 rtl_UriEncodeIgnoreEscapes, RTL_TEXTENCODING_UTF8);
-        cpo::uno::Reference< css::uri::XUriReference > uriRef(
-            css::uri::UriReferenceFactory::create(m_context)->parse(
+        cpo::uno::Reference< cpo::uri::XUriReference > uriRef(
+            cpo::uri::UriReferenceFactory::create(m_context)->parse(
                 buf));
         return uriRef;
     } else {
-        return cpo::uno::Reference< css::uri::XUriReference >();
+        return cpo::uno::Reference< cpo::uri::XUriReference >();
     }
 }
 

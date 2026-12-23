@@ -23,9 +23,9 @@
 
 #include <com/sun/star/i18n/XBreakIterator.hpp>
 #include <com/sun/star/i18n/ScriptType.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XUriReferenceFactory.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XUriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <comphelper/processfactory.hxx>
 #include <o3tl/string_view.hxx>
 #include <sfx2/objsh.hxx>
@@ -1034,10 +1034,10 @@ OUString lclEncodeDosPath(
 
 bool isUrlRelative(const OUString& aUrl)
 {
-    cpo::uno::Reference<css::uri::XUriReferenceFactory> xUriFactory(
-        css::uri::UriReferenceFactory::create(
+    cpo::uno::Reference<cpo::uri::XUriReferenceFactory> xUriFactory(
+        cpo::uri::UriReferenceFactory::create(
             comphelper::getProcessComponentContext()));
-    cpo::uno::Reference<css::uri::XUriReference> xUri(xUriFactory->parse(aUrl));
+    cpo::uno::Reference<cpo::uri::XUriReference> xUri(xUriFactory->parse(aUrl));
 
     return !xUri->isAbsolute();
 }

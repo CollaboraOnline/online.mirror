@@ -47,8 +47,8 @@
 #include <com/sun/star/script/provider/XScriptProvider.hpp>
 #include <com/sun/star/script/provider/XScriptProviderSupplier.hpp>
 #include <com/sun/star/script/vba/XVBACompatibility.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
 #include <com/sun/star/util/XModifiable.hpp>
 
 #include <cpo/uno/Reference.h>
@@ -1549,9 +1549,9 @@ bool SfxObjectShell::UnTrustedScript(const OUString& rScriptURL)
         return false;
 
     // ensure URL Escape Codes are decoded
-    cpo::uno::Reference<css::uri::XUriReference> uri(
-        css::uri::UriReferenceFactory::create(comphelper::getProcessComponentContext())->parse(rScriptURL));
-    cpo::uno::Reference<css::uri::XVndSunStarScriptUrl> sfUri(uri, cpo::uno::UNO_QUERY);
+    cpo::uno::Reference<cpo::uri::XUriReference> uri(
+        cpo::uri::UriReferenceFactory::create(comphelper::getProcessComponentContext())->parse(rScriptURL));
+    cpo::uno::Reference<cpo::uri::XVndSunStarScriptUrl> sfUri(uri, cpo::uno::UNO_QUERY);
 
     if (!sfUri.is())
         return false;

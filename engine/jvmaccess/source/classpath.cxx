@@ -28,9 +28,9 @@
 #include <com/sun/star/lang/WrappedTargetRuntimeException.hpp>
 #include <cpo/uno/Reference.hxx>
 #include <cpo/uno/XInterface.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XVndSunStarExpandUrlReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XVndSunStarExpandUrlReference.hpp>
 #include <com/sun/star/util/theMacroExpander.hpp>
 #include <cppuhelper/exc_hlp.hxx>
 #include <rtl/uri.hxx>
@@ -61,9 +61,9 @@ jobjectArray jvmaccess::ClassPath::translateToUrls(
     for (::sal_Int32 i = 0; i != -1;) {
         OUString url(o3tl::getToken(classPath, 0, ' ', i));
         if (!url.isEmpty()) {
-            cpo::uno::Reference< css::uri::XVndSunStarExpandUrlReference >
+            cpo::uno::Reference< cpo::uri::XVndSunStarExpandUrlReference >
                 expUrl(
-                    css::uri::UriReferenceFactory::create(context)->parse(url),
+                    cpo::uri::UriReferenceFactory::create(context)->parse(url),
                     cpo::uno::UNO_QUERY);
             if (expUrl.is()) {
                 cpo::uno::Reference< css::util::XMacroExpander > expander =
@@ -78,8 +78,8 @@ jobjectArray jvmaccess::ClassPath::translateToUrls(
                          nullptr, anyEx );
                 }
             }
-            cpo::uno::Reference< css::uri::XUriReference > uriRef(
-                css::uri::UriReferenceFactory::create(context)->parse(url));
+            cpo::uno::Reference< cpo::uri::XUriReference > uriRef(
+                cpo::uri::UriReferenceFactory::create(context)->parse(url));
             bool bLocal = uriRef.is() && uriRef->getScheme().equalsIgnoreAsciiCase("file");
             if (bLocal && uriRef->hasAuthority())
             {

@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
    parses textual representations of absolute URIs.
@@ -33,7 +33,7 @@ published interface XUriSchemeParser: cpo::uno::XInterface {
        references (with an optional fragment part).</p>
 
        <p>If an object is returned, the behaviour of its
-       com::sun::star::uri::XUriReference methods must
+       cpo::uri::XUriReference methods must
        reflect the fact that the object represents an absolute URI reference
        with the given scheme and scheme-specific part, and without a fragment
        part.</p>
@@ -47,13 +47,13 @@ published interface XUriSchemeParser: cpo::uno::XInterface {
 
        @returns
        an object that supports
-       com::sun::star::uri::XUriReference (and possibly also
+       cpo::uri::XUriReference (and possibly also
        additional, scheme-specific interfaces), if the given input can be parsed
        into an absolute URI; otherwise, `NULL` is returned.
      */
     XUriReference parse([in] string scheme, [in] string schemeSpecificPart);
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

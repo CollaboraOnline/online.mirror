@@ -25,7 +25,7 @@
 #include <com/sun/star/script/provider/ScriptFrameworkErrorException.hpp>
 #include <com/sun/star/script/provider/ScriptFrameworkErrorType.hpp>
 #include <com/sun/star/document/XEmbeddedScripts.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 
 #include <cppuhelper/supportsservice.hxx>
 #include <rtl/uri.hxx>
@@ -41,17 +41,17 @@
 
 #include <com/sun/star/util/theMacroExpander.hpp>
 #include <com/sun/star/script/XLibraryContainer.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XUriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XUriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
 
 #include <util/MiscUtils.hxx>
 
 
 using namespace ::com::sun::star;
 using namespace ::com::sun::star::lang;
+using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::script;
 using namespace ::com::sun::star::document;
 using namespace ::sf_misc;

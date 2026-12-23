@@ -21,7 +21,7 @@
 
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <cpo/uno/Sequence.hxx>
-#include <com/sun/star/uri/XExternalUriReferenceTranslator.hpp>
+#include <cpo/uri/XExternalUriReferenceTranslator.hpp>
 #include <cppuhelper/implbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <cppuhelper/weak.hxx>
@@ -41,7 +41,7 @@ namespace {
 
 class Translator:
     public cppu::WeakImplHelper<
-        css::lang::XServiceInfo, css::uri::XExternalUriReferenceTranslator>
+        css::lang::XServiceInfo, cpo::uri::XExternalUriReferenceTranslator>
 {
 public:
     Translator() {}
@@ -78,7 +78,7 @@ bool Translator::supportsService(OUString const & serviceName)
 
 cpo::uno::Sequence< OUString > Translator::getSupportedServiceNames()
 {
-    cpo::uno::Sequence< OUString > s { u"com.sun.star.uri.ExternalUriReferenceTranslator"_ustr };
+    cpo::uno::Sequence< OUString > s { u"cpo.uri.ExternalUriReferenceTranslator"_ustr };
     return s;
 }
 

@@ -28,7 +28,7 @@
 #include "documentenumeration.hxx"
 
 #include <com/sun/star/ucb/ContentCreationException.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <com/sun/star/util/theMacroExpander.hpp>
 #include <com/sun/star/frame/XStorable.hpp>
 #include <com/sun/star/frame/FrameSearchFlag.hpp>
@@ -87,9 +87,9 @@ namespace basctl
     using ::cpo::task::XStatusIndicator;
     using ::cpo::uno::Any;
     using ::com::sun::star::script::XLibraryContainer;
-    using ::com::sun::star::uri::UriReferenceFactory;
-    using ::com::sun::star::uri::XUriReferenceFactory;
-    using ::com::sun::star::uri::XUriReference;
+    using ::cpo::uri::UriReferenceFactory;
+    using ::cpo::uri::XUriReferenceFactory;
+    using ::cpo::uri::XUriReference;
     using ::cpo::uno::XComponentContext;
     using ::com::sun::star::util::XMacroExpander;
     using ::com::sun::star::util::theMacroExpander;

@@ -34,10 +34,10 @@
 #include <com/sun/star/resource/XStringResourceManager.hpp>
 #include <com/sun/star/script/XLibraryContainer.hpp>
 #include <com/sun/star/ucb/SimpleFileAccess.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
-#include <com/sun/star/uri/XVndSunStarExpandUrl.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/XVndSunStarExpandUrl.hpp>
 #include <com/sun/star/util/theMacroExpander.hpp>
 
 #include <cppuhelper/exc_hlp.hxx>

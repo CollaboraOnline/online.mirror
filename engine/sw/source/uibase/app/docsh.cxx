@@ -98,8 +98,8 @@
 #include <com/sun/star/document/XDocumentPropertiesSupplier.hpp>
 #include <com/sun/star/sdb/DatabaseContext.hpp>
 #include <com/sun/star/sdb/XDocumentDataSource.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/VndSunStarPkgUrlReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/VndSunStarPkgUrlReferenceFactory.hpp>
 #include <com/sun/star/frame/XStorable.hpp>
 #include <ooo/vba/XSinkCaller.hpp>
 
@@ -476,9 +476,9 @@ bool SwDocShell::SaveAs( SfxMedium& rMedium )
         if (!aURL.isEmpty())
         {
             const auto& xContext(comphelper::getProcessComponentContext());
-            auto xUri = css::uri::UriReferenceFactory::create(xContext)->parse(aURL);
+            auto xUri = cpo::uri::UriReferenceFactory::create(xContext)->parse(aURL);
             assert(xUri.is());
-            xUri = css::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)
+            xUri = cpo::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)
                        ->createVndSunStarPkgUrlReference(xUri);
             assert(xUri.is());
             aURL = xUri->getUriReference() + "/"

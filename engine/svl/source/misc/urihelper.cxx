@@ -26,9 +26,9 @@
 
 #include <svl/urihelper.hxx>
 #include <cpo/uno/Reference.hxx>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XUriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XUriReferenceFactory.hpp>
 #include <comphelper/processfactory.hxx>
 #include <rtl/character.hxx>
 #include <rtl/ustrbuf.hxx>
@@ -655,8 +655,8 @@ OUString URIHelper::removePassword(OUString const & rURI,
 }
 
 OUString URIHelper::resolveIdnaHost(OUString const & url) {
-    cpo::uno::Reference<css::uri::XUriReference> uri(
-        css::uri::UriReferenceFactory::create(
+    cpo::uno::Reference<cpo::uri::XUriReference> uri(
+        cpo::uri::UriReferenceFactory::create(
             comphelper::getProcessComponentContext())
         ->parse(url));
     if (!(uri.is() && uri->hasAuthority())) {

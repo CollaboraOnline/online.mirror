@@ -40,7 +40,7 @@
 #include <cpo/task/InteractionClassification.hpp>
 #include <com/sun/star/ucb/InteractiveIOException.hpp>
 #include <com/sun/star/ucb/IOErrorCode.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <cpo/task/InteractionHandler.hpp>
 #include <com/sun/star/util/CloseVetoException.hpp>
 
@@ -331,7 +331,7 @@ Reference< XInterface > ODatabaseContext::loadObjectFromURL(const OUString& _rNa
         if (bEmbeddedDataSource)
         {
             // In this case the host contains the real path, and the path is the embedded stream name.
-            auto const uri = css::uri::UriReferenceFactory::create(m_aContext)->parse(_sURL);
+            auto const uri = cpo::uri::UriReferenceFactory::create(m_aContext)->parse(_sURL);
             if (uri.is() && uri->isAbsolute()
                 && uri->hasAuthority() && !uri->hasQuery() && !uri->hasFragment())
             {

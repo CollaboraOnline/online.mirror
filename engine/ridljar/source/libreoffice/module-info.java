@@ -107,7 +107,7 @@ module org.libreoffice.uno
     exports com.sun.star.ui.dialogs;
     exports com.sun.star.ui.test;
     exports com.sun.star.uno;
-    exports com.sun.star.uri;
+    exports cpo.uri;
     exports com.sun.star.util;
     exports com.sun.star.view;
     exports com.sun.star.xforms;

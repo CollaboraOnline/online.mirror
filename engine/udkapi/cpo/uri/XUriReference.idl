@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
    represents generic, mutable URI references.
@@ -29,9 +29,9 @@ module com { module sun { module star { module uri {
    relative).  For specific URI schemes, there will be additional interfaces
    that offer extra, scheme-specific functionality.</p>
 
-   @see com::sun::star::uri::UriReferenceFactory
+   @see cpo::uri::UriReferenceFactory
    which allows to create URI reference objects that support
-   com::sun::star::uri::XUriReference and additional,
+   cpo::uri::XUriReference and additional,
    scheme-specific interfaces.
  */
 published interface XUriReference: cpo::uno::XInterface {
@@ -213,6 +213,6 @@ published interface XUriReference: cpo::uno::XInterface {
     void clearFragment();
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

@@ -38,9 +38,9 @@ import cpo.uno.Type;
 import com.sun.star.uno.UnoRuntime;
 import cpo.uno.XComponentContext;
 
-import com.sun.star.uri.XUriReference;
-import com.sun.star.uri.XUriReferenceFactory;
-import com.sun.star.uri.XVndSunStarScriptUrl;
+import cpo.uri.XUriReference;
+import cpo.uri.XUriReferenceFactory;
+import cpo.uri.XVndSunStarScriptUrl;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -495,7 +495,7 @@ public class ParcelContainer implements XNameAccess {
 
             xFac = UnoRuntime.queryInterface(
                        XUriReferenceFactory.class, xMcFac.createInstanceWithContext(
-                           "com.sun.star.uri.UriReferenceFactory", m_xCtx));
+                           "cpo.uri.UriReferenceFactory", m_xCtx));
 
         } catch (cpo.uno.Exception e) {
             LogUtils.DEBUG("Problems parsing  URL:" + e.toString());

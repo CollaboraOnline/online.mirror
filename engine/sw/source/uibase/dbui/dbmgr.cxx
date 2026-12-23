@@ -28,8 +28,8 @@
 #include <com/sun/star/frame/XModel.hpp>
 #include <com/sun/star/lang/DisposedException.hpp>
 #include <com/sun/star/lang/XEventListener.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/VndSunStarPkgUrlReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/VndSunStarPkgUrlReferenceFactory.hpp>
 #include <com/sun/star/util/NumberFormatter.hpp>
 #include <com/sun/star/sdb/DatabaseContext.hpp>
 #include <com/sun/star/sdb/TextConnectionSettings.hpp>
@@ -144,9 +144,9 @@ void lcl_emitEvent(SfxEventHintId nEventId, sal_Int32 nStrId, SfxObjectShell* pD
 OUString ConstructVndSunStarPkgUrl(const OUString& rMainURL, std::u16string_view rStreamRelPath)
 {
     const auto& xContext(comphelper::getProcessComponentContext());
-    auto xUri = css::uri::UriReferenceFactory::create(xContext)->parse(rMainURL);
+    auto xUri = cpo::uri::UriReferenceFactory::create(xContext)->parse(rMainURL);
     assert(xUri.is());
-    xUri = css::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)
+    xUri = cpo::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)
         ->createVndSunStarPkgUrlReference(xUri);
     assert(xUri.is());
     return xUri->getUriReference() + "/"

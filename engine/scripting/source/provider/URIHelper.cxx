@@ -20,8 +20,8 @@
 #include <config_folders.h>
 #include <com/sun/star/lang/IllegalArgumentException.hpp>
 #include <com/sun/star/ucb/SimpleFileAccess.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <cppuhelper/supportsservice.hxx>
 #include <osl/diagnose.h>
 #include "URIHelper.hxx"
@@ -32,7 +32,7 @@ namespace func_provider
 namespace uno = cpo::uno;
 namespace ucb = css::ucb;
 namespace lang = css::lang;
-namespace uri = css::uri;
+namespace uri = cpo::uri;
 
 constexpr OUString SHARE = u"share"_ustr;
 

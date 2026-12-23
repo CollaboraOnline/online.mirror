@@ -28,9 +28,9 @@
 
 #include <com/sun/star/frame/XModel.hpp>
 #include <com/sun/star/script/provider/ScriptFrameworkErrorException.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
 
 #include <com/sun/star/script/browse/BrowseNodeTypes.hpp>
 #include <com/sun/star/script/provider/theMasterScriptProviderFactory.hpp>
@@ -42,8 +42,8 @@
 #include "MasterScriptProvider.hxx"
 
 using namespace ::com::sun::star;
+using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::script;
 using namespace ::com::sun::star::document;
 using namespace ::sf_misc;

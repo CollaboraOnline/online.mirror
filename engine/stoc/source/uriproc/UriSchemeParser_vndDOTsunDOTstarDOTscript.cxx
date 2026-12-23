@@ -23,8 +23,8 @@
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <cpo/uno/Reference.hxx>
 #include <cpo/uno/Sequence.hxx>
-#include <com/sun/star/uri/XUriSchemeParser.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrlReference.hpp>
+#include <cpo/uri/XUriSchemeParser.hpp>
+#include <cpo/uri/XVndSunStarScriptUrlReference.hpp>
 #include <cppuhelper/implbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <cppuhelper/weak.hxx>
@@ -40,7 +40,7 @@
 
 namespace cpo::uno { class XComponentContext; }
 namespace cpo::uno { class XInterface; }
-namespace com::sun::star::uri { class XUriReference; }
+namespace cpo::uri { class XUriReference; }
 
 namespace {
 
@@ -158,7 +158,7 @@ bool parseSchemeSpecificPart(std::u16string_view part) {
 }
 
 class UrlReference:
-    public cppu::WeakImplHelper<css::uri::XVndSunStarScriptUrlReference>
+    public cppu::WeakImplHelper<cpo::uri::XVndSunStarScriptUrlReference>
 {
 public:
     UrlReference(OUString const & scheme, OUString const & path):
@@ -318,7 +318,7 @@ sal_Int32 UrlReference::findParameter(std::u16string_view key) const {
 
 class Parser:
     public cppu::WeakImplHelper<
-        css::lang::XServiceInfo, css::uri::XUriSchemeParser>
+        css::lang::XServiceInfo, cpo::uri::XUriSchemeParser>
 {
 public:
     Parser() {}
@@ -333,7 +333,7 @@ public:
     virtual cpo::uno::Sequence< OUString >
     getSupportedServiceNames() override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     parse(
         OUString const & scheme, OUString const & schemeSpecificPart) override;
 
@@ -353,10 +353,10 @@ bool Parser::supportsService(OUString const & serviceName)
 
 cpo::uno::Sequence< OUString > Parser::getSupportedServiceNames()
 {
-    return { u"com.sun.star.uri.UriSchemeParser_vndDOTsunDOTstarDOTscript"_ustr };
+    return { u"cpo.uri.UriSchemeParser_vndDOTsunDOTstarDOTscript"_ustr };
 }
 
-cpo::uno::Reference< css::uri::XUriReference >
+cpo::uno::Reference< cpo::uri::XUriReference >
 Parser::parse(
     OUString const & scheme, OUString const & schemeSpecificPart)
 {

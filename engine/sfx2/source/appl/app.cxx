@@ -28,8 +28,8 @@
 #include <com/sun/star/frame/XFrame.hpp>
 #include <comphelper/kit.hxx>
 #include <comphelper/processfactory.hxx>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrl.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarScriptUrl.hpp>
 #include <basic/basmgr.hxx>
 #include <vcl/svapp.hxx>
 #include <vcl/weld.hxx>
@@ -417,12 +417,12 @@ bool SfxApplication::IsXScriptURL( const OUString& rScriptURL )
     const cpo::uno::Reference< cpo::uno::XComponentContext >& xContext =
             ::comphelper::getProcessComponentContext();
 
-    cpo::uno::Reference< css::uri::XUriReferenceFactory >
-            xFactory = css::uri::UriReferenceFactory::create( xContext );
+    cpo::uno::Reference< cpo::uri::XUriReferenceFactory >
+            xFactory = cpo::uri::UriReferenceFactory::create( xContext );
 
     try
     {
-        cpo::uno::Reference< css::uri::XVndSunStarScriptUrl >
+        cpo::uno::Reference< cpo::uri::XVndSunStarScriptUrl >
                 xUrl( xFactory->parse( rScriptURL ),  cpo::uno::UNO_QUERY );
 
         if ( xUrl.is() )

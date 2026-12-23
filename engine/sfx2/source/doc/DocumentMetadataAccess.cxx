@@ -61,8 +61,8 @@
 #include <set>
 #include <string_view>
 
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 
 
 /*

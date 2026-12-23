@@ -60,7 +60,7 @@ namespace ClassPath
 
    @param classPath
    a list of zero or more internal (see the
-   com.sun.star.uri.ExternalUriReferenceTranslator service) URI references,
+   cpo.uri.ExternalUriReferenceTranslator service) URI references,
    where any space characters (U+0020) are ignored (and, in particular, separate
    adjacent URI references).  Any vnd.sun.star.expand URL references in the list
    are expanded using the com.sun.star.util.theMacroExpander singleton of the
@@ -68,7 +68,7 @@ namespace ClassPath
 
    @returns
    a local reference to a java.net.URL[] instance containing the external (see
-   the com.sun.star.uri.ExternalUriReferenceTranslator service) equivalents of
+   the cpo.uri.ExternalUriReferenceTranslator service) equivalents of
    all the URI references in the given classPath.  If null, a (still pending)
    JNI exception occurred.
 

@@ -108,7 +108,7 @@ $(eval $(call gb_UnoApi_add_idlfiles_nohdl,udkapi,com/sun/star/script,\
 	Invocation \
 	InvocationAdapterFactory \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles_nohdl,udkapi,com/sun/star/uri,\
+$(eval $(call gb_UnoApi_add_idlfiles_nohdl,udkapi,cpo/uri,\
 	ExternalUriReferenceTranslator \
 	UriReferenceFactory \
 	UriSchemeParser_vndDOTsunDOTstarDOTexpand \
@@ -465,7 +465,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,udkapi,cpo/uno,\
 	XNamingService \
 	XUnloadingPreference \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles,udkapi,com/sun/star/uri,\
+$(eval $(call gb_UnoApi_add_idlfiles,udkapi,cpo/uri,\
 	RelativeUriExcessParentSegments \
 	XExternalUriReferenceTranslator \
 	XUriReference \

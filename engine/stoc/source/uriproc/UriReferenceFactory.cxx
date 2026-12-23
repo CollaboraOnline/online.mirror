@@ -36,10 +36,10 @@
 #include <cpo/uno/Sequence.hxx>
 #include <cpo/uno/XComponentContext.hpp>
 #include <cpo/uno/XInterface.hpp>
-#include <com/sun/star/uri/RelativeUriExcessParentSegments.hpp>
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XUriReferenceFactory.hpp>
-#include <com/sun/star/uri/XUriSchemeParser.hpp>
+#include <cpo/uri/RelativeUriExcessParentSegments.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XUriReferenceFactory.hpp>
+#include <cpo/uri/XUriSchemeParser.hpp>
 #include <cppuhelper/exc_hlp.hxx>
 #include <cppuhelper/implbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
@@ -94,7 +94,7 @@ sal_Int32 parseScheme(std::u16string_view uriReference) {
 }
 
 class UriReference:
-    public cppu::WeakImplHelper<css::uri::XUriReference>
+    public cppu::WeakImplHelper<cpo::uri::XUriReference>
 {
 public:
     UriReference(
@@ -166,7 +166,7 @@ private:
     stoc::uriproc::UriReference m_base;
 };
 
-cpo::uno::Reference< css::uri::XUriReference > parseGeneric(
+cpo::uno::Reference< cpo::uri::XUriReference > parseGeneric(
     OUString const & scheme, std::u16string_view schemeSpecificPart)
 {
     size_t len = schemeSpecificPart.size();
@@ -280,7 +280,7 @@ std::pair<std::vector<Segment>, bool> processSegments(
 
 class Factory:
     public cppu::WeakImplHelper<
-        css::lang::XServiceInfo, css::uri::XUriReferenceFactory>
+        css::lang::XServiceInfo, cpo::uri::XUriReferenceFactory>
 {
 public:
     explicit Factory(
@@ -297,20 +297,20 @@ public:
     virtual cpo::uno::Sequence< OUString >
     getSupportedServiceNames() override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     parse(OUString const & uriReference) override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     makeAbsolute(
-        cpo::uno::Reference< css::uri::XUriReference > const & baseUriReference,
-        cpo::uno::Reference< css::uri::XUriReference > const & uriReference,
+        cpo::uno::Reference< cpo::uri::XUriReference > const & baseUriReference,
+        cpo::uno::Reference< cpo::uri::XUriReference > const & uriReference,
         bool processAdditionalSpecialSegments,
-        css::uri::RelativeUriExcessParentSegments excessParentSegments) override;
+        cpo::uri::RelativeUriExcessParentSegments excessParentSegments) override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     makeRelative(
-        cpo::uno::Reference< css::uri::XUriReference > const & baseUriReference,
-        cpo::uno::Reference< css::uri::XUriReference > const & uriReference,
+        cpo::uno::Reference< cpo::uri::XUriReference > const & baseUriReference,
+        cpo::uno::Reference< cpo::uri::XUriReference > const & uriReference,
         bool preferAuthorityOverRelativePath,
         bool preferAbsoluteOverRelativePath,
         bool encodeRetainedSpecialSegments) override;
@@ -318,8 +318,8 @@ public:
 private:
     virtual ~Factory() override {}
 
-    cpo::uno::Reference< css::uri::XUriReference > clone(
-        cpo::uno::Reference< css::uri::XUriReference > const & uriReference)
+    cpo::uno::Reference< cpo::uri::XUriReference > clone(
+        cpo::uno::Reference< cpo::uri::XUriReference > const & uriReference)
     { return parse(uriReference->getUriReference()); }
 
     cpo::uno::Reference< cpo::uno::XComponentContext > m_context;
@@ -337,11 +337,11 @@ bool Factory::supportsService(OUString const & serviceName)
 
 cpo::uno::Sequence< OUString > Factory::getSupportedServiceNames()
 {
-    cpo::uno::Sequence< OUString > s { u"com.sun.star.uri.UriReferenceFactory"_ustr };
+    cpo::uno::Sequence< OUString > s { u"cpo.uri.UriReferenceFactory"_ustr };
     return s;
 }
 
-cpo::uno::Reference< css::uri::XUriReference > Factory::parse(
+cpo::uno::Reference< cpo::uri::XUriReference > Factory::parse(
     OUString const & uriReference)
 {
     sal_Int32 fragment = uriReference.indexOf('#');
@@ -357,7 +357,7 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::parse(
         scheme = uriReference.copy(0, n);
         schemeSpecificPart = uriReference.copy(n + 1, fragment - (n + 1));
         OUStringBuffer buf(128);
-        buf.append("com.sun.star.uri.UriSchemeParser_");
+        buf.append("cpo.uri.UriSchemeParser_");
         for (sal_Int32 i = 0; i < scheme.getLength(); ++i) {
             sal_Unicode c = scheme[i];
             if (rtl::isAsciiUpperCase(c)) {
@@ -377,7 +377,7 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::parse(
     } else {
         schemeSpecificPart = uriReference.copy(0, fragment);
     }
-    cpo::uno::Reference< css::uri::XUriSchemeParser > parser;
+    cpo::uno::Reference< cpo::uri::XUriSchemeParser > parser;
     if (!serviceName.isEmpty()) {
         cpo::uno::Reference< css::lang::XMultiComponentFactory > factory(
             m_context->getServiceManager());
@@ -400,7 +400,7 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::parse(
             }
         }
     }
-    cpo::uno::Reference< css::uri::XUriReference > uriRef(
+    cpo::uno::Reference< cpo::uri::XUriReference > uriRef(
         parser.is()
         ? parser->parse(scheme, schemeSpecificPart)
         : parseGeneric(scheme, schemeSpecificPart));
@@ -410,11 +410,11 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::parse(
     return uriRef;
 }
 
-cpo::uno::Reference< css::uri::XUriReference > Factory::makeAbsolute(
-    cpo::uno::Reference< css::uri::XUriReference > const & baseUriReference,
-    cpo::uno::Reference< css::uri::XUriReference > const & uriReference,
+cpo::uno::Reference< cpo::uri::XUriReference > Factory::makeAbsolute(
+    cpo::uno::Reference< cpo::uri::XUriReference > const & baseUriReference,
+    cpo::uno::Reference< cpo::uri::XUriReference > const & uriReference,
     bool processAdditionalSpecialSegments,
-    css::uri::RelativeUriExcessParentSegments excessParentSegments)
+    cpo::uri::RelativeUriExcessParentSegments excessParentSegments)
 {
     if (!baseUriReference.is() || !baseUriReference->isAbsolute()
         || !uriReference.is()) {
@@ -432,14 +432,14 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::makeAbsolute(
                 {
                     if (i.excessParent) {
                         switch (excessParentSegments) {
-                        case css::uri::RelativeUriExcessParentSegments_ERROR:
+                        case cpo::uri::RelativeUriExcessParentSegments_ERROR:
                             return nullptr;
 
-                        case css::uri::RelativeUriExcessParentSegments_RETAIN:
+                        case cpo::uri::RelativeUriExcessParentSegments_RETAIN:
                             assert(i.segment == u"..");
                             break;
 
-                        case css::uri::RelativeUriExcessParentSegments_REMOVE:
+                        case cpo::uri::RelativeUriExcessParentSegments_REMOVE:
                             continue;
 
                         default:
@@ -502,14 +502,14 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::makeAbsolute(
             {
                 if (i.excessParent) {
                     switch (excessParentSegments) {
-                    case css::uri::RelativeUriExcessParentSegments_ERROR:
+                    case cpo::uri::RelativeUriExcessParentSegments_ERROR:
                         return nullptr;
 
-                    case css::uri::RelativeUriExcessParentSegments_RETAIN:
+                    case cpo::uri::RelativeUriExcessParentSegments_RETAIN:
                         assert(i.segment == u"..");
                         break;
 
-                    case css::uri::RelativeUriExcessParentSegments_REMOVE:
+                    case cpo::uri::RelativeUriExcessParentSegments_REMOVE:
                         continue;
 
                     default:
@@ -532,14 +532,14 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::makeAbsolute(
                     {
                         if (i.excessParent) {
                             switch (excessParentSegments) {
-                            case css::uri::RelativeUriExcessParentSegments_ERROR:
+                            case cpo::uri::RelativeUriExcessParentSegments_ERROR:
                                 return nullptr;
 
-                            case css::uri::RelativeUriExcessParentSegments_RETAIN:
+                            case cpo::uri::RelativeUriExcessParentSegments_RETAIN:
                                 assert(i.segment == u"..");
                                 break;
 
-                            case css::uri::RelativeUriExcessParentSegments_REMOVE:
+                            case cpo::uri::RelativeUriExcessParentSegments_REMOVE:
                                 continue;
 
                             default:
@@ -569,9 +569,9 @@ cpo::uno::Reference< css::uri::XUriReference > Factory::makeAbsolute(
     }
 }
 
-cpo::uno::Reference< css::uri::XUriReference > Factory::makeRelative(
-    cpo::uno::Reference< css::uri::XUriReference > const & baseUriReference,
-    cpo::uno::Reference< css::uri::XUriReference > const & uriReference,
+cpo::uno::Reference< cpo::uri::XUriReference > Factory::makeRelative(
+    cpo::uno::Reference< cpo::uri::XUriReference > const & baseUriReference,
+    cpo::uno::Reference< cpo::uri::XUriReference > const & uriReference,
     bool preferAuthorityOverRelativePath,
     bool preferAbsoluteOverRelativePath,
     bool encodeRetainedSpecialSegments)

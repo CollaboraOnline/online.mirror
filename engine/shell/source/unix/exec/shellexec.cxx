@@ -24,7 +24,7 @@
 #include <cppuhelper/supportsservice.hxx>
 
 #ifdef __EMSCRIPTEN__
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <emscripten/threading.h>
 #include <rtl/uri.hxx>
 extern void execute_browser(const char* sUrl);
@@ -50,8 +50,8 @@ void ShellExec::execute( const OUString& aCommand, const OUString& aParameter, s
 #ifndef __EMSCRIPTEN__
     SAL_WARN("shell", "Unusual - shell attempt to launch " << aCommand << " with params " << aParameter << " under Kit");
 #else
-    cpo::uno::Reference< css::uri::XUriReference > uri(
-        css::uri::UriReferenceFactory::create(m_xContext)->parse(aCommand));
+    cpo::uno::Reference< cpo::uri::XUriReference > uri(
+        cpo::uri::UriReferenceFactory::create(m_xContext)->parse(aCommand));
     if (!uri.is() || !uri->isAbsolute())
         throw SystemShellExecuteException(u"Emscripten can just open absolute URIs."_ustr,
                                           static_cast<XSystemShellExecute*>(this), 42);

@@ -10,8 +10,8 @@
 #include <sal/config.h>
 
 #include <cpo/uno/Reference.hxx>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/XVndSunStarExpandUrlReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XVndSunStarExpandUrlReference.hpp>
 #include <com/sun/star/util/theMacroExpander.hpp>
 #include <comphelper/getexpandeduri.hxx>
 #include <rtl/ustring.hxx>
@@ -22,8 +22,8 @@ OUString comphelper::getExpandedUri(
     cpo::uno::Reference<cpo::uno::XComponentContext> const & context,
     OUString const & uri)
 {
-    cpo::uno::Reference<css::uri::XVndSunStarExpandUrlReference> ref(
-        css::uri::UriReferenceFactory::create(context)->parse(uri),
+    cpo::uno::Reference<cpo::uri::XVndSunStarExpandUrlReference> ref(
+        cpo::uri::UriReferenceFactory::create(context)->parse(uri),
         cpo::uno::UNO_QUERY);
     return ref.is()
         ? ref->expand(css::util::theMacroExpander::get(context)) : uri;

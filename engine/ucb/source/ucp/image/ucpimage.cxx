@@ -15,7 +15,7 @@
 #include <com/sun/star/ucb/IllegalIdentifierException.hpp>
 #include <com/sun/star/ucb/XContentProvider.hpp>
 #include <cpo/uno/XComponentContext.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <comphelper/compbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
 #include <rtl/uri.hxx>
@@ -71,7 +71,7 @@ private:
             throw css::lang::DisposedException();
         }
         auto url(Identifier->getContentIdentifier());
-        auto uri(css::uri::UriReferenceFactory::create(context)->parse(url));
+        auto uri(cpo::uri::UriReferenceFactory::create(context)->parse(url));
         if (!(uri.is()
               && uri->getScheme().equalsIgnoreAsciiCase(
                   "vnd.libreoffice.image")))

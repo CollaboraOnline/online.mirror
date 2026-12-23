@@ -47,7 +47,7 @@ service JDBCConnectionProperties
         com::sun::star::sdbc::JDBCConnectionProperties::JavaDriverClass
 
         <p>The class path is a list of zero or more internal (see the
-        com::sun::star::uri::ExternalUriReferenceTranslator
+        cpo::uri::ExternalUriReferenceTranslator
         service) URI references, where any space characters
         (<code>U+0020</code>) are ignored (and, in particular, separate adjacent
         URI references).  Any &ldquo;vnd.sun.star.expand&rdquo; URL references

@@ -19,7 +19,7 @@
 
 #include <com/sun/star/frame/TerminationVetoException.hpp>
 #include <com/sun/star/lang/XMultiComponentFactory.hpp>
-#include <com/sun/star/uri/ExternalUriReferenceTranslator.hpp>
+#include <cpo/uri/ExternalUriReferenceTranslator.hpp>
 #include <osl/diagnose.h>
 #include <sal/log.hxx>
 #include <utility>

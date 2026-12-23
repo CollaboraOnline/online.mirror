@@ -22,7 +22,7 @@
 
 #include <vcl/errinf.hxx>
 #include <com/sun/star/frame/XModel.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <com/sun/star/util/MeasureUnit.hpp>
 #include <com/sun/star/util/XNumberFormatsSupplier.hpp>
 #include <com/sun/star/packages/WrongPasswordException.hpp>
@@ -269,7 +269,7 @@ bool ODBFilter::implImport( const Sequence< PropertyValue >& rDescriptor )
             if (sFileName.startsWithIgnoreAsciiCase("vnd.sun.star.pkg:"))
             {
                 // In this case the authority contains the real path, and the path is the embedded stream name.
-                auto const uri = css::uri::UriReferenceFactory::create(GetComponentContext())
+                auto const uri = cpo::uri::UriReferenceFactory::create(GetComponentContext())
                     ->parse(sFileName);
                 if (uri.is() && uri->isAbsolute()
                     && uri->hasAuthority() && !uri->hasQuery() && !uri->hasFragment())

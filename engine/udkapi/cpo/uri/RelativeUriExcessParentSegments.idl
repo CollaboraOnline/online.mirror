@@ -17,30 +17,33 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
-
-published interface XUriReference;
+module cpo { module uri {
 
 /**
-   creates &ldquo;vnd.sun.star.pkg&rdquo; URL references.
+   details how excess special parent segments (&ldquo;<code>..</code>&rdquo;)
+   are handled when resolving a relative URI reference to absolute form.
+
+   @see cpo::uri::XUriReferenceFactory::makeAbsolute
+   for a method that uses this enumeration.
  */
-published interface XVndSunStarPkgUrlReferenceFactory {
+published enum RelativeUriExcessParentSegments {
     /**
-       creates a new &ldquo;vnd.sun.star.pkg&rdquo; URL reference.
-
-       <p>The returned URL reference has the given authority, an empty path, and
-       no fragment.</p>
-
-       @param authority the authority of the created URL reference; must not be
-       `NULL`, and should be an absolute URI reference with no fragment
-
-       @return a new &ldquo;vnd.sun.star.pkg&rdquo; URL reference, or `NULL` if
-       the given authority is either not an absolute URI reference or has a
-       fragment
+       causes excess special parent segments to be treated as an error.
      */
-    XUriReference createVndSunStarPkgUrlReference([in] XUriReference authority);
+    ERROR,
+
+    /**
+       causes excess special parent segments to be retained, treating them like
+       ordinary segments.
+     */
+    RETAIN,
+
+    /**
+       causes excess special parent segments to be removed.
+     */
+    REMOVE
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

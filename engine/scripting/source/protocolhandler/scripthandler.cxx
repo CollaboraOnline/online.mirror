@@ -49,15 +49,15 @@
 #include <officecfg/Office/Common.hxx>
 #include <unotools/securityoptions.hxx>
 
-#include <com/sun/star/uri/XUriReference.hpp>
-#include <com/sun/star/uri/XVndSunStarScriptUrlReference.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/XUriReference.hpp>
+#include <cpo/uri/XVndSunStarScriptUrlReference.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 
 #include <memory>
 
 using namespace ::com::sun::star;
+using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::util;
 using namespace ::com::sun::star::beans;
@@ -135,9 +135,9 @@ void ScriptProtocolHandler::dispatchWithNotification(
     {
         try
         {
-            cpo::uno::Reference<css::uri::XUriReferenceFactory> urifac(
-                css::uri::UriReferenceFactory::create(m_xContext));
-            cpo::uno::Reference<css::uri::XVndSunStarScriptUrlReference> uri(
+            cpo::uno::Reference<cpo::uri::XUriReferenceFactory> urifac(
+                cpo::uri::UriReferenceFactory::create(m_xContext));
+            cpo::uno::Reference<cpo::uri::XVndSunStarScriptUrlReference> uri(
                 urifac->parse(aURL.Complete), cpo::uno::UNO_QUERY_THROW);
             auto const loc = uri->getParameter(u"location"_ustr);
             bool bIsDocumentScript = loc == "document";

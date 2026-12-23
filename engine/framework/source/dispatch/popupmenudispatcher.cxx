@@ -23,7 +23,7 @@
 
 #include <com/sun/star/frame/XLayoutManager.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
 #include <com/sun/star/ui/XUIElement.hpp>
 
 #include <cppuhelper/supportsservice.hxx>
@@ -107,7 +107,7 @@ PopupMenuDispatcher::queryDispatch(
     SolarMutexClearableGuard aGuard;
     impl_RetrievePopupControllerQuery();
     if ( !m_xUriRefFactory.is() )
-        m_xUriRefFactory = css::uri::UriReferenceFactory::create( m_xContext );
+        m_xUriRefFactory = cpo::uri::UriReferenceFactory::create( m_xContext );
 
     cpo::uno::Reference< css::container::XNameAccess > xPopupCtrlQuery( m_xPopupCtrlQuery );
     aGuard.clear();

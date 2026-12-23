@@ -33,7 +33,7 @@
 #include <rtl/process.h>
 #include <comphelper/kit.hxx>
 #include <comphelper/processfactory.hxx>
-#include <com/sun/star/uri/ExternalUriReferenceTranslator.hpp>
+#include <cpo/uri/ExternalUriReferenceTranslator.hpp>
 #include <unotools/bootstrap.hxx>
 
 #include <rtl/strbuf.hxx>
@@ -49,7 +49,7 @@ namespace {
 
 OUString translateExternalUris(OUString const & input) {
     OUString t(
-        css::uri::ExternalUriReferenceTranslator::create(
+        cpo::uri::ExternalUriReferenceTranslator::create(
             comphelper::getProcessComponentContext())->
         translateToInternal(input));
     return t.isEmpty() ? input : t;

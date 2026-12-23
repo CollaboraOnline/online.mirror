@@ -17,33 +17,14 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
-   details how excess special parent segments (&ldquo;<code>..</code>&rdquo;)
-   are handled when resolving a relative URI reference to absolute form.
-
-   @see com::sun::star::uri::XUriReferenceFactory::makeAbsolute
-   for a method that uses this enumeration.
+   translates between external and internal URI references.
  */
-published enum RelativeUriExcessParentSegments {
-    /**
-       causes excess special parent segments to be treated as an error.
-     */
-    ERROR,
+published service ExternalUriReferenceTranslator:
+    XExternalUriReferenceTranslator;
 
-    /**
-       causes excess special parent segments to be retained, treating them like
-       ordinary segments.
-     */
-    RETAIN,
-
-    /**
-       causes excess special parent segments to be removed.
-     */
-    REMOVE
-};
-
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

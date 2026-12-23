@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 published interface XUriReferenceFactory;
 
@@ -31,10 +31,10 @@ published interface XUriReferenceFactory;
    scheme-specific parser.  Such a scheme-specific parser will typically enforce
    additional restrictions during parsing, and will typically return objects
    that support extra, scheme-specific interfaces in addition to
-   com::sun::star::uri::XUriReference.  If no such parser
+   cpo::uri::XUriReference.  If no such parser
    is found, and for relative URI references, a generic parser is used, which
    returns objects that only support
-   com::sun::star::uri::XUriReference.</p>
+   cpo::uri::XUriReference.</p>
 
    <p>Locating a scheme-specific parser works as follows:  A scheme consists of
    Latin capital letters
@@ -52,13 +52,13 @@ published interface XUriReferenceFactory;
    while creating this <code>UriReferenceFactory</code> instance offers a
    service manager, and there is a service available at that service manager
    whose name is the concatenation of
-   &ldquo;<code>com.sun.star.uri.UriSchemeParser_</code>&rdquo; and
+   &ldquo;<code>cpo.uri.UriSchemeParser_</code>&rdquo; and
    <var>s</var>&prime;, then that service is used.  It is an error if that
    service does not support
-   com::sun::star::uri::XUriSchemeParser.</p>
+   cpo::uri::XUriSchemeParser.</p>
  */
 published service UriReferenceFactory: XUriReferenceFactory;
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

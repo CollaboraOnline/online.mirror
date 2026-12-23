@@ -64,7 +64,7 @@
 
 #include <comphelper/processfactory.hxx>
 
-#include <com/sun/star/uri/ExternalUriReferenceTranslator.hpp>
+#include <cpo/uri/ExternalUriReferenceTranslator.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 
 #include <premac.h>

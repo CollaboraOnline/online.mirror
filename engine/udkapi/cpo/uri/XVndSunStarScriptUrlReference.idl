@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
    represents absolute &ldquo;vnd.sun.star.script&rdquo; URL references.
@@ -38,6 +38,6 @@ published interface XVndSunStarScriptUrlReference {
     interface XVndSunStarScriptUrl;
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

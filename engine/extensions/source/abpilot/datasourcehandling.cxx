@@ -37,8 +37,8 @@
 #include <com/sun/star/sdbc/XConnection.hpp>
 #include <com/sun/star/sdbcx/XTablesSupplier.hpp>
 #include <cpo/task/InteractionHandler.hpp>
-#include <com/sun/star/uri/UriReferenceFactory.hpp>
-#include <com/sun/star/uri/VndSunStarPkgUrlReferenceFactory.hpp>
+#include <cpo/uri/UriReferenceFactory.hpp>
+#include <cpo/uri/VndSunStarPkgUrlReferenceFactory.hpp>
 
 #include <comphelper/interaction.hxx>
 #include <comphelper/processfactory.hxx>
@@ -348,9 +348,9 @@ namespace abp
                     // Embed.
                     OUString aStreamRelPath = u"EmbeddedDatabase"_ustr;
                     const auto& xContext(comphelper::getProcessComponentContext());
-                    auto xUri = css::uri::UriReferenceFactory::create(xContext)->parse(aOwnURL);
+                    auto xUri = cpo::uri::UriReferenceFactory::create(xContext)->parse(aOwnURL);
                     assert(xUri.is());
-                    xUri = css::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)->createVndSunStarPkgUrlReference(xUri);
+                    xUri = cpo::uri::VndSunStarPkgUrlReferenceFactory::create(xContext)->createVndSunStarPkgUrlReference(xUri);
                     assert(xUri.is());
                     OUString const sTmpName = xUri->getUriReference() + "/" + aStreamRelPath;
                     assert(pObjectShell);

@@ -23,17 +23,8 @@
 
 #include "xmlictxt.hxx"
 
-namespace com::sun::star
-{
-namespace beans
-{
-struct PropertyValue;
-}
-namespace uri
-{
-class XUriReferenceFactory;
-}
-}
+namespace com::sun::star::beans { struct PropertyValue; }
+namespace cpo::uri { class XUriReferenceFactory; }
 namespace cpo::uno { class XComponentContext; }
 
 namespace writerperfect::exp
@@ -84,7 +75,7 @@ class XMLImport : public cppu::WeakImplHelper<css::xml::sax::XDocumentHandler>
     /// Author, date, etc -- overwrites what would be from the document out of the box.
     librevenge::RVNGPropertyList maMetaData;
     const cpo::uno::Reference<cpo::uno::XComponentContext>& mxContext;
-    cpo::uno::Reference<css::uri::XUriReferenceFactory> mxUriReferenceFactory;
+    cpo::uno::Reference<cpo::uri::XUriReferenceFactory> mxUriReferenceFactory;
     /// Folder that popup images are read from, empty unless the export names one.
     OUString maMediaDir;
     bool mbIsInPageSpan;

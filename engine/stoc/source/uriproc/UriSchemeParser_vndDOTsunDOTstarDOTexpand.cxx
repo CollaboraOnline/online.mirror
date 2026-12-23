@@ -23,8 +23,8 @@
 #include <cpo/uno/Reference.hxx>
 #include <cpo/uno/RuntimeException.hpp>
 #include <cpo/uno/Sequence.hxx>
-#include <com/sun/star/uri/XUriSchemeParser.hpp>
-#include <com/sun/star/uri/XVndSunStarExpandUrlReference.hpp>
+#include <cpo/uri/XUriSchemeParser.hpp>
+#include <cpo/uri/XVndSunStarExpandUrlReference.hpp>
 #include <com/sun/star/util/XMacroExpander.hpp>
 #include <cppuhelper/implbase.hxx>
 #include <cppuhelper/supportsservice.hxx>
@@ -39,7 +39,7 @@
 
 namespace cpo::uno { class XComponentContext; }
 namespace cpo::uno { class XInterface; }
-namespace com::sun::star::uri { class XUriReference; }
+namespace cpo::uri { class XUriReference; }
 
 namespace {
 
@@ -51,7 +51,7 @@ bool parseSchemeSpecificPart(OUString const & part) {
 }
 
 class UrlReference:
-    public ::cppu::WeakImplHelper<css::uri::XVndSunStarExpandUrlReference>
+    public ::cppu::WeakImplHelper<cpo::uri::XVndSunStarExpandUrlReference>
 {
 public:
     UrlReference(OUString const & scheme, OUString const & path):
@@ -136,7 +136,7 @@ OUString UrlReference::expand(
 
 class Parser:
     public ::cppu::WeakImplHelper<
-        css::lang::XServiceInfo, css::uri::XUriSchemeParser>
+        css::lang::XServiceInfo, cpo::uri::XUriSchemeParser>
 {
 public:
     Parser() {}
@@ -152,7 +152,7 @@ public:
     virtual cpo::uno::Sequence< OUString >
     getSupportedServiceNames() override;
 
-    virtual cpo::uno::Reference< css::uri::XUriReference >
+    virtual cpo::uno::Reference< cpo::uri::XUriReference >
     parse(
         OUString const & scheme,
         OUString const & schemeSpecificPart) override;
@@ -173,14 +173,14 @@ bool Parser::supportsService(OUString const & serviceName)
 
 cpo::uno::Sequence< OUString > Parser::getSupportedServiceNames()
 {
-    return { u"com.sun.star.uri.UriSchemeParser_vndDOTsunDOTstarDOTexpand"_ustr };
+    return { u"cpo.uri.UriSchemeParser_vndDOTsunDOTstarDOTexpand"_ustr };
 }
 
-cpo::uno::Reference< css::uri::XUriReference > Parser::parse(
+cpo::uno::Reference< cpo::uri::XUriReference > Parser::parse(
     OUString const & scheme, OUString const & schemeSpecificPart)
 {
     if (!parseSchemeSpecificPart(schemeSpecificPart)) {
-        return cpo::uno::Reference< css::uri::XUriReference >();
+        return cpo::uno::Reference< cpo::uri::XUriReference >();
     }
     return new UrlReference(scheme, schemeSpecificPart);
 }

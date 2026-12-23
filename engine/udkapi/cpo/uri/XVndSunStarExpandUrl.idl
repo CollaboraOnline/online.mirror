@@ -21,7 +21,7 @@ module com { module sun { module star { module util {
     published interface XMacroExpander;
 }; }; }; };
 
-module com { module sun { module star { module uri {
+module cpo { module uri {
 
 /**
    represents absolute &ldquo;vnd.sun.star.expand&rdquo; URLs.
@@ -54,6 +54,6 @@ published interface XVndSunStarExpandUrl {
         raises (com::sun::star::lang::IllegalArgumentException);
 };
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

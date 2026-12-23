@@ -25,7 +25,7 @@ import types
 import time
 import ast
 import platform
-from com.sun.star.uri.RelativeUriExcessParentSegments import RETAIN
+from cpo.uri.RelativeUriExcessParentSegments import RETAIN
 
 from cpo.uno import RuntimeException
 from com.sun.star.lang import IllegalArgumentException
@@ -180,7 +180,7 @@ class MyUriHelper:
             + toIniName("bootstrap")
             + "::UserInstallation}/user/Scripts/python",
         }
-        self.m_uriRefFac = ctx.ServiceManager.createInstanceWithContext("com.sun.star.uri.UriReferenceFactory", ctx)
+        self.m_uriRefFac = ctx.ServiceManager.createInstanceWithContext("cpo.uri.UriReferenceFactory", ctx)
         if location.startswith("vnd.sun.star.tdoc"):
             self.m_baseUri = location + "/Scripts/python"
             self.m_scriptUriLocation = "document"
@@ -822,7 +822,7 @@ class PythonScript(unohelper.Base, XScript):
 def expandUri(uri):
     if uri.startswith("vnd.sun.star.expand:"):
         ctx = uno.getComponentContext()
-        fac = ctx.ServiceManager.createInstanceWithContext("com.sun.star.uri.UriReferenceFactory", ctx)
+        fac = ctx.ServiceManager.createInstanceWithContext("cpo.uri.UriReferenceFactory", ctx)
         ref = fac.parse(uri)
         uri = ref.expand(ctx.getValueByName("/singletons/com.sun.star.util.theMacroExpander"))
     if uri.startswith("file:"):

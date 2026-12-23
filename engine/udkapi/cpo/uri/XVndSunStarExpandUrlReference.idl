@@ -17,29 +17,27 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module uri {
-
-published interface XUriSchemeParser;
+module cpo { module uri {
 
 /**
-   parses textual representations of absolute &ldquo;vnd.sun.star.script&rdquo;
-   URLs.
-
-   <p>The argument <code>scheme</code> of method
-   com::sun::star::uri::XUriSchemeParser::parse() must
-   always be equal to the `string`
-   <code>"vnd.sun.star.script"</code>, ignoring case.  The objects returned by
-   com::sun::star::uri::XUriSchemeParser::parse()
-   implement
-   com::sun::star::uri::XVndSunStarScriptUrlReference.</p>
-
-   <p>This service is not intended to be instantiated directly by client code.
-   Rather, it should be used indirectly through the
-   com::sun::star::uri::UriReferenceFactory service.</p>
+   represents absolute &ldquo;vnd.sun.star.expand&rdquo; URL references.
  */
-published service UriSchemeParser_vndDOTsunDOTstarDOTscript: XUriSchemeParser
-{};
+published interface XVndSunStarExpandUrlReference {
+    /**
+       represents the generic features of the URL reference.
 
-}; }; }; };
+       <p>The behaviour of the methods of this interface will always reflect the
+       fact that the represented URI reference is an absolute
+       &ldquo;vnd.sun.star.expand&rdquo; URL reference.</p>
+     */
+    interface XUriReference;
+
+    /**
+       represents the scheme-specific features of the URL reference.
+     */
+    interface XVndSunStarExpandUrl;
+};
+
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
