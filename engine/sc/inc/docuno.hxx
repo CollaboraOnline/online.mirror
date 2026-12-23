@@ -424,6 +424,9 @@ public:
     /// @see vcl::ITiledRenderable::getTrackedChanges().
     void getTrackedChanges(tools::JsonWriter&) override;
 
+    /// @see vcl::ITiledRenderable::getTrackedChangeAuthors().
+    void getTrackedChangeAuthors(tools::JsonWriter& rJsonWriter) override;
+
     /// @see vcl::ITiledRenderable::setClientVisibleArea().
     virtual void setClientVisibleArea(const tools::Rectangle& rRectangle) override;
 

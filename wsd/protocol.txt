@@ -2113,19 +2113,21 @@ statechanged: <key>=<value>
     Only "allowed" applies the label, and the .uno:SecurityLabel change that follows
     has the same "requestId". coolwsd drops .uno:SecurityLabelAnswer from clients.
 
-    The colors of the marks of tracked changes in a spreadsheet are a statechanged
-    whose value is a JSON object. A view gets it with its first vector content, and
-    again when the colors changed:
+    The authors and the colors of the marks of tracked changes in a spreadsheet are
+    two statechanged whose value is a JSON object. A view gets both with its first
+    vector content, and one again when it changed:
 
+        statechanged: {"commandName":".uno:TrackedChangeAuthors","state":{
+            "authors":[...]}}
         statechanged: {"commandName":".uno:TrackedChangeColors","state":{
-            "types":[...],"authors":[...],"unknownAuthor":...}}
+            "types":[...],"unknownAuthor":...}}
 
+    - authors: array of {index, name, color}, the authors of the tracked changes
+      and of the views, with the color as the number 0xRRGGBB
     - types: array of {type, color}, the types of change that have a color of
-      their own
-    - authors: array of {name, color}, the authors that the change track names
-    - unknownAuthor: the color of any other author
-    A change of a type that types does not name has the color of its author. A
-    color is #rrggbb.
+      their own, with the color as #rrggbb
+    - unknownAuthor: the color of any other author, as #rrggbb
+    A change of a type that types does not name has the color of its author.
 
     The text edit lock event is a statechanged whose value is a JSON object. It
     tells this view that it and another view both want to edit the text of one

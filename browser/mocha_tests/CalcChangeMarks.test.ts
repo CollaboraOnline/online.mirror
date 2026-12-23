@@ -81,11 +81,8 @@ describe('CalcChangeMarks', function () {
 		types: cool.CalcChangeTypeColor[] = [],
 	): cool.CalcChangeColors {
 		const colors = new cool.CalcChangeColors(() => {});
-		colors.take({
-			types,
-			authors: [{ name: 'Jane Doe', color: '#ff0000' }],
-			unknownAuthor: '#808080',
-		});
+		colors.take({ types, unknownAuthor: '#808080' });
+		colors.takeAuthors({ authors: [{ name: 'Jane Doe', color: 0xff0000 }] });
 		return colors;
 	}
 	const colors = colorsOf();
@@ -415,11 +412,7 @@ describe('CalcChangeMarks', function () {
 		);
 		nodeassert.deepStrictEqual(before.named('rect'), []);
 
-		untold.take({
-			types: [],
-			authors: [{ name: 'Jane Doe', color: '#ff0000' }],
-			unknownAuthor: '#808080',
-		});
+		untold.takeAuthors({ authors: [{ name: 'Jane Doe', color: 0xff0000 }] });
 		const after = recordingContext();
 		cool.CalcChangeMarks.draw(
 			after.context,

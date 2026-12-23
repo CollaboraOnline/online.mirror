@@ -43,6 +43,7 @@
 class ScDocShell;
 class ScDocument;
 class ScTabViewShell;
+class SfxViewShell;
 class ScRange;
 class SfxHint;
 class SdrObject;
@@ -349,6 +350,15 @@ private:
         Version mnClientVersion = Version::Whole;
     };
 
+    /// A state change of the document, and the views that were told it.
+    struct ToldState
+    {
+        /// The state change as it was told last. Empty before the first one.
+        OString maPayload;
+        /// The ids of the views that were told maPayload.
+        std::set<sal_Int32> maViews;
+    };
+
     /// Answer a request for the primitives of a sheet.
     void writeRequestedSheet(tools::JsonWriter& rWriter, const svx::vector::PartRequest& rRequest);
     /// Write the answer or the push for the sheet. nMode is only named back in the header.
@@ -495,9 +505,11 @@ private:
                                    BlockRowSet aBuiltRows,
                                    const std::set<BlockKey>& rReachingBlocks);
     void resolveObjects(SheetState& rState);
-    /// Send the colors of the tracked changes to the asking view once, and again to every view told
-    /// before when they change. The colors are compared only when bChangesRead.
+    /// Send the authors and the colors of the tracked changes with tellState, and write them again
+    /// only when bChangesRead.
     void tellTrackedChangeColors(bool bChangesRead, bool bAnswer);
+    /// Send aPayload to pAsking unless it has it, and to every view that was told an older one.
+    void tellState(ToldState& rTold, OString aPayload, const SfxViewShell* pAsking);
     /// Write the object from its anchor cell, and record the cells it paints over in rCells and
     /// the box it paints from the start of that cell in rPaintedPlace.
     OString writeObjectContent(SdrObject& rObject, const ScAddress& rAnchor, ScRange& rCells,
@@ -523,10 +535,10 @@ private:
     drawinglayer::VectorResourceCache maResources;
     /// The font attributes of the cell text of every sheet, which the text names by id.
     drawinglayer::TextStyleTable maTextStyles;
-    /// The colors of the tracked changes as last told to the views. Empty before the first time.
-    OString maTrackedChangeColors;
-    /// The ids of the views that were told maTrackedChangeColors.
-    std::set<sal_Int32> maViewsToldChangeColors;
+    /// The colors of the tracked changes, as the views were told them.
+    ToldState maTrackedChangeColors;
+    /// The authors of the tracked changes, as the views were told them.
+    ToldState maTrackedChangeAuthors;
     /// Listens to written charts, which change with their data without a drawing layer hint.
     rtl::Reference<ChartModifyListener> mxChartListener;
     /// Hears of cells with new results on each served sheet, which come without a paint. The key

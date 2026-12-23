@@ -257,19 +257,21 @@ void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDoc
             rWriter.put("color", vector::colorToHex(aColor));
         }
     }
-    {
-        auto aAuthors = rWriter.startArray("authors");
-        if (pTrack)
-        {
-            for (const OUString& rUser : rDocument.GetChangeAuthors())
-            {
-                auto aAuthor = rWriter.startStruct();
-                rWriter.put("name", rUser);
-                rWriter.put("color", vector::colorToHex(oColors->GetAuthorColor(rUser)));
-            }
-        }
-    }
     rWriter.put("unknownAuthor", vector::colorToHex(ScActionColorChanger::GetUnknownAuthorColor()));
+}
+
+void writeTrackedChangeAuthors(tools::JsonWriter& rWriter, const ScDocument& rDocument)
+{
+    auto aAuthors = rWriter.startArray("authors");
+    ScActionColorChanger aColors(rDocument);
+    sal_Int64 nIndex = 0;
+    for (const OUString& rUser : rDocument.GetChangeAuthors())
+    {
+        auto aAuthor = rWriter.startStruct();
+        rWriter.put("index", nIndex++);
+        rWriter.put("name", rUser);
+        rWriter.put("color", sal_uInt32(aColors.GetAuthorColor(rUser)));
+    }
 }
 }
 

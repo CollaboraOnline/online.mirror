@@ -22,18 +22,17 @@ describe('CalcChangeColors', function () {
 		return { type, author };
 	}
 
-	// The colors as the engine tells them, with the given authors.
+	// The colors as the engine tells them, with the given types.
 	function table(
-		authors: cool.CalcChangeAuthorColor[],
 		types: cool.CalcChangeTypeColor[] = [],
 	): cool.CalcChangeColorTable {
-		return { types, authors, unknownAuthor: '#808080' };
+		return { types, unknownAuthor: '#808080' };
 	}
 
-	const jane = { name: 'Jane Doe', color: '#ff0000' };
-	const john = { name: 'John Smith', color: '#0000ff' };
+	const jane = { name: 'Jane Doe', color: 0xff0000 };
+	const john = { name: 'John Smith', color: 0x0000ff };
 
-	it('has no color for a change until the engine told the colors', function () {
+	it('has no color for a change until the engine told the authors and the colors', function () {
 		nodeassert.strictEqual(
 			colors.colorOf(content('content', jane.name)),
 			undefined,
@@ -42,7 +41,7 @@ describe('CalcChangeColors', function () {
 	});
 
 	it('gives the color of the author once told, and says that the colors changed', function () {
-		colors.take(table([jane, john]));
+		colors.takeAuthors({ authors: [jane, john] });
 
 		nodeassert.strictEqual(changes, 1);
 		nodeassert.strictEqual(
@@ -56,8 +55,10 @@ describe('CalcChangeColors', function () {
 	});
 
 	it('gives the color of the type before the color of the author', function () {
-		colors.take(table([jane], [{ type: 'deleteRows', color: '#00ff00' }]));
+		colors.takeAuthors({ authors: [jane] });
+		colors.take(table([{ type: 'deleteRows', color: '#00ff00' }]));
 
+		nodeassert.strictEqual(changes, 2);
 		nodeassert.strictEqual(
 			colors.colorOf(content('deleteRows', jane.name)),
 			'#00ff00',
@@ -68,35 +69,41 @@ describe('CalcChangeColors', function () {
 		);
 	});
 
-	it('has no color for an author until the colors name the author', function () {
-		colors.take(table([jane]));
+	it('has no color for an author until the authors name the author', function () {
+		colors.takeAuthors({ authors: [jane] });
+		colors.take(table());
 
 		nodeassert.strictEqual(
 			colors.colorOf(content('content', john.name)),
 			undefined,
 		);
 
-		colors.take(table([jane, john]));
+		colors.takeAuthors({ authors: [jane, john] });
 		nodeassert.strictEqual(
 			colors.colorOf(content('content', john.name)),
 			'#0000ff',
 		);
-		nodeassert.strictEqual(changes, 2);
 	});
 
 	it('gives the color of an unknown author to a change that names no author', function () {
-		colors.take(table([jane]));
+		colors.takeAuthors({ authors: [jane] });
+		colors.take(table());
 
 		nodeassert.strictEqual(colors.colorOf(content('content', '')), '#808080');
 	});
 
-	it('gives an author the new color when the engine tells the colors again', function () {
-		colors.take(table([jane]));
+	it('keeps the authors when the engine tells the other colors again', function () {
+		colors.takeAuthors({ authors: [jane] });
+		colors.take(table());
 
-		colors.take(table([john, { name: jane.name, color: '#00ff00' }]));
+		colors.take(table([{ type: 'move', color: '#00ff00' }]));
 
 		nodeassert.strictEqual(
 			colors.colorOf(content('content', jane.name)),
+			'#ff0000',
+		);
+		nodeassert.strictEqual(
+			colors.colorOf(content('move', jane.name)),
 			'#00ff00',
 		);
 	});

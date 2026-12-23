@@ -10,9 +10,10 @@
  */
 
 /*
- * The colors of the marks of tracked changes. The engine sends them as .uno:TrackedChangeColors
- * with the first content of a view, and again when they change. A change has the color of its
- * type when the type has one, otherwise the color of its author.
+ * The colors of the marks of tracked changes. The engine sends the authors as
+ * .uno:TrackedChangeAuthors and the other colors as .uno:TrackedChangeColors, each with the first
+ * content of a view and again when it changes. A change has the color of its type when the type has
+ * one, otherwise the color of its author.
  */
 
 namespace cool {
@@ -23,19 +24,23 @@ namespace cool {
 		color: string;
 	}
 
-	/// The color of the changes of one author.
-	export interface CalcChangeAuthorColor {
+	/// An author of tracked changes.
+	export interface CalcChangeAuthor {
 		name: string;
-		color: string;
+		/// The color of the changes of the author, as the number 0xRRGGBB.
+		color: number;
 	}
 
-	/// The colors of the tracked changes of a document.
+	/// The authors that the change track of a document names.
+	export interface CalcChangeAuthorTable {
+		authors: CalcChangeAuthor[];
+	}
+
+	/// The colors of the tracked changes of a document, apart from those of its authors.
 	export interface CalcChangeColorTable {
 		/// The types of change that have a color of their own.
 		types: CalcChangeTypeColor[];
-		/// The authors that the change track of the document names.
-		authors: CalcChangeAuthorColor[];
-		/// The color of the changes of any other author.
+		/// The color of the changes of an author that the change track does not name.
 		unknownAuthor: string;
 	}
 
@@ -55,7 +60,7 @@ namespace cool {
 			const color =
 				this._types.get(content.type) ?? this._authors.get(content.author);
 			if (color !== undefined) return color;
-			// A named author that is missing is new, and comes with the next colors.
+			// A named author that is missing is new, and comes with the next authors.
 			return content.author === '' ? this._unknownAuthor : undefined;
 		}
 
@@ -64,10 +69,18 @@ namespace cool {
 			this._types = new Map(
 				table.types.map((entry) => [entry.type, entry.color]),
 			);
-			this._authors = new Map(
-				table.authors.map((entry) => [entry.name, entry.color]),
-			);
 			this._unknownAuthor = table.unknownAuthor;
+			this._onChanged();
+		}
+
+		/// Take the authors that the engine told.
+		takeAuthors(table: CalcChangeAuthorTable): void {
+			this._authors = new Map(
+				table.authors.map((entry) => [
+					entry.name,
+					app.LOUtil.rgbToHex(entry.color),
+				]),
+			);
 			this._onChanged();
 		}
 	}

@@ -34,6 +34,7 @@
 #include <KitPidHelpers.hpp>
 
 #include <chrono>
+#include <map>
 
 using namespace std::literals;
 using namespace helpers;
@@ -52,6 +53,7 @@ class HTTPWSTest : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testReloadWhileDisconnecting);
     CPPUNIT_TEST(testInactiveClient);
     CPPUNIT_TEST(testViewInfoMsg);
+    CPPUNIT_TEST(testViewInfoColorOfASpreadsheetUser);
     CPPUNIT_TEST(testUndoConflict);
     CPPUNIT_TEST(testTextEditTakenOverWhileInactive);
 
@@ -62,6 +64,7 @@ class HTTPWSTest : public CPPUNIT_NS::TestFixture
     void testReloadWhileDisconnecting();
     void testInactiveClient();
     void testViewInfoMsg();
+    void testViewInfoColorOfASpreadsheetUser();
     void testUndoConflict();
     void testTextEditTakenOverWhileInactive();
 
@@ -424,6 +427,92 @@ void HTTPWSTest::testViewInfoMsg()
     }
 
     TST_LOG("Done");
+}
+
+// A spreadsheet user has an author color in viewinfo from the start, and keeps it when the document
+// starts to record changes.
+void HTTPWSTest::testViewInfoColorOfASpreadsheetUser()
+{
+    const std::string testname = "testViewInfoColorOfASpreadsheetUser-";
+    std::string docPath;
+    std::string docURL;
+    getDocumentPathAndURL("hello.ods", docPath, docURL, testname);
+
+    std::shared_ptr<http::WebSocketSession> socket0 =
+        connectLOKit(_socketPoll, _uri, docURL, testname + "0 ");
+    std::shared_ptr<http::WebSocketSession> socket1 =
+        connectLOKit(_socketPoll, _uri, docURL, testname + "1 ");
+
+    try
+    {
+        sendTextFrame(socket0, "load url=" + docURL, testname);
+        LOK_ASSERT_MESSAGE("Expected status: message",
+                           !getResponseString(socket0, "status:", testname + "0 ").empty());
+        std::string response = getResponseString(socket0, "viewinfo: ", testname + "0 ");
+        LOK_ASSERT_MESSAGE("Expected viewinfo: message", !response.empty());
+        Poco::JSON::Array::Ptr views =
+            Poco::JSON::Parser().parse(response.substr(9)).extract<Poco::JSON::Array::Ptr>();
+        LOK_ASSERT_EQUAL(static_cast<size_t>(1), views->size());
+        const int firstColor = views->getObject(0)->get("color").convert<int>();
+        LOK_ASSERT_MESSAGE("Expected a color for the first user", firstColor != 0);
+        const std::string firstUsername =
+            views->getObject(0)->get("username").convert<std::string>();
+
+        // The first user starts to record changes, and then the second user joins.
+        sendTextFrame(socket0, "uno .uno:TraceChangeMode", testname);
+        LOK_ASSERT_MESSAGE(
+            "Expected the changes to be recorded",
+            !getResponseString(socket0, "statechanged: .uno:TraceChangeMode=true", testname + "0 ")
+                 .empty());
+        sendTextFrame(socket1, "load url=" + docURL, testname);
+        LOK_ASSERT_MESSAGE("Expected status: message",
+                           !getResponseString(socket1, "status:", testname + "1 ").empty());
+        response = getResponseString(socket1, "viewinfo: ", testname + "1 ");
+        LOK_ASSERT_MESSAGE("Expected viewinfo: message", !response.empty());
+        views = Poco::JSON::Parser().parse(response.substr(9)).extract<Poco::JSON::Array::Ptr>();
+        LOK_ASSERT_EQUAL(static_cast<size_t>(2), views->size());
+
+        sendTextFrame(socket1, "commandvalues command=.uno:TrackedChangeAuthors", testname);
+        response = getResponseString(socket1, "commandvalues: ", testname + "1 ");
+        LOK_ASSERT_MESSAGE("Expected commandvalues: message", !response.empty());
+        const Poco::JSON::Array::Ptr authors = Poco::JSON::Parser()
+                                                   .parse(response.substr(15))
+                                                   .extract<Poco::JSON::Object::Ptr>()
+                                                   ->getArray("authors");
+        LOK_ASSERT_MESSAGE("Expected the authors of the tracked changes", !authors.isNull());
+        std::map<std::string, int> authorColors;
+        for (unsigned i = 0; i < authors->size(); ++i)
+        {
+            const Poco::JSON::Object::Ptr author = authors->getObject(i);
+            authorColors[author->get("name").convert<std::string>()] =
+                author->get("color").convert<int>();
+        }
+
+        for (unsigned i = 0; i < views->size(); ++i)
+        {
+            const Poco::JSON::Object::Ptr view = views->getObject(i);
+            const std::string username = view->get("username").convert<std::string>();
+            const auto author = authorColors.find(username);
+            LOK_ASSERT_MESSAGE("Expected [" + username + "] to be an author",
+                               author != authorColors.end());
+            LOK_ASSERT_MESSAGE("Expected a color for [" + username + "]", author->second != 0);
+            LOK_ASSERT_EQUAL(author->second, view->get("color").convert<int>());
+            if (username == firstUsername)
+                LOK_ASSERT_EQUAL(firstColor, author->second);
+        }
+
+        socket1->asyncShutdown();
+        socket0->asyncShutdown();
+
+        LOK_ASSERT_MESSAGE("Expected successful disconnection of the WebSocket 1",
+                           socket1->waitForDisconnection(5s));
+        LOK_ASSERT_MESSAGE("Expected successful disconnection of the WebSocket 0",
+                           socket0->waitForDisconnection(5s));
+    }
+    catch (const Poco::Exception& exc)
+    {
+        LOK_ASSERT_FAIL(exc.displayText());
+    }
 }
 
 void HTTPWSTest::testUndoConflict()

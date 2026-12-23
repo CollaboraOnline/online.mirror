@@ -1188,34 +1188,52 @@ void VectorContent::tellTrackedChangeColors(bool bChangesRead, bool bAnswer)
     if (!rDocument.GetChangeTrack())
         return;
 
-    std::set<sal_Int32> aToldOtherColors;
-    if (bChangesRead || maTrackedChangeColors.isEmpty())
+    // Each is written again only after the tracked changes were read again.
+    auto writtenState
+        = [&rDocument, bChangesRead](const ToldState& rTold, std::string_view aCommand,
+                                     void (*pWrite)(tools::JsonWriter&, const ScDocument&))
     {
+        if (!bChangesRead && !rTold.maPayload.isEmpty())
+            return rTold.maPayload;
         tools::JsonWriter aWriter;
-        aWriter.put("commandName", ".uno:TrackedChangeColors");
+        aWriter.put("commandName", aCommand);
         {
             auto aState = aWriter.startNode("state");
-            writeTrackedChangeColors(aWriter, rDocument);
+            pWrite(aWriter, rDocument);
         }
-        OString aPayload = aWriter.finishAndGetAsOString();
-        if (aPayload != maTrackedChangeColors)
-        {
-            maTrackedChangeColors = std::move(aPayload);
-            aToldOtherColors = std::exchange(maViewsToldChangeColors, {});
-        }
+        return aWriter.finishAndGetAsOString();
+    };
+
+    const SfxViewShell* pAsking = bAnswer ? SfxViewShell::Current() : nullptr;
+    tellState(maTrackedChangeAuthors,
+              writtenState(maTrackedChangeAuthors, ".uno:TrackedChangeAuthors",
+                           &writeTrackedChangeAuthors),
+              pAsking);
+    tellState(
+        maTrackedChangeColors,
+        writtenState(maTrackedChangeColors, ".uno:TrackedChangeColors", &writeTrackedChangeColors),
+        pAsking);
+}
+
+void VectorContent::tellState(ToldState& rTold, OString aPayload, const SfxViewShell* pAsking)
+{
+    std::set<sal_Int32> aToldAnother;
+    if (aPayload != rTold.maPayload)
+    {
+        rTold.maPayload = std::move(aPayload);
+        aToldAnother = std::exchange(rTold.maViews, {});
     }
 
     // A view that never asked for content draws no tracked changes, so it is told nothing.
-    const SfxViewShell* pAsking = bAnswer ? SfxViewShell::Current() : nullptr;
     for (SfxViewShell* pShell = SfxViewShell::GetFirst(false); pShell;
          pShell = SfxViewShell::GetNext(*pShell, false))
     {
         if (pShell->GetObjectShell() != &mrDocShell)
             continue;
         const sal_Int32 nViewId = sal_Int32(pShell->GetViewShellId().get());
-        if ((pShell == pAsking || aToldOtherColors.contains(nViewId))
-            && maViewsToldChangeColors.insert(nViewId).second)
-            pShell->viewCallback(COKitCallbackType::STATE_CHANGED, maTrackedChangeColors);
+        if ((pShell == pAsking || aToldAnother.contains(nViewId))
+            && rTold.maViews.insert(nViewId).second)
+            pShell->viewCallback(COKitCallbackType::STATE_CHANGED, rTold.maPayload);
     }
 }
 

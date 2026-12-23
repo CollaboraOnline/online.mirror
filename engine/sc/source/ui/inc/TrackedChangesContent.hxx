@@ -124,8 +124,11 @@ private:
 };
 
 /** Write the colors of the tracked changes: types for the types of change that have a color of
-    their own, authors for each author, and unknownAuthor for any other author. */
+    their own, and unknownAuthor for an author that the change track does not name. */
 void writeTrackedChangeColors(tools::JsonWriter& rWriter, const ScDocument& rDocument);
+
+/// Write authors with the index, the name, and the color of each author, as a text document does.
+void writeTrackedChangeAuthors(tools::JsonWriter& rWriter, const ScDocument& rDocument);
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */

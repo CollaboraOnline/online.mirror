@@ -144,6 +144,7 @@
 #include <styleuno.hxx>
 #include <tabprotection.hxx>
 #include <tabvwsh.hxx>
+#include <TrackedChangesContent.hxx>
 #include <VectorContent.hxx>
 #include <targuno.hxx>
 #include <unonames.hxx>
@@ -1411,6 +1412,12 @@ void ScModelObj::getTrackedChanges(tools::JsonWriter& rJson)
     }
 }
 
+void ScModelObj::getTrackedChangeAuthors(tools::JsonWriter& rJsonWriter)
+{
+    if (pDocShell)
+        sc::writeTrackedChangeAuthors(rJsonWriter, pDocShell->GetDocument());
+}
+
 void ScModelObj::setClientVisibleArea(const tools::Rectangle& rRectangle)
 {
     ScViewData* pViewData = ScDocShell::GetViewData();
@@ -2142,7 +2149,11 @@ void ScModelObj::initializeForTiledRendering(const cpo::uno::Sequence<css::beans
             ScViewData* pViewData = ScDocShell::GetViewData();
             if (ScTabViewShell* pTabViewShell = pViewData ? pViewData->GetViewShell() : nullptr)
             {
-                pTabViewShell->SetKitAuthor(rValue.Value.get<OUString>());
+                const OUString aAuthor = rValue.Value.get<OUString>();
+                pTabViewShell->SetKitAuthor(aAuthor);
+                // The user has an author color from the start, as in a text document.
+                if (!aAuthor.isEmpty())
+                    pViewData->GetDocument().AddChangeAuthor(aAuthor);
                 pTabViewShell->UpdateKitChangeTrackUser();
             }
         }

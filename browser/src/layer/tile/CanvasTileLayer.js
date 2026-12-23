@@ -2650,10 +2650,16 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
 				return;
 			}
 
-			// The colors of the tracked changes of a spreadsheet, not the state of a command.
+			// The colors of the marks of tracked changes in a spreadsheet.
 			if (json.commandName === '.uno:TrackedChangeColors') {
 				const manager = RenderManager.calcVectorManager();
 				if (manager && json.state) manager.changeColors.take(json.state);
+				return;
+			}
+			if (json.commandName === '.uno:TrackedChangeAuthors') {
+				const manager = RenderManager.calcVectorManager();
+				if (manager && json.state)
+					manager.changeColors.takeAuthors(json.state);
 				return;
 			}
 
