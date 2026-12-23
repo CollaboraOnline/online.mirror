@@ -499,6 +499,7 @@ public:
     void testSetObjectDepth();
     void testSetObjectSmoothness();
     void testSetObjectVerticalSmoothness();
+    void testSetObjectSurface();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -712,6 +713,7 @@ public:
     CPPUNIT_TEST(testSetObjectDepth);
     CPPUNIT_TEST(testSetObjectSmoothness);
     CPPUNIT_TEST(testSetObjectVerticalSmoothness);
+    CPPUNIT_TEST(testSetObjectSurface);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9850,6 +9852,83 @@ void DesktopKitTest::testSetObjectVerticalSmoothness()
     pDocument->postUnoCommand(".uno:Undo", "", false);
     Scheduler::ProcessEventsToIdle();
     CPPUNIT_ASSERT_EQUAL(nSphereWas, segmentsOf(pSphere));
+}
+
+void DesktopKitTest::testSetObjectSurface()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const SdrObject* pSphere = pScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pSphere));
+    const E3dScene* pInnerScene = DynCastE3dScene(pScene->GetSubList()->GetObj(1));
+    CPPUNIT_ASSERT(pInnerScene);
+    const SdrObject* pCube = pInnerScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pCube));
+
+    auto kindOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_NORMALS_KIND).GetValue(); };
+    auto invertedOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_NORMALS_INVERT).GetValue(); };
+    auto backFacesOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_DOUBLE_SIDED).GetValue(); };
+    auto backsLitIn = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DSCENE_TWO_SIDED_LIGHTING).GetValue(); };
+    auto undo = [pDocument]()
+    {
+        pDocument->postUnoCommand(".uno:Undo", "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+    const OString aSphereId(OString::number(pSphere->GetUniqueID()));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pCube));
+
+    // There are three kinds of surface, and any other number leaves the objects as they are.
+    pDocument->setObjectSurface(aSceneId.getStr(), -1);
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pSphere));
+    pDocument->setObjectSurface(aSceneId.getStr(), 3);
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pSphere));
+
+    // The scene passes the kind on to all its objects, and one undo step puts it back.
+    pDocument->setObjectSurface(aSceneId.getStr(), 1);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(1), kindOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(1), kindOf(pCube));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), kindOf(pCube));
+
+    // An object inside the scene takes the settings of its own, and the others stay as they are.
+    pDocument->setObjectLightingInverted(aSphereId.getStr(), true);
+    pDocument->setObjectBackFaces(aSphereId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(invertedOf(pSphere));
+    CPPUNIT_ASSERT(!invertedOf(pCube));
+    CPPUNIT_ASSERT(backFacesOf(pSphere));
+    CPPUNIT_ASSERT(!backFacesOf(pCube));
+    undo();
+    CPPUNIT_ASSERT(!backFacesOf(pSphere));
+    CPPUNIT_ASSERT(invertedOf(pSphere));
+
+    // The light on the backs of the faces belongs to the whole scene the object lies in.
+    CPPUNIT_ASSERT(!backsLitIn(pScene));
+    pDocument->setObjectBackFaceLighting(aSphereId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(backsLitIn(pScene));
+    undo();
+    CPPUNIT_ASSERT(!backsLitIn(pScene));
+
+    // For an object in the inner scene it is still the outermost scene that takes the light.
+    const OString aCubeId(OString::number(pCube->GetUniqueID()));
+    pDocument->setObjectBackFaceLighting(aCubeId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(backsLitIn(pScene));
+    undo();
+    CPPUNIT_ASSERT(!backsLitIn(pScene));
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

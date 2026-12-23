@@ -269,6 +269,7 @@
 #include <svx/e3dundo.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
+#include <svx/svx3ditems.hxx>
 #include <svx/svditer.hxx>
 #include <svx/svddef.hxx>
 #include <svx/svxids.hrc>
@@ -6269,20 +6270,17 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 }
 
 /*
-    Sets the attribute nWhich to nValue, from nLeast to nMost, on the 3D objects of those ids, on
-    the page the view shows, as one undo step. The attribute holds a whole number of the type of
-    Item. A 3D scene passes the value on to every 3D object in it, also to those in a scene inside
-    it. With bOnlySpheres only the spheres among those objects and in those scenes get the value.
+    Sets the attribute on the 3D objects of those ids, on the page the view shows, as one undo step.
+    A 3D scene passes it on to every 3D object in it, also to those in a scene inside it. With the
+    target Spheres only the spheres among those objects and in those scenes get it, and with the
+    target OutermostScenes the scenes those objects lie in that sit in no other scene.
 
     Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
-    for a value outside nLeast to nMost, for an id that names no object on the page, for an object
-    that is not 3D, for an object the view does not reach, and for objects that do not all sit at
-    the same level.
+    for an id that names no object on the page, for an object that is not 3D, for an object the view
+    does not reach, and for objects that do not all sit at the same level.
 */
-template <class Item>
-void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
-                                          TypedWhichId<Item> nWhich, int nLeast, int nMost,
-                                          bool bOnlySpheres)
+void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
+                                         Target3D eTarget)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6297,13 +6295,6 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
 
     if (SfxViewShell::IsCurrentKitViewReadOnly())
         return;
-
-    if (nValue < nLeast || nValue > nMost)
-    {
-        SetLastExceptionMsg("The value lies outside " + OUString::number(nLeast) + " to "
-                            + OUString::number(nMost));
-        return;
-    }
 
     SfxViewShell* pViewShell = SfxViewShell::Current();
     SdrView* pView = pViewShell ? pViewShell->GetDrawView() : nullptr;
@@ -6327,7 +6318,7 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
         }
     }
 
-    if (bOnlySpheres)
+    if (eTarget == Target3D::Spheres)
     {
         std::vector<SdrObject*> aSpheres;
         for (const SdrObject* pObject : aObjects)
@@ -6347,6 +6338,22 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
             return;
         }
     }
+    else if (eTarget == Target3D::OutermostScenes)
+    {
+        std::vector<SdrObject*> aScenes;
+        for (const SdrObject* pObject : aObjects)
+        {
+            SdrObject* pScene = DynCastE3dObject(pObject)->getRootE3dSceneFromE3dObject();
+            if (pScene && std::find(aScenes.begin(), aScenes.end(), pScene) == aScenes.end())
+                aScenes.push_back(pScene);
+        }
+        aObjects = std::move(aScenes);
+        if (aObjects.empty())
+        {
+            SetLastExceptionMsg(u"The objects lie in no 3D scene"_ustr);
+            return;
+        }
+    }
 
     // The undo of a scene keeps the attributes of all the objects in it. The attribute can change
     // the size of the 3D content, and the scene fits its frame to the new size.
@@ -6361,13 +6368,34 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
         rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         {
             const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject);
-            using Value = decltype(std::declval<const Item&>().GetValue());
-            pObject->SetMergedItem(Item(nWhich, static_cast<Value>(nValue)));
+            pObject->SetMergedItem(rItem);
         }
         pObject->SetChanged();
         pObject->BroadcastObjectChange();
     }
     rModel.EndUndo();
+}
+
+/*
+    Sets the attribute nWhich, which holds a whole number of the type of Item, to nValue as
+    setObjects3DItem describes. Nothing changes for a value outside nLeast to nMost.
+*/
+template <class Item>
+void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
+                                          TypedWhichId<Item> nWhich, int nLeast, int nMost,
+                                          Target3D eTarget)
+{
+    SolarMutexGuard aGuard;
+
+    if (nValue < nLeast || nValue > nMost)
+    {
+        SetLastExceptionMsg("The value lies outside " + OUString::number(nLeast) + " to "
+                            + OUString::number(nMost));
+        return;
+    }
+
+    using Value = decltype(std::declval<const Item&>().GetValue());
+    setObjects3DItem(pObjectIds, Item(nWhich, static_cast<Value>(nValue)), eTarget);
 }
 
 /*
@@ -6429,7 +6457,56 @@ void COKitDocumentImpl::setObjectVerticalSmoothness(const char* pObjectIds, int 
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectVerticalSmoothness");
     setObjects3DValue(pObjectIds, nSegments, SDRATTR_3DOBJ_VERT_SEGS, 2, 256,
-                      /*bOnlySpheres=*/true);
+                      Target3D::Spheres);
+}
+
+/*
+    Sets how the light shades the surface of the 3D objects of those ids, as setObjects3DItem
+    describes: 0 by the shape of the object, 1 each face in one tone, 2 as if it were a sphere.
+    Nothing changes for any other kind.
+*/
+void COKitDocumentImpl::setObjectSurface(const char* pObjectIds, int nKind)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectSurface");
+    SolarMutexGuard aGuard;
+
+    if (nKind < 0 || nKind > 2)
+    {
+        SetLastExceptionMsg(u"There is no such kind of surface"_ustr);
+        return;
+    }
+
+    setObjects3DItem(pObjectIds, Svx3DNormalsKindItem(static_cast<sal_uInt16>(nKind)));
+}
+
+/*
+    Sets whether the 3D objects of those ids are lit on the side turned away from the light in place
+    of the side that faces it, as setObjects3DItem describes.
+*/
+void COKitDocumentImpl::setObjectLightingInverted(const char* pObjectIds, bool bInverted)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectLightingInverted");
+    setObjects3DItem(pObjectIds, makeSvx3DNormalsInvertItem(bInverted));
+}
+
+/*
+    Sets whether the faces of the 3D objects of those ids are drawn where they turn their back to
+    the viewer, as setObjects3DItem describes.
+*/
+void COKitDocumentImpl::setObjectBackFaces(const char* pObjectIds, bool bShown)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectBackFaces");
+    setObjects3DItem(pObjectIds, makeSvx3DDoubleSidedItem(bShown));
+}
+
+/*
+    Sets whether a face seen from its back is lit on that side, for all the objects in the outermost
+    3D scenes that the 3D objects of those ids lie in, as setObjects3DItem describes.
+*/
+void COKitDocumentImpl::setObjectBackFaceLighting(const char* pObjectIds, bool bLit)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectBackFaceLighting");
+    setObjects3DItem(pObjectIds, makeSvx3DTwoSidedLightingItem(bLit), Target3D::OutermostScenes);
 }
 
 /*

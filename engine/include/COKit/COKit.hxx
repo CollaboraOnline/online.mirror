@@ -1567,6 +1567,56 @@ struct COKitDocument
     virtual void setObjectVerticalSmoothness(const char* pObjectIds, int nSegments) = 0;
 
     /**
+     * Sets how the light shades the surface of 3D objects, on the page the view shows, as one undo
+     * step. A 3D scene passes the value on to all the 3D objects in it.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nKind 0 to shade each object by its own shape, 1 to shade each face in one tone, 2 to
+     *              shade each object as if it were a sphere.
+     *
+     * Nothing changes for any other kind, and in the other cases where setObjectEdgeRounding
+     * changes nothing.
+     */
+    virtual void setObjectSurface(const char* pObjectIds, int nKind) = 0;
+
+    /**
+     * Sets whether 3D objects are lit on the side turned away from the light in place of the side
+     * that faces it, on the page the view shows, as one undo step. A 3D scene passes the value on
+     * to all the 3D objects in it. An object with each face shaded in one tone does not show the
+     * value.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param bInverted whether the lighting is inverted.
+     *
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectLightingInverted(const char* pObjectIds, bool bInverted) = 0;
+
+    /**
+     * Sets whether the faces of 3D objects are drawn where they turn their back to the viewer, on
+     * the page the view shows, as one undo step. A 3D scene passes the value on to all the 3D
+     * objects in it.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param bShown whether those faces are drawn.
+     *
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectBackFaces(const char* pObjectIds, bool bShown) = 0;
+
+    /**
+     * Sets whether a face seen from its back is lit on that side, on the page the view shows, as
+     * one undo step. The value belongs to the outermost 3D scene each object lies in, so it holds
+     * for all the 3D objects in that scene.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param bLit whether the back is lit.
+     *
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) = 0;
+
+    /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
      * object that is drawn along one.
      *

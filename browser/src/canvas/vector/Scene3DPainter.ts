@@ -87,7 +87,7 @@ namespace cool {
 	}
 
 	/// How the light falls on the faces, the shade modes of the scene as the engine counts them.
-	enum ShadeMode {
+	export enum ShadeMode {
 		Flat = 0,
 		Phong = 1,
 		Smooth = 2,

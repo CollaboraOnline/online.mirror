@@ -17,43 +17,55 @@
  */
 
 /*
-	A setting of the selected 3D objects that the tab shows in a number field or on a slider. The
-	objects of the slide carry it in the 3D primitive of each extruded or rotated object.
+	A setting of the selected 3D objects. The objects of the slide carry it in the 3D primitive of
+	each object, or in the 3D scene the object lies in.
 */
 interface Object3DSetting {
-	/// The field of the 3D primitive: a fraction where 1 is 100 percent, an angle in radians, a
-	/// length in hundredths of a millimetre, or a number of segments.
-	field:
-		| 'diagonal'
-		| 'backScale'
-		| 'rotation'
-		| 'depth'
-		| 'horizontalSegments'
-		| 'verticalSegments';
 	/// The message that sets the value, with the ids of the objects and the value.
 	message: string;
 	/// The name of the value in the message.
-	valueName: 'percent' | 'angle' | 'depth' | 'segments';
+	valueName: 'percent' | 'angle' | 'depth' | 'segments' | 'kind' | 'enabled';
+	/// The number the tab shows for a 3D primitive that lies in that scene.
+	shown: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) => number;
+	/// Whether that kind of 3D primitive has the setting.
+	belongsTo: (primitive: cool.Primitive3D) => boolean;
+	/// Whether the setting changes nothing on a 3D primitive that has it, as the primitive and
+	/// its scene are now. The setting turns off while that is so for all of the selected objects.
+	idleOn?: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) => boolean;
+	/// Whether the value of a 3D primitive counts next to the values of the other selected objects
+	/// even where the setting changes nothing on it.
+	countsWhileIdle?: (primitive: cool.Primitive3D) => boolean;
+	/// The unit, the smallest and the largest value and the step of a number, in the numbers the
+	/// tab shows. A setting that is no number has none.
+	scale?: () => Object3DScale;
+	/// The label under a number, for the types of the 3D primitives that the tab shows.
+	label?: (types: Set<string>) => string;
+}
+
+/*
+	A setting that the tab shows in a number field or on a slider. The field and its label hide while
+	none of the selected objects has the setting.
+*/
+interface Object3DNumber extends Object3DSetting {
 	/// Whether the tab shows the setting on a slider, with no number and no unit. It shows it in
 	/// a number field where this is not set.
 	slider?: boolean;
-	/// The unit, the smallest and the largest value and the step of the field, in the numbers it
-	/// shows.
 	scale: () => Object3DScale;
-	/// The number the field shows for the value of the 3D primitive.
-	shown: (value: number) => number;
 	/// The whole number the message carries for the number the field shows.
 	sent: (shown: number) => number;
 	/// A typed number with only the decimals that the message carries.
 	kept: (typed: number) => number;
-	/// Whether that kind of 3D primitive has the setting. The field and its label hide while
-	/// none of the selected objects has it.
-	belongsTo: (primitive: cool.Primitive3D) => boolean;
-	/// Whether the setting changes nothing on a 3D primitive that has it, as the primitive is
-	/// now. The field turns off while that is so for all of the selected objects.
-	idleOn?: (primitive: cool.Primitive3D) => boolean;
-	/// The label of the field, for the types of the 3D primitives that the field shows.
 	label: (types: Set<string>) => string;
+}
+
+/*
+	A setting that the tab shows in a check box, or one choice of a setting in a radio button. It
+	keeps its place in the tab whatever is selected.
+*/
+interface Object3DSwitch extends Object3DSetting {
+	/// The value the radio button stands for. A check box, which has none, stands for 1 where it
+	/// is ticked and 0 where it is not.
+	choice?: number;
 }
 
 /// The unit a field of the tab shows next to its number, the smallest and the largest number and
@@ -65,8 +77,8 @@ interface Object3DScale {
 	step: number;
 }
 
-/// What a field of the tab shows: nothing to change, one value, or several different ones, and the
-/// label under the field. A hidden field shows neither.
+/// What the tab shows of a setting: nothing to change, one value, or several different ones, and the
+/// label under a number. A hidden field shows neither.
 interface Object3DState {
 	enabled: boolean;
 	hidden: boolean;
@@ -89,15 +101,15 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// neither is selected, and its label names the direction where a sphere is selected. The
 	/// vertical smoothness is the number of segments a sphere has from its top to its bottom,
 	/// from 2 to 256. It hides where no sphere is selected.
-	private static readonly settings: Map<string, Object3DSetting> = new Map([
+	private static readonly settings: Map<string, Object3DNumber> = new Map([
 		[
 			'object3d-edge-rounding',
 			{
-				field: 'diagonal',
 				message: 'setobjectedgerounding',
 				valueName: 'percent',
 				scale: () => ({ unit: '%', min: 0, max: 100, step: 5 }),
-				shown: (value: number) => Math.round(value * 100),
+				shown: (primitive: cool.Primitive3D) =>
+					Math.round((primitive.diagonal ?? 0) * 100),
 				sent: (shown: number) => Math.round(shown),
 				kept: (typed: number) => Math.round(typed),
 				belongsTo: (primitive: cool.Primitive3D) =>
@@ -111,11 +123,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		[
 			'object3d-back-scale',
 			{
-				field: 'backScale',
 				message: 'setobjectbackscale',
 				valueName: 'percent',
 				scale: () => ({ unit: '%', min: 0, max: 10000, step: 5 }),
-				shown: (value: number) => Math.round(value * 100),
+				shown: (primitive: cool.Primitive3D) =>
+					Math.round((primitive.backScale ?? 0) * 100),
 				sent: (shown: number) => Math.round(shown),
 				kept: (typed: number) => Math.round(typed),
 				belongsTo: (primitive: cool.Primitive3D) =>
@@ -129,11 +141,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 		[
 			'object3d-sweep-angle',
 			{
-				field: 'rotation',
 				message: 'setobjectsweepangle',
 				valueName: 'angle',
 				scale: () => ({ unit: '\u00b0', min: 0, max: 360, step: 5 }),
-				shown: (value: number) => Math.round((value * 1800) / Math.PI) / 10,
+				shown: (primitive: cool.Primitive3D) =>
+					Math.round(((primitive.rotation ?? 0) * 1800) / Math.PI) / 10,
 				sent: (shown: number) => Math.round(shown * 10),
 				kept: (typed: number) => Math.round(typed * 10) / 10,
 				belongsTo: (primitive: cool.Primitive3D) => primitive.type === 'lathe',
@@ -143,7 +155,6 @@ class ImpressObject3DTab implements NotebookbarTab {
 		[
 			'object3d-depth',
 			{
-				field: 'depth',
 				message: 'setobjectdepth',
 				valueName: 'depth',
 				scale: () => {
@@ -156,11 +167,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 						step: length.step,
 					};
 				},
-				shown: (value: number) => {
+				shown: (primitive: cool.Primitive3D) => {
 					const length = ImpressObject3DTab.lengthUnit();
-					return (
-						Math.round((value / length.size) * length.places) / length.places
-					);
+					const depth = (primitive.depth ?? 0) / length.size;
+					return Math.round(depth * length.places) / length.places;
 				},
 				sent: (shown: number) =>
 					Math.round(shown * ImpressObject3DTab.lengthUnit().size),
@@ -176,12 +186,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 		[
 			'object3d-smoothness',
 			{
-				field: 'horizontalSegments',
 				message: 'setobjectsmoothness',
 				valueName: 'segments',
 				slider: true,
 				scale: () => ({ unit: '', min: 2, max: 256, step: 1 }),
-				shown: (value: number) => value,
+				shown: (primitive: cool.Primitive3D) =>
+					primitive.horizontalSegments ?? 0,
 				sent: (shown: number) => Math.round(shown),
 				kept: (typed: number) => Math.round(typed),
 				belongsTo: (primitive: cool.Primitive3D) =>
@@ -193,16 +203,64 @@ class ImpressObject3DTab implements NotebookbarTab {
 		[
 			'object3d-vertical-smoothness',
 			{
-				field: 'verticalSegments',
 				message: 'setobjectverticalsmoothness',
 				valueName: 'segments',
 				slider: true,
 				scale: () => ({ unit: '', min: 2, max: 256, step: 1 }),
-				shown: (value: number) => value,
+				shown: (primitive: cool.Primitive3D) => primitive.verticalSegments ?? 0,
 				sent: (shown: number) => Math.round(shown),
 				kept: (typed: number) => Math.round(typed),
 				belongsTo: (primitive: cool.Primitive3D) => primitive.type === 'sphere',
 				label: () => _('Vertical Smoothness'),
+			},
+		],
+	]);
+
+	/// The settings of the light on the faces, by the id of the check box or radio button. All 3D
+	/// objects have them. The surface says where the shading of an object comes from: from its own
+	/// shape, from each face alone, or from its middle as if it were a sphere. The own shape of a
+	/// cube and of a sphere is shaded from the middle too, so they show that choice as the first
+	/// one. A scene that shades all its faces flat, or not at all, makes no use of the surface nor
+	/// of the inverted lighting, and faces shaded alone cannot be inverted. The back of a face can
+	/// only be lit where it is drawn, and that light belongs to the whole scene.
+	private static readonly switches: Map<string, Object3DSwitch> = new Map([
+		['object3d-surface-natural', ImpressObject3DTab.surfaceChoice(0)],
+		['object3d-surface-faceted', ImpressObject3DTab.surfaceChoice(1)],
+		['object3d-surface-spherical', ImpressObject3DTab.surfaceChoice(2)],
+		[
+			'object3d-invert-lighting',
+			{
+				message: 'setobjectlightinginverted',
+				valueName: 'enabled',
+				shown: (primitive: cool.Primitive3D) =>
+					primitive.surface?.normalsInvert ? 1 : 0,
+				belongsTo: () => true,
+				idleOn: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					primitive.surface?.normalsKind === 1 ||
+					ImpressObject3DTab.ignoresSurface(scene),
+			},
+		],
+		[
+			'object3d-back-faces',
+			{
+				message: 'setobjectbackfaces',
+				valueName: 'enabled',
+				shown: (primitive: cool.Primitive3D) =>
+					primitive.surface?.doubleSided ? 1 : 0,
+				belongsTo: () => true,
+			},
+		],
+		[
+			'object3d-back-face-lighting',
+			{
+				message: 'setobjectbackfacelighting',
+				valueName: 'enabled',
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					scene?.twoSidedLighting ? 1 : 0,
+				belongsTo: () => true,
+				idleOn: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					!primitive.surface?.doubleSided ||
+					scene?.shadeMode === cool.ShadeMode.Draft,
 			},
 		],
 	]);
@@ -213,9 +271,8 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// Whether a layouting task waits to write the fields.
 	private static updatePending: boolean = false;
 
-	/// The state of each setting, by its field, for the objects and the selection named in
-	/// statesOf.
-	private static states: Map<string, Object3DState> = new Map();
+	/// The state of each setting, for the objects and the selection named in statesOf.
+	private static states: Map<Object3DSetting, Object3DState> = new Map();
 	private static statesOf: {
 		data: cool.VectorPrimitivesData | undefined;
 		version: number | undefined;
@@ -241,7 +298,21 @@ class ImpressObject3DTab implements NotebookbarTab {
 	}
 
 	public getContent(): NotebookbarTabContent {
+		// The groups that every 3D object has come first, so they keep their places while the
+		// fields of the geometry come and go.
 		const content = [
+			this.getSurfaceGroup(),
+			{
+				id: 'object3d-surface-break',
+				type: 'separator',
+				orientation: 'vertical',
+			} as SeparatorWidgetJSON,
+			this.getBackFacesGroup(),
+			{
+				id: 'object3d-back-faces-break',
+				type: 'separator',
+				orientation: 'vertical',
+			} as SeparatorWidgetJSON,
 			this.getEffectsGroup(),
 			{
 				id: 'object3d-effects-break',
@@ -253,6 +324,99 @@ class ImpressObject3DTab implements NotebookbarTab {
 		];
 
 		return content as NotebookbarTabContent;
+	}
+
+	// How the light shades the faces of the selected 3D objects.
+	private getSurfaceGroup(): any {
+		return {
+			type: 'overflowgroup',
+			id: 'object3d-surface',
+			name: _('Surface'),
+			icon: 'lc_view3d.svg',
+			accessibility: { focusBack: true, combination: 'SU', de: null },
+			children: [
+				{
+					id: 'object3d-surface-fields',
+					type: 'grid',
+					children: [
+						{
+							id: 'object3d-surface-natural',
+							type: 'object3dswitch',
+							text: _('Natural'),
+							tooltip: _('Shade the object by its own shape'),
+							accessibility: { focusBack: true, combination: 'NA', de: null },
+							top: '0',
+							left: '0',
+						},
+						{
+							id: 'object3d-surface-faceted',
+							type: 'object3dswitch',
+							text: _('Faceted'),
+							tooltip: _('Shade each face in one tone'),
+							accessibility: { focusBack: true, combination: 'FA', de: null },
+							top: '0',
+							left: '1',
+						},
+						{
+							id: 'object3d-surface-spherical',
+							type: 'object3dswitch',
+							text: _('Spherical'),
+							tooltip: _('Shade the object as if it were a sphere'),
+							accessibility: { focusBack: true, combination: 'SP', de: null },
+							top: '0',
+							left: '2',
+						},
+						{
+							id: 'object3d-invert-lighting',
+							type: 'object3dswitch',
+							text: _('Invert Lighting'),
+							tooltip: _('Light the side that is turned away from the light'),
+							accessibility: { focusBack: true, combination: 'IL', de: null },
+							top: '1',
+							left: '0',
+							width: '3',
+						},
+					],
+				},
+			],
+		};
+	}
+
+	// Whether the selected 3D objects show the backs of their faces, and with which light.
+	private getBackFacesGroup(): any {
+		return {
+			type: 'overflowgroup',
+			id: 'object3d-backs',
+			name: _('Back Faces'),
+			icon: 'lc_view3d.svg',
+			accessibility: { focusBack: true, combination: 'BF', de: null },
+			children: [
+				{
+					id: 'object3d-backs-fields',
+					type: 'grid',
+					children: [
+						{
+							id: 'object3d-back-faces',
+							type: 'object3dswitch',
+							text: _('Show Back Faces'),
+							tooltip: _('Show the inside of open or transparent objects'),
+							accessibility: { focusBack: true, combination: 'BS', de: null },
+							top: '0',
+							left: '0',
+						},
+						{
+							id: 'object3d-back-face-lighting',
+							type: 'object3dswitch',
+							text: _('Light Back Faces'),
+							tooltip: _('Light the inside of all objects in the 3D scene'),
+							accessibility: { focusBack: true, combination: 'LB', de: null },
+							top: '1',
+							left: '0',
+						},
+					],
+				},
+			],
+		};
 	}
 
 	// The dialog with the geometry, shading, illumination, textures and material of the
@@ -618,6 +782,115 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return false;
 	}
 
+	/*
+		Builds a check box or a radio button of the tab. It shows the setting of the selected 3D
+		objects, and a click sends the new value to the engine for all of them.
+	*/
+	public static switch(
+		parentContainer: Element,
+		data: any,
+		builder: any,
+	): boolean {
+		const setting = ImpressObject3DTab.switches.get(data.id);
+		if (!setting) return false;
+
+		const own = Object.create(builder);
+		own.callback = (
+			_objectType: string,
+			_eventType: string,
+			container: HTMLElement,
+			checked: boolean,
+		) => {
+			// A click on the label of a radio button that is set already changes nothing.
+			const value = setting.choice ?? (checked ? 1 : 0);
+			if (container.dataset.value === String(value)) return;
+			ImpressObject3DTab.switches.forEach((other, id) => {
+				const shown = document.getElementById(id);
+				if (shown && other.message === setting.message)
+					shown.dataset.value = String(value);
+			});
+			ImpressObject3DTab.sendValue(
+				setting,
+				value,
+				GraphicSelection.selectedObjectIDs.join(','),
+			);
+		};
+		const radio = setting.choice !== undefined;
+		if (radio) data.group = setting.message;
+		(radio ? JSDialog.RadioButton : JSDialog.Checkbox)(
+			parentContainer,
+			data,
+			own,
+		);
+
+		const container = parentContainer.querySelector(
+			'#' + data.id,
+		) as HTMLElement | null;
+		if (!container) return false;
+		builder._preventDocumentLosingFocusOnClick(container);
+		ImpressObject3DTab.showSwitch(
+			container,
+			setting,
+			ImpressObject3DTab.stateOf(setting),
+		);
+		ImpressObject3DTab.written.set(
+			data.id,
+			ImpressObject3DTab.keyOf(ImpressObject3DTab.stateOf(setting)),
+		);
+		return false;
+	}
+
+	/// Shows the state in the check box or the radio button in that container.
+	private static showSwitch(
+		container: HTMLElement,
+		setting: Object3DSwitch,
+		state: Object3DState,
+	): void {
+		const input = container.querySelector('input') as HTMLInputElement | null;
+		if (!input) return;
+
+		// the value the engine has for the objects, empty where they differ
+		container.dataset.value = String(state.value ?? '');
+		input.checked = state.value === (setting.choice ?? 1);
+		input.indeterminate =
+			setting.choice === undefined && state.enabled && state.value === null;
+		// the input follows the disabled state of the container
+		if (state.enabled) container.removeAttribute('disabled');
+		else container.setAttribute('disabled', 'true');
+	}
+
+	/// One choice of where the shading of the surface comes from, as the engine counts them.
+	private static surfaceChoice(choice: number): Object3DSwitch {
+		const isRound = (primitive: cool.Primitive3D) =>
+			primitive.type === 'cube' || primitive.type === 'sphere';
+		return {
+			message: 'setobjectsurface',
+			valueName: 'kind',
+			choice: choice,
+			shown: (primitive: cool.Primitive3D) => {
+				const kind = primitive.surface?.normalsKind ?? 0;
+				return kind === 2 && isRound(primitive) ? 0 : kind;
+			},
+			belongsTo: () => true,
+			idleOn: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+				(choice === 2 && isRound(primitive)) ||
+				ImpressObject3DTab.ignoresSurface(scene),
+			// A faceted cube or sphere looks different from an object shaded as a sphere.
+			countsWhileIdle: (primitive: cool.Primitive3D) =>
+				choice === 2 &&
+				isRound(primitive) &&
+				primitive.surface?.normalsKind === 1,
+		};
+	}
+
+	/// Whether the scene shades every face flat or not at all, whatever its objects ask for.
+	private static ignoresSurface(scene?: cool.Scene3DView): boolean {
+		return (
+			scene?.shadeMode === cool.ShadeMode.Flat ||
+			scene?.shadeMode === cool.ShadeMode.Draft
+		);
+	}
+
 	/// The label of a field for the selection now.
 	private static labelOf(id: string): string {
 		const setting = ImpressObject3DTab.settings.get(id);
@@ -648,6 +921,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 			if (ImpressObject3DTab.isStale(id, ImpressObject3DTab.stateOf(setting)))
 				changed = true;
 		});
+		ImpressObject3DTab.switches.forEach((setting, id) => {
+			if (!document.getElementById(id)) return;
+			const key = ImpressObject3DTab.keyOf(ImpressObject3DTab.stateOf(setting));
+			if (ImpressObject3DTab.written.get(id) !== key) changed = true;
+		});
 		if (!changed) return;
 
 		ImpressObject3DTab.updatePending = true;
@@ -657,6 +935,14 @@ class ImpressObject3DTab implements NotebookbarTab {
 				const state = ImpressObject3DTab.stateOf(setting);
 				if (ImpressObject3DTab.isStale(id, state))
 					ImpressObject3DTab.write(id, setting, state);
+			});
+			ImpressObject3DTab.switches.forEach((setting, id) => {
+				const state = ImpressObject3DTab.stateOf(setting);
+				const key = ImpressObject3DTab.keyOf(state);
+				const container = document.getElementById(id);
+				if (!container || ImpressObject3DTab.written.get(id) === key) return;
+				ImpressObject3DTab.written.set(id, key);
+				ImpressObject3DTab.showSwitch(container, setting, state);
 			});
 			const hidden = !ImpressObject3DTab.hasGeometry();
 			for (const id of ['object3d-effects-break', 'object3d-geometry'])
@@ -675,7 +961,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// Shows the state in a field or on a slider that kept its number while the state changed.
 	private static writeMissed(
 		id: string,
-		setting: Object3DSetting,
+		setting: Object3DNumber,
 		input: HTMLInputElement,
 	): void {
 		if (input.dataset.updateMissed === undefined) return;
@@ -684,21 +970,32 @@ class ImpressObject3DTab implements NotebookbarTab {
 
 	/// Sets the value the field shows on the objects of those ids, a comma separated list.
 	private static send(
-		setting: Object3DSetting,
+		setting: Object3DNumber,
 		shown: number,
+		ids: string,
+	): void {
+		ImpressObject3DTab.sendValue(setting, setting.sent(shown), ids);
+	}
+
+	/// Sets the setting to a whole number on the objects of those ids, a comma separated list.
+	private static sendValue(
+		setting: Object3DSetting,
+		value: number,
 		ids: string,
 	): void {
 		if (!ids) return;
 
 		ChangeOutbox.sendEverythingAhead();
-		const value = setting.valueName + '=' + setting.sent(shown);
-		app.socket.sendMessage(setting.message + ' ids=' + ids + ' ' + value);
+		app.socket.sendMessage(
+			setting.message + ' ids=' + ids + ' ' + setting.valueName + '=' + value,
+		);
 	}
 
 	/*
 		The value of the setting on the objects that are selected or lie in a selected scene. The
-		field is hidden where none of them has the setting, off where it changes nothing on those
-		that have it, and empty where they differ.
+		setting is hidden where none of them has it, off where it changes nothing on those that have
+		it, and empty where they differ. A number is empty where it is off too, and a check box or
+		a radio button shows the value the objects keep then.
 	*/
 	private static stateOf(setting: Object3DSetting): Object3DState {
 		const data = RenderGeometrySection.currentPart();
@@ -717,10 +1014,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 				selected: selected.join(','),
 			};
 		}
-		const kept = ImpressObject3DTab.states.get(setting.field);
+		const kept = ImpressObject3DTab.states.get(setting);
 		if (kept) return kept;
 
+		let enabled = false;
 		const values: Set<number> = new Set();
+		const idleValues: Set<number> = new Set();
 		const types: Set<string> = new Set();
 		if (data && selected.length) {
 			for (const id of data.order) {
@@ -734,20 +1033,30 @@ class ImpressObject3DTab implements NotebookbarTab {
 				)
 					continue;
 				types.add(primitive.type);
-				if (setting.idleOn?.(primitive)) continue;
-				values.add(setting.shown(primitive[setting.field] ?? 0));
+				const sceneId = cool.Scene3D.sceneOf(data, id);
+				const scene =
+					sceneId !== undefined ?
+						data.objects.get(sceneId)?.scene3D
+					:	undefined;
+				const shown = setting.shown(primitive, scene);
+				const idle = setting.idleOn?.(primitive, scene) ?? false;
+				if (!idle) enabled = true;
+				if (!idle || setting.countsWhileIdle?.(primitive)) values.add(shown);
+				else idleValues.add(shown);
 			}
 		}
+		if (!enabled && !setting.scale)
+			idleValues.forEach((value) => values.add(value));
 
 		const state: Object3DState = {
-			enabled: values.size > 0,
+			enabled: enabled,
 			hidden: types.size === 0,
 			value:
 				values.size === 1 ? (values.values().next().value as number) : null,
-			unit: setting.scale().unit,
-			label: setting.label(types),
+			unit: setting.scale?.().unit ?? '',
+			label: setting.label?.(types) ?? '',
 		};
-		ImpressObject3DTab.states.set(setting.field, state);
+		ImpressObject3DTab.states.set(setting, state);
 		return state;
 	}
 
@@ -790,7 +1099,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 
 	private static write(
 		id: string,
-		setting: Object3DSetting,
+		setting: Object3DNumber,
 		state: Object3DState,
 	): void {
 		if (setting.slider) {
@@ -834,7 +1143,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// value the engine does not have yet, keeps its place.
 	private static writeSlider(
 		id: string,
-		setting: Object3DSetting,
+		setting: Object3DNumber,
 		state: Object3DState,
 	): void {
 		const holder = document.getElementById(id);
@@ -868,3 +1177,4 @@ class ImpressObject3DTab implements NotebookbarTab {
 JSDialog.ImpressObject3DTab = new ImpressObject3DTab();
 JSDialog.Object3DField = ImpressObject3DTab.field;
 JSDialog.Object3DSlider = ImpressObject3DTab.slider;
+JSDialog.Object3DSwitch = ImpressObject3DTab.switch;

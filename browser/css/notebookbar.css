@@ -75,6 +75,12 @@
 	visibility: visible;
 }
 
+/* The choices of the surface stand side by side, each as wide as its name. */
+#object3d-surface-fields .ui-radiobutton {
+	width: max-content;
+	white-space: nowrap;
+}
+
 /* A dropdown is at least as wide as the entry it shows, and stretches further
    when there is more room. */
 .notebookbar.ui-listbox-container {
@@ -490,7 +496,8 @@ label.notebookbar.ui-checkbox-label {
 	padding-left: 0;
 }
 
-.notebookbar input[type='checkbox'][disabled] ~ label {
+.notebookbar input[type='checkbox'][disabled] ~ label,
+.notebookbar input[type='radio'][disabled] ~ label {
 	color: var(--color-text-light);
 }
 

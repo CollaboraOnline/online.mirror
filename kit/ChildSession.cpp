@@ -730,6 +730,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "setobjectdepth") ||
                tokens.equals(0, "setobjectsmoothness") ||
                tokens.equals(0, "setobjectverticalsmoothness") ||
+               tokens.equals(0, "setobjectsurface") ||
+               tokens.equals(0, "setobjectlightinginverted") ||
+               tokens.equals(0, "setobjectbackfaces") ||
+               tokens.equals(0, "setobjectbackfacelighting") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -848,7 +852,11 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                  tokens.equals(0, "setobjectsweepangle") ||
                  tokens.equals(0, "setobjectdepth") ||
                  tokens.equals(0, "setobjectsmoothness") ||
-                 tokens.equals(0, "setobjectverticalsmoothness"))
+                 tokens.equals(0, "setobjectverticalsmoothness") ||
+                 tokens.equals(0, "setobjectsurface") ||
+                 tokens.equals(0, "setobjectlightinginverted") ||
+                 tokens.equals(0, "setobjectbackfaces") ||
+                 tokens.equals(0, "setobjectbackfacelighting"))
         {
             return setObjects3DValue(tokens);
         }
@@ -2684,11 +2692,16 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
     // The sweep angle comes in tenths of a degree, the depth in hundredths of a millimetre, the
-    // smoothness in both directions as a number of segments, the other settings in percent.
+    // smoothness in both directions as a number of segments, the surface as its kind, a setting that
+    // is on or off as 1 or 0, the other settings in percent.
     const std::string valueName = command == "setobjectsweepangle"           ? "angle"
                                   : command == "setobjectdepth"              ? "depth"
                                   : command == "setobjectsmoothness"         ? "segments"
                                   : command == "setobjectverticalsmoothness" ? "segments"
+                                  : command == "setobjectsurface"            ? "kind"
+                                  : command == "setobjectlightinginverted"   ? "enabled"
+                                  : command == "setobjectbackfaces"          ? "enabled"
+                                  : command == "setobjectbackfacelighting"   ? "enabled"
                                                                              : "percent";
     std::string objectIds;
     int value = 0;
@@ -2718,8 +2731,16 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
         getLOKitDocument()->setObjectDepth(objectIds.c_str(), value);
     else if (command == "setobjectsmoothness")
         getLOKitDocument()->setObjectSmoothness(objectIds.c_str(), value);
-    else
+    else if (command == "setobjectverticalsmoothness")
         getLOKitDocument()->setObjectVerticalSmoothness(objectIds.c_str(), value);
+    else if (command == "setobjectsurface")
+        getLOKitDocument()->setObjectSurface(objectIds.c_str(), value);
+    else if (command == "setobjectlightinginverted")
+        getLOKitDocument()->setObjectLightingInverted(objectIds.c_str(), value != 0);
+    else if (command == "setobjectbackfaces")
+        getLOKitDocument()->setObjectBackFaces(objectIds.c_str(), value != 0);
+    else
+        getLOKitDocument()->setObjectBackFaceLighting(objectIds.c_str(), value != 0);
     return true;
 }
 

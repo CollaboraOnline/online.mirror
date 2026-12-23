@@ -482,7 +482,11 @@ namespace COOLProtocol
             tokens.equals(0, "setobjectsweepangle") ||
             tokens.equals(0, "setobjectdepth") ||
             tokens.equals(0, "setobjectsmoothness") ||
-            tokens.equals(0, "setobjectverticalsmoothness"))
+            tokens.equals(0, "setobjectverticalsmoothness") ||
+            tokens.equals(0, "setobjectsurface") ||
+            tokens.equals(0, "setobjectlightinginverted") ||
+            tokens.equals(0, "setobjectbackfaces") ||
+            tokens.equals(0, "setobjectbackfacelighting"))
         {
             return true;
         }

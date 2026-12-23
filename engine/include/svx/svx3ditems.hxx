@@ -68,7 +68,7 @@ public:
     Svx3DReducedLineGeometryItem* Clone(SfxItemPool * = nullptr) const override;
 };
 
-class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) Svx3DNormalsKindItem final : public SfxUInt16Item {
+class SVXCORE_DLLPUBLIC Svx3DNormalsKindItem final : public SfxUInt16Item {
 public:
     DECLARE_ITEM_TYPE_FUNCTION(Svx3DNormalsKindItem)
     Svx3DNormalsKindItem(sal_uInt16 nVal = 0);
@@ -83,7 +83,7 @@ inline SfxBoolItem makeSvx3DNormalsInvertItem(bool bVal) {
     return SfxBoolItem(SDRATTR_3DOBJ_NORMALS_INVERT, bVal);
 }
 
-class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) Svx3DTextureProjectionXItem final : public SfxUInt16Item {
+class SVXCORE_DLLPUBLIC Svx3DTextureProjectionXItem final : public SfxUInt16Item {
 public:
     DECLARE_ITEM_TYPE_FUNCTION(Svx3DTextureProjectionXItem)
     Svx3DTextureProjectionXItem(sal_uInt16 nVal = 0);
@@ -94,7 +94,7 @@ public:
     SVX_DLLPRIVATE virtual Svx3DTextureProjectionXItem* Clone(SfxItemPool* pPool = nullptr) const override;
 };
 
-class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) Svx3DTextureProjectionYItem final : public SfxUInt16Item {
+class SVXCORE_DLLPUBLIC Svx3DTextureProjectionYItem final : public SfxUInt16Item {
 public:
     DECLARE_ITEM_TYPE_FUNCTION(Svx3DTextureProjectionYItem)
     Svx3DTextureProjectionYItem(sal_uInt16 nVal = 0);
@@ -148,7 +148,7 @@ inline SfxBoolItem makeSvx3DTextureFilterItem(bool bVal) {
 }
 
 // Svx3D _3DSCENE_ Items
-class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) Svx3DPerspectiveItem final : public SfxUInt16Item {
+class SVXCORE_DLLPUBLIC Svx3DPerspectiveItem final : public SfxUInt16Item {
 public:
     DECLARE_ITEM_TYPE_FUNCTION(Svx3DPerspectiveItem)
     Svx3DPerspectiveItem(ProjectionType nVal = ProjectionType::Perspective);
@@ -275,7 +275,7 @@ inline SfxUInt16Item makeSvx3DShadowSlantItem(sal_uInt16 nVal) {
     return SfxUInt16Item(SDRATTR_3DSCENE_SHADOW_SLANT, nVal);
 }
 
-class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) Svx3DShadeModeItem final : public SfxUInt16Item {
+class SVXCORE_DLLPUBLIC Svx3DShadeModeItem final : public SfxUInt16Item {
 public:
     DECLARE_ITEM_TYPE_FUNCTION(Svx3DShadeModeItem)
     Svx3DShadeModeItem(sal_uInt16 nVal = 2);

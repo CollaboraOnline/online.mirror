@@ -34,6 +34,7 @@
 
 class KitClipboard;
 class KitInteractionHandler;
+class SfxPoolItem;
 namespace vcl { class ITiledRenderable; }
 
 namespace desktop {
@@ -286,6 +287,10 @@ namespace desktop {
         void setObjectDepth(const char* pObjectIds, int nDepth) override;
         void setObjectSmoothness(const char* pObjectIds, int nSegments) override;
         void setObjectVerticalSmoothness(const char* pObjectIds, int nSegments) override;
+        void setObjectSurface(const char* pObjectIds, int nKind) override;
+        void setObjectLightingInverted(const char* pObjectIds, bool bInverted) override;
+        void setObjectBackFaces(const char* pObjectIds, bool bShown) override;
+        void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,
@@ -317,11 +322,22 @@ namespace desktop {
 
     private:
         std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
-        /// Sets an attribute of the 3D objects of those ids to a value from nLeast to nMost, or
-        /// only of the spheres among them and in them.
+        /// Which objects get an attribute: the 3D objects named, the spheres among them and in
+        /// them, or the outermost 3D scenes they lie in.
+        enum class Target3D
+        {
+            Objects,
+            Spheres,
+            OutermostScenes
+        };
+        /// Sets an attribute on the target of the 3D objects of those ids.
+        void setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
+                              Target3D eTarget = Target3D::Objects);
+        /// Sets an attribute on the target of the 3D objects of those ids to a value from nLeast
+        /// to nMost.
         template <class Item>
         void setObjects3DValue(const char* pObjectIds, int nValue, TypedWhichId<Item> nWhich,
-                               int nLeast, int nMost, bool bOnlySpheres = false);
+                               int nLeast, int nMost, Target3D eTarget = Target3D::Objects);
     };
 
     struct DESKTOP_DLLPUBLIC COKitImpl : public COKit
