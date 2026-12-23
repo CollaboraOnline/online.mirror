@@ -7,12 +7,15 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+#include <array>
+
 #include <swmodeltestbase.hxx>
 
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/beans/XPropertyState.hpp>
 #include <com/sun/star/container/XEnumerationAccess.hpp>
 #include <com/sun/star/document/XEmbeddedObjectSupplier2.hpp>
+#include <com/sun/star/document/XRedlinesSupplier.hpp>
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
 #include <com/sun/star/text/WritingMode2.hpp>
 #include <com/sun/star/text/XTextContent.hpp>
@@ -1200,6 +1203,66 @@ CPPUNIT_TEST_FIXTURE(Test, testContentControlAroundNote)
     xmlDocUniquePtr pEndnotes = parseExport(u"word/endnotes.xml"_ustr);
     assertXPath(pEndnotes, "/w:endnotes/w:endnote[3]/w:sdt/w:sdtContent/w:p", 1);
     assertXPath(pEndnotes, "/w:endnotes/w:endnote[4]/w:sdt/w:sdtContent/w:p", 1);
+}
+
+CPPUNIT_TEST_FIXTURE(Test, testTdf174604AcceptAllStackedFormatDeleteRoundtrip)
+{
+    createSwDoc("tdf174604.docx");
+
+    const std::array<OUString, 4> aInitialText{
+        u"Case 1, plain deletion: The quick brown fox."_ustr,
+        u"Case 2, deletion plus attribute change, same author: The quick brown fox."_ustr,
+        u"Case 3, deletion plus attribute change, other author: The quick brown fox."_ustr,
+        u"Case 4, attribute change only: The quick brown fox."_ustr,
+    };
+    const std::array<OUString, 4> aAcceptedText{
+        u"Case 1, plain deletion: The quick fox."_ustr,
+        u"Case 2, deletion plus attribute change, same author: The quick fox."_ustr,
+        u"Case 3, deletion plus attribute change, other author: The quick fox."_ustr,
+        u"Case 4, attribute change only: The quick brown fox."_ustr,
+    };
+    const auto assertParagraphs = [this](const std::array<OUString, 4>& rExpected)
+    {
+        CPPUNIT_ASSERT_EQUAL(static_cast<int>(rExpected.size()), getParagraphs());
+        for (size_t i = 0; i < rExpected.size(); ++i)
+            CPPUNIT_ASSERT_EQUAL(rExpected[i], getParagraph(static_cast<int>(i + 1))->getString());
+    };
+    const auto getRedlineCount = [this]()
+    {
+        auto xRedlinesSupplier = mxComponent.queryThrow<document::XRedlinesSupplier>();
+        auto xRedlines = xRedlinesSupplier->getRedlines();
+        CPPUNIT_ASSERT(xRedlines.is());
+        auto xEnumeration = xRedlines->createEnumeration();
+        CPPUNIT_ASSERT(xEnumeration.is());
+        sal_Int32 nCount = 0;
+        while (xEnumeration->hasMoreElements())
+        {
+            xEnumeration->nextElement();
+            ++nCount;
+        }
+        return nCount;
+    };
+
+    assertParagraphs(aInitialText);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(4), getRedlineCount());
+
+    // Match the reporter's hide/show step before accepting all changes.
+    dispatchCommand(mxComponent, u".uno:ShowTrackedChanges"_ustr, {});
+    dispatchCommand(mxComponent, u".uno:ShowTrackedChanges"_ustr, {});
+    dispatchCommand(mxComponent, u".uno:AcceptAllTrackedChanges"_ustr, {});
+
+    assertParagraphs(aAcceptedText);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(0), getRedlineCount());
+
+    saveAndReload(TestFilter::DOCX);
+    assertParagraphs(aAcceptedText);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(0), getRedlineCount());
+
+    xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+    assertXPath(pXmlDoc, "//w:del", 0);
+    assertXPath(pXmlDoc, "//w:ins", 0);
+    assertXPath(pXmlDoc, "//w:rPrChange", 0);
+    assertXPath(pXmlDoc, "//w:pPrChange", 0);
 }
 
 } // end of anonymous namespace

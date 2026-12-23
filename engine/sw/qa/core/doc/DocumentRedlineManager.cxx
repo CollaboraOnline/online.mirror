@@ -1106,6 +1106,211 @@ CPPUNIT_TEST_FIXTURE(Test, testInsertionEndingAtNestedSectionKeepsValidRanges)
     CPPUNIT_ASSERT_EQUAL(nOuterNode, rRedlines[1]->Start()->GetNodeIndex());
     CPPUNIT_ASSERT_EQUAL(pInnerSectionNode->GetIndex(), rRedlines[1]->End()->GetNodeIndex());
 }
+
+CPPUNIT_TEST_FIXTURE(Test, testTdf172195AcceptAllStackedDeleteFormat)
+{
+    // Given a Writer document with tracked deletion and formatting:
+    createSwDoc();
+    SwDocShell* pDocShell = getSwDocShell();
+    SwWrtShell* pWrtShell = pDocShell->GetWrtShell();
+    pWrtShell->Insert(u"hexllo"_ustr);
+    pDocShell->SetChangeRecording(true);
+
+    // Delete the x, then make the whole visible text bold:
+    pWrtShell->SttEndDoc(/*bStt=*/true);
+    pWrtShell->Right(SwCursorSkipMode::Chars, /*bSelect=*/false, 2,
+                     /*bBasicCall=*/false);
+    pWrtShell->Right(SwCursorSkipMode::Chars, /*bSelect=*/true, 1,
+                     /*bBasicCall=*/false);
+    pWrtShell->DelRight();
+    pWrtShell->SttEndDoc(/*bStt=*/true);
+    pWrtShell->SelAll();
+    SwView& rView = pWrtShell->GetView();
+    SfxItemSetFixed<RES_CHRATR_WEIGHT, RES_CHRATR_WEIGHT> aSet(rView.GetPool());
+    aSet.Put(SvxWeightItem(WEIGHT_BOLD, RES_CHRATR_WEIGHT));
+    pWrtShell->SetAttrSet(aSet);
+
+    // The menu command routes here through AcceptAllRedline().
+    SwDoc* pDoc = pDocShell->GetDoc();
+    IDocumentRedlineAccess& rIDRA = pDoc->getIDocumentRedlineAccess();
+    SwRedlineTable& rRedlines = rIDRA.GetRedlineTable();
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3), rRedlines.size());
+
+    rIDRA.AcceptAllRedline(/*bAccept=*/true);
+
+    // Accept All must remove the tracked x and keep the accepted formatting.
+    CPPUNIT_ASSERT_EQUAL(u"hello"_ustr,
+                         pWrtShell->GetCursor()->GetPointNode().GetTextNode()->GetText());
+    CPPUNIT_ASSERT(rRedlines.empty());
+    pWrtShell->SttEndDoc(/*bStt=*/true);
+    pWrtShell->Right(SwCursorSkipMode::Chars, /*bSelect=*/false, 1,
+                     /*bBasicCall=*/false);
+    SfxItemSetFixed<RES_CHRATR_WEIGHT, RES_CHRATR_WEIGHT> aCheck(pDoc->GetAttrPool());
+    pWrtShell->GetCurAttr(aCheck);
+    CPPUNIT_ASSERT_EQUAL(WEIGHT_BOLD, aCheck.Get(RES_CHRATR_WEIGHT).GetValue());
+}
+
+CPPUNIT_TEST_FIXTURE(Test, testTdf172195RejectMovedFormatDelete)
+{
+    // Given two ordinary paragraphs:
+    createSwDoc();
+    SwDocShell* pDocShell = getSwDocShell();
+    SwWrtShell* pWrtShell = pDocShell->GetWrtShell();
+    pWrtShell->Insert(u"destination"_ustr);
+    pWrtShell->SplitNode();
+    pWrtShell->Insert(u"source text"_ustr);
+    pDocShell->SetChangeRecording(true);
+
+    // Move the last paragraph up; the source ends at its text length.
+    pWrtShell->SttEndDoc(/*bStt=*/false);
+    CPPUNIT_ASSERT(pWrtShell->MoveParagraph(SwNodeOffset(-1)));
+
+    SwDoc* pDoc = pDocShell->GetDoc();
+    IDocumentRedlineAccess& rIDRA = pDoc->getIDocumentRedlineAccess();
+    SwRedlineTable& rRedlines = rIDRA.GetRedlineTable();
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2), rRedlines.size());
+
+    SwRedlineTable::size_type nSourceIndex = SwRedlineTable::npos;
+    SwRedlineTable::size_type nDestinationIndex = SwRedlineTable::npos;
+    sal_uInt32 nMovedID = 0;
+    sal_uInt32 nDestinationMovedID = 0;
+    size_t nMovedDeleteCount = 0;
+    size_t nMovedInsertCount = 0;
+    for (SwRedlineTable::size_type i = 0; i < rRedlines.size(); ++i)
+    {
+        const SwRangeRedline& rRedline = *rRedlines[i];
+        if (rRedline.GetType() == RedlineType::Delete && rRedline.GetMoved(0) > 1)
+        {
+            nSourceIndex = i;
+            nMovedID = rRedline.GetMoved(0);
+            ++nMovedDeleteCount;
+        }
+        else if (rRedline.GetType() == RedlineType::Insert && rRedline.GetMoved(0) > 1)
+        {
+            nDestinationIndex = i;
+            nDestinationMovedID = rRedline.GetMoved(0);
+            ++nMovedInsertCount;
+        }
+    }
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(1), nMovedDeleteCount);
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(1), nMovedInsertCount);
+    CPPUNIT_ASSERT(nMovedID > 1);
+    CPPUNIT_ASSERT_EQUAL(nMovedID, nDestinationMovedID);
+    CPPUNIT_ASSERT(nSourceIndex != SwRedlineTable::npos);
+    CPPUNIT_ASSERT(nDestinationIndex != SwRedlineTable::npos);
+
+    auto getBodyText = [pDoc]()
+    {
+        OUString aText;
+        SwNode& rEnd = pDoc->GetNodes().GetEndOfContent();
+        SwNodeIndex aNode(*rEnd.StartOfSectionNode(), SwNodeOffset(1));
+        for (; aNode.GetIndex() < rEnd.GetIndex(); ++aNode)
+        {
+            if (SwTextNode* pTextNode = aNode.GetNode().GetTextNode())
+            {
+                if (!aText.isEmpty())
+                    aText += u"\n"_ustr;
+                aText += pTextNode->GetText();
+            }
+        }
+        return aText;
+    };
+    auto countText = [](const OUString& rText, const OUString& rNeedle)
+    {
+        sal_Int32 nCount = 0;
+        sal_Int32 nPos = 0;
+        while ((nPos = rText.indexOf(rNeedle, nPos)) != -1)
+        {
+            ++nCount;
+            nPos += rNeedle.getLength();
+        }
+        return nCount;
+    };
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), countText(getBodyText(), u"source text"_ustr));
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"destination"_ustr));
+
+    // Apply tracked bold to the suffix of the moved source deletion.
+    CPPUNIT_ASSERT(bool(rIDRA.GetRedlineFlags() & RedlineFlags::On));
+    const SwRangeRedline* pSourceDelete = rRedlines[nSourceIndex];
+    CPPUNIT_ASSERT_EQUAL(RedlineType::Delete, pSourceDelete->GetType());
+    const SwRangeRedline* pNavigated
+        = static_cast<SwCursorShell*>(pWrtShell)->GotoRedline(nSourceIndex, /*bSelect=*/false);
+    CPPUNIT_ASSERT_EQUAL(pSourceDelete, pNavigated);
+    pWrtShell->Right(SwCursorSkipMode::Chars, /*bSelect=*/false, 7, /*bBasicCall=*/false);
+    pWrtShell->Right(SwCursorSkipMode::Chars, /*bSelect=*/true, 4, /*bBasicCall=*/false);
+    CPPUNIT_ASSERT(pWrtShell->GetCursor()->GetText().startsWith(u"text"));
+    const auto aSourceRange = pSourceDelete->StartEnd();
+    const auto aSelectionRange = pWrtShell->GetCursor()->StartEnd();
+    CPPUNIT_ASSERT_EQUAL(aSourceRange.second->GetNode().GetIndex().get(),
+                         aSelectionRange.second->GetNode().GetIndex().get());
+    CPPUNIT_ASSERT_EQUAL(aSourceRange.second->GetContentIndex(),
+                         aSelectionRange.second->GetContentIndex());
+    SwView& rView = pWrtShell->GetView();
+    SfxItemSetFixed<RES_CHRATR_BEGIN, RES_CHRATR_END> aSet(rView.GetPool());
+    aSet.Put(SvxWeightItem(WEIGHT_BOLD, RES_CHRATR_WEIGHT));
+    pWrtShell->SetAttrSet(aSet);
+    SfxItemSetFixed<RES_CHRATR_BEGIN, RES_CHRATR_END> aCurrentSet(rView.GetPool());
+    pWrtShell->GetCurAttr(aCurrentSet);
+    CPPUNIT_ASSERT_EQUAL(WEIGHT_BOLD, aCurrentSet.Get(RES_CHRATR_WEIGHT).GetValue());
+
+    // Confirm that the formatted suffix retained the move ID underneath Format.
+    SwRedlineTable::size_type nStackedIndex = SwRedlineTable::npos;
+    nDestinationIndex = SwRedlineTable::npos;
+    for (SwRedlineTable::size_type i = 0; i < rRedlines.size(); ++i)
+    {
+        const SwRangeRedline& rRedline = *rRedlines[i];
+        if (rRedline.GetRedlineData().Next() != nullptr
+            && rRedline.GetType(0) == RedlineType::Format
+            && rRedline.GetType(1) == RedlineType::Delete)
+        {
+            nStackedIndex = i;
+            CPPUNIT_ASSERT_EQUAL(sal_uInt32(0), rRedline.GetMoved(0));
+            CPPUNIT_ASSERT_EQUAL(nMovedID, rRedline.GetMoved(1));
+            CPPUNIT_ASSERT_EQUAL(u"text"_ustr, rRedline.GetText());
+        }
+        else if (rRedline.GetType() == RedlineType::Insert && rRedline.GetMoved(0) == nMovedID)
+            nDestinationIndex = i;
+    }
+    CPPUNIT_ASSERT(nStackedIndex != SwRedlineTable::npos);
+    CPPUNIT_ASSERT(nDestinationIndex != SwRedlineTable::npos);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), countText(getBodyText(), u"source text"_ustr));
+
+    // Rejecting the destination must restore the source exactly once.
+    pWrtShell->RejectRedline(nDestinationIndex);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"source text"_ustr));
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"destination"_ustr));
+    CPPUNIT_ASSERT(rRedlines.empty());
+
+    // Undo restores the moved pair and the standalone format on its suffix.
+    pWrtShell->Undo();
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), countText(getBodyText(), u"source text"_ustr));
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"destination"_ustr));
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3), rRedlines.size());
+    bool bRestoredSourceDelete = false;
+    bool bRestoredDestinationInsert = false;
+    bool bRestoredFormat = false;
+    for (const SwRangeRedline* pRedline : rRedlines)
+    {
+        if (pRedline->GetType(0) == RedlineType::Delete && pRedline->GetMoved(0) == nMovedID)
+            bRestoredSourceDelete = true;
+        if (pRedline->GetType(0) == RedlineType::Insert && pRedline->GetMoved(0) == nMovedID)
+            bRestoredDestinationInsert = true;
+        if (pRedline->GetType(0) == RedlineType::Format && pRedline->GetMoved(0) == 0)
+        {
+            bRestoredFormat = true;
+            CPPUNIT_ASSERT_EQUAL(u"text"_ustr, pRedline->GetText());
+        }
+    }
+    CPPUNIT_ASSERT(bRestoredSourceDelete);
+    CPPUNIT_ASSERT(bRestoredDestinationInsert);
+    CPPUNIT_ASSERT(bRestoredFormat);
+
+    // Redo removes the destination copy again, without losing the source.
+    pWrtShell->Redo();
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"source text"_ustr));
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), countText(getBodyText(), u"destination"_ustr));
+    CPPUNIT_ASSERT(rRedlines.empty());
+}
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

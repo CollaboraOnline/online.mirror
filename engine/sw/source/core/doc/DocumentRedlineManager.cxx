@@ -613,10 +613,11 @@ namespace
         }
     }
 
-    bool lcl_AcceptRedline( SwRedlineTable& rArr, SwRedlineTable::size_type& rPos,
-                            bool bCallDelete,
-                            const SwPosition* pSttRng = nullptr,
-                            const SwPosition* pEndRng = nullptr )
+    bool lcl_AcceptRedlineImpl( SwRedlineTable& rArr, SwRedlineTable::size_type& rPos,
+                                bool bCallDelete,
+                                const SwPosition* pSttRng,
+                                const SwPosition* pEndRng,
+                                bool bIgnoreAdditionalFormat)
     {
         bool bRet = true;
         SwRangeRedline* pRedl = rArr[ rPos ];
@@ -630,7 +631,8 @@ namespace
 
         pRedl->InvalidateRange(SwRangeRedline::Invalidation::Remove);
 
-        switch( pRedl->GetType() )
+        switch( bIgnoreAdditionalFormat ? pRedl->GetTypeIgnoringAdditonalFormat()
+                                         : pRedl->GetType() )
         {
         case RedlineType::Insert:
         case RedlineType::Format:
@@ -783,6 +785,15 @@ namespace
             bRet = false;
         }
         return bRet;
+    }
+
+    bool lcl_AcceptRedline( SwRedlineTable& rArr, SwRedlineTable::size_type& rPos,
+                            bool bCallDelete,
+                            const SwPosition* pSttRng = nullptr,
+                            const SwPosition* pEndRng = nullptr )
+    {
+        return lcl_AcceptRedlineImpl(rArr, rPos, bCallDelete, pSttRng, pEndRng,
+                                     /*bIgnoreAdditionalFormat=*/true);
     }
 
     bool lcl_RejectRedline( SwRedlineTable& rArr, SwRedlineTable::size_type& rPos,
@@ -4050,7 +4061,11 @@ bool DocumentRedlineManager::RejectMovedRedlines(sal_uInt32 nMovedID, bool bCall
             if (pTmp->GetMoved(0) == nMovedID)
                 bRet |= lcl_RejectRedline(maRedlineTable, nRdlIdx, bCallDelete);
             else
-                bRet |= lcl_AcceptRedline(maRedlineTable, nRdlIdx, bCallDelete);
+            {
+                // Keep outer-type dispatch; treating Format/Delete as Delete removes the source.
+                bRet |= lcl_AcceptRedlineImpl(maRedlineTable, nRdlIdx, bCallDelete, nullptr,
+                                              nullptr, /*bIgnoreAdditionalFormat=*/false);
+            }
 
             nRdlIdx++; //we will decrease it in the loop anyway.
         }
