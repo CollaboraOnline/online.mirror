@@ -77,7 +77,7 @@ describe('the dark theme of an app page', function () {
 		// [data-theme='dark'] and :root have the same specificity, so the light palette
 		// would win on source order and the page would open light.
 		const source = fs.readFileSync(
-			path.join(__dirname, '..', '..', 'js', 'app-dark-theme.js'),
+			path.join(browserSourceDir, 'js', 'app-dark-theme.js'),
 			'utf8',
 		);
 		const dom = new jsdom.JSDOM(

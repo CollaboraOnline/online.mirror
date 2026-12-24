@@ -21,18 +21,11 @@ describe('AI chat message codes', function () {
 	const path = require('path');
 
 	const serverSource: string = fs.readFileSync(
-		path.join(__dirname, '..', '..', '..', 'wsd', 'AIChatSession.cpp'),
+		path.join(browserSourceDir, '..', 'wsd', 'AIChatSession.cpp'),
 		'utf8',
 	);
 	const clientSource: string = fs.readFileSync(
-		path.join(
-			__dirname,
-			'..',
-			'..',
-			'src',
-			'control',
-			'Control.AIChatSidebar.ts',
-		),
+		path.join(browserSourceDir, 'src', 'control', 'Control.AIChatSidebar.ts'),
 		'utf8',
 	);
 

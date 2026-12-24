@@ -867,9 +867,7 @@ describe('calcPlacedFields', function () {
 
 	it('knows every field of the engine primitives that holds a position', function () {
 		const file = path.join(
-			__dirname,
-			'..',
-			'..',
+			browserSourceDir,
 			'..',
 			'engine',
 			'drawinglayer',

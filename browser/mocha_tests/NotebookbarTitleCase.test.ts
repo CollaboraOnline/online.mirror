@@ -19,7 +19,7 @@ describe('Notebookbar labels', function () {
 
 	type Found = { where: string; label: string };
 
-	const browserDir = path.join(__dirname, '..', '..');
+	const browserDir = browserSourceDir;
 	const controlDir = path.join(browserDir, 'src', 'control');
 
 	// The engine source tree that LO_PATH, its instdir, belongs to.

@@ -159,7 +159,7 @@ QUIET_UNOSHORTCUTS_ = $(QUIET_UNOSHORTCUTS_$(AM_DEFAULT_VERBOSITY))
 QUIET_UNOSHORTCUTS_0 = @echo "  UNOSHORTCUTS " $@;
 
 MOCHA_DIR = $(srcdir)/mocha_tests
-MOCHA_JS_DIR = $(MOCHA_DIR)/workdir
+MOCHA_JS_DIR = $(builddir)/mocha_tests/workdir
 
 ENGINE_WORKDIR = @LO_PATH@/../workdir
 
@@ -171,11 +171,16 @@ MOCHA_SRC_DEPS = $(shell find $(srcdir)/src $(srcdir)/js $(srcdir)/admin/src \( 
 # build folder.
 MOCHA_DECLARATIONS = $(patsubst src/%.ts,$(DIST_FOLDER)/src/%.d.ts,$(INITIALIZATION_TS_SRC))
 
+# The tests run in the build directory, and some of them read source files.
+$(MOCHA_JS_DIR)/SourceDir.ts: Makefile
+	@mkdir -p $(dir $@)
+	@echo "var browserSourceDir = '$(call node_module_dir,$(abs_srcdir))';" > $@
+
 # tsc can report a failure, but still create a .js and a second make attempt will succeed,
 # so if this returns an error then delete the target
-$(MOCHA_JS_DIR)/main.js: $(MOCHA_DIR)/main.ts $(wildcard $(MOCHA_DIR)/*.ts $(MOCHA_DIR)/*/*.ts) $(MOCHA_SRC_DEPS) $(srcdir)/src/unoshortcuts.ts tsc-emit.done
+$(MOCHA_JS_DIR)/main.js: $(MOCHA_DIR)/main.ts $(wildcard $(MOCHA_DIR)/*.ts $(MOCHA_DIR)/*/*.ts) $(MOCHA_SRC_DEPS) $(srcdir)/src/unoshortcuts.ts $(MOCHA_JS_DIR)/SourceDir.ts tsc-emit.done
 	$(call run_prettier_check,--debug-check $(MOCHA_DIR))
-	$(QUIET_TSC) $(NODE) $(builddir)/node_modules/typescript/bin/tsc $< $(MOCHA_DECLARATIONS) --outfile $@ --module none --moduleResolution node --lib dom,es2016 --target ES5 --downlevelIteration --allowJs --jsx react --jsxFactory h --jsxFragmentFactory Fragment || (rm -f $@ && false)
+	$(QUIET_TSC) $(NODE) $(builddir)/node_modules/typescript/bin/tsc $(MOCHA_JS_DIR)/SourceDir.ts $< $(MOCHA_DECLARATIONS) --outfile $@ --module none --moduleResolution node --lib dom,es2016 --target ES5 --downlevelIteration --allowJs --jsx react --jsxFactory h --jsxFragmentFactory Fragment || (rm -f $@ && false)
 
 JQUERY_LIGHTNESS_IMAGE_PATH = $(srcdir)/images/jquery-ui-lightness
 JQUERY_LIGHTNESS_IMAGES = $(wildcard $(JQUERY_LIGHTNESS_IMAGE_PATH)/*.png)
@@ -2296,7 +2301,7 @@ endif
 	@rm -f $(abs_srcdir)/jsconfig.json
 	@rm -f $(abs_srcdir)/admin/jsconfig.json
 	@rm -f mocha.log duplication.log
-	@rm -f $(MOCHA_JS_DIR)/main.js
+	@rm -f $(MOCHA_JS_DIR)/main.js $(MOCHA_JS_DIR)/SourceDir.ts
 # unocommands.js, the l10n/uno/*.json and the *-localizations.json maps are
 # generated from the engine. Remove them only when the engine is present (so
 # the next build regenerates them); in a from-tarball build the engine is
@@ -2379,7 +2384,7 @@ DUPLICATION_TEST_LOG = "`pwd`/duplication.log"
 check-local: $(MOCHA_JS_DIR)/main.js $(DIST_FOLDER)/cool.html $(COOL_QT_HTML) check-introdocs
 	@echo "Running mocha tests..."
 	@echo > ${MOCHA_TEST_LOG}
-	@if (cd $(srcdir) && PATH="$(dir $(NODE)):$(abs_builddir)/node_modules/.bin:$$PATH" NODE_PATH="$(call node_module_dir,$(abs_builddir)/node_modules)" ENGINE_WORKDIR="$(ENGINE_WORKDIR)" COOL_DIST_DIR="$(abspath $(DIST_FOLDER))" $(NPM) test) 2> ${MOCHA_TEST_LOG} 1>&2; then \
+	@if (PATH="$(dir $(NODE)):$(abs_builddir)/node_modules/.bin:$$PATH" NODE_PATH="$(call node_module_dir,$(abs_builddir)/node_modules)" ENGINE_WORKDIR="$(ENGINE_WORKDIR)" COOL_DIST_DIR="$(abspath $(DIST_FOLDER))" $(NPM) test) 2> ${MOCHA_TEST_LOG} 1>&2; then \
 		echo "Mocha tests finished successfully. Results in ${MOCHA_TEST_LOG}"; \
 	else \
 		cat ${MOCHA_TEST_LOG}; \

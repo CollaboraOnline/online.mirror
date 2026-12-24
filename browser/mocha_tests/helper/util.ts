@@ -20,3 +20,7 @@ function assertFloat(
 		msg + ` | actual : ${actual}, expected: ${expected}, eps: ${eps}`,
 	);
 }
+
+/// The browser/ folder of the source tree, for a test that reads source files.
+/// The build defines it in workdir/SourceDir.ts.
+declare var browserSourceDir: string;

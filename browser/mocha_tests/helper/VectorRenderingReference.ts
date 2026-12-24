@@ -16,7 +16,7 @@ function vectorRenderingReferenceDir(): string {
 	const path = require('path');
 	const engineWorkdir =
 		process.env.ENGINE_WORKDIR ||
-		path.join(__dirname, '..', '..', '..', 'engine', 'workdir');
+		path.join(browserSourceDir, '..', 'engine', 'workdir');
 	return path.join(engineWorkdir, 'VectorRenderingReference');
 }
 

@@ -39,7 +39,7 @@ describe('the product name of a branding theme', function () {
 		script: string,
 		setPage: (pageWindow: any) => void,
 	): [string, string] {
-		const file = path.join(__dirname, '..', '..', 'branding', 'themes', script);
+		const file = path.join(browserSourceDir, 'branding', 'themes', script);
 		const pageWindow = new jsdom.JSDOM('', { runScripts: 'outside-only' })
 			.window;
 		setPage(pageWindow);
