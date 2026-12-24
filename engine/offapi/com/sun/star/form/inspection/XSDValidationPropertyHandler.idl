@@ -44,7 +44,7 @@ module com {  module sun {  module star {  module form { module inspection {
     @see com::sun::star::form::binding::ValueBinding
     @see com::sun::star::forms::validation::ValidatableControlModel
     @see com::sun::star::xforms::Binding
-    @see com::sun::star::xsd::XDataType
+    @see cpo::xsd::XDataType
     @see cpo::uno::XComponentContext::getValueByName
 */
 service XSDValidationPropertyHandler

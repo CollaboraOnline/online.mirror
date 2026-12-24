@@ -23,7 +23,7 @@
 #include <com/sun/star/util/Date.hpp>
 #include <com/sun/star/util/Time.hpp>
 #include <com/sun/star/util/DateTime.hpp>
-#include <com/sun/star/xsd/XDataType.hpp>
+#include <cpo/xsd/XDataType.hpp>
 
 #include <comphelper/proparrhlp.hxx>
 #include <comphelper/propertycontainerhelper.hxx>
@@ -45,7 +45,7 @@ namespace xforms
     //= OXSDDataType
 
     class OXSDDataType
-    : public comphelper::OPropertyImplHelper<comphelper::WeakImplHelper<css::xsd::XDataType>>,
+    : public comphelper::OPropertyImplHelper<comphelper::WeakImplHelper<cpo::xsd::XDataType>>,
       public comphelper::OPropertyContainerHelper
     {
     private:
@@ -236,7 +236,7 @@ namespace xforms
         // </properties>
 
     public:
-        OStringType( const OUString& _rName, sal_Int16 _nTypeClass /* = css::xsd::DataTypeClass::STRING */ );
+        OStringType( const OUString& _rName, sal_Int16 _nTypeClass /* = cpo::xsd::DataTypeClass::STRING */ );
 
     protected:
         virtual rtl::Reference<OXSDDataType> createClone(const OUString& _rName) const override;
@@ -263,7 +263,7 @@ namespace xforms
         cpo::uno::Reference<css::util::XURLTransformer> m_xURLTransformer;
 
     public:
-        OAnyURIType( const OUString& _rName, sal_Int16 _nTypeClass /* = css::xsd::DataTypeClass::anyURI */ );
+        OAnyURIType( const OUString& _rName, sal_Int16 _nTypeClass /* = cpo::xsd::DataTypeClass::anyURI */ );
 
     protected:
         virtual rtl::Reference<OXSDDataType> createClone(const OUString& _rName) const override;
@@ -285,7 +285,7 @@ namespace xforms
         cpo::uno::Any m_aFractionDigits;
 
     public:
-        ODecimalType( const OUString& _rName, sal_Int16 _nTypeClass /* = css::xsd::DataTypeClass::DECIMAL */ );
+        ODecimalType( const OUString& _rName, sal_Int16 _nTypeClass /* = cpo::xsd::DataTypeClass::DECIMAL */ );
 
     protected:
         virtual rtl::Reference<OXSDDataType> createClone(const OUString& _rName) const override;

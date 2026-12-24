@@ -33,8 +33,8 @@
 
 #include <com/sun/star/beans/PropertyAttribute.hpp>
 #include <com/sun/star/lang/NullPointerException.hpp>
-#include <com/sun/star/xsd/WhiteSpaceTreatment.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/WhiteSpaceTreatment.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 #include <com/sun/star/inspection/PropertyControlType.hpp>
 #include <com/sun/star/beans/Optional.hpp>
 #include <com/sun/star/inspection/XObjectInspectorUI.hpp>
@@ -57,7 +57,7 @@ namespace pcr
 using namespace cpo::uno;
     using namespace ::com::sun::star::lang;
     using namespace ::com::sun::star::beans;
-    using namespace ::com::sun::star::xsd;
+    using namespace ::cpo::xsd;
     using namespace ::com::sun::star::inspection;
 
     using ::com::sun::star::beans::PropertyAttribute::MAYBEVOID;

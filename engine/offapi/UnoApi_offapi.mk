@@ -1464,7 +1464,7 @@ $(eval $(call gb_UnoApi_add_idlfiles_noheader,offapi,com/sun/star/xml/wrapper,\
 	XMLDocumentWrapper \
 	XMLElementWrapper \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles_noheader,offapi,com/sun/star/xsd,\
+$(eval $(call gb_UnoApi_add_idlfiles_noheader,offapi,cpo/xsd,\
 	Boolean \
 	Date \
 	DateTime \
@@ -4009,7 +4009,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/xml/xslt,\
 	XXSLTTransformer \
 ))
 
-$(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/xsd,\
+$(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/xsd,\
 	DataTypeClass \
 	WhiteSpaceTreatment \
 	XDataType \

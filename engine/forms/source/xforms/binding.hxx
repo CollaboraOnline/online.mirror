@@ -54,8 +54,8 @@ namespace com::sun::star {
     }
     namespace container { class XNameContainer; }
     namespace xforms { class XModel; }
-    namespace xsd { class XDataType; }
 }
+namespace cpo::xsd { class XDataType; }
 
 
 namespace xforms
@@ -291,7 +291,7 @@ private:
     MIP getLocalMIP() const;
 
     /// get the data type that applies to this binding
-    cpo::uno::Reference<css::xsd::XDataType> getDataType() const;
+    cpo::uno::Reference<cpo::xsd::XDataType> getDataType() const;
 
     /// determine whether binding is valid according to the given data type
     bool isValid_DataType() const;

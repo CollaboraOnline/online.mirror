@@ -17,19 +17,38 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module xsd {
+module cpo { module xsd {
 
-/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#boolean">XSD compliant boolean type</a>
+/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#time">XSD compliant time type</a>
 */
-service Boolean
+service Time
 {
     /** provides access to common data type functionality
     */
     interface XDataType;
 
+    /** specifies the inclusive upper bound for the value
+        @see http://www.w3.org/TR/xmlschema-2/#rf-maxInclusive
+    */
+    [property, maybevoid] com::sun::star::util::Time MaxInclusiveTime;
+
+    /** specifies the exclusive upper bound for the value
+        @see http://www.w3.org/TR/xmlschema-2/#rf-maxExclusive
+    */
+    [property, maybevoid] com::sun::star::util::Time MaxExclusiveTime;
+
+    /** specifies the inclusive lower bound for the value
+        @see http://www.w3.org/TR/xmlschema-2/#rf-minInclusive
+    */
+    [property, maybevoid] com::sun::star::util::Time MinInclusiveTime;
+
+    /** specifies the exclusive lower bound for the value
+        @see http://www.w3.org/TR/xmlschema-2/#rf-minExclusive
+    */
+    [property, maybevoid] com::sun::star::util::Time MinExclusiveTime;
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

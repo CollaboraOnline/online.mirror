@@ -22,7 +22,7 @@ module com {  module sun {  module star {  module xforms {
 
 /** specifies a repository of XSD data types
 
-    <p>The elements of the repository are instances supporting the com::sun::star::xsd::XDataType
+    <p>The elements of the repository are instances supporting the cpo::xsd::XDataType
     interface.</p>
 */
 interface XDataTypeRepository
@@ -38,12 +38,12 @@ interface XDataTypeRepository
 
     /** retrieves the basic type for the given type class
 
-        @see com::sun::star::xsd::DataTypeClass
+        @see cpo::xsd::DataTypeClass
 
         @throws com::sun::star::container::NoSuchElementException
             if in the repository, there is no data type with the given class
     */
-    com::sun::star::xsd::XDataType
+    cpo::xsd::XDataType
         getBasicDataType( [in] short dataTypeClass )
             raises ( com::sun::star::container::NoSuchElementException );
 
@@ -55,7 +55,7 @@ interface XDataTypeRepository
         @throws com::sun::star::container::ElementExistException
             if the new name is already used in the repository
     */
-    com::sun::star::xsd::XDataType
+    cpo::xsd::XDataType
         cloneDataType( [in] string sourceName, [in] string newName )
             raises( com::sun::star::container::NoSuchElementException, com::sun::star::container::ElementExistException );
 
@@ -68,13 +68,13 @@ interface XDataTypeRepository
             if the specified data type is a built-in (basic) data type, and cannot
             be removed
 
-        @see com::sun::star::xsd::XDataType
+        @see cpo::xsd::XDataType
     */
     void
         revokeDataType( [in] string typeName )
             raises( com::sun::star::container::NoSuchElementException, com::sun::star::util::VetoException );
 
-    com::sun::star::xsd::XDataType
+    cpo::xsd::XDataType
         getDataType( [in] string typeName )
             raises( com::sun::star::container::NoSuchElementException );
 };

@@ -19,8 +19,8 @@
 
 #include "xsddatatypes.hxx"
 
-#include <com/sun/star/xsd/DataTypeClass.hpp>
-#include <com/sun/star/xsd/XDataType.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/XDataType.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <tools/debug.hxx>
 #include <osl/diagnose.h>
@@ -33,7 +33,7 @@ namespace pcr
 
     using namespace ::cpo::uno;
 using namespace cpo::uno;
-    using namespace ::com::sun::star::xsd;
+    using namespace ::cpo::xsd;
     using namespace ::com::sun::star::beans;
 
     template< typename INTERFACE, typename ARGUMENT >

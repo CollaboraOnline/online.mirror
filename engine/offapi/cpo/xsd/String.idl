@@ -17,38 +17,39 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module xsd {
+module cpo { module xsd {
 
-/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#gYear">XSD compliant gYear type</a>
+/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#string">XSD compliant string type</a>
 */
-service Year
+service String
 {
     /** provides access to common data type functionality
     */
     interface XDataType;
 
-    /** specifies the inclusive upper bound for the value
-        @see http://www.w3.org/TR/xmlschema-2/#rf-maxInclusive
-    */
-    [property, maybevoid] short MaxInclusiveInt;
+    /** specifies the length of the string
 
-    /** specifies the exclusive upper bound for the value
-        @see http://www.w3.org/TR/xmlschema-2/#rf-maxExclusive
+        <p>Note that you cannot specify #Length together
+        with #MinLength or #MaxLength.</p>
     */
-    [property, maybevoid] short MaxExclusiveInt;
+    [property, maybevoid] long Length;
 
-    /** specifies the inclusive lower bound for the value
-        @see http://www.w3.org/TR/xmlschema-2/#rf-minInclusive
-    */
-    [property, maybevoid] short MinInclusiveInt;
+    /** specifies the minimum length of the string
 
-    /** specifies the exclusive lower bound for the value
-        @see http://www.w3.org/TR/xmlschema-2/#rf-minExclusive
+        <p>Note that you cannot specify #MinLength together
+        with #Length.</p>
     */
-    [property, maybevoid] short MinExclusiveInt;
+    [property, maybevoid] long MinLength;
+
+    /** specifies the maximum length of the string
+
+        <p>Note that you cannot specify #MaxLength together
+        with #Length.</p>
+    */
+    [property, maybevoid] long MaxLength;
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

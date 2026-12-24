@@ -33,8 +33,8 @@
 #include <com/sun/star/util/DateTime.hpp>
 #include <com/sun/star/util/Duration.hpp>
 #include <com/sun/star/xforms/XDataTypeRepository.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
-#include <com/sun/star/xsd/WhiteSpaceTreatment.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/WhiteSpaceTreatment.hpp>
 
 #include <o3tl/string_view.hxx>
 #include <sal/log.hxx>
@@ -122,11 +122,11 @@ static Any xforms_whitespace( const OUString& rValue )
 {
     Any aValue;
     if( IsXMLToken( rValue, XML_PRESERVE ) )
-        aValue <<= css::xsd::WhiteSpaceTreatment::Preserve;
+        aValue <<= cpo::xsd::WhiteSpaceTreatment::Preserve;
     else if( IsXMLToken( rValue, XML_REPLACE ) )
-        aValue <<= css::xsd::WhiteSpaceTreatment::Replace;
+        aValue <<= cpo::xsd::WhiteSpaceTreatment::Replace;
     else if( IsXMLToken( rValue, XML_COLLAPSE ) )
-        aValue <<= css::xsd::WhiteSpaceTreatment::Collapse;
+        aValue <<= cpo::xsd::WhiteSpaceTreatment::Collapse;
     return aValue;
 }
 
@@ -262,45 +262,45 @@ SvXMLImportContext* SchemaRestrictionContext::HandleChild(
                                       GetImport().GetNamespaceMap(),
                                       msBaseName ) )
             {
-            case css::xsd::DataTypeClass::DECIMAL:
-            case css::xsd::DataTypeClass::DOUBLE:
-            case css::xsd::DataTypeClass::FLOAT:
+            case cpo::xsd::DataTypeClass::DECIMAL:
+            case cpo::xsd::DataTypeClass::DOUBLE:
+            case cpo::xsd::DataTypeClass::FLOAT:
                 sPropertyName += "Double";
                 pConvert = &xforms_double;
                 break;
-            case css::xsd::DataTypeClass::DATETIME:
+            case cpo::xsd::DataTypeClass::DATETIME:
                 sPropertyName += "DateTime";
                 pConvert = &xforms_dateTime;
                 break;
-            case css::xsd::DataTypeClass::DATE:
+            case cpo::xsd::DataTypeClass::DATE:
                 sPropertyName += "Date";
                 pConvert = &xforms_date;
                 break;
-            case css::xsd::DataTypeClass::TIME:
+            case cpo::xsd::DataTypeClass::TIME:
                 sPropertyName += "Time";
                 pConvert = &xforms_time;
                 break;
-            case css::xsd::DataTypeClass::gYear:
-            case css::xsd::DataTypeClass::gDay:
-            case css::xsd::DataTypeClass::gMonth:
+            case cpo::xsd::DataTypeClass::gYear:
+            case cpo::xsd::DataTypeClass::gDay:
+            case cpo::xsd::DataTypeClass::gMonth:
                 sPropertyName += "Int";
                 pConvert = &xforms_int16;
                 break;
 
-            case css::xsd::DataTypeClass::STRING:
-            case css::xsd::DataTypeClass::anyURI:
-            case css::xsd::DataTypeClass::BOOLEAN:
+            case cpo::xsd::DataTypeClass::STRING:
+            case cpo::xsd::DataTypeClass::anyURI:
+            case cpo::xsd::DataTypeClass::BOOLEAN:
                 // invalid: These shouldn't have min/max-inclusive
                 break;
 
                 /* data types not yet supported:
-                   case css::xsd::DataTypeClass::DURATION:
-                   case css::xsd::DataTypeClass::gYearMonth:
-                   case css::xsd::DataTypeClass::gMonthDay:
-                   case css::xsd::DataTypeClass::hexBinary:
-                   case css::xsd::DataTypeClass::base64Binary:
-                   case css::xsd::DataTypeClass::QName:
-                   case css::xsd::DataTypeClass::NOTATION:
+                   case cpo::xsd::DataTypeClass::DURATION:
+                   case cpo::xsd::DataTypeClass::gYearMonth:
+                   case cpo::xsd::DataTypeClass::gMonthDay:
+                   case cpo::xsd::DataTypeClass::hexBinary:
+                   case cpo::xsd::DataTypeClass::base64Binary:
+                   case cpo::xsd::DataTypeClass::QName:
+                   case cpo::xsd::DataTypeClass::NOTATION:
                 */
             }
         }

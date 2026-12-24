@@ -169,7 +169,7 @@
 #include <com/sun/star/xml/dom/XNodeList.hpp>
 #include <com/sun/star/xml/xpath/XPathObjectType.hpp>
 #include <com/sun/star/xml/xpath/XXPathObject.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 #include <comphelper/basicio.hxx>
 #include <comphelper/bytereader.hxx>
 #include <comphelper/comphelperdllapi.h>

@@ -87,7 +87,7 @@ using com::sun::star::xml::dom::XNode;
 using com::sun::star::xml::dom::XNodeList;
 using com::sun::star::xml::dom::events::XEventListener;
 using com::sun::star::xml::dom::events::XEventTarget;
-using com::sun::star::xsd::XDataType;
+using cpo::xsd::XDataType;
 
 #define HANDLE_BindingID 0
 #define HANDLE_BindingExpression 1
@@ -737,7 +737,7 @@ MIP Binding::getLocalMIP() const
     return aMIP;
 }
 
-cpo::uno::Reference<css::xsd::XDataType> Binding::getDataType() const
+cpo::uno::Reference<cpo::xsd::XDataType> Binding::getDataType() const
 {
     OSL_ENSURE( mxModel.is(), "need model" );
     OSL_ENSURE( mxModel->getDataTypeRepository().is(), "need types" );

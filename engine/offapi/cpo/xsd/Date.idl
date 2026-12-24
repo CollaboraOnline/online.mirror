@@ -17,11 +17,11 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module xsd {
+module cpo { module xsd {
 
-/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#gDay">XSD compliant gDay type</a>
+/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#date">XSD compliant date type</a>
 */
-service Day
+service Date
 {
     /** provides access to common data type functionality
     */
@@ -30,25 +30,25 @@ service Day
     /** specifies the inclusive upper bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-maxInclusive
     */
-    [property, maybevoid] short MaxInclusiveInt;
+    [property, maybevoid] com::sun::star::util::Date MaxInclusiveDate;
 
     /** specifies the exclusive upper bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-maxExclusive
     */
-    [property, maybevoid] short MaxExclusiveInt;
+    [property, maybevoid] com::sun::star::util::Date MaxExclusiveDate;
 
     /** specifies the inclusive lower bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-minInclusive
     */
-    [property, maybevoid] short MinInclusiveInt;
+    [property, maybevoid] com::sun::star::util::Date MinInclusiveDate;
 
     /** specifies the exclusive lower bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-minExclusive
     */
-    [property, maybevoid] short MinExclusiveInt;
+    [property, maybevoid] com::sun::star::util::Date MinExclusiveDate;
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

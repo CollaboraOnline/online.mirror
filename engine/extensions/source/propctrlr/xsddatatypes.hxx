@@ -23,15 +23,8 @@
 #include <rtl/ref.hxx>
 #include <salhelper/simplereferenceobject.hxx>
 
-namespace com::sun::star {
-    namespace xsd {
-        class XDataType;
-    }
-    namespace beans {
-        class XPropertySetInfo;
-    }
-}
-
+namespace cpo::xsd { class XDataType; }
+namespace com::sun::star::beans { class XPropertySetInfo; }
 
 namespace pcr
 {
@@ -42,18 +35,18 @@ namespace pcr
     class XSDDataType : public salhelper::SimpleReferenceObject
     {
     private:
-        cpo::uno::Reference< css::xsd::XDataType >
+        cpo::uno::Reference< cpo::xsd::XDataType >
                             m_xDataType;
         cpo::uno::Reference< css::beans::XPropertySetInfo >
                             m_xFacetInfo;
 
     public:
         explicit XSDDataType(
-            const cpo::uno::Reference< css::xsd::XDataType >& _rxDataType
+            const cpo::uno::Reference< cpo::xsd::XDataType >& _rxDataType
         );
 
         /// retrieves the underlying UNO component
-        const cpo::uno::Reference< css::xsd::XDataType >&
+        const cpo::uno::Reference< cpo::xsd::XDataType >&
                 getUnoDataType() const { return m_xDataType; }
 
         /// classifies the data typ

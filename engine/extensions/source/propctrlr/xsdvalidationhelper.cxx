@@ -22,7 +22,7 @@
 #include "formstrings.hxx"
 
 #include <com/sun/star/lang/XServiceInfo.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 #include <com/sun/star/util/NumberFormat.hpp>
 #include <com/sun/star/util/XNumberFormatTypes.hpp>
 #include <com/sun/star/util/XNumberFormatsSupplier.hpp>
@@ -40,7 +40,7 @@ namespace pcr
     using namespace ::cpo::uno;
 using namespace cpo::uno;
     using namespace ::com::sun::star::beans;
-    using namespace ::com::sun::star::xsd;
+    using namespace ::cpo::xsd;
     using namespace ::com::sun::star::util;
     using namespace ::com::sun::star::lang;
     using namespace ::com::sun::star::xforms;

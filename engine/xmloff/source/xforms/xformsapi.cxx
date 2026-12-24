@@ -28,7 +28,7 @@
 #include <com/sun/star/xforms/XDataTypeRepository.hpp>
 #include <com/sun/star/xforms/Model.hpp>
 #include <com/sun/star/container/XNameContainer.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 
 #include <comphelper/processfactory.hxx>
 #include <sal/log.hxx>
@@ -197,7 +197,7 @@ sal_uInt16 xforms_getTypeClass(
     static const SvXMLTokenMap aMap( aTypes );
     sal_uInt16 nToken = aMap.Get( nPrefix, sLocalName );
 
-    sal_uInt16 nTypeClass = css::xsd::DataTypeClass::STRING;
+    sal_uInt16 nTypeClass = cpo::xsd::DataTypeClass::STRING;
     if( nToken != XML_TOK_UNKNOWN )
     {
         // we found an XSD name: then get the proper API name for it
@@ -205,50 +205,50 @@ sal_uInt16 xforms_getTypeClass(
         switch( nToken )
         {
         case XML_STRING:
-            nTypeClass = css::xsd::DataTypeClass::STRING;
+            nTypeClass = cpo::xsd::DataTypeClass::STRING;
             break;
         case XML_ANYURI:
-            nTypeClass = css::xsd::DataTypeClass::anyURI;
+            nTypeClass = cpo::xsd::DataTypeClass::anyURI;
             break;
         case XML_DECIMAL:
-            nTypeClass = css::xsd::DataTypeClass::DECIMAL;
+            nTypeClass = cpo::xsd::DataTypeClass::DECIMAL;
             break;
         case XML_DOUBLE:
-            nTypeClass = css::xsd::DataTypeClass::DOUBLE;
+            nTypeClass = cpo::xsd::DataTypeClass::DOUBLE;
             break;
         case XML_FLOAT:
-            nTypeClass = css::xsd::DataTypeClass::FLOAT;
+            nTypeClass = cpo::xsd::DataTypeClass::FLOAT;
             break;
         case XML_BOOLEAN:
-            nTypeClass = css::xsd::DataTypeClass::BOOLEAN;
+            nTypeClass = cpo::xsd::DataTypeClass::BOOLEAN;
             break;
         case XML_DATETIME_XSD:
-            nTypeClass = css::xsd::DataTypeClass::DATETIME;
+            nTypeClass = cpo::xsd::DataTypeClass::DATETIME;
             break;
         case XML_DATE:
-            nTypeClass = css::xsd::DataTypeClass::DATE;
+            nTypeClass = cpo::xsd::DataTypeClass::DATE;
             break;
         case XML_TIME:
-            nTypeClass = css::xsd::DataTypeClass::TIME;
+            nTypeClass = cpo::xsd::DataTypeClass::TIME;
             break;
         case XML_YEAR:
-            nTypeClass = css::xsd::DataTypeClass::gYear;
+            nTypeClass = cpo::xsd::DataTypeClass::gYear;
             break;
         case XML_DAY:
-            nTypeClass = css::xsd::DataTypeClass::gDay;
+            nTypeClass = cpo::xsd::DataTypeClass::gDay;
             break;
         case XML_MONTH:
-            nTypeClass = css::xsd::DataTypeClass::gMonth;
+            nTypeClass = cpo::xsd::DataTypeClass::gMonth;
             break;
 
             /* data types not yet supported:
-            nTypeClass = css::xsd::DataTypeClass::DURATION;
-            nTypeClass = css::xsd::DataTypeClass::gYearMonth;
-            nTypeClass = css::xsd::DataTypeClass::gMonthDay;
-            nTypeClass = css::xsd::DataTypeClass::hexBinary;
-            nTypeClass = css::xsd::DataTypeClass::base64Binary;
-            nTypeClass = css::xsd::DataTypeClass::QName;
-            nTypeClass = css::xsd::DataTypeClass::NOTATION;
+            nTypeClass = cpo::xsd::DataTypeClass::DURATION;
+            nTypeClass = cpo::xsd::DataTypeClass::gYearMonth;
+            nTypeClass = cpo::xsd::DataTypeClass::gMonthDay;
+            nTypeClass = cpo::xsd::DataTypeClass::hexBinary;
+            nTypeClass = cpo::xsd::DataTypeClass::base64Binary;
+            nTypeClass = cpo::xsd::DataTypeClass::QName;
+            nTypeClass = cpo::xsd::DataTypeClass::NOTATION;
             */
         }
     }

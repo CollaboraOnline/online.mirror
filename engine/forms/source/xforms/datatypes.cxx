@@ -26,8 +26,8 @@
 #include "convert.hxx"
 #include <comphelper/processfactory.hxx>
 
-#include <com/sun/star/xsd/DataTypeClass.hpp>
-#include <com/sun/star/xsd/WhiteSpaceTreatment.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/WhiteSpaceTreatment.hpp>
 #include <o3tl/string_view.hxx>
 #include <tools/datetime.hxx>
 #include <rtl/math.hxx>
@@ -51,7 +51,7 @@ namespace xforms
     using ::com::sun::star::beans::PropertyAttribute::BOUND;
     using ::com::sun::star::beans::PropertyAttribute::READONLY;
 
-    using namespace ::com::sun::star::xsd;
+    using namespace ::cpo::xsd;
     using namespace ::frm;
     U_NAMESPACE_USE
 
@@ -1076,13 +1076,13 @@ namespace xforms
     {
         switch (this->getTypeClass())
         {
-            case css::xsd::DataTypeClass::gYear:
+            case cpo::xsd::DataTypeClass::gYear:
                 return lcl_getValueYear(value, fValue);
 
-            case css::xsd::DataTypeClass::gMonth:
+            case cpo::xsd::DataTypeClass::gMonth:
                 return lcl_getValueMonth(value, fValue);
 
-            case css::xsd::DataTypeClass::gDay:
+            case cpo::xsd::DataTypeClass::gDay:
                 return lcl_getValueDay(value, fValue);
             default:
                 // for the moment, the only types which derive from OShortIntegerType are:

@@ -49,8 +49,8 @@
 #include <com/sun/star/frame/XModel.hpp>
 #include <com/sun/star/xforms/XFormsSupplier.hpp>
 #include <com/sun/star/xforms/XDataTypeRepository.hpp>
-#include <com/sun/star/xsd/XDataType.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/XDataType.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 
 
 using com::sun::star::beans::PropertyValue;
@@ -85,30 +85,30 @@ OUString Model::getDefaultServiceNameForNode( const cpo::uno::Reference<css::xml
 
         switch( mxDataTypes->getDataType( sTypeName )->getTypeClass() )
         {
-        case css::xsd::DataTypeClass::BOOLEAN:
+        case cpo::xsd::DataTypeClass::BOOLEAN:
             sService = u"com.sun.star.form.component.CheckBox"_ustr;
             break;
-        case css::xsd::DataTypeClass::DOUBLE:
-        case css::xsd::DataTypeClass::DECIMAL:
-        case css::xsd::DataTypeClass::FLOAT:
+        case cpo::xsd::DataTypeClass::DOUBLE:
+        case cpo::xsd::DataTypeClass::DECIMAL:
+        case cpo::xsd::DataTypeClass::FLOAT:
             sService = u"com.sun.star.form.component.NumericField"_ustr;
             break;
 
-        case css::xsd::DataTypeClass::STRING:
-        case css::xsd::DataTypeClass::DURATION:
-        case css::xsd::DataTypeClass::DATETIME:
-        case css::xsd::DataTypeClass::TIME:
-        case css::xsd::DataTypeClass::DATE:
-        case css::xsd::DataTypeClass::gYearMonth:
-        case css::xsd::DataTypeClass::gYear:
-        case css::xsd::DataTypeClass::gMonthDay:
-        case css::xsd::DataTypeClass::gDay:
-        case css::xsd::DataTypeClass::gMonth:
-        case css::xsd::DataTypeClass::hexBinary:
-        case css::xsd::DataTypeClass::base64Binary:
-        case css::xsd::DataTypeClass::anyURI:
-        case css::xsd::DataTypeClass::QName:
-        case css::xsd::DataTypeClass::NOTATION:
+        case cpo::xsd::DataTypeClass::STRING:
+        case cpo::xsd::DataTypeClass::DURATION:
+        case cpo::xsd::DataTypeClass::DATETIME:
+        case cpo::xsd::DataTypeClass::TIME:
+        case cpo::xsd::DataTypeClass::DATE:
+        case cpo::xsd::DataTypeClass::gYearMonth:
+        case cpo::xsd::DataTypeClass::gYear:
+        case cpo::xsd::DataTypeClass::gMonthDay:
+        case cpo::xsd::DataTypeClass::gDay:
+        case cpo::xsd::DataTypeClass::gMonth:
+        case cpo::xsd::DataTypeClass::hexBinary:
+        case cpo::xsd::DataTypeClass::base64Binary:
+        case cpo::xsd::DataTypeClass::anyURI:
+        case cpo::xsd::DataTypeClass::QName:
+        case cpo::xsd::DataTypeClass::NOTATION:
         default:
             // keep default
             break;

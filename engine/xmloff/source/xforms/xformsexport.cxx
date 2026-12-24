@@ -50,8 +50,8 @@
 #include <com/sun/star/container/XEnumerationAccess.hpp>
 #include <com/sun/star/container/XEnumeration.hpp>
 #include <com/sun/star/container/XNameContainer.hpp>
-#include <com/sun/star/xsd/WhiteSpaceTreatment.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/WhiteSpaceTreatment.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 #include <com/sun/star/util/Date.hpp>
 #include <com/sun/star/util/Time.hpp>
 #include <com/sun/star/util/DateTime.hpp>
@@ -470,49 +470,49 @@ static OUString lcl_getXSDType( SvXMLExport const & rExport,
     xType->getPropertyValue( u"TypeClass"_ustr ) >>= nDataTypeClass;
     switch( nDataTypeClass )
     {
-    case css::xsd::DataTypeClass::STRING:
+    case cpo::xsd::DataTypeClass::STRING:
         eToken = XML_STRING;
         break;
-    case css::xsd::DataTypeClass::anyURI:
+    case cpo::xsd::DataTypeClass::anyURI:
         eToken = XML_ANYURI;
         break;
-    case css::xsd::DataTypeClass::DECIMAL:
+    case cpo::xsd::DataTypeClass::DECIMAL:
         eToken = XML_DECIMAL;
         break;
-    case css::xsd::DataTypeClass::DOUBLE:
+    case cpo::xsd::DataTypeClass::DOUBLE:
         eToken = XML_DOUBLE;
         break;
-    case css::xsd::DataTypeClass::FLOAT:
+    case cpo::xsd::DataTypeClass::FLOAT:
         eToken = XML_FLOAT;
         break;
-    case css::xsd::DataTypeClass::BOOLEAN:
+    case cpo::xsd::DataTypeClass::BOOLEAN:
         eToken = XML_BOOLEAN;
         break;
-    case css::xsd::DataTypeClass::DATETIME:
+    case cpo::xsd::DataTypeClass::DATETIME:
         eToken = XML_DATETIME_XSD;
         break;
-    case css::xsd::DataTypeClass::TIME:
+    case cpo::xsd::DataTypeClass::TIME:
         eToken = XML_TIME;
         break;
-    case css::xsd::DataTypeClass::DATE:
+    case cpo::xsd::DataTypeClass::DATE:
         eToken = XML_DATE;
         break;
-    case css::xsd::DataTypeClass::gYear:
+    case cpo::xsd::DataTypeClass::gYear:
         eToken = XML_YEAR;
         break;
-    case css::xsd::DataTypeClass::gDay:
+    case cpo::xsd::DataTypeClass::gDay:
         eToken = XML_DAY;
         break;
-    case css::xsd::DataTypeClass::gMonth:
+    case cpo::xsd::DataTypeClass::gMonth:
         eToken = XML_MONTH;
         break;
-    case css::xsd::DataTypeClass::DURATION:
-    case css::xsd::DataTypeClass::gYearMonth:
-    case css::xsd::DataTypeClass::gMonthDay:
-    case css::xsd::DataTypeClass::hexBinary:
-    case css::xsd::DataTypeClass::base64Binary:
-    case css::xsd::DataTypeClass::QName:
-    case css::xsd::DataTypeClass::NOTATION:
+    case cpo::xsd::DataTypeClass::DURATION:
+    case cpo::xsd::DataTypeClass::gYearMonth:
+    case cpo::xsd::DataTypeClass::gMonthDay:
+    case cpo::xsd::DataTypeClass::hexBinary:
+    case cpo::xsd::DataTypeClass::base64Binary:
+    case cpo::xsd::DataTypeClass::QName:
+    case cpo::xsd::DataTypeClass::NOTATION:
     default:
         OSL_FAIL( "unknown data type" );
     }
@@ -686,13 +686,13 @@ OUString xforms_whitespace( const Any& rAny )
     {
         switch( n )
         {
-        case css::xsd::WhiteSpaceTreatment::Preserve:
+        case cpo::xsd::WhiteSpaceTreatment::Preserve:
             sResult = GetXMLToken( XML_PRESERVE );
             break;
-        case css::xsd::WhiteSpaceTreatment::Replace:
+        case cpo::xsd::WhiteSpaceTreatment::Replace:
             sResult = GetXMLToken( XML_REPLACE );
             break;
-        case css::xsd::WhiteSpaceTreatment::Collapse:
+        case cpo::xsd::WhiteSpaceTreatment::Collapse:
             sResult = GetXMLToken( XML_COLLAPSE );
             break;
         }

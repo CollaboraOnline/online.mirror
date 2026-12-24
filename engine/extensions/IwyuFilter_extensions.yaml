@@ -52,7 +52,7 @@ excludelist:
     - com/sun/star/sdbc/XConnection.hpp
     extensions/source/propctrlr/xsddatatypes.cxx:
     # Actually used
-    - com/sun/star/xsd/XDataType.hpp
+    - cpo/xsd/XDataType.hpp
     extensions/source/propctrlr/submissionhandler.cxx:
     # Actually used
     - com/sun/star/inspection/XObjectInspectorUI.hpp

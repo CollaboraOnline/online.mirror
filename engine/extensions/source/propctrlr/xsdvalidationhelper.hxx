@@ -22,7 +22,7 @@
 #include "eformshelper.hxx"
 #include "xsddatatypes.hxx"
 
-#include <com/sun/star/xsd/XDataType.hpp>
+#include <cpo/xsd/XDataType.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <rtl/ref.hxx>
 
@@ -118,7 +118,7 @@ namespace pcr
 
         /** retrieves the data type object for the given name
         */
-        cpo::uno::Reference< css::xsd::XDataType >
+        cpo::uno::Reference< cpo::xsd::XDataType >
             getDataType( const OUString& _rName ) const;
 
         /** retrieves the name of the basic data type which has the given class, in the given repository

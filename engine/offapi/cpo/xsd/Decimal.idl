@@ -17,38 +17,56 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module xsd {
+module cpo { module xsd {
 
-/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#gMonth">XSD compliant gMonth type</a>
+/** specifies an <a href="http://www.w3.org/TR/xmlschema-2/#decimal">XSD compliant decimal type</a>
 */
-service Month
+service Decimal
 {
     /** provides access to common data type functionality
     */
     interface XDataType;
 
+    /** totalDigits is the maximum number of digits in values of decimal data
+        types.
+
+        <p>The value of totalDigits must be a positive integer.</p>
+
+        <p>See <a href="http://www.w3.org/TR/xmlschema-2/#rf-totalDigits">http://www.w3.org/TR/xmlschema-2/#rf-totalDigits</a></p>
+    */
+    [property, maybevoid] long TotalDigits;
+
+    /** fractionDigits is the maximum number of digits in the fractional part of values of
+        decimal data
+
+        <p>The value of fractionDigits must be a non negative integer.</p>
+
+        <p>See <a href="http://www.w3.org/TR/xmlschema-2/#rf-fractionDigits">http://www.w3.org/TR/xmlschema-2/#rf-fractionDigits</a></p>
+    */
+    [property, maybevoid] long FractionDigits;
+
     /** specifies the inclusive upper bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-maxInclusive
     */
-    [property, maybevoid] short MaxInclusiveInt;
+    [property, maybevoid] double MaxInclusiveDouble;
 
     /** specifies the exclusive upper bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-maxExclusive
     */
-    [property, maybevoid] short MaxExclusiveInt;
+    [property, maybevoid] double MaxExclusiveDouble;
 
     /** specifies the inclusive lower bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-minInclusive
     */
-    [property, maybevoid] short MinInclusiveInt;
+    [property, maybevoid] double MinInclusiveDouble;
 
     /** specifies the exclusive lower bound for the value
         @see http://www.w3.org/TR/xmlschema-2/#rf-minExclusive
     */
-    [property, maybevoid] short MinExclusiveInt;
+    [property, maybevoid] double MinExclusiveDouble;
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

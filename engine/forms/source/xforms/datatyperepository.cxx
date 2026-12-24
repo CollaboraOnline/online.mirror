@@ -27,7 +27,7 @@
 
 #include <com/sun/star/container/ElementExistException.hpp>
 #include <com/sun/star/util/VetoException.hpp>
-#include <com/sun/star/xsd/DataTypeClass.hpp>
+#include <cpo/xsd/DataTypeClass.hpp>
 #include <comphelper/enumhelper.hxx>
 
 namespace xforms
@@ -41,7 +41,7 @@ namespace xforms
     using ::com::sun::star::container::NoSuchElementException;
     using ::com::sun::star::container::ElementExistException;
     using ::com::sun::star::container::XEnumeration;
-    using ::com::sun::star::xsd::XDataType;
+    using ::cpo::xsd::XDataType;
     using namespace frm;
 
     ODataTypeRepository::ODataTypeRepository( )
@@ -49,22 +49,22 @@ namespace xforms
 
         // insert some basic types
         OUString sName( ResourceManager::loadString(RID_STR_DATATYPE_STRING) );
-        m_aRepository[ sName ] = new OStringType( sName, css::xsd::DataTypeClass::STRING );
+        m_aRepository[ sName ] = new OStringType( sName, cpo::xsd::DataTypeClass::STRING );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_URL);
-        m_aRepository[ sName ] = new OAnyURIType( sName, css::xsd::DataTypeClass::anyURI );
+        m_aRepository[ sName ] = new OAnyURIType( sName, cpo::xsd::DataTypeClass::anyURI );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_BOOLEAN);
         m_aRepository[ sName ] = new OBooleanType( sName );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_DECIMAL);
-        m_aRepository[ sName ] = new ODecimalType( sName, css::xsd::DataTypeClass::DECIMAL );
+        m_aRepository[ sName ] = new ODecimalType( sName, cpo::xsd::DataTypeClass::DECIMAL );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_FLOAT);
-        m_aRepository[ sName ] = new ODecimalType( sName, css::xsd::DataTypeClass::FLOAT );
+        m_aRepository[ sName ] = new ODecimalType( sName, cpo::xsd::DataTypeClass::FLOAT );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_DOUBLE);
-        m_aRepository[ sName ] = new ODecimalType( sName, css::xsd::DataTypeClass::DOUBLE );
+        m_aRepository[ sName ] = new ODecimalType( sName, cpo::xsd::DataTypeClass::DOUBLE );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_DATE);
         m_aRepository[ sName ] = new ODateType( sName );
@@ -76,13 +76,13 @@ namespace xforms
         m_aRepository[ sName ] = new ODateTimeType( sName );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_YEAR);
-        m_aRepository[ sName ] = new OShortIntegerType( sName, css::xsd::DataTypeClass::gYear );
+        m_aRepository[ sName ] = new OShortIntegerType( sName, cpo::xsd::DataTypeClass::gYear );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_MONTH);
-        m_aRepository[ sName ] = new OShortIntegerType( sName, css::xsd::DataTypeClass::gMonth );
+        m_aRepository[ sName ] = new OShortIntegerType( sName, cpo::xsd::DataTypeClass::gMonth );
 
         sName = ResourceManager::loadString(RID_STR_DATATYPE_DAY);
-        m_aRepository[ sName ] = new OShortIntegerType( sName, css::xsd::DataTypeClass::gDay );
+        m_aRepository[ sName ] = new OShortIntegerType( sName, cpo::xsd::DataTypeClass::gDay );
     }
 
 
