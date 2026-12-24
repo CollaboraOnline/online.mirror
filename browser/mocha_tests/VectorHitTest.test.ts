@@ -210,10 +210,14 @@ describe('VectorHitTest', function () {
 		};
 	}
 
-	function hyperlink(children: any[]): any {
+	function hyperlink(
+		children: any[],
+		url: string = 'https://example.org',
+	): any {
 		return {
 			type: cool.TextHierarchyFieldPrimitive.type,
 			fieldType: 'url',
+			url: url,
 			children: children,
 		};
 	}
@@ -254,6 +258,83 @@ describe('VectorHitTest', function () {
 		);
 		assert.strictEqual(fakeContext.isPointInPath(area, 30, 180), false);
 		assert.strictEqual(fakeContext.isPointInPath(area, 60, 90), false);
+	});
+
+	function line(children: any[]): any {
+		return { type: cool.TextHierarchyLinePrimitive.type, children: children };
+	}
+
+	function paragraph(children: any[]): any {
+		return {
+			type: cool.TextHierarchyParagraphPrimitive.type,
+			children: children,
+		};
+	}
+
+	it('gives one hyperlink with the area of all its pieces when it wraps onto a line', function () {
+		// Plain text and the start of the hyperlink on the first line, the rest of the
+		// hyperlink and more plain text on the second line, which a transform moves down.
+		const firstPiece = hyperlink([portion(50, 100)]);
+		const primitives: any[] = [
+			paragraph([
+				line([portion(0, 100), firstPiece]),
+				{
+					type: cool.TransformPrimitive.type,
+					matrix: [1, 0, 0, 1, 0, 200],
+					children: [line([hyperlink([portion(0, 100)]), portion(50, 100)])],
+				},
+			]),
+		];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(60, 90));
+		const area = hit?.linkArea;
+		assert.ok(area, 'the hyperlink came without its area');
+		assert.ok(fakeContext.isPointInPath(area, 60, 90));
+		assert.ok(
+			fakeContext.isPointInPath(area, 30, 290),
+			'the piece on the second line is not in the area',
+		);
+		assert.strictEqual(fakeContext.isPointInPath(area, 30, 90), false);
+		assert.strictEqual(fakeContext.isPointInPath(area, 60, 290), false);
+
+		const onTheSecondLine = cool.VectorHitTest.hit(primitives, at(10, 290));
+		assert.strictEqual(onTheSecondLine?.linkField, firstPiece);
+		assert.strictEqual(hit?.linkField, firstPiece);
+	});
+
+	it('keeps another hyperlink of the paragraph out of the area', function () {
+		const primitives: any[] = [
+			paragraph([
+				line([
+					hyperlink([portion(0, 100)]),
+					portion(50, 100),
+					hyperlink([portion(100, 100)]),
+				]),
+			]),
+		];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(10, 90));
+		const area = hit?.linkArea;
+		assert.ok(area, 'the hyperlink came without its area');
+		assert.ok(fakeContext.isPointInPath(area, 10, 90));
+		assert.strictEqual(fakeContext.isPointInPath(area, 110, 90), false);
+	});
+
+	it('keeps a hyperlink to another URL out of the area, also where the two touch', function () {
+		const primitives: any[] = [
+			paragraph([
+				line([
+					hyperlink([portion(0, 100)], 'https://example.org/one'),
+					hyperlink([portion(40, 100)], 'https://example.org/two'),
+				]),
+			]),
+		];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(10, 90));
+		const area = hit?.linkArea;
+		assert.ok(area, 'the hyperlink came without its area');
+		assert.ok(fakeContext.isPointInPath(area, 10, 90));
+		assert.strictEqual(fakeContext.isPointInPath(area, 50, 90), false);
 	});
 
 	it('gives no area of a hyperlink for text outside one', function () {

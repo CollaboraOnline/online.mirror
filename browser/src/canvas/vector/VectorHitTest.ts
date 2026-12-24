@@ -30,7 +30,8 @@ namespace cool {
 		edge: boolean;
 		/// The text that answered is a hyperlink.
 		link: boolean;
-		/// The hyperlink field that the text answered in, where the text is a hyperlink.
+		/// The hyperlink field that the text answered in, where the text is a hyperlink. Of a
+		/// hyperlink drawn in pieces, it is the field of the first piece.
 		linkField?: Primitive;
 		/// The area that the whole text of that hyperlink covers, in the coordinates the
 		/// primitives were asked in.
@@ -81,6 +82,15 @@ namespace cool {
 	interface GlyphBox {
 		box: Range2D;
 		placement: Matrix2D;
+	}
+
+	/// A piece of the text of a paragraph, in text order: a hyperlink field, or a text portion
+	/// outside any hyperlink.
+	interface TextPiece {
+		/// The hyperlink field, or nothing for a text portion outside a hyperlink.
+		link?: Primitive;
+		/// What maps the piece onto the coordinates of the paragraph.
+		matrix: Matrix2D;
 	}
 
 	/// An entry of a part whose box holds an asked point.
@@ -492,6 +502,20 @@ namespace cool {
 					return hit;
 				}
 
+				case TextHierarchyParagraphPrimitive.type: {
+					// The engine draws a hyperlink in pieces, one for each line it wraps onto and
+					// each change of attributes inside it, and all the pieces answer as one link.
+					const hit = VectorHitTest.hit(
+						primitive.children,
+						position,
+						range,
+						walk,
+					);
+					if (hit?.linkField)
+						VectorHitTest.joinTheLink(hit, primitive.children, walk.matrix);
+					return hit;
+				}
+
 				case TextHierarchyBulletPrimitive.type:
 					return VectorHitTest.hit(primitive.children, position, range, {
 						...walk,
@@ -818,6 +842,86 @@ namespace cool {
 			const area = new Path2D();
 			for (const path of found) area.addPath(path);
 			return area;
+		}
+
+		/*
+			Sets the field and the area of the whole hyperlink on a hit on one of its pieces. The
+			hyperlink is the run of hyperlink fields of the paragraph around the one that
+			answered, with the same URL and no other text between them, and its field is the
+			first one of the run.
+		*/
+		private static joinTheLink(
+			hit: HitResult,
+			paragraph: Primitive[] | undefined,
+			matrix: Matrix2D,
+		): void {
+			const pieces: TextPiece[] = [];
+			VectorHitTest.collectPieces(paragraph, Matrix2D.IDENTITY, pieces);
+			const at = pieces.findIndex((piece) => piece.link === hit.linkField);
+			if (at < 0) return;
+
+			const url = VectorHitTest.urlOf(hit.linkField);
+			const sameLink = (piece: TextPiece) =>
+				!!piece.link && VectorHitTest.urlOf(piece.link) === url;
+			let first = at;
+			let last = at;
+			while (first > 0 && sameLink(pieces[first - 1])) --first;
+			while (last + 1 < pieces.length && sameLink(pieces[last + 1])) ++last;
+
+			const run = pieces.slice(first, last + 1);
+			hit.linkField = run[0].link;
+			hit.linkArea = VectorHitTest.pathThrough(
+				VectorHitTest.combined(
+					run.map((piece) =>
+						VectorHitTest.textAreaOf(piece.link?.children, piece.matrix),
+					),
+				),
+				matrix,
+			);
+		}
+
+		/// The URL of a hyperlink field.
+		private static urlOf(field: Primitive | undefined): string | undefined {
+			return (field as TextHierarchyFieldPrimitive | undefined)?.url;
+		}
+
+		/// Adds the pieces of text among the primitives to the list, in text order, through the
+		/// transforms they hang under.
+		private static collectPieces(
+			primitives: Primitive[] | undefined,
+			matrix: Matrix2D,
+			pieces: TextPiece[],
+		): void {
+			for (const primitive of primitives ?? []) {
+				switch (primitive.type) {
+					case TextHierarchyFieldPrimitive.type:
+						if ((primitive as TextHierarchyFieldPrimitive).fieldType === 'url')
+							pieces.push({ link: primitive, matrix: matrix });
+						else
+							VectorHitTest.collectPieces(primitive.children, matrix, pieces);
+						break;
+
+					case TextSimplePortionPrimitive.type:
+					case TextDecoratedPortionPrimitive.type:
+						pieces.push({ matrix: matrix });
+						break;
+
+					case TransformPrimitive.type:
+					case ReflectionPrimitive.type:
+						VectorHitTest.collectPieces(
+							primitive.children,
+							VectorHitTest.matrixThrough(
+								matrix,
+								(primitive as HitFields).matrix,
+							),
+							pieces,
+						);
+						break;
+
+					default:
+						VectorHitTest.collectPieces(primitive.children, matrix, pieces);
+				}
+			}
 		}
 
 		/// A text is hit inside the area its glyphs occupy, the way the engine uses the area a text
