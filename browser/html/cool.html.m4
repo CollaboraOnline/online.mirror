@@ -73,7 +73,7 @@ m4_ifelse(APP, [true],
 m4_ifelse(APP, [true],
 [
   <input type="hidden" id="init-app-type" value="mobile" />
-  <input type="hidden" id="init-help-file" value="m4_syscmd([cat html/cool-help.html | sed 's/"/\&quot;/g'])" />
+  <input type="hidden" id="init-help-file" value="m4_syscmd([cat ]HELP_HTML[ | sed 's/"/\&quot;/g'])" />
   <input type="hidden" id="init-product-branding-url" value="INFO_URL" />
 ],
 [

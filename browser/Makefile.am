@@ -1725,6 +1725,7 @@ cool_html_defines = -PE -I $(INTERMEDIATE_DIR) \
 	-DCOOL_CSS="$(subst $(SPACE),$(COMMA),$(COOL_CSS_M4))" \
 	-DVENDOR="$(VENDOR)" \
 	-DINFO_URL="$(INFO_URL)" \
+	-DHELP_HTML=$(srcdir)/html/cool-help.html \
 	-DBRANDING_APP_JS=$(BRANDING_APP_JS)
 
 # cool.html is the server page and cool-qt.html the app page; QTAPP is the only
