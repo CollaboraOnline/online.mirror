@@ -31,7 +31,7 @@
 #include <com/sun/star/io/XOutputStream.hpp>
 #include <com/sun/star/io/XStreamListener.hpp>
 #include <com/sun/star/beans/NamedValue.hpp>
-#include <com/sun/star/xml/xslt/XXSLTTransformer.hpp>
+#include <cpo/xml/xslt/XXSLTTransformer.hpp>
 
 #define EXT_MODULE_OLE_URI "http://libreoffice.org/2011/xslt/ole"
 
@@ -84,7 +84,7 @@ namespace XSLT
      *
      * See Reader below.
      */
-    class LibXSLTTransformer : public cppu::WeakImplHelper<css::xml::xslt::XXSLTTransformer, css::lang::XServiceInfo>
+    class LibXSLTTransformer : public cppu::WeakImplHelper<cpo::xml::xslt::XXSLTTransformer, css::lang::XServiceInfo>
     {
     private:
         static const char* const PARAM_SOURCE_URL;

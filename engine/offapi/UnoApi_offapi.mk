@@ -431,7 +431,7 @@ $(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,com/sun/star/xml/xpath,\
 	XPathAPI \
 	XPathExtension \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,com/sun/star/xml/xslt,\
+$(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,cpo/xml/xslt,\
 	XSLTTransformer \
 ))
 
@@ -4005,7 +4005,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/xml/xpath,\
 	XXPathObject \
 ))
 
-$(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/xml/xslt,\
+$(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/xml/xslt,\
 	XXSLTTransformer \
 ))
 

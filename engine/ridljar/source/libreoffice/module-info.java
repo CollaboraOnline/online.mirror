@@ -122,7 +122,7 @@ module org.libreoffice.uno
     exports com.sun.star.xml.sax;
     exports com.sun.star.xml.wrapper;
     exports com.sun.star.xml.xpath;
-    exports com.sun.star.xml.xslt;
+    exports cpo.xml.xslt;
     exports cpo.xsd;
     exports cpo.uno;
 }

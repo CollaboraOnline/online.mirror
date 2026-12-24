@@ -25,6 +25,6 @@
   </implementation>
   <implementation name="com.sun.star.comp.documentconversion.LibXSLTTransformer"
     constructor="filter_LibXSLTTransformer_get_implementation">
-    <service name="com.sun.star.xml.xslt.XSLTTransformer"/>
+    <service name="cpo.xml.xslt.XSLTTransformer"/>
   </implementation>
 </component>

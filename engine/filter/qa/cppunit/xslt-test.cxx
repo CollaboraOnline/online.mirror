@@ -26,7 +26,7 @@
 #include <com/sun/star/beans/NamedValue.hpp>
 #include <com/sun/star/io/XStreamListener.hpp>
 #include <com/sun/star/ucb/SimpleFileAccess.hpp>
-#include <com/sun/star/xml/xslt/XSLTTransformer.hpp>
+#include <cpo/xml/xslt/XSLTTransformer.hpp>
 
 #include <cppuhelper/implbase.hxx>
 

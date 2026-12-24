@@ -65,7 +65,7 @@
 #include <com/sun/star/beans/NamedValue.hpp>
 #include <cpo/task/XInteractionHandler.hpp>
 #include <com/sun/star/ucb/InteractiveAugmentedIOException.hpp>
-#include <com/sun/star/xml/xslt/XSLTTransformer.hpp>
+#include <cpo/xml/xslt/XSLTTransformer.hpp>
 #include <utility>
 
 #define TRANSFORMATION_TIMEOUT_SEC 60
@@ -75,13 +75,14 @@ using namespace ::osl;
 using namespace ::sax;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::io;
+using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::xml;
 using namespace ::com::sun::star::xml::sax;
 using namespace ::com::sun::star::util;
 using namespace ::cpo::task;
+using namespace ::cpo::xml;
 
 namespace XSLT
 {
@@ -116,7 +117,7 @@ namespace XSLT
      * Currently, our transformation service is libxslt based, so it
      * only supports XSLT 1.0. There is a possibility to use XSLT 2.0
      * supporting service from an extension for a specific filter; the
-     * service must support com.sun.star.xml.xslt.XSLT2Transformer.
+     * service must support cpo.xml.xslt.XSLT2Transformer.
      */
     class XSLTFilter : public WeakImplHelper<XImportFilter, XImportFilter2, XExportFilter,
             ExtendedDocumentHandlerAdapter, XServiceInfo>
@@ -235,7 +236,7 @@ namespace XSLT
             {
                 xTransformer.set(
                     m_xContext->getServiceManager()->createInstanceWithArgumentsAndContext(
-                        u"com.sun.star.xml.xslt.XSLT2Transformer"_ustr,
+                        u"cpo.xml.xslt.XSLT2Transformer"_ustr,
                         {Any{rArgs}}, m_xContext),
                     cpo::uno::UNO_QUERY_THROW);
             }
