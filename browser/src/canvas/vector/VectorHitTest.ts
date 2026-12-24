@@ -30,6 +30,8 @@ namespace cool {
 		edge: boolean;
 		/// The text that answered is a hyperlink.
 		link: boolean;
+		/// The hyperlink field that the text answered in, where the text is a hyperlink.
+		linkField?: Primitive;
 		/// The text that answered is a field, or the bullet or the numbering label of a
 		/// paragraph: text that the document makes rather than text typed in.
 		field: boolean;
@@ -467,15 +469,19 @@ namespace cool {
 					// A shadow cannot be hit.
 					return undefined;
 
-				case TextHierarchyFieldPrimitive.type:
-					// The text of a hyperlink field answers as a link.
-					return VectorHitTest.hit(primitive.children, position, range, {
+				case TextHierarchyFieldPrimitive.type: {
+					// The text of a hyperlink field answers as a link, with its field. In a link
+					// inside another one, the inner link answers.
+					const isLink =
+						(primitive as TextHierarchyFieldPrimitive).fieldType === 'url';
+					const hit = VectorHitTest.hit(primitive.children, position, range, {
 						...walk,
-						link:
-							walk.link ||
-							(primitive as TextHierarchyFieldPrimitive).fieldType === 'url',
+						link: walk.link || isLink,
 						field: true,
 					});
+					if (hit?.link && isLink && !hit.linkField) hit.linkField = primitive;
+					return hit;
+				}
 
 				case TextHierarchyBulletPrimitive.type:
 					return VectorHitTest.hit(primitive.children, position, range, {

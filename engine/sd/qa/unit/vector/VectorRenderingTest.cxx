@@ -3179,7 +3179,7 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testNotesPreviewNamesTheFillOfTheShown
 CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testHyperlinkFieldSaysWhatItIs)
 {
     // Both forms of a hyperlink, a span of real text and the placeholder field from older
-    // versions, mark their field as a URL, so a client holding the geometry can show the hand.
+    // versions, mark their field as a URL and carry the URL.
     createBlankDoc();
     SdDrawDocument* pDrawDoc = getSdDocShell()->GetDoc();
     SdrOutliner& rOutliner = pDrawDoc->GetDrawOutliner();
@@ -3201,6 +3201,17 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testHyperlinkFieldSaysWhatItIs)
     pField->SetOutlinerParaObject(rOutliner.CreateParaObject());
     page(1)->NbcInsertObject(pField.get());
 
+    // A link to a macro is a hyperlink too, but its URL stays in the engine.
+    rtl::Reference<SdrRectObj> pMacro = new SdrRectObj(
+        *pDrawDoc, tools::Rectangle(Point(1000, 7000), Size(8000, 2000)), SdrObjKind::Text);
+    rOutliner.Clear();
+    rOutliner.QuickInsertField(SvxFieldItem(SvxURLField(u"macro:///Standard.Module1.Main"_ustr,
+                                                        u"Run"_ustr, SvxURLFormat::Repr),
+                                            EE_FEATURE_FIELD),
+                               ESelection());
+    pMacro->SetOutlinerParaObject(rOutliner.CreateParaObject());
+    page(1)->NbcInsertObject(pMacro.get());
+
     auto aJson = getVectorPrimitives(u"testHyperlinkField");
     for (const rtl::Reference<SdrRectObj>& pText : { pSpan, pField })
     {
@@ -3209,7 +3220,15 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testHyperlinkFieldSaysWhatItIs)
         const auto oLink = findNodeOfType(*oEntry, "textHierarchyField"_ostr);
         CPPUNIT_ASSERT(oLink.has_value());
         assertJsonPath(*oLink, "fieldType", "url");
+        assertJsonPath(*oLink, "url", "https://example.org");
     }
+
+    const auto oMacroEntry = findEntryOfObject(aJson, pMacro->GetUniqueID());
+    CPPUNIT_ASSERT(oMacroEntry.has_value());
+    const auto oMacroLink = findNodeOfType(*oMacroEntry, "textHierarchyField"_ostr);
+    CPPUNIT_ASSERT(oMacroLink.has_value());
+    assertJsonPath(*oMacroLink, "fieldType", "url");
+    CPPUNIT_ASSERT(!oMacroLink->has("url"));
 }
 
 CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testStrokedRectangle)

@@ -1475,6 +1475,27 @@ class RenderGeometrySection extends CanvasSectionObject {
 		);
 	}
 
+	/// The URL of the hyperlink at that point of the page, in twips. Nothing where there is no
+	/// hyperlink with a URL that the client opens.
+	public static linkAt(x: number, y: number): string | undefined {
+		return RenderGeometrySection.urlOf(
+			RenderGeometrySection.ofPage()?.hitObjectInDocument(x, y),
+		);
+	}
+
+	/// The URL of the hyperlink that was hit, where the client opens it.
+	private static urlOf(hit: RenderGeometryHit | undefined): string | undefined {
+		const url = (
+			hit?.hit.linkField as cool.TextHierarchyFieldPrimitive | undefined
+		)?.url;
+		// In a text document and in a spreadsheet the engine goes to a place in the document
+		// itself.
+		const docLayer = app.map?._docLayer;
+		if (url?.startsWith('#') && (docLayer?.isWriter() || docLayer?.isCalc()))
+			return undefined;
+		return url;
+	}
+
 	/// The same answer for a point in the coordinates of the section container.
 	public static pointerAtCanvasPoint(point: number[]): string {
 		const section = RenderGeometrySection.ofPage();

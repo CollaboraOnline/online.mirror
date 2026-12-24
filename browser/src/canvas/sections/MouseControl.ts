@@ -1118,6 +1118,51 @@ class MouseControl extends CanvasSectionObject {
 		return ClassicPageContext.endTheEdit();
 	}
 
+	/// True for the modifier of a click that follows a hyperlink: Ctrl, or Command on macOS.
+	private static followsLink(modifier: number): boolean {
+		// On macOS a Ctrl+click is a right click.
+		const keys =
+			window.L.Browser.mac ?
+				app.UNOModifier.CTRLMAC
+			:	app.UNOModifier.CTRL | app.UNOModifier.CTRLMAC;
+		return (modifier & keys) !== 0;
+	}
+
+	/// True for a click with the modifier that follows the hyperlink at that point of the page.
+	public static followsLinkAt(x: number, y: number, modifier: number): boolean {
+		return (
+			MouseControl.followsLink(modifier) &&
+			RenderGeometrySection.linkAt(x, y) !== undefined
+		);
+	}
+
+	/*
+		Opens the hyperlink under a click with the key that follows hyperlinks, in a document
+		drawn from objects. The geometry holds the URL, so the click stays here and the
+		selection is left as it is. A click in the text of the running edit is the engine's.
+		Answers whether there was a hyperlink to open.
+	*/
+	private followLinkAt(
+		point: cool.SimplePoint,
+		buttons: number,
+		modifier: number,
+	): boolean {
+		if (buttons !== app.LOButtons.left) return false;
+		if (!RenderGeometrySection.answersPointer()) return false;
+		if (
+			app.file.textCursor.visible &&
+			RenderManager.pressIsInEditedText(point.x, point.y)
+		)
+			return false;
+		if (!MouseControl.followsLinkAt(point.x, point.y, modifier)) return false;
+
+		app.map.fire('hyperlinkclicked', {
+			url: RenderGeometrySection.linkAt(point.x, point.y),
+			coordinates: null,
+		});
+		return true;
+	}
+
 	/// True for a press of the left button alone while the objects here answer for the pointer.
 	private static isPlainLeftPress(clickInfo: MouseClickInfo): boolean {
 		return (
@@ -1131,11 +1176,10 @@ class MouseControl extends CanvasSectionObject {
 	/// engine shows here already, so each of its messages that goes out holds a ticket.
 	private sendClick(clickInfo: any, count: number, shownHere: boolean = false) {
 		// Ctrl+click follows the link under the mouse, if there is one.
-		const followsLink = app.UNOModifier.CTRL | app.UNOModifier.CTRLMAC;
 		if (
 			clickInfo.buttons === app.LOButtons.left &&
 			count === 1 &&
-			clickInfo.modifier & followsLink
+			MouseControl.followsLink(clickInfo.modifier)
 		)
 			app.map._docLayer.followNextCursorJump();
 
@@ -1549,6 +1593,7 @@ class MouseControl extends CanvasSectionObject {
 			if (textEdit !== 'none')
 				this.sendClick(clickInfo, 1, textEdit === 'here');
 			else if (
+				!this.followLinkAt(sendingPosition, buttons, modifier) &&
 				!this.selectCellsByShiftClick(sendingPosition, buttons, modifier) &&
 				!this.selectObjectAt(sendingPosition, buttons, modifier) &&
 				!this.placeCaretAt(sendingPosition, buttons, modifier) &&

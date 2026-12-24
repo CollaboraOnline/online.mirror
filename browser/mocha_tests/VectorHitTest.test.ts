@@ -195,4 +195,39 @@ describe('VectorHitTest', function () {
 			undefined,
 		);
 	});
+
+	/*
+		A text portion of four characters at the baseline (x, y), at a font size of 100. The
+		fake context measures 10 for each character, and the font reaches 80 above the baseline
+		and 20 below it, so the portion covers x to x + 40 and y - 80 to y + 20.
+	*/
+	function portion(x: number, y: number): any {
+		return {
+			type: cool.TextSimplePortionPrimitive.type,
+			text: 'link',
+			fontSize: 100,
+			matrix: [100, 0, 0, 100, x, y],
+		};
+	}
+
+	function hyperlink(children: any[]): any {
+		return {
+			type: cool.TextHierarchyFieldPrimitive.type,
+			fieldType: 'url',
+			children: children,
+		};
+	}
+
+	it('gives the hyperlink field that the text answers in', function () {
+		const link = hyperlink([portion(0, 100)]);
+		const primitives: any[] = [link, portion(100, 100)];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(10, 90));
+		assert.ok(hit?.link, 'the text of the hyperlink did not answer as a link');
+		assert.strictEqual(hit?.linkField, link);
+		assert.strictEqual(
+			cool.VectorHitTest.hit(primitives, at(110, 90))?.linkField,
+			undefined,
+		);
+	});
 });

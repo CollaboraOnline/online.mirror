@@ -260,3 +260,114 @@ describe('MouseControl: a press during a text edit', function () {
 		nodeassert.strictEqual(ended, 0);
 	});
 });
+
+describe('MouseControl: a Ctrl+click on the text of an object', function () {
+	let savedAnswersPointer: () => boolean;
+	let savedLinkAt: (x: number, y: number) => string | undefined;
+	let savedObjectIdAt: (x: number, y: number) => number | undefined;
+	let savedContext: () => InteractionContext;
+	let savedUpdateSelectionSection: () => void;
+	let savedPressedAt: cool.Point | null;
+	let savedVisible: boolean;
+	let savedInstance: any;
+	let savedMap: any;
+	let selected: number;
+	let opened: string[];
+
+	useMouseMessageCodes();
+	beforeEach(function () {
+		savedAnswersPointer = RenderGeometrySection.answersPointer;
+		savedLinkAt = RenderGeometrySection.linkAt;
+		savedObjectIdAt = RenderGeometrySection.objectIdAt;
+		savedContext = Interaction.context;
+		savedUpdateSelectionSection = GraphicSelection.updateSelectionSection;
+		savedPressedAt = GraphicSelection.pressedAt;
+		savedVisible = app.file.textCursor.visible;
+		savedInstance = (RenderManager as any)._instance;
+		savedMap = app.map;
+		selected = 0;
+		opened = [];
+		// One object holds text, and its text from x 0 to 1000 is a hyperlink.
+		RenderGeometrySection.answersPointer = () => true;
+		RenderGeometrySection.linkAt = (x: number) =>
+			x < 1000 ? 'https://example.org' : undefined;
+		RenderGeometrySection.objectIdAt = () => 7;
+		// A running edit, where there is one, edits the text of that object.
+		(RenderManager as any)._instance = { pressIsInEditedText: () => true };
+		app.map = {
+			fire: (name: string, data: any) => {
+				if (name === 'hyperlinkclicked') opened.push(data.url);
+			},
+		} as any;
+		Interaction.context = () =>
+			({
+				press: () => {
+					++selected;
+					return true;
+				},
+			}) as any;
+		GraphicSelection.updateSelectionSection = () => {};
+		app.file.textCursor.visible = false;
+	});
+	afterEach(function () {
+		RenderGeometrySection.answersPointer = savedAnswersPointer;
+		RenderGeometrySection.linkAt = savedLinkAt;
+		RenderGeometrySection.objectIdAt = savedObjectIdAt;
+		Interaction.context = savedContext;
+		GraphicSelection.updateSelectionSection = savedUpdateSelectionSection;
+		GraphicSelection.pressedAt = savedPressedAt;
+		app.file.textCursor.visible = savedVisible;
+		(RenderManager as any)._instance = savedInstance;
+		app.map = savedMap;
+	});
+
+	// What a click does here: it opens the hyperlink under it, or selects, or else it goes to
+	// the engine.
+	function click(x: number, modifier: number): 'link' | 'selected' | 'engine' {
+		const control = Object.create(MouseControl.prototype);
+		const at = { x, y: 500 };
+		if (control.followLinkAt(at, app.LOButtons.left, modifier)) return 'link';
+		if (control.selectObjectAt(at, app.LOButtons.left, modifier))
+			return 'selected';
+		return 'engine';
+	}
+
+	it('opens the hyperlink under a Ctrl+click and leaves the selection as it is', function () {
+		nodeassert.strictEqual(click(500, app.UNOModifier.CTRL), 'link');
+		nodeassert.deepStrictEqual(opened, ['https://example.org']);
+		nodeassert.strictEqual(selected, 0);
+	});
+
+	it('opens the hyperlink under a Command+click', function () {
+		nodeassert.strictEqual(click(500, app.UNOModifier.CTRLMAC), 'link');
+		nodeassert.deepStrictEqual(opened, ['https://example.org']);
+	});
+
+	it('adds the object to the selection for a click on other text', function () {
+		nodeassert.strictEqual(click(1500, app.UNOModifier.CTRL), 'selected');
+		nodeassert.strictEqual(selected, 1);
+		nodeassert.deepStrictEqual(opened, []);
+	});
+
+	it('leaves a Ctrl+click in the text of the running edit to the engine', function () {
+		app.file.textCursor.visible = true;
+		nodeassert.strictEqual(click(500, app.UNOModifier.CTRL), 'engine');
+		nodeassert.deepStrictEqual(opened, []);
+	});
+
+	it('follows the link only with Command on macOS, where Ctrl+click is a right click', function () {
+		const mac = window.L.Browser.mac;
+		window.L.Browser.mac = true;
+		try {
+			nodeassert.strictEqual(
+				MouseControl.followsLinkAt(500, 500, app.UNOModifier.CTRL),
+				false,
+			);
+			nodeassert.ok(
+				MouseControl.followsLinkAt(500, 500, app.UNOModifier.CTRLMAC),
+			);
+		} finally {
+			window.L.Browser.mac = mac;
+		}
+	});
+});

@@ -19,6 +19,9 @@ namespace cool {
 	export interface TextHierarchyFieldPrimitive extends Primitive {
 		type: typeof TextHierarchyFieldPrimitive.type;
 		fieldType?: 'url' | 'page';
+		/// The URL that a hyperlink opens. A hyperlink to a macro or to an internal protocol of
+		/// the engine has none.
+		url?: string;
 	}
 
 	export namespace TextHierarchyFieldPrimitive {

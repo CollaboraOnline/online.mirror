@@ -111,6 +111,7 @@
 #include <vcl/vectorgraphicdata.hxx>
 #include <vcl/cvtgrf.hxx>
 #include <tools/stream.hxx>
+#include <tools/urlobj.hxx>
 
 #include <unordered_map>
 
@@ -2399,7 +2400,8 @@ void Primitive2dJsonProcessor::processPrimitive(const BasePrimitive2D& rBasePrim
             {
                 mrWriter.put("type", pTypeName);
                 // A field says what kind it is. A hyperlink is a property of the text and not
-                // of the geometry, so a reader that holds the geometry alone learns it here.
+                // of the geometry, so a reader that holds the geometry alone learns it here,
+                // with the URL it opens.
                 if (nId == PRIMITIVE2D_ID_TEXTHIERARCHYFIELDPRIMITIVE2D)
                 {
                     const auto& rField
@@ -2408,8 +2410,15 @@ void Primitive2dJsonProcessor::processPrimitive(const BasePrimitive2D& rBasePrim
                     switch (rField.getType())
                     {
                         case primitive2d::FIELD_TYPE_URL:
+                        {
                             mrWriter.put("fieldType", "url");
+                            // The URL goes out unless its protocol is an exotic one, such as a
+                            // macro or an internal protocol of the engine.
+                            const OUString aURL = rField.getValue(u"URL"_ustr);
+                            if (!aURL.isEmpty() && !INetURLObject(aURL).IsExoticProtocol())
+                                mrWriter.put("url", aURL);
                             break;
+                        }
                         case primitive2d::FIELD_TYPE_PAGE:
                             mrWriter.put("fieldType", "page");
                             break;

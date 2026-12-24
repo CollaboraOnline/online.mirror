@@ -52,6 +52,61 @@ describe('RenderGeometrySection', function () {
 		]);
 	});
 
+	describe('the URL of a hyperlink', function () {
+		let savedMap: any;
+
+		beforeEach(function () {
+			savedMap = app.map;
+		});
+		afterEach(function () {
+			app.map = savedMap;
+		});
+
+		// A document of that type is open.
+		function inA(type: 'text' | 'spreadsheet' | 'presentation'): void {
+			app.map = {
+				_docLayer: {
+					isWriter: () => type === 'text',
+					isCalc: () => type === 'spreadsheet',
+				},
+			} as any;
+		}
+
+		// The URL that the client opens for a hyperlink to that URL.
+		function opened(url: string): string | undefined {
+			return (RenderGeometrySection as any).urlOf({
+				id: 1,
+				hit: {
+					linkField: {
+						type: cool.TextHierarchyFieldPrimitive.type,
+						fieldType: 'url',
+						url: url,
+					},
+				},
+			});
+		}
+
+		it('is opened by the client', function () {
+			inA('text');
+			nodeassert.strictEqual(
+				opened('https://example.org'),
+				'https://example.org',
+			);
+		});
+
+		it('is left to the engine for a place in a text document or a spreadsheet', function () {
+			inA('text');
+			nodeassert.strictEqual(opened('#Bookmark1'), undefined);
+			inA('spreadsheet');
+			nodeassert.strictEqual(opened('#Sheet2.A1'), undefined);
+		});
+
+		it('is opened by the client for a place in a presentation', function () {
+			inA('presentation');
+			nodeassert.strictEqual(opened('#Slide 2'), '#Slide 2');
+		});
+	});
+
 	describe('answers to the changes made here', function () {
 		let object: any;
 		let notForeseen: number[];
