@@ -42,6 +42,9 @@ export NODE_PATH=$(call node_module_dir,$(abs_builddir)/node_modules)
 # caniuse-lite data does not change the output. browserslist stays quiet about that age.
 export BROWSERSLIST_IGNORE_OLD_DATA=1
 
+# No __pycache__ in the source tree
+export PYTHONPYCACHEPREFIX=$(INTERMEDIATE_DIR)/pycache
+
 if ENABLE_ANDROIDAPP
 # The Android app runs in the system WebView, which devices without Google services never
 # update. The page must work down to the Chromium of the "android-app" browserslist environment.
