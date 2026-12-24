@@ -227,4 +227,90 @@ describe('RenderGeometrySection', function () {
 			nodeassert.deepStrictEqual(notForeseen, []);
 		});
 	});
+
+	describe('the hyperlink under the pointer', function () {
+		let savedDocument: any;
+
+		useMouseMessageCodes();
+		beforeEach(function () {
+			savedDocument = app.activeDocument;
+		});
+		afterEach(function () {
+			app.activeDocument = savedDocument;
+		});
+
+		// The keys held, as the engine numbers them.
+		function holding(keys: number): void {
+			const mouseControl = Object.create(MouseControl.prototype);
+			mouseControl.keysHeld = keys;
+			app.activeDocument = { mouseControl: mouseControl } as any;
+		}
+
+		// Text that was hit, a hyperlink or not. The engine leaves the URL out of a
+		// hyperlink that the client does not open.
+		function textHit(link: boolean, withURL = true): any {
+			return {
+				id: 1,
+				hit: {
+					kind: 'text',
+					hidden: false,
+					editView: false,
+					edge: false,
+					link: link,
+					field: link,
+					linkField:
+						link ?
+							{
+								type: cool.TextHierarchyFieldPrimitive.type,
+								fieldType: 'url',
+								url: withURL ? 'https://example.org' : undefined,
+							}
+						:	undefined,
+					linkArea: link ? ({} as Path2D) : undefined,
+				},
+			};
+		}
+
+		function highlighted(hit: any): boolean {
+			return (RenderGeometrySection as any).linkToFollow(hit) !== undefined;
+		}
+
+		it('is highlighted while Ctrl, or Command on macOS, is held', function () {
+			holding(app.UNOModifier.CTRL);
+			nodeassert.ok(highlighted(textHit(true)));
+			holding(app.UNOModifier.CTRLMAC);
+			nodeassert.ok(highlighted(textHit(true)));
+		});
+
+		it('is not highlighted on macOS with Ctrl, which makes a right click there', function () {
+			const mac = window.L.Browser.mac;
+			window.L.Browser.mac = true;
+			try {
+				holding(app.UNOModifier.CTRL);
+				nodeassert.strictEqual(highlighted(textHit(true)), false);
+				holding(app.UNOModifier.CTRLMAC);
+				nodeassert.ok(highlighted(textHit(true)));
+			} finally {
+				window.L.Browser.mac = mac;
+			}
+		});
+
+		it('is not highlighted while no key that follows it is held', function () {
+			holding(0);
+			nodeassert.strictEqual(highlighted(textHit(true)), false);
+			holding(app.UNOModifier.SHIFT);
+			nodeassert.strictEqual(highlighted(textHit(true)), false);
+		});
+
+		it('leaves text that is no hyperlink as it is', function () {
+			holding(app.UNOModifier.CTRL);
+			nodeassert.strictEqual(highlighted(textHit(false)), false);
+			nodeassert.strictEqual(highlighted(undefined), false);
+		});
+
+		it('is not highlighted for a hyperlink with no URL to open, such as one to a macro', function () {
+			holding(app.UNOModifier.CTRL);
+			nodeassert.strictEqual(highlighted(textHit(true, false)), false);
+		});
+	});
 });

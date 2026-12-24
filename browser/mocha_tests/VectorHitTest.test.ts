@@ -230,4 +230,38 @@ describe('VectorHitTest', function () {
 			undefined,
 		);
 	});
+
+	it('gives the area of the whole hyperlink for a point on a part of it', function () {
+		// The hyperlink runs over two lines, and the second line is moved by a transform.
+		const primitives: any[] = [
+			hyperlink([
+				portion(0, 100),
+				{
+					type: cool.TransformPrimitive.type,
+					matrix: [1, 0, 0, 1, 0, 200],
+					children: [portion(0, 100)],
+				},
+			]),
+		];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(10, 90));
+		assert.ok(hit?.link, 'the text of the hyperlink did not answer as a link');
+		const area = hit?.linkArea;
+		assert.ok(area, 'the hyperlink came without its area');
+		assert.ok(
+			fakeContext.isPointInPath(area, 30, 290),
+			'the second line is not in the area',
+		);
+		assert.strictEqual(fakeContext.isPointInPath(area, 30, 180), false);
+		assert.strictEqual(fakeContext.isPointInPath(area, 60, 90), false);
+	});
+
+	it('gives no area of a hyperlink for text outside one', function () {
+		const primitives: any[] = [portion(0, 100), hyperlink([portion(100, 100)])];
+
+		const hit = cool.VectorHitTest.hit(primitives, at(10, 90));
+		assert.strictEqual(hit?.kind, 'text');
+		assert.strictEqual(hit?.link, false);
+		assert.strictEqual(hit?.linkArea, undefined);
+	});
 });

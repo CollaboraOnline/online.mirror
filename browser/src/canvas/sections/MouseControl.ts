@@ -120,10 +120,13 @@ class MouseControl extends CanvasSectionObject {
 		window.removeEventListener('blur', this.focusLoser);
 	}
 
-	/// Takes these as the modifier keys held, and shows at once what a drag would do with them.
+	/// Takes these as the modifier keys held, and shows at once what a drag or a click would do
+	/// with them.
 	private followTheKeys(keys: number): void {
 		this.keysHeld = keys;
 		this.followTheLassoPointer();
+		// the hyperlink under the mouse is highlighted while a click would follow it
+		RenderGeometrySection.redrawWhenHitMoved();
 	}
 
 	static readModifier(e: MouseEvent) {
@@ -1161,6 +1164,11 @@ class MouseControl extends CanvasSectionObject {
 			coordinates: null,
 		});
 		return true;
+	}
+
+	/// True while the keys held make a click follow the hyperlink under it.
+	public holdsTheLinkKey(): boolean {
+		return MouseControl.followsLink(this.keysHeld);
 	}
 
 	/// True for a press of the left button alone while the objects here answer for the pointer.

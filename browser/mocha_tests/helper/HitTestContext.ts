@@ -11,8 +11,8 @@
 
 /// A drawing context for hit tests, as Node has none. It answers from what a Path2DRecorder
 /// holds: the corners of the path data it was made from, filled by the given rule, rectangles,
-/// and paths added through a transform. A point on no stroke is the answer for every stroke.
-/// Text measures 10 for each character, as on CanvasRecorder.
+/// and paths added, through a transform or as they are. A point on no stroke is the answer for
+/// every stroke. Text measures 10 for each character, as on CanvasRecorder.
 class HitTestContext {
 	public font: string = '';
 	public lineWidth: number = 1;
@@ -36,6 +36,8 @@ class HitTestContext {
 			}
 			if (call.method === 'addPath') {
 				const [inner, m] = call.args;
+				// a path added with no transform is added as it is
+				if (!m) return this.isPointInPath(inner, x, y, rule);
 				const back = new cool.Matrix2D(m.a, m.b, m.c, m.d, m.e, m.f).invert();
 				if (!back) return false;
 				const at = back.apply(x, y);

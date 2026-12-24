@@ -32,6 +32,9 @@ namespace cool {
 		link: boolean;
 		/// The hyperlink field that the text answered in, where the text is a hyperlink.
 		linkField?: Primitive;
+		/// The area that the whole text of that hyperlink covers, in the coordinates the
+		/// primitives were asked in.
+		linkArea?: Path2D;
 		/// The text that answered is a field, or the bullet or the numbering label of a
 		/// paragraph: text that the document makes rather than text typed in.
 		field: boolean;
@@ -470,8 +473,8 @@ namespace cool {
 					return undefined;
 
 				case TextHierarchyFieldPrimitive.type: {
-					// The text of a hyperlink field answers as a link, with its field. In a link
-					// inside another one, the inner link answers.
+					// The text of a hyperlink field answers as a link, with the area of the whole
+					// link. In a link inside another one, the inner link answers.
 					const isLink =
 						(primitive as TextHierarchyFieldPrimitive).fieldType === 'url';
 					const hit = VectorHitTest.hit(primitive.children, position, range, {
@@ -479,7 +482,13 @@ namespace cool {
 						link: walk.link || isLink,
 						field: true,
 					});
-					if (hit?.link && isLink && !hit.linkField) hit.linkField = primitive;
+					if (hit?.link && isLink && !hit.linkField) {
+						hit.linkField = primitive;
+						hit.linkArea = VectorHitTest.pathThrough(
+							VectorHitTest.textAreaOf(primitive.children),
+							walk.matrix,
+						);
+					}
 					return hit;
 				}
 
@@ -751,6 +760,64 @@ namespace cool {
 					glyphs.f,
 				),
 			};
+		}
+
+		/*
+			The area that the text portions among the primitives cover, in the coordinates they
+			are written in, through the transforms they hang under. Nothing where they hold no
+			text.
+		*/
+		private static textAreaOf(
+			primitives: Primitive[] | undefined,
+			matrix: Matrix2D = Matrix2D.IDENTITY,
+		): Path2D | undefined {
+			const paths: (Path2D | undefined)[] = [];
+
+			for (const primitive of primitives ?? []) {
+				switch (primitive.type) {
+					case TextSimplePortionPrimitive.type:
+					case TextDecoratedPortionPrimitive.type: {
+						const glyphs = VectorHitTest.glyphBoxOf(
+							primitive as TextSimplePortionPrimitive,
+						);
+						if (glyphs)
+							paths.push(
+								VectorHitTest.pathThrough(
+									VectorHitTest.pathOfRange(glyphs.box),
+									glyphs.placement.then(matrix),
+								),
+							);
+						break;
+					}
+
+					case TransformPrimitive.type:
+					case ReflectionPrimitive.type:
+						paths.push(
+							VectorHitTest.textAreaOf(
+								primitive.children,
+								VectorHitTest.matrixThrough(
+									matrix,
+									(primitive as HitFields).matrix,
+								),
+							),
+						);
+						break;
+
+					default:
+						paths.push(VectorHitTest.textAreaOf(primitive.children, matrix));
+				}
+			}
+
+			return VectorHitTest.combined(paths);
+		}
+
+		/// The paths as one, or nothing where there is none.
+		private static combined(paths: (Path2D | undefined)[]): Path2D | undefined {
+			const found = paths.filter((path) => path !== undefined) as Path2D[];
+			if (!found.length) return undefined;
+			const area = new Path2D();
+			for (const path of found) area.addPath(path);
+			return area;
 		}
 
 		/// A text is hit inside the area its glyphs occupy, the way the engine uses the area a text

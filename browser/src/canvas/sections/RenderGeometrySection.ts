@@ -184,6 +184,9 @@ class RenderGeometrySection extends CanvasSectionObject {
 	// when the object under the pointer, or what of it is hit, changes.
 	private static _drawnHitKey = '';
 
+	// The hyperlink that was last highlighted under the pointer, or nothing.
+	private static _drawnLink: cool.Primitive | undefined = undefined;
+
 	constructor() {
 		super(app.CSections.RenderGeometry.name);
 
@@ -231,8 +234,9 @@ class RenderGeometrySection extends CanvasSectionObject {
 	}
 
 	/// Asks for a redraw when the object under the pointer, or what of it is hit, is not the
-	/// one the outline was last drawn for.
-	private static redrawWhenHitMoved(): void {
+	/// one the outline was last drawn for, or the hyperlink to highlight is not the one last
+	/// highlighted.
+	public static redrawWhenHitMoved(): void {
 		const section = app.sectionContainer?.getSectionWithName(
 			app.CSections.RenderGeometry.name,
 		) as RenderGeometrySection | undefined;
@@ -240,8 +244,24 @@ class RenderGeometrySection extends CanvasSectionObject {
 		const mouse = section.containerObject.getMousePosition();
 		const hit = mouse ? section.hitObject(mouse) : undefined;
 		const key = hit ? String(hit.id) + ':' + hit.hit.kind : '';
-		if (key === RenderGeometrySection._drawnHitKey) return;
+		const link = RenderGeometrySection.linkToFollow(hit)?.linkField;
+		if (
+			key === RenderGeometrySection._drawnHitKey &&
+			link === RenderGeometrySection._drawnLink
+		)
+			return;
 		app.sectionContainer.requestReDraw();
+	}
+
+	/// The text of a hyperlink with a URL to open that was hit, while the keys held make a click
+	/// follow the hyperlink under it. Nothing otherwise.
+	private static linkToFollow(
+		hit: RenderGeometryHit | undefined,
+	): cool.HitResult | undefined {
+		if (!hit?.hit.linkArea || !RenderGeometrySection.urlOf(hit))
+			return undefined;
+		if (!app.activeDocument?.mouseControl?.holdsTheLinkKey()) return undefined;
+		return hit.hit;
 	}
 
 	/*
@@ -1204,8 +1224,10 @@ class RenderGeometrySection extends CanvasSectionObject {
 			// while a drag or the ghost it left shows, the pointer marks no object
 			!GraphicSelection.selectionSection?.isDragged() &&
 			!CloneInteraction.drawn()
-		)
+		) {
 			this.outlineHitUnderMouse(data);
+			this.highlightLinkUnderMouse(data);
+		}
 
 		// The rectangles and the name of the hit are feedback about the geometry the client holds,
 		// so they follow the debug panel's "Vector Overlays" tool.
@@ -1313,6 +1335,46 @@ class RenderGeometrySection extends CanvasSectionObject {
 			.trim();
 
 		return token || '#c0bfbc';
+	}
+
+	/// The color of a hyperlink that a click would follow: the primary color of the palette.
+	public static linkColor(): string {
+		const token = getComputedStyle(document.documentElement)
+			.getPropertyValue('--color-primary')
+			.trim();
+
+		return token || '#0b87e7';
+	}
+
+	/*
+		Lays a light fill over the whole text of the hyperlink under the pointer, while a click
+		with the keys held follows it.
+	*/
+	private highlightLinkUnderMouse(data: cool.VectorPrimitivesData): void {
+		const mouse = this.containerObject.getMousePosition();
+		const hit = mouse ? this.hitObject(mouse) : undefined;
+		const link = RenderGeometrySection.linkToFollow(hit);
+		RenderGeometrySection._drawnLink = link?.linkField;
+		if (!hit || !link?.linkArea) return;
+
+		// The area is in the coordinates of the primitives of the object.
+		const origin = VectorPartManagerBase.entryOrigin(
+			data,
+			data.objects.get(hit.id),
+		);
+		if (!origin) return;
+
+		const area = link.linkArea;
+		const context = this.context;
+		Util.ensureValue(app.activeDocument);
+		app.activeDocument.activeLayout.drawInTwips(context, () => {
+			context.save();
+			context.translate(origin.x, origin.y);
+			context.globalAlpha = 0.2;
+			context.fillStyle = RenderGeometrySection.linkColor();
+			context.fill(area);
+			context.restore();
+		});
 	}
 
 	/*
