@@ -597,12 +597,12 @@ OString ScTable::dumpColumnRowGroups(bool bColumns) const
 
 SCCOL ScTable::GetKitFreezeCol() const
 {
-    return maKitFreezeCell.Col();
+    return maKitFreezeCell.nCol;
 }
 
 SCROW ScTable::GetKitFreezeRow() const
 {
-    return maKitFreezeCell.Row();
+    return maKitFreezeCell.nRow;
 }
 
 bool ScTable::SetKitFreezeCol(SCCOL nFreezeCol)
@@ -613,9 +613,9 @@ bool ScTable::SetKitFreezeCol(SCCOL nFreezeCol)
         return false;
     }
 
-    if (maKitFreezeCell.Col() != nFreezeCol)
+    if (maKitFreezeCell.nCol != nFreezeCol)
     {
-        maKitFreezeCell.SetCol(nFreezeCol);
+        maKitFreezeCell.nCol = nFreezeCol;
         return true;
     }
 
@@ -630,9 +630,9 @@ bool ScTable::SetKitFreezeRow(SCROW nFreezeRow)
         return false;
     }
 
-    if (maKitFreezeCell.Row() != nFreezeRow)
+    if (maKitFreezeCell.nRow != nFreezeRow)
     {
-        maKitFreezeCell.SetRow(nFreezeRow);
+        maKitFreezeCell.nRow = nFreezeRow;
         return true;
     }
 

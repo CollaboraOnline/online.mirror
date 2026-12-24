@@ -22,6 +22,7 @@
 #include <tools/gen.hxx>
 #include <tools/color.hxx>
 #include <tools/Guid.hxx>
+#include "address2d.hxx"
 #include "attarray.hxx"
 #include "column.hxx"
 #include "colcontainer.hxx"
@@ -238,7 +239,7 @@ private:
     sc::SparklineList maSparklineList;
     std::vector<ScIgnoredErrors> maIgnoredErrors;
 
-    ScAddress       maKitFreezeCell;
+    sc::Address2D   maKitFreezeCell;
 
     bool            bScenario:1;
     bool            bLayoutRTL:1;
