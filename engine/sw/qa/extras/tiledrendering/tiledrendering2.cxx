@@ -123,6 +123,7 @@
 #include <numrule.hxx>
 #include <SwGrammarMarkUp.hxx>
 #include <section.hxx>
+#include <shellres.hxx>
 #include <tabfrm.hxx>
 #include <txtfrm.hxx>
 #include <viscrs.hxx>
@@ -6069,6 +6070,38 @@ CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testDragDropTextOverShapeHidesDropPos
     CPPUNIT_ASSERT_EQUAL(u"Test1"_ustr, getParagraph(1)->getString());
     CPPUNIT_ASSERT_EQUAL(u"Test2"_ustr, getParagraph(2)->getString());
     CPPUNIT_ASSERT(!aView.m_bOwnCursorAtDropPosition);
+}
+
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testTypingOverFrameWithReferencedCaption)
+{
+    // Given a document with a text frame that holds the caption "Figure 1", a reference to that
+    // caption in the body text, and a fieldmark:
+    SwXTextDocument* pXTextDocument = createDoc("figure-caption-reference.fodt");
+    SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
+    CPPUNIT_ASSERT_EQUAL(u"See Figure 1."_ustr, getParagraph(2)->getString());
+
+    // When the frame is selected and the user types over it:
+    dispatchCommand(mxComponent, u".uno:JumpToNextFrame"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(pWrtShell->IsFrameSelected());
+    VclPtr<vcl::Window> pDocWindow = pXTextDocument->getDocWindow();
+    pDocWindow->PostExtTextInputEvent(VclEventId::ExtTextInput, u"x"_ustr);
+    pDocWindow->PostExtTextInputEvent(VclEventId::EndExtTextInput, u""_ustr);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the frame with the caption is gone, and the reference says that its target is
+    // missing:
+    CPPUNIT_ASSERT_EQUAL(size_t(0), getSwDoc()->GetFlyCount(FLYCNTTYPE_FRM));
+    OUString aExpected("See " + SwViewShell::GetShellRes()->aGetRefField_RefItemNotFound + ".");
+    CPPUNIT_ASSERT_EQUAL(aExpected, getParagraph(2)->getString());
+
+    // And when the typing and the deletion are undone, the frame is back and the reference finds
+    // its caption:
+    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
+    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(size_t(1), getSwDoc()->GetFlyCount(FLYCNTTYPE_FRM));
+    CPPUNIT_ASSERT_EQUAL(u"See Figure 1."_ustr, getParagraph(2)->getString());
 }
 
 CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testDragDropTextOtherViewEditKeepsDropPosition)

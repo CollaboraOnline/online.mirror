@@ -1589,8 +1589,10 @@ SwTextNode* SwGetRefFieldType::FindAnchor(SwDoc* pDoc, const SwMarkName& rRefMar
             if( pFieldType && pFieldType->HasWriterListeners() &&
                 SwGetSetExpType::Sequence & static_cast<SwSetExpFieldType*>(pFieldType)->GetType() )
             {
+                // Only the fields of the document text are targets. Deleted text that the undo
+                // actions keep holds fields as well.
                 std::vector<SwFormatField*> vFields;
-                pFieldType->GatherFields(vFields, false);
+                pFieldType->GatherFields(vFields);
                 for(auto pFormatField: vFields)
                 {
                     SwTextField *const pTextField(pFormatField->GetTextField());
