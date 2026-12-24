@@ -76,6 +76,7 @@ public:
     static bool IsThemeReset() { return GetThemeState() == ThemeState::RESET; }
 
     static bool UseOnlyWhiteDocBackground();
+    static void SetUseOnlyWhiteDocBackground(bool bFlag);
 
     static bool UseBmpForAppBack();
     static OUString GetAppBackBmpFileName();

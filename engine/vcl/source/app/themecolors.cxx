@@ -29,6 +29,13 @@ bool ThemeColors::UseOnlyWhiteDocBackground()
     return officecfg::Office::Common::Appearance::UseOnlyWhiteDocBackground::get();
 }
 
+void ThemeColors::SetUseOnlyWhiteDocBackground(bool bFlag)
+{
+    auto pChange(comphelper::ConfigurationChanges::create());
+    officecfg::Office::Common::Appearance::UseOnlyWhiteDocBackground::set(bFlag, pChange);
+    pChange->commit();
+}
+
 bool ThemeColors::UseBmpForAppBack()
 {
     return officecfg::Office::Common::Appearance::UseBmpForAppBack::get();
