@@ -1698,12 +1698,14 @@ void Document::onUnload(ChildSession& session)
     releaseVectorParts(session, session.getVectorParts());
 
     _loKitDocument->registerCallback(nullptr, nullptr);
-    if (_loKitDocument->getViewsCount() <= 1)
+    // This session is out of _sessions already, so the list holds only the views of the others.
+    const bool lastView = getSessionViewIds().empty();
+    if (lastView)
         unregisterGlobalCallback();
 
     // The engine keeps a document while it has a view, so this last one holds the document
     // open until the next session arrives.
-    if (DOCS_SHARE_PROCESS && _loKitDocument->getViewsCount() <= 1)
+    if (DOCS_SHARE_PROCESS && lastView)
     {
         LOG_INF("Keeping view [" << viewId << "] of document [" << anonymizeUrl(_url)
                                  << "] alive, so the document stays loaded with no session");
@@ -2166,8 +2168,7 @@ void replaceKeysWithPlaceholder(std::string& json, std::initializer_list<std::st
 
 void Document::notifyViewInfo()
 {
-    // Get the list of view ids from the core
-    const std::vector<int> viewIds = getLOKitDocument()->getViewIds();
+    const std::vector<int> viewIds = getSessionViewIds();
 
     const std::map<int, UserInfo> viewInfoMap = getViewInfo();
 
@@ -2330,6 +2331,13 @@ std::shared_ptr<ChildSession> Document::findSessionByViewId(int viewId)
     }
 
     return nullptr;
+}
+
+std::vector<int> Document::getSessionViewIds()
+{
+    std::vector<int> viewIds = getLOKitDocument()->getViewIds();
+    std::erase_if(viewIds, [this](int viewId) { return !findSessionByViewId(viewId); });
+    return viewIds;
 }
 
 #if !defined(MACOSAPP) && !defined(QTAPP) && !defined(_WIN32) && !defined(IOS) && !defined(__ANDROID__)

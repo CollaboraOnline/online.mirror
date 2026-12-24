@@ -202,13 +202,36 @@ void KitHelper::setEditMode(int nMode, vcl::ITiledRenderable* pDoc)
     pDoc->setEditMode(nMode);
 }
 
+namespace
+{
+void lcl_destroyViewLater(void* pViewId, void*)
+{
+    KitHelper::destroyView(static_cast<int>(reinterpret_cast<sal_IntPtr>(pViewId)));
+}
+}
+
 void KitHelper::destroyView(int nId)
 {
     if (SfxViewShell* pViewShell = getViewOfId(nId))
     {
+        SfxViewFrame& rViewFrame = pViewShell->GetViewFrame();
+        vcl::Window* pFrameWindow = rViewFrame.GetWindow().GetFrameWindow();
+        if (vcl::HasSyncDialog(pFrameWindow))
+        {
+            // The code that runs a dialog of the view waits in its synchronous Execute and still
+            // uses the view. Ending the dialogs lets that code return, and the view closes on a
+            // later turn of the main loop. A dialog of another view can run on top, and then
+            // Execute of this view returns only after the one of the other view. So each Execute
+            // that returns gives the view another try to close, and the main loop is free to
+            // handle the input of the other users until then.
+            vcl::EndAllDialogs(pFrameWindow);
+            vcl::PostUserEventAfterSyncDialog(LINK_NONMEMBER(
+                reinterpret_cast<void*>(static_cast<sal_IntPtr>(nId)), lcl_destroyViewLater));
+            return;
+        }
+
         sfx2::AutoCorrectDialog::ViewClosing(pViewShell->GetViewShellId());
         pViewShell->SetKitAccessibilityState(false);
-        SfxViewFrame& rViewFrame = pViewShell->GetViewFrame();
         SfxRequest aRequest(rViewFrame, SID_CLOSEWIN);
         rViewFrame.Exec_Impl(aRequest);
     }

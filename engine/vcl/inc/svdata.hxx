@@ -391,6 +391,8 @@ struct ImplSVData
     /// Parents of the dialogs of all views whose synchronous Execute() has not returned yet,
     /// innermost last.
     std::vector<VclPtr<vcl::Window>> maSyncExecuteParents;
+    /// Links to post as user events when the next synchronous Execute() returns, in any view.
+    std::vector<Link<void*, void>> maAfterSyncExecute;
     ImplSVCtrlData          maCtrlData;                     // Data for Control classes
     ImplSVHelpData*         mpHelpData;                     // Data for Help classes
     ImplSVNWFData           maNWFData;

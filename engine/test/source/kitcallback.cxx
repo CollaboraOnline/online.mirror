@@ -164,7 +164,9 @@ void TestKitCallbackWrapper::flushKitData()
         viewShell = SfxViewShell::GetFirst(false, [data](const SfxViewShell& shell) {
             return shell.GetViewShellId().get() == data.sourceViewId;
         });
-        assert(viewShell != nullptr);
+        // The data of a view that has closed since is dropped, as the flush of a real client does.
+        if (!viewShell)
+            continue;
         std::optional<OString> payload = viewShell->getKitPayload(data.type, data.viewId);
         if (payload)
             viewCallbackWithViewId(data.type, *payload, data.viewId);

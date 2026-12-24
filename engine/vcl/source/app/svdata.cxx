@@ -492,6 +492,8 @@ void ImplSVData::dumpState(rtl::OStringBuffer &rState)
 
     rState.append("\nSyncExecuteParents:\t");
     rState.append(static_cast<sal_Int32>(maSyncExecuteParents.size()));
+    rState.append("\nAfterSyncExecute:\t");
+    rState.append(static_cast<sal_Int32>(maAfterSyncExecute.size()));
 
     for (CacheOwner* pCacheOwner : maCacheOwners)
         pCacheOwner->dumpState(rState);

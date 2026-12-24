@@ -469,8 +469,9 @@ struct HeldUpload
 class TwoEditorsTest : public WopiTestServer
 {
 protected:
-    explicit TwoEditorsTest(const std::string& name)
-        : WopiTestServer(name)
+    explicit TwoEditorsTest(const std::string& name,
+                            const std::string& filenameOrContents = "Hello, world")
+        : WopiTestServer(name, filenameOrContents)
     {
     }
 
@@ -965,6 +966,108 @@ public:
     }
 };
 
+/// A view that leaves while its Hyphenation dialog is open drops out of the view list that the
+/// other views get.
+class UnitLeaveWithDialogOpen : public TwoEditorsTest
+{
+    STATE_ENUM(Phase, LoadFirst, WaitFirstLoaded, LoadSecond, WaitSecondLoaded, WaitDialog,
+               LeaveSecond, WaitViewInfo, Done)
+    _phase;
+
+    /// The number of views loaded. Touched on the broker's thread only.
+    std::size_t _viewCount;
+
+    /// A paragraph of long English words, so hyphenation finds a word to hyphenate.
+    static std::string longWords()
+    {
+        std::string text;
+        for (int i = 0; i < 20; ++i)
+            text += "internationalization extraordinarily ";
+        return text;
+    }
+
+public:
+    UnitLeaveWithDialogOpen()
+        : TwoEditorsTest("UnitLeaveWithDialogOpen", longWords())
+        , _phase(Phase::LoadFirst)
+        , _viewCount(0)
+    {
+    }
+
+    void onDocBrokerViewLoaded(const std::string& /*docKey*/,
+                               const std::shared_ptr<ClientSession>& session) override
+    {
+        ++_viewCount;
+        TST_LOG("View #" << _viewCount << " [" << session->getId() << "] loaded with view id "
+                         << session->getKitViewId());
+
+        if (_viewCount == 1 && _phase == Phase::WaitFirstLoaded)
+        {
+            TRANSITION_STATE(_phase, Phase::LoadSecond);
+        }
+        else if (_viewCount == 2 && _phase == Phase::WaitSecondLoaded)
+        {
+            TRANSITION_STATE(_phase, Phase::WaitDialog);
+            WSD_CMD_BY_CONNECTION_INDEX(1, "uno .uno:Hyphenate");
+        }
+    }
+
+    bool onFilterSendWebSocketMessage(const std::string_view message, const WSOpCode /*code*/,
+                                      const bool /*flush*/, int& /*unitReturn*/) override
+    {
+        if (_phase == Phase::WaitDialog && message.starts_with("window:") &&
+            message.find("\"action\":\"created\"") != std::string_view::npos)
+        {
+            TST_LOG("The dialog opened: [" << message << ']');
+            TRANSITION_STATE(_phase, Phase::LeaveSecond);
+        }
+        else if (_phase == Phase::WaitViewInfo && message.starts_with("viewinfo:"))
+        {
+            TST_LOG("View list after the second view left: [" << message << ']');
+            Poco::JSON::Parser parser;
+            Poco::JSON::Array::Ptr views =
+                parser.parse(std::string(message.substr(9))).extract<Poco::JSON::Array::Ptr>();
+            LOK_ASSERT_EQUAL_MESSAGE("Expected only the first view in the view list",
+                                     std::size_t(1), views->size());
+            TRANSITION_STATE(_phase, Phase::Done);
+            passTest("The view that left is not in the view list");
+        }
+
+        return false;
+    }
+
+    void invokeWSDTest() override
+    {
+        switch (_phase)
+        {
+            case Phase::LoadFirst:
+            {
+                TRANSITION_STATE(_phase, Phase::WaitFirstLoaded);
+                loadFirstView();
+                break;
+            }
+            case Phase::LoadSecond:
+            {
+                TRANSITION_STATE(_phase, Phase::WaitSecondLoaded);
+                loadSecondView();
+                break;
+            }
+            case Phase::LeaveSecond:
+            {
+                TRANSITION_STATE(_phase, Phase::WaitViewInfo);
+                deleteSocketAt(1);
+                break;
+            }
+            case Phase::WaitFirstLoaded:
+            case Phase::WaitSecondLoaded:
+            case Phase::WaitDialog:
+            case Phase::WaitViewInfo:
+            case Phase::Done:
+                break;
+        }
+    }
+};
+
 /// A view that finishes loading while the last other view leaves with an exit save keeps the
 /// document. The first view edits and closes while the second view loads, and the second view
 /// loads while the exit upload of the first runs.
@@ -1238,13 +1341,14 @@ public:
 
 UnitBase** unit_create_wsd_multi(void)
 {
-    return new UnitBase*[10]{ new SecondJoinQuitNormal(),
+    return new UnitBase*[11]{ new SecondJoinQuitNormal(),
                               new SecondJoinQuitEarly(),
                               new SecondJoinWhileFirstQuit(),
                               new UnitRemoveSessionOnce(),
                               new UnitSendQueueFullSaves(),
                               new UnitLeaveDuringUpload(),
                               new UnitRemoveView(),
+                              new UnitLeaveWithDialogOpen(),
                               new UnitLoadDuringExitUpload(),
                               new UnitExitSaveThroughLeavingView(),
                               nullptr };

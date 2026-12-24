@@ -1108,10 +1108,15 @@ short Dialog::Execute()
 
     // The parent takes no input from any view until Execute returns. The caller continues with the
     // parent only then, which is later than EndDialog.
-    std::vector<VclPtr<vcl::Window>>& rSyncExecuteParents = ImplGetSVData()->maSyncExecuteParents;
-    rSyncExecuteParents.emplace_back(GetParent());
-    comphelper::ScopeGuard aParentGuard(
-        [&rSyncExecuteParents]() { rSyncExecuteParents.pop_back(); });
+    ImplSVData* pSVData = ImplGetSVData();
+    pSVData->maSyncExecuteParents.emplace_back(GetParent());
+    comphelper::ScopeGuard aParentGuard([pSVData]() {
+        pSVData->maSyncExecuteParents.pop_back();
+        const std::vector<Link<void*, void>> aLinks
+            = std::exchange(pSVData->maAfterSyncExecute, {});
+        for (const Link<void*, void>& rLink : aLinks)
+            Application::PostUserEvent(rLink);
+    });
 
     // Yield util EndDialog is called or dialog gets destroyed
     // (the latter should not happen, but better safe than sorry
@@ -1289,6 +1294,25 @@ namespace vcl
         }
     }
 
+    bool HasSyncDialog(const vcl::Window* pWindow)
+    {
+        if (!pWindow || pWindow->isDisposed())
+            return false;
+        for (const VclPtr<vcl::Window>& pParent : ImplGetSVData()->maSyncExecuteParents)
+        {
+            if (pParent && !pParent->isDisposed() && pWindow->IsWindowOrChild(pParent, true))
+                return true;
+        }
+        return false;
+    }
+
+    void PostUserEventAfterSyncDialog(const Link<void*, void>& rLink)
+    {
+        ImplSVData* pSVData = ImplGetSVData();
+        assert(!pSVData->maSyncExecuteParents.empty() && "no Execute is running that could return");
+        pSVData->maAfterSyncExecute.push_back(rLink);
+    }
+
     bool IsBlockedBySyncDialog(const vcl::Window* pWindow)
     {
         if (!pWindow || pWindow->isDisposed())
@@ -1298,12 +1322,7 @@ namespace vcl
         const vcl::Window* pTopWindow = pWindow->GetSystemWindow();
         if (!pTopWindow || !pTopWindow->IsDialog())
             return false;
-        for (const VclPtr<vcl::Window>& pParent : ImplGetSVData()->maSyncExecuteParents)
-        {
-            if (pParent && !pParent->isDisposed() && pTopWindow->IsWindowOrChild(pParent, true))
-                return true;
-        }
-        return false;
+        return HasSyncDialog(pTopWindow);
     }
 
     void CloseTopLevel(vcl::Window* pWindow)

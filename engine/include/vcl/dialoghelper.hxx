@@ -7,6 +7,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+#include <tools/link.hxx>
 #include <vcl/dllapi.h>
 
 namespace vcl
@@ -31,6 +32,12 @@ VCL_DLLPUBLIC void CloseTopLevel(vcl::Window* pDialog);
 /// Whether pWindow belongs to a dialog that is the parent, or an ancestor of the parent, of a
 /// dialog in any view whose synchronous Execute has not returned yet.
 VCL_DLLPUBLIC bool IsBlockedBySyncDialog(const vcl::Window* pWindow);
+/// Whether pWindow, or a window inside it, is the parent of a dialog whose synchronous Execute has
+/// not returned yet.
+VCL_DLLPUBLIC bool HasSyncDialog(const vcl::Window* pWindow);
+/// Posts rLink as a user event once, when the next synchronous Execute of a dialog in any view
+/// returns. At least one such Execute has to be running.
+VCL_DLLPUBLIC void PostUserEventAfterSyncDialog(const Link<void*, void>& rLink);
 /// Pre-loads all modules containing UI information
 VCL_DLLPUBLIC void VclBuilderPreload();
 }

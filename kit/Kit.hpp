@@ -464,6 +464,10 @@ public:
 
     std::shared_ptr<ChildSession> findSessionByViewId(int viewId);
 
+    /// The ids of the document's views that belong to a session, in the order of the engine. A
+    /// view with no session is closing, or is the view kept while the document has no session.
+    std::vector<int> getSessionViewIds();
+
     /// Keeps the copy the server staged at path for the linked file with the given id, as the
     /// file the engine reads, and removes the copy of that file it kept before.
     void keepLinkedFileCopy(const std::string& id, const std::string& path);

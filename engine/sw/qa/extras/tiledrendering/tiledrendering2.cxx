@@ -18,6 +18,7 @@
 
 #include <boost/property_tree/json_parser.hpp>
 
+#include <com/sun/star/linguistic2/XHyphenator.hpp>
 #include <com/sun/star/text/SectionFileLink.hpp>
 #include <com/sun/star/text/XTextSectionsSupplier.hpp>
 #include <com/sun/star/util/URLTransformer.hpp>
@@ -27,6 +28,8 @@
 #include <editeng/eeitem.hxx>
 #include <editeng/shdditem.hxx>
 #include <editeng/fontitem.hxx>
+#include <editeng/langitem.hxx>
+#include <editeng/unolingu.hxx>
 #include <editeng/wghtitem.hxx>
 #include <COKit/COKitTypes.hxx>
 #include <sfx2/cokitfilepicker.hxx>
@@ -56,6 +59,7 @@
 #include <svx/seclabel/SecLabelStore.hxx>
 #include <i18nlangtag/languagetag.hxx>
 #include <vcl/jsdialog/executor.hxx>
+#include <vcl/idle.hxx>
 #include <vcl/keycodes.hxx>
 #include <vcl/region.hxx>
 #include <tools/json_writer.hxx>
@@ -76,6 +80,7 @@
 #include <vcl/transfer.hxx>
 #include <unotxdoc.hxx>
 #include <vcl/BitmapReadAccess.hxx>
+#include <vcl/dialoghelper.hxx>
 #include <VectorPart.hxx>
 #include <itabenum.hxx>
 #include <viewopt.hxx>
@@ -3262,6 +3267,169 @@ CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yContextRowsPastTableWindow)
                 CPPUNIT_ASSERT(!rParagraph.second.get_value<std::string>().starts_with("Row "));
         }
     }
+}
+
+/// A function that runs once as a user event of the main loop.
+class MainLoopJob
+{
+public:
+    explicit MainLoopJob(std::function<void()> aFunction)
+        : maFunction(std::move(aFunction))
+    {
+    }
+
+    void post() { Application::PostUserEvent(LINK(this, MainLoopJob, Run)); }
+
+    bool isCalled() const { return mbCalled; }
+
+private:
+    DECL_LINK(Run, void*, void);
+
+    std::function<void()> maFunction;
+    bool mbCalled = false;
+};
+
+IMPL_LINK_NOARG(MainLoopJob, Run, void*, void)
+{
+    mbCalled = true;
+    maFunction();
+}
+
+vcl::Window* getFrameWindow(int nView)
+{
+    return KitHelper::getViewOfId(nView)->GetViewFrame().GetWindow().GetFrameWindow();
+}
+
+/// Closes a view the way the kit does when its user leaves: the view stops sending callbacks, then
+/// it is closed.
+void closeViewOfLeavingUser(std::optional<SwTestViewCallback>& rCallback, int nView)
+{
+    KitHelper::setView(nView);
+    rCallback.reset();
+    KitHelper::destroyView(nView);
+}
+
+bool hasEnglishHyphenation()
+{
+    uno::Reference<linguistic2::XHyphenator> xHyphenator = LinguMgr::GetHyphenator();
+    return xHyphenator->hasLocale(lang::Locale(u"en"_ustr, u"US"_ustr, OUString()));
+}
+
+/// Inserts a paragraph of long English words, so hyphenation finds a word to hyphenate.
+void insertLongEnglishWords(SwWrtShell& rWrtShell)
+{
+    SvxLanguageItem aLanguage(LANGUAGE_ENGLISH_US, RES_CHRATR_LANGUAGE);
+    rWrtShell.SetDefault(aLanguage);
+    for (int i = 0; i < 20; ++i)
+        rWrtShell.Insert(u"internationalization extraordinarily "_ustr);
+}
+
+void hyphenate(int nView, bool bSynchron)
+{
+    KitHelper::setView(nView);
+    uno::Reference<frame::XFrame> xFrame
+        = KitHelper::getViewOfId(nView)->GetViewFrame().GetFrame().GetFrameInterface();
+    cpo::uno::Sequence<beans::PropertyValue> aPropertyValues
+        = { comphelper::makePropertyValue(u"SynchronMode"_ustr, bSynchron) };
+    comphelper::dispatchCommand(u".uno:Hyphenate"_ustr, xFrame, aPropertyValues);
+}
+
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testViewClosesWhileItsHyphenationDialogIsOpen)
+{
+    if (!hasEnglishHyphenation())
+        return;
+
+    // Given a paragraph of long English words, open in two views:
+    SwXTextDocument* pXTextDocument = createDoc();
+    int nView1 = KitHelper::getCurrentView();
+    SwTestViewCallback aView1;
+    SwWrtShell* pWrtShell1 = getSwDocShell()->GetWrtShell();
+    insertLongEnglishWords(*pWrtShell1);
+    KitHelper::createView();
+    int nView2 = KitHelper::getCurrentView();
+    std::optional<SwTestViewCallback> oView2(std::in_place);
+    pXTextDocument->initializeForTiledRendering({});
+    Scheduler::ProcessEventsToIdle();
+    getSwDocShell()->GetView()->GetWrtShell().SttEndDoc(/*bStt=*/true);
+
+    // When the second view starts hyphenation, and the view is closed while the hyphenation dialog
+    // waits for an answer:
+    hyphenate(nView2, /*bSynchron=*/false);
+    bool bDialogOpen = false;
+    MainLoopJob aCloser([&]() {
+        bDialogOpen = vcl::HasSyncDialog(getFrameWindow(nView2));
+        closeViewOfLeavingUser(oView2, nView2);
+    });
+    aCloser.post();
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(aCloser.isCalled());
+    CPPUNIT_ASSERT(bDialogOpen);
+
+    // Then the dialog ends, the second view is closed after it, and the first view stays and takes
+    // typing:
+    CPPUNIT_ASSERT_EQUAL(static_cast<std::size_t>(1), KitHelper::getViewsCount(0));
+    KitHelper::setView(nView1);
+    pWrtShell1->SttEndDoc(/*bStt=*/true);
+    pWrtShell1->Insert(u"A"_ustr);
+    CPPUNIT_ASSERT(pWrtShell1->GetCursor()->GetPointNode().GetTextNode()->GetText().startsWith(
+        "Ainternationalization"));
+}
+
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testViewClosesUnderDialogOfOtherView)
+{
+    if (!hasEnglishHyphenation())
+        return;
+
+    // Given a paragraph of long English words, open in two views:
+    SwXTextDocument* pXTextDocument = createDoc();
+    int nView1 = KitHelper::getCurrentView();
+    SwTestViewCallback aView1;
+    insertLongEnglishWords(*getSwDocShell()->GetWrtShell());
+    KitHelper::createView();
+    int nView2 = KitHelper::getCurrentView();
+    std::optional<SwTestViewCallback> oView2(std::in_place);
+    pXTextDocument->initializeForTiledRendering({});
+    Scheduler::ProcessEventsToIdle();
+    getSwDocShell()->GetView()->GetWrtShell().SttEndDoc(/*bStt=*/true);
+
+    // When the second view has its hyphenation dialog open, the first view gets the message that
+    // hyphenation is already active on top of it, and the second view is closed:
+    hyphenate(nView2, /*bSynchron=*/false);
+    MainLoopJob aOtherView([&]() { hyphenate(nView1, /*bSynchron=*/true); });
+    aOtherView.post();
+    bool bBothDialogsOpen = false;
+    bool bIdleRan = false;
+    bool bMessageStaysOpen = false;
+    MainLoopJob aCloser([&]() {
+        bBothDialogsOpen = vcl::HasSyncDialog(getFrameWindow(nView1))
+                           && vcl::HasSyncDialog(getFrameWindow(nView2));
+        closeViewOfLeavingUser(oView2, nView2);
+
+        // The main loop runs an idle only when no user event is left. The number of turns is
+        // limited, so a main loop that never gets there fails the test.
+        Idle aIdle("testViewClosesUnderDialogOfOtherView");
+        aIdle.SetPriority(TaskPriority::HIGHEST);
+        aIdle.Start();
+        for (int i = 0; i < 1000 && aIdle.IsActive(); ++i)
+            Application::Reschedule();
+        bIdleRan = !aIdle.IsActive();
+
+        // The user of the first view answers the message.
+        bMessageStaysOpen = vcl::HasSyncDialog(getFrameWindow(nView1));
+        KitHelper::setView(nView1);
+        vcl::EndAllDialogs(getFrameWindow(nView1));
+    });
+    aCloser.post();
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(aCloser.isCalled());
+    CPPUNIT_ASSERT(bBothDialogsOpen);
+
+    // Then the main loop goes on with its other work while the message is open, and the second view
+    // is closed after the message is answered:
+    CPPUNIT_ASSERT(bIdleRan);
+    CPPUNIT_ASSERT(bMessageStaysOpen);
+    CPPUNIT_ASSERT_EQUAL(static_cast<std::size_t>(1), KitHelper::getViewsCount(0));
+    CPPUNIT_ASSERT(KitHelper::getViewOfId(nView1));
 }
 
 CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yContextReachesEntriesOnceLaidOut)
