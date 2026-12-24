@@ -1142,7 +1142,7 @@ class MouseControl extends CanvasSectionObject {
 		selection is left as it is. A click in the text of the running edit is the engine's.
 		Answers whether there was a hyperlink to open.
 	*/
-	private followLinkAt(
+	public followLinkAt(
 		point: cool.SimplePoint,
 		buttons: number,
 		modifier: number,

@@ -370,4 +370,105 @@ describe('MouseControl: a Ctrl+click on the text of an object', function () {
 			window.L.Browser.mac = mac;
 		}
 	});
+
+	// A mouse event with the keys of that modifier held.
+	function eventWith(modifier: number): any {
+		return {
+			shiftKey: false,
+			ctrlKey: (modifier & app.UNOModifier.CTRL) !== 0,
+			altKey: false,
+			metaKey: (modifier & app.UNOModifier.CTRLMAC) !== 0,
+			stopPropagation: () => {},
+		};
+	}
+
+	// What a click on the selected object does: it opens the hyperlink under it, or the
+	// selection answers it, or the handle that the press took does.
+	function clickOnTheSelection(
+		x: number,
+		modifier: number,
+		onAHandle: boolean = false,
+	): 'link' | 'selection' | 'handle' {
+		const savedDocument = app.activeDocument;
+		app.activeDocument = {
+			mouseControl: Object.create(MouseControl.prototype),
+		} as any;
+		let answer: 'link' | 'selection' | 'handle' = 'handle';
+		const selection = Object.create(SelectionSection.prototype);
+		selection.inTheDocument = (point: any) => ({ x: point.pX, y: point.pY });
+		selection.stopPropagating = () => {};
+		selection.pressedAHandle = onAHandle;
+		// The object under the press answers the click of the selection.
+		selection.pressedGroup = {
+			answersTheClick: () => {
+				answer = 'selection';
+				return true;
+			},
+		};
+		try {
+			selection.onClick({ pX: x, pY: 500 }, eventWith(modifier));
+		} finally {
+			app.activeDocument = savedDocument;
+		}
+		return opened.length ? 'link' : answer;
+	}
+
+	it('opens the hyperlink of the selected object under a Ctrl+click', function () {
+		nodeassert.strictEqual(
+			clickOnTheSelection(500, app.UNOModifier.CTRL),
+			'link',
+		);
+		nodeassert.deepStrictEqual(opened, ['https://example.org']);
+		nodeassert.strictEqual(selected, 0);
+	});
+
+	it('leaves a plain click on the hyperlink of the selected object to the selection', function () {
+		nodeassert.strictEqual(clickOnTheSelection(500, 0), 'selection');
+		nodeassert.deepStrictEqual(opened, []);
+	});
+
+	it('leaves a Ctrl+click on a handle of the selected object to the handle', function () {
+		nodeassert.strictEqual(
+			clickOnTheSelection(500, app.UNOModifier.CTRL, true),
+			'handle',
+		);
+		nodeassert.deepStrictEqual(opened, []);
+	});
+
+	it('leaves a Ctrl+click on other text of the selected object to the selection', function () {
+		nodeassert.strictEqual(
+			clickOnTheSelection(1500, app.UNOModifier.CTRL),
+			'selection',
+		);
+		nodeassert.deepStrictEqual(opened, []);
+	});
+
+	it('moves the selected object for a Ctrl+drag from its hyperlink', function () {
+		const move = { tookHoldAt: () => {} };
+		let handedOn = false;
+		const selection = Object.create(SelectionSection.prototype);
+		selection.myTopLeft = [0, 0];
+		selection.inTheDocument = (point: any) => ({ x: point.pX, y: point.pY });
+		selection.handleAt = () => undefined;
+		selection.pathGroup = () => undefined;
+		selection.isAddingAPathPoint = () => false;
+		selection.onTheEditedText = () => false;
+		selection.handToTheMouseControl = () => {
+			handedOn = true;
+		};
+		selection.groups = () => [
+			{ takesAPress: () => true, interactionForThePlace: () => move },
+		];
+		selection.stopPropagating = () => {};
+		selection.endTheRest = () => {};
+
+		selection.onMouseDown(
+			{ pX: 500, pY: 500 },
+			eventWith(app.UNOModifier.CTRL),
+		);
+
+		// The press begins the move of the selection, which copies the object for Ctrl.
+		nodeassert.strictEqual(selection.interaction, move);
+		nodeassert.strictEqual(handedOn, false);
+	});
 });

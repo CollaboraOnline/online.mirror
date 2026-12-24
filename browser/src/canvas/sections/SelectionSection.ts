@@ -4487,6 +4487,17 @@ abstract class SelectionSection extends CanvasSectionObject {
 		*/
 		if (this.pressedAHandle) return;
 
+		// A click with the key that follows hyperlinks opens the hyperlink under it, and the
+		// selection stays as it is.
+		if (
+			app.activeDocument?.mouseControl?.followLinkAt(
+				this.inTheDocument(point),
+				app.LOButtons.left,
+				MouseControl.readModifier(e),
+			)
+		)
+			return;
+
 		// The group that took the press may answer the click itself, as the cells of a table
 		// answer Shift and a click.
 		if (
