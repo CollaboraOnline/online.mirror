@@ -111,6 +111,51 @@ describe('MouseControl: a click shown here', function () {
 	});
 });
 
+describe('MouseControl: the modifier keys held', function () {
+	let savedMouseControl: any;
+	let savedTiles: any;
+
+	useMouseMessageCodes();
+	beforeEach(function () {
+		savedMouseControl = (app.CSections as any).MouseControl;
+		savedTiles = (app.CSections as any).Tiles;
+		// The places of the sections, which the tests leave out. The values are those of
+		// CanvasSectionProps.js.
+		(app.CSections as any).MouseControl = {
+			name: 'mouse-control',
+			zIndex: 5,
+			processingOrder: 72,
+			drawingOrder: 51,
+		};
+		(app.CSections as any).Tiles = {
+			name: 'tiles',
+			zIndex: 5,
+			processingOrder: 60,
+			drawingOrder: 50,
+		};
+	});
+	afterEach(function () {
+		(app.CSections as any).MouseControl = savedMouseControl;
+		(app.CSections as any).Tiles = savedTiles;
+	});
+
+	it('are let go when the window loses focus', function () {
+		const control = new MouseControl('mouse control under test');
+		(control as any).followTheLassoPointer = () => {};
+		try {
+			window.dispatchEvent(
+				new window.KeyboardEvent('keydown', { key: 'Control', ctrlKey: true }),
+			);
+			nodeassert.strictEqual((control as any).keysHeld, app.UNOModifier.CTRL);
+
+			window.dispatchEvent(new window.Event('blur'));
+			nodeassert.strictEqual((control as any).keysHeld, 0);
+		} finally {
+			control.onRemove();
+		}
+	});
+});
+
 describe('SelectionSection: a press after one on the edited text', function () {
 	let savedFollowTheGroupButtons: () => void;
 	let handedOn: string[];

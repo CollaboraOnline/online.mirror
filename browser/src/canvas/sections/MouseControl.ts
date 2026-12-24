@@ -98,21 +98,32 @@ class MouseControl extends CanvasSectionObject {
 	private keysHeld: number = 0;
 	/// Follows the modifier keys, so the pointer shows at once what a drag would do.
 	private keyFollower: (event: KeyboardEvent) => void;
+	/// Lets go of the modifier keys when the window loses focus. The release of a key in another
+	/// window never reaches this one.
+	private focusLoser: () => void;
 
 	constructor(name: string) {
 		super(name);
 		this.keyFollower = (event: KeyboardEvent) => {
 			if (['Shift', 'Control', 'Alt', 'Meta'].indexOf(event.key) < 0) return;
-			this.keysHeld = Interaction.modifiersOf(event);
-			this.followTheLassoPointer();
+			this.followTheKeys(Interaction.modifiersOf(event));
 		};
+		this.focusLoser = () => this.followTheKeys(0);
 		window.addEventListener('keydown', this.keyFollower, true);
 		window.addEventListener('keyup', this.keyFollower, true);
+		window.addEventListener('blur', this.focusLoser);
 	}
 
 	onRemove(): void {
 		window.removeEventListener('keydown', this.keyFollower, true);
 		window.removeEventListener('keyup', this.keyFollower, true);
+		window.removeEventListener('blur', this.focusLoser);
+	}
+
+	/// Takes these as the modifier keys held, and shows at once what a drag would do with them.
+	private followTheKeys(keys: number): void {
+		this.keysHeld = keys;
+		this.followTheLassoPointer();
 	}
 
 	static readModifier(e: MouseEvent) {
