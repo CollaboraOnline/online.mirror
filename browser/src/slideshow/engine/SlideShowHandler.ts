@@ -317,9 +317,13 @@ class SlideShowHandler {
 				)
 					.map((el: Element) => el.textContent.trim())
 					.filter((s: string) => s.length > 0);
-				a11yContainer.textContent =
+				const text =
 					aBlocks.length ? aBlocks.join('. ') : a11yContainer.textContent;
+				a11yContainer.textContent = text;
 				canvas.appendChild(a11yContainer);
+				if (this.presenter._map.presenterConsole?._active) {
+					this.presenter._map.presenterConsole.announceA11y(text);
+				}
 			}
 		}
 	}

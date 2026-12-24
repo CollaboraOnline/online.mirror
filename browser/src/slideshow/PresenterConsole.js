@@ -124,9 +124,28 @@ class PresenterConsole {
                                 </main>
                                 <footer>
                                 </footer>
+				<div id="a11y-live-region" aria-live="assertive" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"></div>
 			</body>
 			</html>
 			`;
+	}
+
+	announceA11y(text) {
+		if (!text) return;
+		if (!this._proxyPresenter || this._proxyPresenter.closed) {
+			this._pendingA11yText = text;
+			return;
+		}
+		const region =
+			this._proxyPresenter.document.getElementById('a11y-live-region');
+		if (!region) {
+			this._pendingA11yText = text;
+			return;
+		}
+		region.replaceChildren();
+		const msg = this._proxyPresenter.document.createElement('div');
+		msg.textContent = text;
+		region.appendChild(msg);
 	}
 
 	// Each slide has a preview id of its own, so a preview that is drawn again later, for example
@@ -295,6 +314,12 @@ class PresenterConsole {
 		this._proxyPresenter.document.close();
 		this._proxyPresenter.document.title =
 			_('Presenter View') + ': ' + document.title;
+
+		if (this._pendingA11yText) {
+			const pending = this._pendingA11yText;
+			this._pendingA11yText = null;
+			this.announceA11y(pending);
+		}
 
 		this._currentSlideCanvas = this._proxyPresenter.document.querySelector(
 			'#current-presentation',
@@ -1523,6 +1548,7 @@ class PresenterConsole {
 			delete this._slideMirror;
 		}
 
+		this._pendingA11yText = null;
 		delete this._proxyPresenter;
 		delete this._currentIndex;
 		delete this._lastIndex;
