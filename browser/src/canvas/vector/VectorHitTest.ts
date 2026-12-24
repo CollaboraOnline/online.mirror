@@ -71,6 +71,13 @@ namespace cool {
 		toleranceY: number;
 	}
 
+	/// The box that the glyphs of a text portion occupy, with the baseline at y 0 and the glyphs
+	/// starting at x 0, and the matrix that puts that box where the portion is written.
+	interface GlyphBox {
+		box: Range2D;
+		placement: Matrix2D;
+	}
+
 	/// An entry of a part whose box holds an asked point.
 	export interface EntryAtPoint {
 		id: number;
@@ -693,35 +700,43 @@ namespace cool {
 			return hit;
 		}
 
-		/// A text is hit inside the area its glyphs occupy, measured for the font the portion
-		/// names, the way the engine uses the area a text portion covers.
-		private static isInText(
+		/*
+			The box that the glyphs of a text portion occupy on their baseline, measured for the
+			font the portion names, and what puts the baseline where the portion is written.
+			Nothing for a portion with no text or no size.
+		*/
+		private static glyphBoxOf(
 			primitive: TextSimplePortionPrimitive,
-			position: HitPosition,
-		): boolean {
+		): GlyphBox | undefined {
 			const context = VectorHitTest.context();
-			if (!context || !primitive.text) return false;
+			if (!context || !primitive.text) return undefined;
 
 			const start = primitive.textPosition ?? 0;
 			const length = primitive.textLength ?? primitive.text.length - start;
 			const text = primitive.text.substring(start, start + length);
-			if (!text) return false;
+			if (!text) return undefined;
 
 			const fontSize = primitive.fontSize ?? 0;
-			if (!(fontSize > 0)) return false;
+			if (!(fontSize > 0)) return undefined;
 
 			const glyphs =
 				Matrix2D.fromArray(primitive.matrix) ??
 				Matrix2D.IDENTITY.scale(fontSize, fontSize);
 
+			context.font = `${primitive.italic ? 'italic' : 'normal'} ${fontSize}px "${primitive.familyname ?? 'sans-serif'}"`;
+			const metrics = context.measureText(text);
+			// A font that does not report where it reaches above and below the baseline is taken to
+			// fill its own size.
+			const ascent = metrics.fontBoundingBoxAscent ?? fontSize * 0.8;
+			const descent = metrics.fontBoundingBoxDescent ?? fontSize * 0.2;
+
 			/*
 				The matrix carries the font size in its scale, so dividing it out leaves what
-				rotates, shears and flips the glyphs. The point goes the other way through that,
-				which puts it where the glyphs sit on their baseline.
+				rotates, shears and flips the glyphs.
 			*/
-			const local = VectorHitTest.positionThrough(
-				position,
-				new Matrix2D(
+			return {
+				box: new Range2D(0, -ascent, metrics.width, descent),
+				placement: new Matrix2D(
 					glyphs.a / fontSize,
 					glyphs.b / fontSize,
 					glyphs.c / fontSize,
@@ -729,15 +744,21 @@ namespace cool {
 					glyphs.e,
 					glyphs.f,
 				),
-			);
+			};
+		}
 
-			context.font = `${primitive.italic ? 'italic' : 'normal'} ${fontSize}px "${primitive.familyname ?? 'sans-serif'}"`;
-			const metrics = context.measureText(text);
-			const width = metrics.width;
-			// A font that does not report where it reaches above and below the baseline is taken to
-			// fill its own size.
-			const ascent = metrics.fontBoundingBoxAscent ?? fontSize * 0.8;
-			const descent = metrics.fontBoundingBoxDescent ?? fontSize * 0.2;
+		/// A text is hit inside the area its glyphs occupy, the way the engine uses the area a text
+		/// portion covers.
+		private static isInText(
+			primitive: TextSimplePortionPrimitive,
+			position: HitPosition,
+		): boolean {
+			const glyphs = VectorHitTest.glyphBoxOf(primitive);
+			if (!glyphs) return false;
+
+			// The point goes the other way through the placement, which puts it where the glyphs
+			// sit on their baseline.
+			const local = VectorHitTest.positionThrough(position, glyphs.placement);
 
 			/*
 				The box the glyphs occupy, reached from as far as the tolerance says on each axis.
@@ -747,10 +768,10 @@ namespace cool {
 			*/
 			const box = VectorHitTest.pathOfRange(
 				new Range2D(
-					-local.toleranceX,
-					-ascent - local.toleranceY,
-					width + local.toleranceX,
-					descent + local.toleranceY,
+					glyphs.box.minX - local.toleranceX,
+					glyphs.box.minY - local.toleranceY,
+					glyphs.box.maxX + local.toleranceX,
+					glyphs.box.maxY + local.toleranceY,
 				),
 			);
 
