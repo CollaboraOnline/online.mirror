@@ -111,6 +111,53 @@ describe('MouseControl: a click shown here', function () {
 	});
 });
 
+describe('SelectionSection: a press after one on the edited text', function () {
+	let savedFollowTheGroupButtons: () => void;
+	let handedOn: string[];
+
+	beforeEach(function () {
+		savedFollowTheGroupButtons = GraphicSelection.followTheGroupButtons;
+		GraphicSelection.followTheGroupButtons = () => {};
+		handedOn = [];
+	});
+	afterEach(function () {
+		GraphicSelection.followTheGroupButtons = savedFollowTheGroupButtons;
+	});
+
+	// A selection whose edited text is the strip above y 1000, with a grey handle below y 2000.
+	function selectionInATextEdit(): any {
+		const control = {
+			onMouseDown: () => handedOn.push('down'),
+			onMouseUp: () => handedOn.push('up'),
+		};
+		const selection = Object.create(SelectionSection.prototype);
+		selection.myTopLeft = [0, 0];
+		selection.inTheDocument = (point: any) => ({ x: point.pX, y: point.pY });
+		selection.handleAt = (_x: number, y: number, grey: boolean = false) =>
+			grey && y > 2000 ? { name: 'grey' } : undefined;
+		selection.pathGroup = () => undefined;
+		selection.isAddingAPathPoint = () => false;
+		selection.onTheEditedText = (onCanvas: number[]) => onCanvas[1] < 1000;
+		selection.handToTheMouseControl = (_point: any, deliver: any) =>
+			deliver(control, { x: 0, y: 0 });
+		selection.stopPropagating = () => {};
+		selection.endTheHold = () => {};
+		selection.tellWhoStandsIn = () => {};
+		selection.containerObject = { isDraggingSomething: () => false };
+		return selection;
+	}
+
+	it('keeps the release of a press on a grey handle for the selection', function () {
+		const selection = selectionInATextEdit();
+		const event = { stopPropagation: () => {} };
+		selection.onMouseDown({ pX: 500, pY: 500 }, event);
+		selection.onMouseUp({ pX: 500, pY: 500 }, event);
+		selection.onMouseDown({ pX: 500, pY: 3000 }, event);
+		selection.onMouseUp({ pX: 500, pY: 3000 }, event);
+		nodeassert.deepStrictEqual(handedOn, ['down', 'up']);
+	});
+});
+
 describe('MouseControl: a press during a text edit', function () {
 	let savedInstance: any;
 	let savedAnswersPointer: () => boolean;

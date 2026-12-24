@@ -4130,6 +4130,9 @@ abstract class SelectionSection extends CanvasSectionObject {
 	}
 
 	onMouseDown(point: cool.SimplePoint, e: MouseEvent): void {
+		// Each press starts out as the selection's own.
+		this.pressedTheText = false;
+
 		const at = this.inTheDocument(point);
 		const onCanvas = [
 			this.myTopLeft[0] + point.pX,
