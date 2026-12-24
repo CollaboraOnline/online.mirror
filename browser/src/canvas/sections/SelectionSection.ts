@@ -4270,12 +4270,18 @@ abstract class SelectionSection extends CanvasSectionObject {
 			app.file.textCursor.visible ||
 			RenderGeometrySection.pointerAt(inTheDocument.x, inTheDocument.y) ===
 				'text';
+		const linkToFollow =
+			!!app.activeDocument?.mouseControl?.followsLinkWithTheKeysHeldAt(
+				inTheDocument.x,
+				inTheDocument.y,
+			);
 		this.context.canvas.style.cursor =
 			over ? this.pointerOver(over)
 			: this.handleAt(onCanvas[0], onCanvas[1], true) ? 'not-allowed'
 			: onTheObject && this.isAddingAPathPoint() ? 'crosshair'
 			: this.partMarkedAt(inTheDocument) !== undefined ? 'pointer'
 			: !onTheObject ? 'default'
+			: linkToFollow ? 'pointer'
 			: overText ? this.textPointerAt(inTheDocument)
 			: (
 				ObjectHandles.canBeMoved(this.selectedObjects()) ||
@@ -4291,6 +4297,18 @@ abstract class SelectionSection extends CanvasSectionObject {
 			this.hovered = hovered;
 			this.containerObject.requestReDraw();
 		}
+	}
+
+	/// Sets the pointer again where the mouse stands on the selection, as a key that makes a
+	/// click follow a hyperlink went down or up.
+	public followTheLinkKey(): void {
+		if (this.interaction || this.containerObject.isDraggingSomething()) return;
+		const mouse = this.containerObject.getMousePosition();
+		if (!mouse) return;
+		const onTheObject = this.groups().some((group: HandleGroup) =>
+			group.takesAPress(mouse[0], mouse[1]),
+		);
+		if (onTheObject) this.pointAtTheMouse();
 	}
 
 	/// Sets the pointer and the marked handle for where the mouse was last seen.

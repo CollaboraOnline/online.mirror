@@ -125,8 +125,10 @@ class MouseControl extends CanvasSectionObject {
 	private followTheKeys(keys: number): void {
 		this.keysHeld = keys;
 		this.followTheLassoPointer();
-		// the hyperlink under the mouse is highlighted while a click would follow it
+		// the hyperlink under the mouse is highlighted, and the pointer over the selection is
+		// the hand, while a click would follow it
 		RenderGeometrySection.redrawWhenHitMoved();
+		GraphicSelection.selectionSection?.followTheLinkKey();
 	}
 
 	static readModifier(e: MouseEvent) {
@@ -1169,6 +1171,12 @@ class MouseControl extends CanvasSectionObject {
 	/// True while the keys held make a click follow the hyperlink under it.
 	public holdsTheLinkKey(): boolean {
 		return MouseControl.followsLink(this.keysHeld);
+	}
+
+	/// True while the keys held make a click at that point of the page follow the hyperlink
+	/// there.
+	public followsLinkWithTheKeysHeldAt(x: number, y: number): boolean {
+		return MouseControl.followsLinkAt(x, y, this.keysHeld);
 	}
 
 	/// True for a press of the left button alone while the objects here answer for the pointer.

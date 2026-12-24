@@ -471,4 +471,50 @@ describe('MouseControl: a Ctrl+click on the text of an object', function () {
 		nodeassert.strictEqual(selection.interaction, move);
 		nodeassert.strictEqual(handedOn, false);
 	});
+
+	it('shows the hand over a hyperlink of the selected object with Ctrl held', function () {
+		const savedDocument = app.activeDocument;
+		const savedCanBeMoved = ObjectHandles.canBeMoved;
+		const savedMovesIn3D = Move3DInteraction.movesIn3D;
+		const savedPointerAt = RenderGeometrySection.pointerAt;
+		ObjectHandles.canBeMoved = () => false;
+		Move3DInteraction.movesIn3D = () => false;
+		// The text under the mouse is the hyperlink.
+		RenderGeometrySection.pointerAt = () => 'pointer';
+		const mouseControl = Object.create(MouseControl.prototype);
+		app.activeDocument = { mouseControl: mouseControl } as any;
+
+		// The mouse stands on the hyperlink of the selected object, off its handles.
+		const selection = Object.create(SelectionSection.prototype);
+		selection.myTopLeft = [0, 0];
+		selection.hovered = null;
+		selection.interaction = null;
+		selection.context = { canvas: { style: { cursor: '' } } };
+		selection.containerObject = {
+			getMousePosition: () => [500, 500],
+			isDraggingSomething: () => false,
+			requestReDraw: () => {},
+		};
+		selection.groups = () => [{ takesAPress: () => true }];
+		selection.handleAt = () => undefined;
+		selection.followTheRest = () => {};
+		selection.isAddingAPathPoint = () => false;
+		selection.partMarkedAt = () => undefined;
+		selection.selectedObjects = () => [7];
+		selection.inTheDocument = () => ({ x: 500, y: 500 });
+		try {
+			mouseControl.keysHeld = app.UNOModifier.CTRL;
+			selection.followTheLinkKey();
+			nodeassert.strictEqual(selection.context.canvas.style.cursor, 'pointer');
+
+			mouseControl.keysHeld = 0;
+			selection.followTheLinkKey();
+			nodeassert.strictEqual(selection.context.canvas.style.cursor, 'default');
+		} finally {
+			app.activeDocument = savedDocument;
+			ObjectHandles.canBeMoved = savedCanBeMoved;
+			Move3DInteraction.movesIn3D = savedMovesIn3D;
+			RenderGeometrySection.pointerAt = savedPointerAt;
+		}
+	});
 });
