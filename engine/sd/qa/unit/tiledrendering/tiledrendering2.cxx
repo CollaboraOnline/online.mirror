@@ -31,6 +31,7 @@
 #include <com/sun/star/drawing/XMasterPageTarget.hpp>
 #include <com/sun/star/drawing/XMasterPagesSupplier.hpp>
 #include <comphelper/kit.hxx>
+#include <comphelper/dispatchcommand.hxx>
 #include <comphelper/propertyvalue.hxx>
 #include <i18nlangtag/languagetag.hxx>
 #include <comphelper/sequenceashashmap.hxx>
@@ -6451,6 +6452,31 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testParagraphBreakReplacesSelectionAc
     CPPUNIT_ASSERT_EQUAL(u"O"_ustr, rEditEngine.GetText(0));
     CPPUNIT_ASSERT_EQUAL(u"wo"_ustr, rEditEngine.GetText(1));
     CPPUNIT_ASSERT_EQUAL(ESelection(1, 0), pOutlinerView->GetSelection());
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testRenameMasterDialogAsync)
+{
+    // Given a presentation in the master view, and an answer that waits for a dialog.
+    createDoc("2slides.odp");
+    SdTestViewCallback aView;
+    dispatchCommand(mxComponent, u".uno:SlideMasterPage"_ustr, {});
+    DialogAnswer aAnswer([](vcl::Window& rDialog) {
+        StringMap aClick{ { u"type"_ustr, u"responsebutton"_ustr },
+                          { u"cmd"_ustr, u"click"_ustr },
+                          { u"data"_ustr, OUString::number(RET_CANCEL) } };
+        jsdialog::ExecuteAction(
+            OUString::number(static_cast<sal_uInt64>(rDialog.GetKitWindowId())), u"cancel"_ustr,
+            aClick);
+    });
+    aAnswer.post();
+
+    // When the dialog is opened, without the event loop that the dispatchCommand of the test runs.
+    comphelper::dispatchCommand(u".uno:RenameMasterPage"_ustr, {});
+
+    // Then the command returns before the answer, and the dialog is still open to take it.
+    CPPUNIT_ASSERT(!aAnswer.isAnswered());
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(aAnswer.isAnswered());
 }
 
 CPPUNIT_PLUGIN_IMPLEMENT();
