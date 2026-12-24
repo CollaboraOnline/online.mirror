@@ -6512,20 +6512,22 @@ void SwCellFrame::Format( vcl::RenderContext* /*pRenderContext*/, const SwBorder
         if ( pPg->GetSortedObjs() )
         {
             SwRect aRect( getFramePrintArea() ); aRect += getFrameArea().Pos();
+            const IDocumentSettingAccess& rIDSA = GetFormat()->getIDocumentSettingAccess();
+            const bool bConsiderWrapOnObjPos
+                = rIDSA.get(DocumentSettingId::CONSIDER_WRAP_ON_OBJECT_POSITION);
             for (SwAnchoredObject* pAnchoredObj : *pPg->GetSortedObjs())
             {
                 SwRect aTmp( pAnchoredObj->GetObjRect() );
-                if (aTmp.Overlaps(aRect))
+                const SwFrame* pAnch = pAnchoredObj->GetAnchorFrame();
+                if ((bConsiderWrapOnObjPos && IsAnLower(pAnch))
+                    || (!bConsiderWrapOnObjPos && aTmp.Overlaps(aRect)))
                 {
                     const SwFrameFormat* pAnchoredObjFrameFormat = pAnchoredObj->GetFrameFormat();
                     const SwFormatSurround &rSur = pAnchoredObjFrameFormat->GetSurround();
-                    const IDocumentSettingAccess& rIDSA = GetFormat()->getIDocumentSettingAccess();
 
                     // Note: I think that technically, bConsiderWrapOnObjPos should not apply here.
                     // However, Word's UI strongly encourages vertical offsets that match
                     // the layout that results from this use of bConsiderWrapOnObjPos. tdf#166710
-                    const bool bConsiderWrapOnObjPos
-                        = rIDSA.get(DocumentSettingId::CONSIDER_WRAP_ON_OBJECT_POSITION);
                     const bool bForceTopVAlign = bConsiderWrapOnObjPos && rIDSA.get(
                         DocumentSettingId::FORCE_TOP_ALIGNMENT_IN_CELL_WITH_FLOATING_ANCHOR);
 
@@ -6538,7 +6540,6 @@ void SwCellFrame::Format( vcl::RenderContext* /*pRenderContext*/, const SwBorder
                                 continue;
                         }
 
-                        const SwFrame* pAnch = pAnchoredObj->GetAnchorFrame();
                         // #i43913#
                         // #i52904# - no vertical alignment,
                         // if object, anchored inside cell, has temporarily

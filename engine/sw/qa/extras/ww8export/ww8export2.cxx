@@ -12,9 +12,11 @@
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/container/XIndexAccess.hpp>
 #include <com/sun/star/style/ParagraphAdjust.hpp>
+#include <com/sun/star/table/XCell.hpp>
 #include <com/sun/star/text/HoriOrientation.hpp>
 #include <com/sun/star/text/WritingMode2.hpp>
 #include <com/sun/star/text/XDependentTextField.hpp>
+#include <com/sun/star/text/XText.hpp>
 #include <com/sun/star/text/XTextTable.hpp>
 #include <com/sun/star/text/XTextTablesSupplier.hpp>
 #include <com/sun/star/text/XFootnote.hpp>
@@ -140,6 +142,32 @@ DECLARE_WW8EXPORT_TEST(testTdf37153, "tdf37153_considerWrapOnObjPos.doc")
     CPPUNIT_ASSERT_MESSAGE("FlyTop should be 3820, not 6623", nFlyTop < 4000);
     sal_Int32 nTextTop  = getXPath(pXmlDoc, "/root/page/body/tab/row/cell[2]/txt[1]/infos/bounds", "top").toInt32();
     CPPUNIT_ASSERT_MESSAGE("TextTop should be 5388", nTextTop > 4000);
+}
+
+DECLARE_WW8EXPORT_TEST(testTdf174937, "Avery5461PrintorWriteColorCodingLabels.doc")
+{
+    uno::Reference<text::XTextTablesSupplier> xTablesSupplier(mxComponent, uno::UNO_QUERY);
+    uno::Reference<container::XIndexAccess> xTables(xTablesSupplier->getTextTables(), uno::UNO_QUERY);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xTables->getCount());
+    uno::Reference<text::XTextTable> xTable(xTables->getByIndex(0), uno::UNO_QUERY);
+    uno::Reference<table::XCell> xCell = xTable->getCellByName(u"A1"_ustr);
+    CPPUNIT_ASSERT_EQUAL(text::VertOrientation::CENTER,
+                         getProperty<sal_Int16>(xCell, u"VertOrient"_ustr));
+
+    // Simulate typing into the empty first label cell after opening the template.
+    uno::Reference<text::XText> xCellText(xCell, uno::UNO_QUERY_THROW);
+    xCellText->setString(u"Probe"_ustr);
+
+    xmlDocUniquePtr pXmlDoc = parseLayoutDump();
+    const sal_Int32 nCellTop
+        = getXPath(pXmlDoc, "/root/page/body/tab/row[1]/cell[1]/infos/bounds", "top").toInt32();
+    const sal_Int32 nCellHeight
+        = getXPath(pXmlDoc, "/root/page/body/tab/row[1]/cell[1]/infos/bounds", "height").toInt32();
+    const sal_Int32 nTextTop
+        = getXPath(pXmlDoc, "/root/page/body/tab/row[1]/cell[1]/txt[1]/infos/bounds", "top").toInt32();
+    CPPUNIT_ASSERT_MESSAGE("First label cell should have a layout height", nCellHeight > 0);
+    CPPUNIT_ASSERT_MESSAGE("Text in a vertically centered label cell should not start at its top",
+                           nTextTop > nCellTop + nCellHeight / 4);
 }
 
 DECLARE_WW8EXPORT_TEST(testTdf49102_mergedCellNumbering, "tdf49102_mergedCellNumbering.doc")
