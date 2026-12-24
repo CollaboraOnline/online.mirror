@@ -40,11 +40,15 @@
 #include <drawinglayer/primitive3d/sdrsphereprimitive3d.hxx>
 #include <drawinglayer/primitive3d/transformprimitive3d.hxx>
 #include <drawinglayer/processor2d/Primitive2dJsonProcessor.hxx>
+#include <editeng/colritem.hxx>
 #include <o3tl/unit_conversion.hxx>
 #include <sdr/contact/viewcontactofe3d.hxx>
+#include <svl/eitem.hxx>
+#include <svx/e3ditem.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/sdr/contact/viewcontactofe3dscene.hxx>
+#include <svx/svddef.hxx>
 #include <tools/color.hxx>
 #include <tools/json_writer.hxx>
 
@@ -90,6 +94,16 @@ ObjectContent::Scene3D sceneOf(const E3dScene& rScene)
                       * rContact.getObjectTransformation());
     aScene.mnDistance = static_cast<sal_Int32>(rScene.GetDistance());
     aScene.mnFocalLength = static_cast<sal_Int32>(rScene.GetFocalLength());
+    // the attributes of the eight lights follow each other
+    for (sal_uInt16 nLight = 0; nLight < 8; ++nLight)
+    {
+        const TypedWhichId<SvxColorItem> nColor(SDRATTR_3DSCENE_LIGHTCOLOR_1 + nLight);
+        const TypedWhichId<SvxB3DVectorItem> nDirection(SDRATTR_3DSCENE_LIGHTDIRECTION_1 + nLight);
+        const TypedWhichId<SfxBoolItem> nOn(SDRATTR_3DSCENE_LIGHTON_1 + nLight);
+        aScene.maLightSources.push_back({ rScene.GetMergedItem(nColor).GetValue().getBColor(),
+                                          rScene.GetMergedItem(nDirection).GetValue(),
+                                          rScene.GetMergedItem(nOn).GetValue() });
+    }
     return aScene;
 }
 
@@ -146,14 +160,27 @@ void writeScene(tools::JsonWriter& rWriter, const ObjectContent::Scene3D& rScene
     if (rScene.mfShadowSlant != 0.0)
         rWriter.put("shadowSlant", rScene.mfShadowSlant);
     putColor(rWriter, "ambientLight", rScene.maAmbientLight);
-    auto aLights = rWriter.startArray("lights");
-    for (const ObjectContent::Scene3D::Light& rLight : rScene.maLights)
     {
-        auto aLight = rWriter.startStruct();
-        putColor(rWriter, "color", rLight.maColor);
-        putTriple(rWriter, "direction", rLight.maDirection);
-        if (rLight.mbSpecular)
-            rWriter.put("specular", true);
+        auto aLights = rWriter.startArray("lights");
+        for (const ObjectContent::Scene3D::Light& rLight : rScene.maLights)
+        {
+            auto aLight = rWriter.startStruct();
+            putColor(rWriter, "color", rLight.maColor);
+            putTriple(rWriter, "direction", rLight.maDirection);
+            if (rLight.mbSpecular)
+                rWriter.put("specular", true);
+        }
+    }
+    if (rScene.maLightSources.empty())
+        return;
+    auto aSources = rWriter.startArray("lightSources");
+    for (const ObjectContent::Scene3D::LightSource& rSource : rScene.maLightSources)
+    {
+        auto aSource = rWriter.startStruct();
+        putColor(rWriter, "color", rSource.maColor);
+        putTriple(rWriter, "direction", rSource.maDirection);
+        if (rSource.mbOn)
+            rWriter.put("on", true);
     }
 }
 

@@ -1463,6 +1463,44 @@ void SdrEditView::SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll)
         EndUndo();
 }
 
+void SdrEditView::SetObjectItems(
+    const std::vector<std::pair<SdrObject*, const SfxPoolItem*>>& rItems)
+{
+    if (rItems.empty())
+        return;
+
+    const bool bUndo = IsUndoEnabled();
+    if (bUndo)
+    {
+        const SdrObject& rFirst = *rItems.front().first;
+        BegUndo(SvxResId(STR_EditSetAttributes)
+                    .replaceFirst("%1", rItems.size() == 1 ? rFirst.TakeObjNameSingul()
+                                                           : rFirst.TakeObjNamePlural()));
+    }
+
+    for (const auto& [pObject, pItem] : rItems)
+    {
+        if (bUndo)
+        {
+            // The new attribute can change the size of the object, so the undo keeps both. For a
+            // 3D scene it also keeps the attributes of the objects inside the scene.
+            AddUndo(GetModel().GetSdrUndoFactory().CreateUndoGeoObject(*pObject));
+            AddUndo(GetModel().GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
+        }
+
+        {
+            // fits the frame of the 3D scene when it goes out of scope
+            const E3DModifySceneSnapRectUpdater aUpdater(pObject, true);
+            pObject->SetMergedItem(*pItem);
+        }
+        pObject->SetChanged();
+        pObject->BroadcastObjectChange();
+    }
+
+    if (bUndo)
+        EndUndo();
+}
+
 SfxStyleSheet* SdrEditView::GetStyleSheetFromMarked() const
 {
     SfxStyleSheet* pRet=nullptr;

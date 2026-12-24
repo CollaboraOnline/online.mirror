@@ -32,7 +32,13 @@ interface Object3DSetting {
 		| 'kind'
 		| 'enabled'
 		| 'distance'
-		| 'length';
+		| 'length'
+		| 'direction'
+		| 'elevation'
+		| 'color';
+	/// Whether the setting is one of the light that the tab shows. The message names that light
+	/// before the value.
+	ofTheLight?: boolean;
 	/// The number the tab shows for a 3D primitive that lies in that scene.
 	shown: (primitive: cool.Primitive3D, scene?: cool.Scene3DView) => number;
 	/// Whether that kind of 3D primitive has the setting.
@@ -58,9 +64,9 @@ interface Object3DNumber extends Object3DSetting {
 	/// Whether the tab shows the setting on a slider, with no number and no unit. It shows it in
 	/// a number field where this is not set.
 	slider?: boolean;
-	/// Whether the setting belongs to the camera of the 3D scene. It belongs to the geometry of the
-	/// objects where this is not set.
-	ofTheCamera?: boolean;
+	/// Whether the setting belongs to the camera or to a light of the 3D scene. It belongs to the
+	/// geometry of the objects where this is not set.
+	ofTheScene?: boolean;
 	scale: () => Object3DScale;
 	/// The whole number the message carries for the number the field shows.
 	sent: (shown: number) => number;
@@ -98,6 +104,15 @@ interface Object3DState {
 	label: string;
 }
 
+/// What the sphere of the tab shows: the lights that are on, the number of the one that the tab
+/// shows, the color of the light from all sides, and all of that as a text to compare.
+interface Object3DLights {
+	lights: cool.SphereLight[];
+	chosen: number;
+	ambient: string;
+	key: string;
+}
+
 class ImpressObject3DTab implements NotebookbarTab {
 	/// The settings the fields of the tab show, by the id of the field. The extruded and rotated
 	/// objects have the rounded edges and the scale. The rounded edges change something where one
@@ -114,7 +129,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// from 2 to 256. It hides where no sphere is selected. The distance and the focal length of
 	/// the camera belong to the whole scene, so all 3D objects have them, and they change nothing in
 	/// a parallel projection. The camera needs some distance to look along, and its focal length is
-	/// at least half a centimetre.
+	/// at least half a centimetre. The direction and the elevation say where the light that the tab
+	/// shows comes from, and the messages carry them in tenths of a degree. The direction goes
+	/// round the vertical: the slider shows 0 for a light from the viewer, up to 180 to the right
+	/// and down to -179 to the left, and the message carries 0 to 3600 to the right. A light from
+	/// straight above or below has none.
 	private static readonly settings: Map<string, Object3DNumber> = new Map([
 		[
 			'object3d-edge-rounding',
@@ -217,7 +236,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 			{
 				message: 'setobjectcameradistance',
 				valueName: 'distance',
-				ofTheCamera: true,
+				ofTheScene: true,
 				scale: () => ImpressObject3DTab.lengthScale(100, 100000),
 				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
 					ImpressObject3DTab.shownLength(scene?.distance ?? 0),
@@ -234,7 +253,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 			{
 				message: 'setobjectfocallength',
 				valueName: 'length',
-				ofTheCamera: true,
+				ofTheScene: true,
 				scale: () => ImpressObject3DTab.lengthScale(500, 100000),
 				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
 					ImpressObject3DTab.shownLength(scene?.focalLength ?? 0),
@@ -244,6 +263,46 @@ class ImpressObject3DTab implements NotebookbarTab {
 				idleOn: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
 					!scene?.perspective,
 				label: () => _('Focal Length'),
+			},
+		],
+		[
+			'object3d-light-direction',
+			{
+				message: 'setobjectlightplace',
+				valueName: 'direction',
+				ofTheScene: true,
+				ofTheLight: true,
+				slider: true,
+				scale: () => ({ unit: '', min: -179, max: 180, step: 1 }),
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) => {
+					const { direction } = ImpressObject3DTab.placeOfLight(scene);
+					return direction > 180 ? direction - 360 : direction;
+				},
+				sent: (shown: number) => Math.round(((shown + 360) % 360) * 10),
+				kept: (typed: number) => Math.round(typed * 10) / 10,
+				belongsTo: () => true,
+				idleOn: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					!ImpressObject3DTab.lightOf(scene)?.on ||
+					Math.abs(ImpressObject3DTab.placeOfLight(scene).elevation) === 90,
+				label: () => _('Direction'),
+			},
+		],
+		[
+			'object3d-light-elevation',
+			{
+				message: 'setobjectlightplace',
+				valueName: 'elevation',
+				ofTheScene: true,
+				ofTheLight: true,
+				slider: true,
+				scale: () => ({ unit: '', min: -90, max: 90, step: 1 }),
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.placeOfLight(scene).elevation,
+				sent: (shown: number) => Math.round(shown * 10),
+				kept: (typed: number) => Math.round(typed * 10) / 10,
+				belongsTo: () => true,
+				idleOn: ImpressObject3DTab.isLightOff,
+				label: () => _('Elevation'),
 			},
 		],
 	]);
@@ -306,7 +365,90 @@ class ImpressObject3DTab implements NotebookbarTab {
 				belongsTo: () => true,
 			},
 		],
+		[
+			'object3d-light-on',
+			{
+				message: 'setobjectlight',
+				valueName: 'enabled',
+				ofTheLight: true,
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.lightOf(scene)?.on ? 1 : 0,
+				belongsTo: () => true,
+			},
+		],
 	]);
+
+	/// The colors the tab shows, by the id of the button: of the light that the tab shows, and of
+	/// the light that falls on the objects from all sides. The value is red, green and blue in one
+	/// number.
+	private static readonly colors: Map<string, Object3DSetting> = new Map([
+		[
+			'object3d-light-color',
+			{
+				message: 'setobjectlightcolor',
+				valueName: 'color',
+				ofTheLight: true,
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.colorNumber(
+						ImpressObject3DTab.lightOf(scene)?.color,
+					),
+				belongsTo: () => true,
+				idleOn: ImpressObject3DTab.isLightOff,
+			},
+		],
+		[
+			'object3d-ambient-light',
+			{
+				message: 'setobjectambientlight',
+				valueName: 'color',
+				shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+					ImpressObject3DTab.colorNumber(scene?.ambientLight),
+				belongsTo: () => true,
+			},
+		],
+	]);
+
+	/// The light that the tab shows the settings of, counted from 0. A scene has eight lights.
+	private static lightShown: number = 0;
+
+	private static readonly sphereId = 'object3d-light-sphere';
+
+	/// The sphere that shows where the light comes from.
+	private static sphere: cool.LightSphere3D | null = null;
+
+	/// Whether a layouting task waits to follow a light that is being moved.
+	private static followPending: boolean = false;
+
+	/// What the sphere shows, for the objects and the selection named in statesOf.
+	private static sphereState: Object3DLights | null = null;
+
+	/*
+		A place that a light was moved to here and that the scene of the engine does not have yet.
+		The tab shows it until the scene has it, or until the light goes somewhere else. The ids
+		are of the objects it was moved for, scenePlace is where the scene had the light when it
+		was looked at last, and sent has the places on their way to the engine, the first one sent
+		first.
+	*/
+	private static moved: {
+		light: number;
+		ids: string;
+		place: cool.LightPlace;
+		dragged: boolean;
+		scenePlace: string;
+		sent: cool.LightPlace[];
+	} | null = null;
+
+	/// Whether each of the eight lights is on, as settings, so their states are kept like the others.
+	private static readonly lightsOn: Object3DSetting[] = Array.from(
+		{ length: 8 },
+		(_none, light): Object3DSetting => ({
+			message: 'setobjectlight',
+			valueName: 'enabled',
+			shown: (_primitive: cool.Primitive3D, scene?: cool.Scene3DView) =>
+				scene?.lightSources?.[light]?.on ? 1 : 0,
+			belongsTo: () => true,
+		}),
+	);
 
 	/// What each field shows now, by the id of the field, as last written to the page.
 	private static readonly written: Map<string, string> = new Map();
@@ -359,6 +501,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 			this.getCameraGroup(),
 			{
 				id: 'object3d-camera-break',
+				type: 'separator',
+				orientation: 'vertical',
+			} as SeparatorWidgetJSON,
+			this.getLightsGroup(),
+			{
+				id: 'object3d-lights-break',
 				type: 'separator',
 				orientation: 'vertical',
 			} as SeparatorWidgetJSON,
@@ -526,6 +674,123 @@ class ImpressObject3DTab implements NotebookbarTab {
 							visible: !ImpressObject3DTab.hiddenOf('object3d-focal-length'),
 							top: '1',
 							left: '2',
+						},
+					],
+				},
+			],
+		};
+	}
+
+	// The lights that shine on the 3D scene of the selected objects. Several of the eight lights can
+	// be on together. The list chooses the one whose settings show, and names the ones that are on.
+	private getLightsGroup(): any {
+		return {
+			type: 'overflowgroup',
+			id: 'object3d-lights',
+			name: _('Lights'),
+			icon: 'lc_extrusionlightingfloater.svg',
+			accessibility: { focusBack: true, combination: 'LI', de: null },
+			children: [
+				{
+					id: 'object3d-lights-fields',
+					type: 'grid',
+					children: [
+						{
+							id: 'object3d-light',
+							type: 'object3dlights',
+							text: _('Light'),
+							accessibility: { focusBack: true, combination: 'LS', de: null },
+							top: '0',
+							left: '0',
+						},
+						{
+							id: 'object3d-light-on',
+							type: 'object3dswitch',
+							text: _('Switched On'),
+							tooltip: _('Let this light shine on all objects in the 3D scene'),
+							accessibility: { focusBack: true, combination: 'LO', de: null },
+							top: '1',
+							left: '0',
+						},
+						{
+							id: 'object3d-light-color',
+							type: 'object3dcolor',
+							text: _('Color'),
+							tooltip: _('Color of this light'),
+							accessibility: { focusBack: true, combination: 'LC', de: null },
+							top: '0',
+							left: '1',
+						},
+						{
+							id: 'object3d-light-color-label',
+							type: 'fixedtext',
+							text: _('Color'),
+							top: '1',
+							left: '1',
+						},
+						{
+							id: 'object3d-light-place',
+							type: 'grid',
+							top: '0',
+							left: '2',
+							height: '2',
+							children: [
+								{
+									id: ImpressObject3DTab.sphereId,
+									type: 'object3dlightsphere',
+									text: _('Position of the Light'),
+									tooltip: _('Drag to move the light around the object'),
+									top: '0',
+									left: '0',
+								},
+								{
+									id: 'object3d-light-elevation',
+									type: 'object3dslider',
+									upright: true,
+									showNumber: false,
+									aria: { label: _('Elevation') },
+									tooltip: _('Move the light down or up'),
+									accessibility: {
+										focusBack: true,
+										combination: 'LE',
+										de: null,
+									},
+									top: '0',
+									left: '1',
+								},
+								{
+									id: 'object3d-light-direction',
+									type: 'object3dslider',
+									showNumber: false,
+									aria: { label: _('Direction') },
+									tooltip: _('Move the light to the left or to the right'),
+									accessibility: {
+										focusBack: true,
+										combination: 'LD',
+										de: null,
+									},
+									top: '1',
+									left: '0',
+								},
+							],
+						},
+						{
+							id: 'object3d-ambient-light',
+							type: 'object3dcolor',
+							text: _('Ambient Light'),
+							tooltip: _(
+								'Color of the light that falls on the 3D scene from all sides',
+							),
+							accessibility: { focusBack: true, combination: 'AL', de: null },
+							top: '0',
+							left: '3',
+						},
+						{
+							id: 'object3d-ambient-light-label',
+							type: 'fixedtext',
+							text: _('Ambient Light'),
+							top: '1',
+							left: '3',
 						},
 					],
 				},
@@ -760,7 +1025,8 @@ class ImpressObject3DTab implements NotebookbarTab {
 	}
 
 	/*
-		Builds a slider of the tab, with the number it is at on its right. It shows the value of
+		Builds a slider of the tab, with the number it is at on its right unless showNumber is
+		false. An upright one has its largest value at the top. It shows the value of
 		the selected 3D objects. The value the thumb is let go at goes to the engine for all of
 		them, as one undo step, and so does the value a run of key presses ends at.
 	*/
@@ -783,6 +1049,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 			parentContainer,
 		) as HTMLElement;
 		holder.id = data.id;
+		if (data.tooltip) {
+			holder.setAttribute('data-cooltip', data.tooltip);
+			window.L.control.attachTooltipEventListener(holder, builder.map);
+		}
 
 		// The slider tells the builder of each step of a drag. The tab sends the value itself
 		// when the thumb is let go, so the builder gets no call.
@@ -799,8 +1069,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 				min: scale.min,
 				max: scale.max,
 				step: scale.step,
-				value: state.value ?? scale.min,
+				value: state.value ?? ImpressObject3DTab.emptyValue(setting),
 				enabled: state.enabled,
+				vertical: data.upright === true,
 			},
 			quiet,
 		);
@@ -808,19 +1079,30 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (!slider) return false;
 
 		// The number repeats the value of the slider, which tells it to a screen reader itself.
-		const number = window.L.DomUtil.create(
-			'span',
-			'object3d-slider-number',
-			holder,
-		) as HTMLElement;
-		number.setAttribute('aria-hidden', 'true');
-		number.textContent = slider.value;
+		let number: HTMLElement | null = null;
+		if (data.showNumber !== false) {
+			number = window.L.DomUtil.create(
+				'span',
+				'object3d-slider-number',
+				holder,
+			) as HTMLElement;
+			number.setAttribute('aria-hidden', 'true');
+			number.textContent = slider.value;
+		}
 
 		// The value goes to the objects that were selected when the thumb began to move.
 		let movedFor: string | null = null;
 		slider.addEventListener('input', () => {
-			number.textContent = slider.value;
-			movedFor ??= GraphicSelection.selectedObjectIDs.join(',');
+			if (number) number.textContent = slider.value;
+			const selected = GraphicSelection.selectedObjectIDs.join(',');
+			movedFor ??= selected;
+			// The sphere shows the light on its way.
+			if (!setting.ofTheLight || movedFor !== selected) return;
+			ImpressObject3DTab.moveLight(
+				ImpressObject3DTab.placeWith(setting, Number(slider.value)),
+				true,
+			);
+			ImpressObject3DTab.followSoon();
 		});
 		const sendValue = () => {
 			const selected = GraphicSelection.selectedObjectIDs.join(',');
@@ -845,7 +1127,11 @@ class ImpressObject3DTab implements NotebookbarTab {
 				window.removeEventListener('pointerup', released, true);
 				window.removeEventListener('pointercancel', released, true);
 				app.layoutingService.appendLayoutingTask(() => {
-					if (slider.dataset.keysPending === undefined) movedFor = null;
+					if (slider.dataset.keysPending === undefined) {
+						movedFor = null;
+						// a thumb that came back to its start sends nothing
+						if (setting.ofTheLight) ImpressObject3DTab.cancelDrag();
+					}
 					ImpressObject3DTab.writeMissed(data.id, setting, slider);
 				});
 			};
@@ -973,6 +1259,537 @@ class ImpressObject3DTab implements NotebookbarTab {
 		else container.setAttribute('disabled', 'true');
 	}
 
+	/*
+		Builds a button of the tab that shows a color of the 3D scene and opens the palette. The
+		color chosen there goes to the engine for all of the selected objects.
+	*/
+	public static color(
+		parentContainer: Element,
+		data: any,
+		builder: any,
+	): boolean {
+		const setting = ImpressObject3DTab.colors.get(data.id);
+		if (!setting) return false;
+
+		const button = window.L.DomUtil.create(
+			'button',
+			builder.options.cssClass + ' object3d-color',
+			parentContainer,
+		) as HTMLButtonElement;
+		button.id = data.id;
+		button.type = 'button';
+		button.setAttribute('aria-label', data.text);
+		button.setAttribute('aria-haspopup', 'true');
+		button.setAttribute('data-cooltip', data.tooltip);
+		window.L.control.attachTooltipEventListener(button, builder.map);
+		window.L.DomUtil.create('span', 'object3d-color-swatch', button);
+		window.L.DomUtil.create('span', 'unoarrow', button);
+		builder._preventDocumentLosingFocusOnClick(button);
+
+		button.addEventListener('click', () => {
+			const target: ColorTarget = {
+				current: () => {
+					const value = ImpressObject3DTab.stateOf(setting).value;
+					return value === null ? '' : ImpressObject3DTab.colorText(value);
+				},
+				choose: (color: string) => {
+					const value = parseInt(color, 16);
+					const ids = GraphicSelection.selectedObjectIDs.join(',');
+					if (isNaN(value) || !ids) return;
+					ImpressObject3DTab.sendValue(setting, value, ids);
+					// The button shows the chosen color at once. The answer of the engine
+					// writes it again.
+					ImpressObject3DTab.showColor(button, value);
+				},
+			};
+			JSDialog.OpenDropdown(
+				data.id,
+				button,
+				[
+					{
+						id: data.id + '-palette',
+						type: 'colorpicker',
+						colorTarget: target,
+					},
+					// The palette keeps its margins where it is not the only entry.
+					{ type: 'separator' },
+				],
+				() => true,
+				'',
+				false,
+				false,
+				true,
+			);
+		});
+
+		ImpressObject3DTab.writeColor(
+			data.id,
+			button,
+			ImpressObject3DTab.stateOf(setting),
+		);
+		return false;
+	}
+
+	/// Shows the state on a button for a color. The swatch is empty where the scenes of the
+	/// selected objects have different colors.
+	private static writeColor(
+		id: string,
+		button: HTMLButtonElement,
+		state: Object3DState,
+	): void {
+		ImpressObject3DTab.written.set(id, ImpressObject3DTab.keyOf(state));
+		button.disabled = !state.enabled;
+		ImpressObject3DTab.showColor(button, state.value);
+	}
+
+	/// Fills the swatch of the button with the color, or empties it for null.
+	private static showColor(
+		button: HTMLButtonElement,
+		value: number | null,
+	): void {
+		const swatch = button.querySelector(
+			'.object3d-color-swatch',
+		) as HTMLElement | null;
+		if (swatch)
+			swatch.style.backgroundColor =
+				value === null ? '' : ImpressObject3DTab.colorText(value);
+	}
+
+	/// Builds the list that chooses the light whose settings the tab shows.
+	public static lights(
+		parentContainer: Element,
+		data: any,
+		builder: any,
+	): boolean {
+		// The holder keeps the place in the grid when the list in it is built again.
+		const holder = window.L.DomUtil.create(
+			'div',
+			'object3d-lights-list',
+			parentContainer,
+		) as HTMLElement;
+		holder.id = data.id;
+
+		const own = Object.create(builder);
+		own.callback = (
+			_objectType: string,
+			_eventType: string,
+			_list: any,
+			entry: string,
+		) => {
+			ImpressObject3DTab.showLight(parseInt(entry));
+			// The list shows the choice already.
+			ImpressObject3DTab.written.set(
+				data.id,
+				ImpressObject3DTab.lightListKey(),
+			);
+			ImpressObject3DTab.follow();
+		};
+		ImpressObject3DTab.buildLightList = () => {
+			holder.replaceChildren();
+			JSDialog.listbox(
+				holder,
+				{
+					id: data.id + '-list',
+					type: 'listbox',
+					entries: ImpressObject3DTab.lightNames(),
+					selectedEntries: [String(ImpressObject3DTab.lightShown)],
+				},
+				own,
+			);
+			holder.querySelector('select')?.setAttribute('aria-label', data.text);
+			ImpressObject3DTab.written.set(
+				data.id,
+				ImpressObject3DTab.lightListKey(),
+			);
+		};
+		ImpressObject3DTab.buildLightList();
+		return false;
+	}
+
+	/// Selects the light whose settings the tab shows.
+	private static showLight(light: number): void {
+		ImpressObject3DTab.lightShown = light;
+		// the states are of the light that was shown before
+		ImpressObject3DTab.statesOf = null;
+	}
+
+	/// Builds the sphere that shows where the light comes from. A drag on it moves the light.
+	public static lightSphere(
+		parentContainer: Element,
+		data: any,
+		builder: any,
+	): boolean {
+		const canvas = window.L.DomUtil.create(
+			'canvas',
+			'object3d-light-sphere',
+			parentContainer,
+		) as HTMLCanvasElement;
+		canvas.id = data.id;
+		canvas.setAttribute('role', 'img');
+		canvas.setAttribute('aria-label', data.text);
+		canvas.setAttribute('data-cooltip', data.tooltip);
+		window.L.control.attachTooltipEventListener(canvas, builder.map);
+		builder._preventDocumentLosingFocusOnClick(canvas);
+		canvas.addEventListener('pointerdown', (event: PointerEvent) => {
+			if (event.button === 0 && event.isPrimary)
+				ImpressObject3DTab.pressSphere(canvas, event);
+		});
+
+		ImpressObject3DTab.sphere = new cool.LightSphere3D(canvas, 46);
+		ImpressObject3DTab.drawSphere();
+		return false;
+	}
+
+	/// Takes a press on the sphere until the pointer is let go. The place the light is let go at
+	/// goes to the engine, as one undo step.
+	private static pressSphere(
+		canvas: HTMLCanvasElement,
+		press: PointerEvent,
+	): void {
+		// A slider that keys moved sends its value when it loses the focus.
+		const focused = document.activeElement as HTMLElement | null;
+		if (focused?.classList.contains('ui-slider')) focused.blur();
+		if (!ImpressObject3DTab.isShownLightOn()) return;
+
+		let start: cool.LightPlace | null = null;
+		const move = (event: PointerEvent) => {
+			if (event.pointerId !== press.pointerId) return;
+			const dx = event.clientX - press.clientX;
+			const dy = event.clientY - press.clientY;
+			if (start) {
+				// other objects are selected by now
+				if (!ImpressObject3DTab.moved?.dragged) return;
+			} else {
+				if (!cool.LightSphere3D.isDrag(dx, dy)) return;
+				start = ImpressObject3DTab.placeOfLight(
+					ImpressObject3DTab.shownScene(),
+				);
+			}
+			ImpressObject3DTab.moveLight(
+				cool.LightSphere3D.placeAfter(start, dx, dy),
+				true,
+			);
+			ImpressObject3DTab.followSoon();
+		};
+		const end = (event: PointerEvent) => {
+			if (event.pointerId !== press.pointerId) return;
+			canvas.removeEventListener('pointermove', move);
+			canvas.removeEventListener('pointerup', end);
+			canvas.removeEventListener('pointercancel', end);
+			if (!start) return;
+			if (event.type === 'pointercancel') ImpressObject3DTab.cancelDrag();
+			else ImpressObject3DTab.endDrag(start);
+		};
+		canvas.addEventListener('pointermove', move);
+		canvas.addEventListener('pointerup', end);
+		canvas.addEventListener('pointercancel', end);
+		canvas.setPointerCapture(press.pointerId);
+	}
+
+	/// Follows a light that is being moved, once a frame.
+	private static followSoon(): void {
+		if (ImpressObject3DTab.followPending) return;
+		ImpressObject3DTab.followPending = true;
+		app.layoutingService.appendLayoutingTask(() => {
+			ImpressObject3DTab.followPending = false;
+			ImpressObject3DTab.follow();
+		});
+	}
+
+	/// Shows the selected light at the given place, before the engine answers.
+	private static moveLight(place: cool.LightPlace, dragged: boolean): void {
+		const light = ImpressObject3DTab.lightShown;
+		const ids = GraphicSelection.selectedObjectIDs.join(',');
+		const moved = ImpressObject3DTab.moved;
+		if (moved && moved.light === light && moved.ids === ids) {
+			moved.place = place;
+			moved.dragged = dragged;
+		} else
+			ImpressObject3DTab.moved = {
+				light: light,
+				ids: ids,
+				place: place,
+				dragged: dragged,
+				scenePlace: ImpressObject3DTab.placeText(
+					ImpressObject3DTab.placeInScene(
+						ImpressObject3DTab.shownScene(),
+						light,
+					),
+				),
+				sent: [],
+			};
+		// the states are of the place before
+		ImpressObject3DTab.statesOf = null;
+	}
+
+	/// Sends the place that the drag from start ended at. A drag that came back to its start
+	/// changes nothing.
+	private static endDrag(start: cool.LightPlace): void {
+		const moved = ImpressObject3DTab.moved;
+		if (!moved?.dragged) return;
+
+		if (
+			ImpressObject3DTab.placeText(moved.place) ===
+			ImpressObject3DTab.placeText(start)
+		) {
+			ImpressObject3DTab.cancelDrag();
+			return;
+		}
+		ChangeOutbox.sendEverythingAhead();
+		app.socket.sendMessage(
+			'setobjectlightplace ids=' +
+				moved.ids +
+				' light=' +
+				(moved.light + 1) +
+				' direction=' +
+				Math.round(moved.place.direction * 10) +
+				' elevation=' +
+				Math.round(moved.place.elevation * 10),
+		);
+		ImpressObject3DTab.expectPlace(moved.place);
+	}
+
+	/// Puts a light that is being dragged back to where it was before the drag.
+	private static cancelDrag(): void {
+		const moved = ImpressObject3DTab.moved;
+		if (!moved?.dragged) return;
+
+		moved.dragged = false;
+		if (moved.sent.length) moved.place = moved.sent[moved.sent.length - 1];
+		else ImpressObject3DTab.moved = null;
+		ImpressObject3DTab.statesOf = null;
+		ImpressObject3DTab.follow();
+	}
+
+	/// Shows the light at a place that was sent to the engine, until the scene has it there.
+	private static expectPlace(place: cool.LightPlace): void {
+		ImpressObject3DTab.moveLight(place, false);
+		const moved = ImpressObject3DTab.moved;
+		if (!moved) return;
+		// The scene does not change where it has the light there already.
+		if (
+			!moved.sent.length &&
+			moved.scenePlace === ImpressObject3DTab.placeText(place)
+		)
+			ImpressObject3DTab.moved = null;
+		else moved.sent.push(place);
+		ImpressObject3DTab.follow();
+	}
+
+	/// The place of the light with the direction or the elevation that a slider shows for it.
+	private static placeWith(
+		setting: Object3DNumber,
+		shown: number,
+	): cool.LightPlace {
+		const place = ImpressObject3DTab.placeOfLight(
+			ImpressObject3DTab.shownScene(),
+		);
+		return setting.valueName === 'direction' ?
+				{ direction: (shown + 360) % 360, elevation: place.elevation }
+			:	{ direction: place.direction, elevation: shown };
+	}
+
+	/// Forgets the place that a light was moved to here once the scene has it, once the light goes
+	/// somewhere else, and once other objects are selected.
+	private static settleMovedLight(): void {
+		const moved = ImpressObject3DTab.moved;
+		if (!moved) return;
+
+		const isSelected =
+			moved.ids === GraphicSelection.selectedObjectIDs.join(',');
+		// The tab can be built again under a drag.
+		if (
+			moved.dragged &&
+			isSelected &&
+			document.getElementById(ImpressObject3DTab.sphereId)
+		)
+			return;
+
+		if (isSelected && !moved.dragged) {
+			const place = ImpressObject3DTab.placeInScene(
+				ImpressObject3DTab.shownScene(),
+				moved.light,
+			);
+			const text = ImpressObject3DTab.placeText(place);
+			if (text === moved.scenePlace) return;
+			moved.scenePlace = text;
+			const arrived = moved.sent.findIndex((sent) =>
+				cool.LightSphere3D.isSamePlace(sent, place),
+			);
+			if (arrived >= 0 && arrived < moved.sent.length - 1) {
+				moved.sent.splice(0, arrived + 1);
+				return;
+			}
+		}
+		ImpressObject3DTab.moved = null;
+		ImpressObject3DTab.statesOf = null;
+	}
+
+	private static placeText(place: cool.LightPlace): string {
+		return place.direction + '/' + place.elevation;
+	}
+
+	/// The first scene that a selected object lies in.
+	private static shownScene(): cool.Scene3DView | undefined {
+		const data = RenderGeometrySection.currentPart();
+		const selected = GraphicSelection.selectedObjectIDs;
+		if (!data || !selected.length) return undefined;
+		for (const id of data.order) {
+			if (
+				!data.objects.get(id)?.primitives3D?.length ||
+				!selected.some((holder: number) =>
+					cool.Scene3D.liesIn(data, id, holder),
+				)
+			)
+				continue;
+			const sceneId = cool.Scene3D.sceneOf(data, id);
+			return sceneId !== undefined ?
+					data.objects.get(sceneId)?.scene3D
+				:	undefined;
+		}
+		return undefined;
+	}
+
+	/// What the sphere shows now. Where the selected objects lie in several scenes, it is the
+	/// lights of the first one.
+	private static lightsNow(): Object3DLights {
+		ImpressObject3DTab.dropOldStates();
+		if (ImpressObject3DTab.sphereState) return ImpressObject3DTab.sphereState;
+
+		const scene = ImpressObject3DTab.shownScene();
+		const moved = ImpressObject3DTab.moved;
+		const lights: cool.SphereLight[] = [];
+		(scene?.lightSources ?? []).forEach((source, light) => {
+			if (!source.on) return;
+			lights.push({
+				light: light,
+				color: source.color,
+				place:
+					moved?.light === light ?
+						moved.place
+					:	ImpressObject3DTab.placeInScene(scene, light),
+			});
+		});
+		const ambient = scene?.ambientLight ?? '#808080';
+		const chosen = ImpressObject3DTab.lightShown;
+		const state = {
+			lights: lights,
+			chosen: chosen,
+			ambient: ambient,
+			key: JSON.stringify([lights, chosen, ambient]),
+		};
+		ImpressObject3DTab.sphereState = state;
+		return state;
+	}
+
+	/// Whether the light that the tab shows is on in the scene that the sphere shows.
+	private static isShownLightOn(): boolean {
+		return ImpressObject3DTab.lightsNow().lights.some(
+			(light) => light.light === ImpressObject3DTab.lightShown,
+		);
+	}
+
+	/// Whether the sphere is on the page and shows other lights than there are now.
+	private static isSphereStale(): boolean {
+		const id = ImpressObject3DTab.sphereId;
+		return (
+			!!document.getElementById(id) &&
+			ImpressObject3DTab.written.get(id) !== ImpressObject3DTab.lightsNow().key
+		);
+	}
+
+	/// Draws the sphere in the lights as they are now.
+	private static drawSphere(): void {
+		const sphere = ImpressObject3DTab.sphere;
+		if (!sphere) return;
+		const state = ImpressObject3DTab.lightsNow();
+		ImpressObject3DTab.written.set(ImpressObject3DTab.sphereId, state.key);
+		sphere.draw(state.lights, state.chosen, state.ambient);
+		sphere.canvas.classList.toggle(
+			'movable',
+			ImpressObject3DTab.isShownLightOn(),
+		);
+	}
+
+	/// Fills the list of the lights with their names as they are now.
+	private static buildLightList: (() => void) | null = null;
+
+	/// The names of the eight lights, which say whether a light is on in a scene of the selection.
+	private static lightNames(): string[] {
+		return ImpressObject3DTab.lightsOn.map((setting, light) => {
+			const state = ImpressObject3DTab.stateOf(setting);
+			const isOn = state.enabled && state.value !== 0;
+			return (isOn ? _('Light %1 (on)') : _('Light %1')).replace(
+				'%1',
+				String(light + 1),
+			);
+		});
+	}
+
+	/// What the list of the lights shows: the names and the light that is chosen.
+	private static lightListKey(): string {
+		return (
+			ImpressObject3DTab.lightNames().join() +
+			':' +
+			ImpressObject3DTab.lightShown
+		);
+	}
+
+	/// Whether the list of the lights shows something else than it would now.
+	private static isLightListStale(): boolean {
+		const id = 'object3d-light';
+		return (
+			!!document.getElementById(id) &&
+			ImpressObject3DTab.written.get(id) !== ImpressObject3DTab.lightListKey()
+		);
+	}
+
+	/// The light of the scene that the tab shows the settings of.
+	private static lightOf(
+		scene?: cool.Scene3DView,
+	): { color: string; direction: number[]; on?: boolean } | undefined {
+		return scene?.lightSources?.[ImpressObject3DTab.lightShown];
+	}
+
+	/// Whether the light that the tab shows is off in the scene, so its settings change nothing.
+	private static isLightOff(
+		this: void,
+		_primitive: cool.Primitive3D,
+		scene?: cool.Scene3DView,
+	): boolean {
+		return !ImpressObject3DTab.lightOf(scene)?.on;
+	}
+
+	/// Where the light that the tab shows comes from: the place it was moved to here, or else the
+	/// one it has in the scene.
+	private static placeOfLight(scene?: cool.Scene3DView): cool.LightPlace {
+		const light = ImpressObject3DTab.lightShown;
+		const moved = ImpressObject3DTab.moved;
+		return moved?.light === light ?
+				moved.place
+			:	ImpressObject3DTab.placeInScene(scene, light);
+	}
+
+	/// Where the given light comes from in the scene.
+	private static placeInScene(
+		scene: cool.Scene3DView | undefined,
+		light: number,
+	): cool.LightPlace {
+		return cool.LightSphere3D.placeOf(
+			scene?.lightSources?.[light]?.direction ?? [0, 0, 1],
+		);
+	}
+
+	/// The color #rrggbb as one number.
+	private static colorNumber(color?: string): number {
+		return parseInt((color ?? '').replace('#', ''), 16) || 0;
+	}
+
+	/// The color in one number as #rrggbb.
+	private static colorText(value: number): string {
+		return '#' + value.toString(16).padStart(6, '0');
+	}
+
 	/// One choice of where the shading of the surface comes from, as the engine counts them.
 	private static surfaceChoice(choice: number): Object3DSwitch {
 		const isRound = (primitive: cool.Primitive3D) =>
@@ -1021,7 +1838,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 	private static hasGeometry(): boolean {
 		return Array.from(ImpressObject3DTab.settings.values()).some(
 			(setting) =>
-				!setting.ofTheCamera && !ImpressObject3DTab.stateOf(setting).hidden,
+				!setting.ofTheScene && !ImpressObject3DTab.stateOf(setting).hidden,
 		);
 	}
 
@@ -1030,6 +1847,7 @@ class ImpressObject3DTab implements NotebookbarTab {
 	/// a layouting task.
 	public static follow(): void {
 		if (ImpressObject3DTab.updatePending) return;
+		ImpressObject3DTab.settleMovedLight();
 		let changed = false;
 		ImpressObject3DTab.settings.forEach((setting, id) => {
 			if (!document.getElementById(id)) return;
@@ -1041,6 +1859,13 @@ class ImpressObject3DTab implements NotebookbarTab {
 			const key = ImpressObject3DTab.keyOf(ImpressObject3DTab.stateOf(setting));
 			if (ImpressObject3DTab.written.get(id) !== key) changed = true;
 		});
+		ImpressObject3DTab.colors.forEach((setting, id) => {
+			if (!document.getElementById(id)) return;
+			const key = ImpressObject3DTab.keyOf(ImpressObject3DTab.stateOf(setting));
+			if (ImpressObject3DTab.written.get(id) !== key) changed = true;
+		});
+		if (ImpressObject3DTab.isLightListStale()) changed = true;
+		if (ImpressObject3DTab.isSphereStale()) changed = true;
 		if (!changed) return;
 
 		ImpressObject3DTab.updatePending = true;
@@ -1059,6 +1884,18 @@ class ImpressObject3DTab implements NotebookbarTab {
 				ImpressObject3DTab.written.set(id, key);
 				ImpressObject3DTab.showSwitch(container, setting, state);
 			});
+			ImpressObject3DTab.colors.forEach((setting, id) => {
+				const state = ImpressObject3DTab.stateOf(setting);
+				const button = document.getElementById(id) as HTMLButtonElement | null;
+				if (
+					button &&
+					ImpressObject3DTab.written.get(id) !== ImpressObject3DTab.keyOf(state)
+				)
+					ImpressObject3DTab.writeColor(id, button, state);
+			});
+			if (ImpressObject3DTab.isLightListStale())
+				ImpressObject3DTab.buildLightList?.();
+			if (ImpressObject3DTab.isSphereStale()) ImpressObject3DTab.drawSphere();
 			const hidden = !ImpressObject3DTab.hasGeometry();
 			for (const id of ['object3d-effects-break', 'object3d-geometry'])
 				document.getElementById(id)?.classList.toggle('hidden', hidden);
@@ -1067,9 +1904,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 
 	/// Whether the field or its label shows something else than the state.
 	private static isStale(id: string, state: Object3DState): boolean {
+		const label = document.getElementById(id + '-label');
 		return (
 			ImpressObject3DTab.written.get(id) !== ImpressObject3DTab.keyOf(state) ||
-			document.getElementById(id + '-label')?.textContent !== state.label
+			(label !== null && label.textContent !== state.label)
 		);
 	}
 
@@ -1083,16 +1921,22 @@ class ImpressObject3DTab implements NotebookbarTab {
 		ImpressObject3DTab.write(id, setting, ImpressObject3DTab.stateOf(setting));
 	}
 
-	/// Sets the value the field shows on the objects of those ids, a comma separated list.
+	/// Sends the value shown in a field. ids lists the objects to change, separated by commas.
 	private static send(
 		setting: Object3DNumber,
 		shown: number,
 		ids: string,
 	): void {
 		ImpressObject3DTab.sendValue(setting, setting.sent(shown), ids);
+		if (!setting.ofTheLight) return;
+		if (!ids || ids !== GraphicSelection.selectedObjectIDs.join(',')) return;
+
+		ImpressObject3DTab.expectPlace(
+			ImpressObject3DTab.placeWith(setting, shown),
+		);
 	}
 
-	/// Sets the setting to a whole number on the objects of those ids, a comma separated list.
+	/// Sends a setting as a whole number. ids lists the objects to change, separated by commas.
 	private static sendValue(
 		setting: Object3DSetting,
 		value: number,
@@ -1101,18 +1945,22 @@ class ImpressObject3DTab implements NotebookbarTab {
 		if (!ids) return;
 
 		ChangeOutbox.sendEverythingAhead();
+		const light =
+			setting.ofTheLight ? ' light=' + (ImpressObject3DTab.lightShown + 1) : '';
 		app.socket.sendMessage(
-			setting.message + ' ids=' + ids + ' ' + setting.valueName + '=' + value,
+			setting.message +
+				' ids=' +
+				ids +
+				light +
+				' ' +
+				setting.valueName +
+				'=' +
+				value,
 		);
 	}
 
-	/*
-		The value of the setting on the objects that are selected or lie in a selected scene. The
-		setting is hidden where none of them has it, off where it changes nothing on those that have
-		it, and empty where they differ. A number is empty where it is off too, and a check box or
-		a radio button shows the value the objects keep then.
-	*/
-	private static stateOf(setting: Object3DSetting): Object3DState {
+	/// Forgets the states that are of other objects or of another selection than there are now.
+	private static dropOldStates(): void {
 		const data = RenderGeometrySection.currentPart();
 		const selected = GraphicSelection.selectedObjectIDs;
 		const known = ImpressObject3DTab.statesOf;
@@ -1123,12 +1971,25 @@ class ImpressObject3DTab implements NotebookbarTab {
 			known.selected !== selected.join(',')
 		) {
 			ImpressObject3DTab.states.clear();
+			ImpressObject3DTab.sphereState = null;
 			ImpressObject3DTab.statesOf = {
 				data: data,
 				version: data?.version,
 				selected: selected.join(','),
 			};
 		}
+	}
+
+	/*
+		The value of the setting on the objects that are selected or lie in a selected scene. The
+		setting is hidden if no object has it, off if changing it has no effect, and empty if the
+		objects have different values. When it is off, a number is empty, and a check box or a radio
+		button still shows the value of the objects.
+	*/
+	private static stateOf(setting: Object3DSetting): Object3DState {
+		ImpressObject3DTab.dropOldStates();
+		const data = RenderGeometrySection.currentPart();
+		const selected = GraphicSelection.selectedObjectIDs;
 		const kept = ImpressObject3DTab.states.get(setting);
 		if (kept) return kept;
 
@@ -1226,8 +2087,8 @@ class ImpressObject3DTab implements NotebookbarTab {
 		return Math.round(typed * places) / places;
 	}
 
-	/// What a field shows for the state, with the objects it shows it for, so a field is written
-	/// again when other objects are selected.
+	/// What a field shows for the state, with the objects and the light it shows it for, so a field
+	/// is written again when other objects are selected or another light is shown.
 	private static keyOf(state: Object3DState): string {
 		return (
 			(state.hidden ? 'hidden:'
@@ -1237,7 +2098,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 			':' +
 			state.unit +
 			':' +
-			(ImpressObject3DTab.statesOf?.selected ?? '')
+			(ImpressObject3DTab.statesOf?.selected ?? '') +
+			':' +
+			ImpressObject3DTab.lightShown
 		);
 	}
 
@@ -1283,6 +2146,12 @@ class ImpressObject3DTab implements NotebookbarTab {
 		ImpressObject3DTab.writeLabel(id, state);
 	}
 
+	/// Where the thumb of a slider is while there is not one value: at the front for a light, and
+	/// at the start for the other settings.
+	private static emptyValue(setting: Object3DNumber): number {
+		return setting.ofTheLight ? 0 : setting.scale().min;
+	}
+
 	/// Shows the state on a slider and its number. A thumb that is held, or that keys moved to a
 	/// value the engine does not have yet, keeps its place.
 	private static writeSlider(
@@ -1300,7 +2169,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 			slider.dataset.keysPending === undefined
 		) {
 			delete slider.dataset.updateMissed;
-			slider.value = String(state.value ?? setting.scale().min);
+			slider.value = String(
+				state.value ?? ImpressObject3DTab.emptyValue(setting),
+			);
 			const number = holder.querySelector('.object3d-slider-number');
 			if (number) number.textContent = slider.value;
 		} else slider.dataset.updateMissed = '';
@@ -1322,3 +2193,6 @@ JSDialog.ImpressObject3DTab = new ImpressObject3DTab();
 JSDialog.Object3DField = ImpressObject3DTab.field;
 JSDialog.Object3DSlider = ImpressObject3DTab.slider;
 JSDialog.Object3DSwitch = ImpressObject3DTab.switch;
+JSDialog.Object3DColor = ImpressObject3DTab.color;
+JSDialog.Object3DLights = ImpressObject3DTab.lights;
+JSDialog.Object3DLightSphere = ImpressObject3DTab.lightSphere;

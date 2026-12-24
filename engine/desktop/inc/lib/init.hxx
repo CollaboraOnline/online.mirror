@@ -34,6 +34,7 @@
 
 class KitClipboard;
 class KitInteractionHandler;
+class SdrObject;
 class SfxPoolItem;
 namespace vcl { class ITiledRenderable; }
 
@@ -294,6 +295,11 @@ namespace desktop {
         void setObjectPerspective(const char* pObjectIds, bool bPerspective) override;
         void setObjectCameraDistance(const char* pObjectIds, int nDistance) override;
         void setObjectFocalLength(const char* pObjectIds, int nLength) override;
+        void setObjectLight(const char* pObjectIds, int nLight, bool bOn) override;
+        void setObjectLightColor(const char* pObjectIds, int nLight, int nColor) override;
+        void setObjectLightPlace(const char* pObjectIds, int nLight, std::optional<int> oDirection,
+                                 std::optional<int> oElevation) override;
+        void setObjectAmbientLight(const char* pObjectIds, int nColor) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,
@@ -325,19 +331,21 @@ namespace desktop {
 
     private:
         std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
-        /// Which objects get an attribute: the 3D objects named, the spheres among them and in
-        /// them, or the outermost 3D scenes they lie in.
+        /// Which objects to change: the given 3D objects, the spheres among them and inside them,
+        /// or the outermost 3D scenes that contain them.
         enum class Target3D
         {
             Objects,
             Spheres,
             OutermostScenes
         };
-        /// Sets an attribute on the target of the 3D objects of those ids.
+        /// Finds the objects to change for the 3D objects in pObjectIds. Returns an empty list if
+        /// they cannot be changed. The caller must hold the SolarMutex.
+        std::vector<SdrObject*> objects3DToChange(const char* pObjectIds, Target3D eTarget);
+        /// Sets rItem on the objects that eTarget selects for the 3D objects in pObjectIds.
         void setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
                               Target3D eTarget = Target3D::Objects);
-        /// Sets an attribute on the target of the 3D objects of those ids to a value from nLeast
-        /// to nMost.
+        /// Like setObjects3DItem, for a whole number from nLeast to nMost.
         template <class Item>
         void setObjects3DValue(const char* pObjectIds, int nValue, TypedWhichId<Item> nWhich,
                                int nLeast, int nMost, Target3D eTarget = Target3D::Objects);

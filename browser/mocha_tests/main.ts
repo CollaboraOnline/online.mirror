@@ -141,6 +141,7 @@
 /// <reference path="./CloneInteraction.test.ts" />
 /// <reference path="./ModeChooser.test.ts" />
 /// <reference path="./LightPreview3D.test.ts" />
+/// <reference path="./LightSphere3D.test.ts" />
 /// <reference path="./TakeApartStates.test.ts" />
 /// <reference path="./Triangulator.test.ts" />
 /// <reference path="./Scene3DNormals.test.ts" />

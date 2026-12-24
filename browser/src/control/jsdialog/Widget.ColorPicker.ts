@@ -19,6 +19,7 @@ declare var JSDialog: any;
 interface ColorPaletteWidgetData {
 	id: string;
 	command: string;
+	colorTarget?: ColorTarget;
 }
 
 interface ThemeColor {
@@ -464,7 +465,7 @@ JSDialog.colorPicker = function (
 		container,
 	);
 
-	createAutoColorButton(header, data, builder);
+	if (!data.colorTarget) createAutoColorButton(header, data, builder);
 
 	const listbox = createPaletteSwitch(header, builder);
 

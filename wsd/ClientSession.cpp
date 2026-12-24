@@ -3116,6 +3116,10 @@ bool ClientSession::_handleInput(const char *buffer, std::size_t length)
              tokens.equals(0, "setobjectperspective") ||
              tokens.equals(0, "setobjectcameradistance") ||
              tokens.equals(0, "setobjectfocallength") ||
+             tokens.equals(0, "setobjectlight") ||
+             tokens.equals(0, "setobjectlightcolor") ||
+             tokens.equals(0, "setobjectlightplace") ||
+             tokens.equals(0, "setobjectambientlight") ||
              tokens.equals(0, "setobjectpoints") ||
              tokens.equals(0, "splitobjectpath") ||
              tokens.equals(0, "setobjectpathclosed") ||

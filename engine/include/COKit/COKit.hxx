@@ -10,6 +10,7 @@
 #pragma once
 
 #include <chrono>
+#include <optional>
 
 #include <COKit/COKitTypes.hxx>
 
@@ -1654,6 +1655,61 @@ struct COKitDocument
      * setObjectEdgeRounding changes nothing.
      */
     virtual void setObjectFocalLength(const char* pObjectIds, int nLength) = 0;
+
+    /**
+     * Switches one of the eight lights that shine on 3D objects on or off, on the page the view
+     * shows, as one undo step. The lights belong to the outermost 3D scene each object lies in.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nLight the number of the light, from 1 to 8.
+     * @param bOn true to switch the light on.
+     *
+     * Nothing changes for another number, and in the cases where setObjectEdgeRounding changes
+     * nothing.
+     */
+    virtual void setObjectLight(const char* pObjectIds, int nLight, bool bOn) = 0;
+
+    /**
+     * Sets the color of one of the lights that shine on 3D objects, as one undo step.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nLight the number of the light, as for setObjectLight.
+     * @param nColor the color as 0xRRGGBB.
+     *
+     * Nothing changes for a value outside that range, and in the cases where setObjectLight changes
+     * nothing.
+     */
+    virtual void setObjectLightColor(const char* pObjectIds, int nLight, int nColor) = 0;
+
+    /**
+     * Sets where one of the lights that shine on 3D objects comes from, as one undo step. Each 3D
+     * scene keeps its own value for an angle that is not given.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nLight the number of the light, as for setObjectLight.
+     * @param oDirection the angle around the vertical axis in tenths of a degree, from 0 to 3600.
+     *     0 is the side of the viewer and 900 is the right.
+     * @param oElevation the angle above the horizon in tenths of a degree, from -900 for straight
+     *     below to 900 for straight above.
+     *
+     * Nothing changes if no angle is given, if an angle is out of range, and in the cases where
+     * setObjectLight changes nothing.
+     */
+    virtual void setObjectLightPlace(const char* pObjectIds, int nLight,
+                                     std::optional<int> oDirection,
+                                     std::optional<int> oElevation) = 0;
+
+    /**
+     * Sets the color of the light that falls on 3D objects from all sides, as one undo step. It
+     * belongs to the outermost 3D scene each object lies in.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nColor the color as 0xRRGGBB, 0 for no such light.
+     *
+     * Nothing changes for a value outside that range, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectAmbientLight(const char* pObjectIds, int nColor) = 0;
 
     /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an

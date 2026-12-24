@@ -283,6 +283,15 @@ interface NotebookbarTab {
 // callback triggered for custom rendered entries
 type CustomEntryRenderCallback = (pos: number | string) => void;
 
+/// What a color picker shows and sets the color of, where that is no UNO command. It always has a
+/// color, so the picker offers no automatic or missing one.
+interface ColorTarget {
+	/// the color now as #rrggbb, empty where there is not one color
+	current: () => string;
+	/// takes the chosen color as rrggbb
+	choose: (color: string) => void;
+}
+
 // used to define menus
 interface MenuDefinition extends WidgetJSON {
 	type:
@@ -299,6 +308,7 @@ interface MenuDefinition extends WidgetJSON {
 	uno?: string; // uno command
 	action?: string; // dispatch command
 	command?: string; // UNO command which the entry applies its value to, used in colorpicker type
+	colorTarget?: ColorTarget; // what gets the color instead of a command, used in colorpicker type
 	htmlId?: string; // DEPRECATED: id of HTMLContent - used in html type
 	content?: WidgetJSON; // custom content - used in json type
 	img?: string; // icon name

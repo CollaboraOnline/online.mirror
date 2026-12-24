@@ -248,6 +248,7 @@ private:
     /// deep they are extruded, in how many segments they are turned, or how many segments a
     /// sphere has from its top to its bottom.
     bool setObjects3DValue(const StringVector& tokens);
+    bool setObjectLightPlace(const StringVector& tokens);
     /// Deletes the objects the client names. The client is told when nothing is deleted.
     bool deleteObjects(const StringVector& tokens);
     /// Moves, adds and removes the points and weights of a drawing object's path which the client

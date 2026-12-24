@@ -737,6 +737,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "setobjectperspective") ||
                tokens.equals(0, "setobjectcameradistance") ||
                tokens.equals(0, "setobjectfocallength") ||
+               tokens.equals(0, "setobjectlight") ||
+               tokens.equals(0, "setobjectlightcolor") ||
+               tokens.equals(0, "setobjectlightplace") ||
+               tokens.equals(0, "setobjectambientlight") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
                tokens.equals(0, "setobjectpathclosed") ||
@@ -862,9 +866,16 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                  tokens.equals(0, "setobjectbackfacelighting") ||
                  tokens.equals(0, "setobjectperspective") ||
                  tokens.equals(0, "setobjectcameradistance") ||
-                 tokens.equals(0, "setobjectfocallength"))
+                 tokens.equals(0, "setobjectfocallength") ||
+                 tokens.equals(0, "setobjectlight") ||
+                 tokens.equals(0, "setobjectlightcolor") ||
+                 tokens.equals(0, "setobjectambientlight"))
         {
             return setObjects3DValue(tokens);
+        }
+        else if (tokens.equals(0, "setobjectlightplace"))
+        {
+            return setObjectLightPlace(tokens);
         }
         else if (tokens.equals(0, "deleteobjects"))
         {
@@ -2697,10 +2708,10 @@ bool ChildSession::convertObjects(const StringVector& tokens)
 bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
-    // The sweep angle comes in tenths of a degree, the depth, the distance of the camera and its
-    // focal length in hundredths of a millimetre, the smoothness in both directions as a number of
-    // segments, the surface as its kind, a setting that is on or off as 1 or 0, the other settings
-    // in percent.
+    // The angles come in tenths of a degree, the depth, the distance of the camera and its focal
+    // length in hundredths of a millimetre, the smoothness in both directions as a number of
+    // segments, the surface as its kind, a color as its red, green and blue in one number, a
+    // setting that is on or off as 1 or 0, the other settings in percent.
     const std::string valueName = command == "setobjectsweepangle"           ? "angle"
                                   : command == "setobjectdepth"              ? "depth"
                                   : command == "setobjectsmoothness"         ? "segments"
@@ -2712,12 +2723,20 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
                                   : command == "setobjectperspective"        ? "enabled"
                                   : command == "setobjectcameradistance"     ? "distance"
                                   : command == "setobjectfocallength"        ? "length"
+                                  : command == "setobjectlight"              ? "enabled"
+                                  : command == "setobjectlightcolor"         ? "color"
+                                  : command == "setobjectambientlight"       ? "color"
                                                                              : "percent";
+    // The settings of one light name it by its number, before the value.
+    const bool ofOneLight = command == "setobjectlight" || command == "setobjectlightcolor";
+    const std::size_t valueAt = ofOneLight ? 3 : 2;
     std::string objectIds;
+    int light = 0;
     int value = 0;
 
-    if (tokens.size() != 3 || !getTokenString(tokens[1], "ids", objectIds)
-        || !getTokenInteger(tokens[2], valueName, value))
+    if (tokens.size() != valueAt + 1 || !getTokenString(tokens[1], "ids", objectIds)
+        || (ofOneLight && !getTokenInteger(tokens[2], "light", light))
+        || !getTokenInteger(tokens[valueAt], valueName, value))
     {
         sendTextFrameAndLogError("error: cmd=" + command + " kind=syntax");
         return false;
@@ -2755,8 +2774,54 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
         getLOKitDocument()->setObjectPerspective(objectIds.c_str(), value != 0);
     else if (command == "setobjectcameradistance")
         getLOKitDocument()->setObjectCameraDistance(objectIds.c_str(), value);
-    else
+    else if (command == "setobjectfocallength")
         getLOKitDocument()->setObjectFocalLength(objectIds.c_str(), value);
+    else if (command == "setobjectlight")
+        getLOKitDocument()->setObjectLight(objectIds.c_str(), light, value != 0);
+    else if (command == "setobjectlightcolor")
+        getLOKitDocument()->setObjectLightColor(objectIds.c_str(), light, value);
+    else
+        getLOKitDocument()->setObjectAmbientLight(objectIds.c_str(), value);
+    return true;
+}
+
+/// Sets the direction of a light of the 3D scenes, its elevation, or both, in tenths of a degree.
+/// The message holds only the angles that change.
+bool ChildSession::setObjectLightPlace(const StringVector& tokens)
+{
+    std::string objectIds;
+    int light = 0;
+    std::optional<int> direction;
+    std::optional<int> elevation;
+
+    bool valid = tokens.size() > 3 && getTokenString(tokens[1], "ids", objectIds)
+                 && getTokenInteger(tokens[2], "light", light);
+    for (std::size_t i = 3; valid && i < tokens.size(); ++i)
+    {
+        int angle = 0;
+        if (!direction && getTokenInteger(tokens[i], "direction", angle))
+            direction = angle;
+        else if (!elevation && getTokenInteger(tokens[i], "elevation", angle))
+            elevation = angle;
+        else
+            valid = false;
+    }
+
+    if (!valid)
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectlightplace kind=syntax");
+        return false;
+    }
+
+    // The place of a light is part of the document, which a read-only view may not change.
+    if (isReadOnly())
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectlightplace kind=failure");
+        return false;
+    }
+
+    getLOKitDocument()->setView(_viewId);
+    getLOKitDocument()->setObjectLightPlace(objectIds.c_str(), light, direction, elevation);
     return true;
 }
 

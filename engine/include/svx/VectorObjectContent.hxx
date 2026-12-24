@@ -611,6 +611,19 @@ struct ObjectContent
         };
         std::vector<Light> maLights;
 
+        /// One of the eight lights a scene has, in their order: its color, the direction it shines
+        /// from, and whether it is switched on.
+        struct LightSource
+        {
+            basegfx::BColor maColor;
+            basegfx::B3DVector maDirection;
+            bool mbOn = false;
+
+            bool operator==(const LightSource&) const = default;
+        };
+        /// Empty for a scene that is no object of the page.
+        std::vector<LightSource> maLightSources;
+
         bool operator==(const Scene3D&) const = default;
     };
 

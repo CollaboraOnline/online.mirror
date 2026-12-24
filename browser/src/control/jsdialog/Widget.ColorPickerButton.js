@@ -60,6 +60,8 @@ function toHexColor(colorInt) {
 }
 
 JSDialog.getCurrentColor = function (data, builder) {
+	if (data.colorTarget) return data.colorTarget.current();
+
 	var selectedColor = builder.map['stateChangeHandler'].getItemValue(
 		data.command,
 	);
@@ -79,6 +81,11 @@ JSDialog.getCurrentColor = function (data, builder) {
 };
 
 JSDialog.sendColorCommand = function (builder, data, color, themeData) {
+	if (data.colorTarget) {
+		data.colorTarget.choose(color);
+		return;
+	}
+
 	var gradientItem;
 
 	// complex color properties

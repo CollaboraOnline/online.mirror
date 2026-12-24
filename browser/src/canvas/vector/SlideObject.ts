@@ -306,6 +306,9 @@ namespace cool {
 		shadowSlant?: number;
 		ambientLight: string;
 		lights: { color: string; direction: number[]; specular?: boolean }[];
+		/// all eight lights of a scene that is an object of the page, in their order, also the ones
+		/// that are off
+		lightSources?: { color: string; direction: number[]; on?: boolean }[];
 	}
 
 	/// One polygon of a 3D primitive: its points as x, y and z one after another, and where

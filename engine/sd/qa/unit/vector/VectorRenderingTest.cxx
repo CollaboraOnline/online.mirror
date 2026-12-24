@@ -3991,6 +3991,38 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneSendsItsShadowSlant)
                                  1e-9);
 }
 
+CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneSendsItsEightLights)
+{
+    // the lights that are off come too, so that the client can show what they are set to
+    loadFromURL(m_directories.getURLFromSrc(u"/sd/qa/unit/data/vector-3d-scene.fodp"));
+    E3dScene* pScene = DynCastE3dScene(page(1)->GetObj(0));
+    CPPUNIT_ASSERT(pScene);
+    pScene->SetMergedItem(makeSvx3DLightOnOff3Item(false));
+    pScene->SetMergedItem(makeSvx3DLightcolor3Item(Color(0x12, 0x34, 0x56)));
+    uno::Reference<beans::XPropertySet> xScene(pScene->getUnoShape(), uno::UNO_QUERY_THROW);
+    xScene->setPropertyValue(u"D3DSceneLightDirection3"_ustr,
+                             uno::Any(drawing::Direction3D(1.0, 0.0, 0.0)));
+    pScene->SetMergedItem(makeSvx3DLightOnOff4Item(true));
+
+    const tools::JsonPath aJson = getVectorPrimitives(u"testSceneSendsItsEightLights");
+    std::optional<tools::JsonPath> oScene;
+    const size_t nCount = aJson.getSize("/objects").value_or(0);
+    for (size_t nIndex = 0; nIndex < nCount && !oScene; ++nIndex)
+    {
+        auto oEntry = aJson.at(rtl::Concat2View("/objects/" + OString::number(sal_Int32(nIndex))));
+        if (oEntry && oEntry->has("scene3D"))
+            oScene = oEntry;
+    }
+    CPPUNIT_ASSERT(oScene);
+    CPPUNIT_ASSERT_EQUAL(size_t(8), oScene->getSize("scene3D/lightSources").value_or(0));
+    CPPUNIT_ASSERT_EQUAL(OString("#123456"),
+                         oScene->getString("scene3D/lightSources/2/color").value_or(OString()));
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(
+        1.0, oScene->getDouble("scene3D/lightSources/2/direction/0").value_or(0.0), 1e-9);
+    CPPUNIT_ASSERT(!oScene->has("scene3D/lightSources/2/on"));
+    CPPUNIT_ASSERT(oScene->has("scene3D/lightSources/3/on"));
+}
+
 CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testUnchangedSceneComesByItsKeyInADelta)
 {
     // a delta brings a 3D scene the client has pictures of by its key alone

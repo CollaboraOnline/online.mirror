@@ -6270,31 +6270,28 @@ bool COKitDocumentImpl::deleteObjects(const char* pObjectIds)
 }
 
 /*
-    Sets the attribute on the 3D objects of those ids, on the page the view shows, as one undo step.
-    A 3D scene passes it on to every 3D object in it, also to those in a scene inside it. With the
-    target Spheres only the spheres among those objects and in those scenes get it, and with the
-    target OutermostScenes the scenes those objects lie in that sit in no other scene.
+    Finds the 3D objects to change on the current page. pObjectIds lists the ids of the 3D objects,
+    and eTarget says what to return for them: the objects themselves, the spheres among them and
+    inside them, or the outermost 3D scenes that contain them.
 
-    Nothing changes for a document that is not a presentation or a drawing, for a read-only view,
-    for an id that names no object on the page, for an object that is not 3D, for an object the view
-    does not reach, and for objects that do not all sit at the same level.
+    Returns an empty list if the document is not a presentation or a drawing, if the view is
+    read-only, if an id is not on the page, if an object is not 3D or cannot be reached in the view,
+    or if the objects are not all at the same level.
 */
-void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
-                                         Target3D eTarget)
+std::vector<SdrObject*> COKitDocumentImpl::objects3DToChange(const char* pObjectIds,
+                                                             Target3D eTarget)
 {
-    SolarMutexGuard aGuard;
-    auto const scope = createRemoteDocumentScope();
     SetLastExceptionMsg();
 
     const COKitDocumentType eType(getDocumentType());
     if (eType != COKitDocumentType::PRESENTATION && eType != COKitDocumentType::DRAWING)
     {
         SetLastExceptionMsg(u"3D objects are changed by their ids only on a slide or a page"_ustr);
-        return;
+        return {};
     }
 
     if (SfxViewShell::IsCurrentKitViewReadOnly())
-        return;
+        return {};
 
     SfxViewShell* pViewShell = SfxViewShell::Current();
     SdrView* pView = pViewShell ? pViewShell->GetDrawView() : nullptr;
@@ -6302,19 +6299,19 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
     if (!pPageView || !pPageView->GetPage())
     {
         SetLastExceptionMsg(u"The view shows no page to change 3D objects on"_ustr);
-        return;
+        return {};
     }
 
     std::vector<SdrObject*> aObjects;
     if (!lcl_objectsToChange(*pPageView, lcl_idsOf(pObjectIds), aObjects) || aObjects.empty())
-        return;
+        return {};
 
     for (const SdrObject* pObject : aObjects)
     {
         if (!DynCastE3dObject(pObject))
         {
             SetLastExceptionMsg(u"The object is not a 3D object"_ustr);
-            return;
+            return {};
         }
     }
 
@@ -6335,7 +6332,7 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
         if (aObjects.empty())
         {
             SetLastExceptionMsg(u"There is no sphere among the objects"_ustr);
-            return;
+            return {};
         }
     }
     else if (eTarget == Target3D::OutermostScenes)
@@ -6351,35 +6348,35 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
         if (aObjects.empty())
         {
             SetLastExceptionMsg(u"The objects lie in no 3D scene"_ustr);
-            return;
+            return {};
         }
     }
 
-    // The undo of a scene keeps the attributes of all the objects in it. The attribute can change
-    // the size of the 3D content or the way the camera sees it, and the scene fits its frame to
-    // what it shows then.
-    SdrModel& rModel(aObjects.front()->getSdrModelFromSdrObject());
-    rModel.BegUndo(SvxResId(STR_EditSetAttributes)
-                       .replaceFirst("%1", aObjects.size() == 1
-                                               ? aObjects.front()->TakeObjNameSingul()
-                                               : aObjects.front()->TakeObjNamePlural()));
-    for (SdrObject* pObject : aObjects)
-    {
-        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoGeoObject(*pObject));
-        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
-        {
-            const E3DModifySceneSnapRectUpdater aFitTheFrame(pObject, true);
-            pObject->SetMergedItem(rItem);
-        }
-        pObject->SetChanged();
-        pObject->BroadcastObjectChange();
-    }
-    rModel.EndUndo();
+    return aObjects;
 }
 
 /*
-    Sets the attribute nWhich, which holds a whole number of the type of Item, to nValue as
-    setObjects3DItem describes. Nothing changes for a value outside nLeast to nMost.
+    Sets rItem on the objects that objects3DToChange returns, as one undo step. A 3D scene passes
+    the attributes of 3D objects on to every 3D object inside it, at any depth.
+*/
+void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
+                                         Target3D eTarget)
+{
+    SolarMutexGuard aGuard;
+    auto const scope = createRemoteDocumentScope();
+    const std::vector<SdrObject*> aObjects(objects3DToChange(pObjectIds, eTarget));
+    if (aObjects.empty())
+        return;
+
+    std::vector<std::pair<SdrObject*, const SfxPoolItem*>> aItems;
+    for (SdrObject* pObject : aObjects)
+        aItems.emplace_back(pObject, &rItem);
+    SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
+}
+
+/*
+    Sets the whole number attribute nWhich to nValue, in the same way as setObjects3DItem. Changes
+    nothing if nValue is not between nLeast and nMost.
 */
 template <class Item>
 void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
@@ -6400,8 +6397,8 @@ void COKitDocumentImpl::setObjects3DValue(const char* pObjectIds, int nValue,
 }
 
 /*
-    Sets how far the edges of the 3D objects of those ids are rounded, from 0 to 100 percent, as
-    setObjects3DValue describes.
+    Sets how much the edges of the 3D objects in pObjectIds are rounded, from 0 to 100 percent.
+    Works like setObjects3DValue.
 */
 void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPercent)
 {
@@ -6410,8 +6407,8 @@ void COKitDocumentImpl::setObjectEdgeRounding(const char* pObjectIds, int nPerce
 }
 
 /*
-    Sets how large the back face of the 3D objects of those ids is against the front face, from 0
-    to 10000 percent, as setObjects3DValue describes.
+    Sets the size of the back face of the 3D objects in pObjectIds relative to the front face, from
+    0 to 10000 percent. Works like setObjects3DValue.
 */
 void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
 {
@@ -6420,8 +6417,8 @@ void COKitDocumentImpl::setObjectBackScale(const char* pObjectIds, int nPercent)
 }
 
 /*
-    Sets how far the outline of the 3D objects of those ids is turned round its axis, from 0 to
-    3600 tenths of a degree, as setObjects3DValue describes.
+    Sets how far the outline of the 3D objects in pObjectIds is turned around its axis, from 0 to
+    3600 tenths of a degree. Works like setObjects3DValue.
 */
 void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
 {
@@ -6430,8 +6427,8 @@ void COKitDocumentImpl::setObjectSweepAngle(const char* pObjectIds, int nAngle)
 }
 
 /*
-    Sets how deep the 3D objects of those ids are extruded, from 0 to 100000 hundredths of a
-    millimetre, as setObjects3DValue describes.
+    Sets the extrusion depth of the 3D objects in pObjectIds, from 0 to 100000 hundredths of a
+    millimetre. Works like setObjects3DValue.
 */
 void COKitDocumentImpl::setObjectDepth(const char* pObjectIds, int nDepth)
 {
@@ -6440,8 +6437,8 @@ void COKitDocumentImpl::setObjectDepth(const char* pObjectIds, int nDepth)
 }
 
 /*
-    Sets in how many segments the 3D objects of those ids are turned round their axis, from 2 to
-    256, as setObjects3DValue describes.
+    Sets the number of segments around the axis of the 3D objects in pObjectIds, from 2 to 256.
+    Works like setObjects3DValue.
 */
 void COKitDocumentImpl::setObjectSmoothness(const char* pObjectIds, int nSegments)
 {
@@ -6450,9 +6447,9 @@ void COKitDocumentImpl::setObjectSmoothness(const char* pObjectIds, int nSegment
 }
 
 /*
-    Sets how many segments the spheres of those ids have from their top to their bottom, from 2 to
-    256, as setObjects3DValue describes. A rotated object keeps its value, which is the number of
-    edges its outline is divided into in a file.
+    Sets the number of segments from top to bottom of the spheres in pObjectIds, from 2 to 256.
+    Works like setObjects3DValue. A rotated object keeps its value, because in a file that value is
+    the number of edges of its outline.
 */
 void COKitDocumentImpl::setObjectVerticalSmoothness(const char* pObjectIds, int nSegments)
 {
@@ -6462,9 +6459,9 @@ void COKitDocumentImpl::setObjectVerticalSmoothness(const char* pObjectIds, int 
 }
 
 /*
-    Sets how the light shades the surface of the 3D objects of those ids, as setObjects3DItem
-    describes: 0 by the shape of the object, 1 each face in one tone, 2 as if it were a sphere.
-    Nothing changes for any other kind.
+    Sets how light shades the surface of the 3D objects in pObjectIds: 0 follows the shape of the
+    object, 1 gives each face one tone, 2 shades the object like a sphere. Changes nothing for any
+    other nKind. Works like setObjects3DItem.
 */
 void COKitDocumentImpl::setObjectSurface(const char* pObjectIds, int nKind)
 {
@@ -6481,8 +6478,8 @@ void COKitDocumentImpl::setObjectSurface(const char* pObjectIds, int nKind)
 }
 
 /*
-    Sets whether the 3D objects of those ids are lit on the side turned away from the light in place
-    of the side that faces it, as setObjects3DItem describes.
+    Sets whether the 3D objects in pObjectIds are lit on the side facing away from the light instead
+    of the side facing it. Works like setObjects3DItem.
 */
 void COKitDocumentImpl::setObjectLightingInverted(const char* pObjectIds, bool bInverted)
 {
@@ -6491,8 +6488,8 @@ void COKitDocumentImpl::setObjectLightingInverted(const char* pObjectIds, bool b
 }
 
 /*
-    Sets whether the faces of the 3D objects of those ids are drawn where they turn their back to
-    the viewer, as setObjects3DItem describes.
+    Sets whether the back faces of the 3D objects in pObjectIds are drawn. Works like
+    setObjects3DItem.
 */
 void COKitDocumentImpl::setObjectBackFaces(const char* pObjectIds, bool bShown)
 {
@@ -6501,8 +6498,8 @@ void COKitDocumentImpl::setObjectBackFaces(const char* pObjectIds, bool bShown)
 }
 
 /*
-    Sets whether a face seen from its back is lit on that side, for all the objects in the outermost
-    3D scenes that the 3D objects of those ids lie in, as setObjects3DItem describes.
+    Sets whether back faces are lit in the outermost 3D scenes that contain the 3D objects in
+    pObjectIds. Works like setObjects3DItem.
 */
 void COKitDocumentImpl::setObjectBackFaceLighting(const char* pObjectIds, bool bLit)
 {
@@ -6511,8 +6508,8 @@ void COKitDocumentImpl::setObjectBackFaceLighting(const char* pObjectIds, bool b
 }
 
 /*
-    Sets whether the outermost 3D scenes that the 3D objects of those ids lie in are seen in
-    perspective or in a parallel projection, as setObjects3DItem describes.
+    Sets whether the outermost 3D scenes that contain the 3D objects in pObjectIds are shown in
+    perspective or in parallel projection. Works like setObjects3DItem.
 */
 void COKitDocumentImpl::setObjectPerspective(const char* pObjectIds, bool bPerspective)
 {
@@ -6524,9 +6521,9 @@ void COKitDocumentImpl::setObjectPerspective(const char* pObjectIds, bool bPersp
 }
 
 /*
-    Sets the distance of the camera of the outermost 3D scenes that the 3D objects of those ids lie
-    in, from 100 to 100000 hundredths of a millimetre, as setObjects3DValue describes. The camera
-    looks at the origin of the scene, so it needs some distance to have a direction.
+    Sets the camera distance of the outermost 3D scenes that contain the 3D objects in pObjectIds,
+    from 100 to 100000 hundredths of a millimetre. Works like setObjects3DValue. The camera looks at
+    the origin of the scene, so it needs some distance to have a direction.
 */
 void COKitDocumentImpl::setObjectCameraDistance(const char* pObjectIds, int nDistance)
 {
@@ -6536,15 +6533,136 @@ void COKitDocumentImpl::setObjectCameraDistance(const char* pObjectIds, int nDis
 }
 
 /*
-    Sets the focal length of the camera of the outermost 3D scenes that the 3D objects of those ids
-    lie in, from 500 to 100000 hundredths of a millimetre, as setObjects3DValue describes. The
-    camera takes no focal length under 500.
+    Sets the focal length of the camera of the outermost 3D scenes that contain the 3D objects in
+    pObjectIds, from 500 to 100000 hundredths of a millimetre. Works like setObjects3DValue. The
+    camera does not accept a focal length below 500.
 */
 void COKitDocumentImpl::setObjectFocalLength(const char* pObjectIds, int nLength)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectFocalLength");
     setObjects3DValue(pObjectIds, nLength, SDRATTR_3DSCENE_FOCAL_LENGTH, 500, 100000,
                       Target3D::OutermostScenes);
+}
+
+/// Whether nLight is the number of a light. A 3D scene has the lights 1 to 8.
+static bool lcl_isLight(int nLight)
+{
+    if (nLight >= 1 && nLight <= 8)
+        return true;
+    SetLastExceptionMsg(u"A 3D scene has the lights 1 to 8"_ustr);
+    return false;
+}
+
+/// Whether the number is a color as 0xRRGGBB.
+static bool lcl_isColor(int nColor)
+{
+    if (nColor >= 0 && nColor <= 0xffffff)
+        return true;
+    SetLastExceptionMsg(u"The color lies outside 0 to 0xffffff"_ustr);
+    return false;
+}
+
+/// Whether the angle, in tenths of a degree, lies in nLeast to nMost.
+static bool lcl_isAngle(int nAngle, int nLeast, int nMost)
+{
+    if (nAngle >= nLeast && nAngle <= nMost)
+        return true;
+    SetLastExceptionMsg("The angle lies outside " + OUString::number(nLeast) + " to "
+                        + OUString::number(nMost));
+    return false;
+}
+
+/*
+    Switches light nLight, from 1 to 8, on or off in the outermost 3D scenes that contain the 3D
+    objects in pObjectIds. Works like setObjects3DItem.
+*/
+void COKitDocumentImpl::setObjectLight(const char* pObjectIds, int nLight, bool bOn)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectLight");
+    SolarMutexGuard aGuard;
+    if (!lcl_isLight(nLight))
+        return;
+
+    // the attributes of the eight lights follow each other
+    const TypedWhichId<SfxBoolItem> nWhich(SDRATTR_3DSCENE_LIGHTON_1 + nLight - 1);
+    setObjects3DItem(pObjectIds, SfxBoolItem(nWhich, bOn), Target3D::OutermostScenes);
+}
+
+/*
+    Sets the color of light nLight, from 1 to 8, in the outermost 3D scenes that contain the 3D
+    objects in pObjectIds. nColor is 0xRRGGBB. Works like setObjects3DItem.
+*/
+void COKitDocumentImpl::setObjectLightColor(const char* pObjectIds, int nLight, int nColor)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectLightColor");
+    SolarMutexGuard aGuard;
+    if (!lcl_isLight(nLight) || !lcl_isColor(nColor))
+        return;
+
+    const TypedWhichId<SvxColorItem> nWhich(SDRATTR_3DSCENE_LIGHTCOLOR_1 + nLight - 1);
+    setObjects3DItem(pObjectIds, SvxColorItem(Color(ColorTransparency, nColor), nWhich),
+                     Target3D::OutermostScenes);
+}
+
+/*
+    Sets where light nLight, from 1 to 8, comes from in the outermost 3D scenes that contain the 3D
+    objects in pObjectIds, as one undo step. Both angles are in tenths of a degree. oDirection goes
+    around the vertical axis from 0 to 3600: 0 is the side of the viewer, 900 is the right.
+    oElevation is the height above the horizon, from -900 to 900. An angle without a value stays as
+    it is in each scene.
+*/
+void COKitDocumentImpl::setObjectLightPlace(const char* pObjectIds, int nLight,
+                                            std::optional<int> oDirection,
+                                            std::optional<int> oElevation)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectLightPlace");
+
+    SolarMutexGuard aGuard;
+    if ((!oDirection && !oElevation) || !lcl_isLight(nLight)
+        || (oDirection && !lcl_isAngle(*oDirection, 0, 3600))
+        || (oElevation && !lcl_isAngle(*oElevation, -900, 900)))
+        return;
+
+    auto const scope = createRemoteDocumentScope();
+    const std::vector<SdrObject*> aScenes(
+        objects3DToChange(pObjectIds, Target3D::OutermostScenes));
+    if (aScenes.empty())
+        return;
+
+    const TypedWhichId<SvxB3DVectorItem> nWhich(SDRATTR_3DSCENE_LIGHTDIRECTION_1 + nLight - 1);
+    // aItems points into aLights, so aLights gets its full size first.
+    std::vector<SvxB3DVectorItem> aLights;
+    aLights.reserve(aScenes.size());
+    std::vector<std::pair<SdrObject*, const SfxPoolItem*>> aItems;
+    for (SdrObject* pScene : aScenes)
+    {
+        const basegfx::B3DVector aWas(pScene->GetMergedItem(nWhich).GetValue());
+        const double fDirection = oDirection ? basegfx::deg2rad<10>(*oDirection)
+                                             : std::atan2(aWas.getX(), aWas.getZ());
+        const double fElevation
+            = oElevation ? basegfx::deg2rad<10>(*oElevation)
+                         : std::atan2(aWas.getY(), std::hypot(aWas.getX(), aWas.getZ()));
+        const basegfx::B3DVector aNow(std::cos(fElevation) * std::sin(fDirection),
+                                      std::sin(fElevation),
+                                      std::cos(fElevation) * std::cos(fDirection));
+        aItems.emplace_back(pScene, &aLights.emplace_back(nWhich, aNow));
+    }
+    SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
+}
+
+/*
+    Sets the color of the ambient light in the outermost 3D scenes that contain the 3D objects in
+    pObjectIds. nColor is 0xRRGGBB. Works like setObjects3DItem.
+*/
+void COKitDocumentImpl::setObjectAmbientLight(const char* pObjectIds, int nColor)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectAmbientLight");
+    SolarMutexGuard aGuard;
+    if (!lcl_isColor(nColor))
+        return;
+
+    setObjects3DItem(pObjectIds, makeSvx3DAmbientcolorItem(Color(ColorTransparency, nColor)),
+                     Target3D::OutermostScenes);
 }
 
 /*

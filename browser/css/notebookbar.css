@@ -34,16 +34,103 @@
 
 /* The labels under the fields of the 3D tab sit in the middle of their column. */
 #object3d-geometry-fields .ui-text,
-#object3d-camera-fields .ui-text {
+#object3d-camera-fields .ui-text,
+#object3d-lights-fields .ui-text {
 	justify-self: center;
 	text-align: center;
+}
+
+/* A button of the 3D tab that shows a color and opens the palette. */
+.object3d-color {
+	display: flex;
+	align-items: center;
+	align-self: center;
+	justify-self: center;
+	padding: 4px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+	background-color: var(--color-background-lighter);
+}
+
+.object3d-color:not([disabled]):hover {
+	background-color: var(--color-background-hover);
+}
+
+.object3d-color[disabled] {
+	opacity: var(--opacity-icon-disabled);
+}
+
+.object3d-color-swatch {
+	box-sizing: border-box;
+	width: 28px;
+	height: 14px;
+	border: 1px solid var(--color-border-dark);
+}
+
+/* The grid adds an empty cell under the sphere, which is two rows high. */
+#object3d-lights-fields > .ui-grid-cell:empty {
+	display: none;
+}
+
+/* The sphere on which the light is dragged, with the slider for the elevation on its right and the
+   one for the direction under it, both as long as the sphere. Together they take the height of
+   the bar. */
+#object3d-light-place {
+	--object3d-sphere-size: 46px;
+	--object3d-slider-width: var(--object3d-sphere-size);
+	--object3d-slider-zoom: 0.7;
+	width: max-content;
+	grid-gap: 0;
+	margin-inline: 4px;
+}
+
+.object3d-light-sphere {
+	width: var(--object3d-sphere-size);
+	height: var(--object3d-sphere-size);
+	touch-action: none;
+}
+
+.object3d-light-sphere.movable {
+	cursor: move;
+}
+
+/* The zoom makes the round handles of these short sliders smaller. The length is divided by it, so
+   the sliders stay as long as the sphere. */
+#object3d-light-place .ui-slider {
+	zoom: var(--object3d-slider-zoom);
+}
+
+/* The left end stands for the left side of the sphere in every language. */
+#object3d-light-place #object3d-light-direction .ui-slider {
+	direction: ltr;
+	width: calc(var(--object3d-slider-width) / var(--object3d-slider-zoom));
+	height: 16px;
+}
+
+/* The largest value is at the top. */
+#object3d-light-place #object3d-light-elevation .ui-slider {
+	writing-mode: vertical-lr;
+	direction: rtl;
+	width: 16px;
+	height: calc(var(--object3d-slider-width) / var(--object3d-slider-zoom));
+}
+
+/* In the one-row layout both sliders stand beside the sphere. */
+#toolbar-wrapper.notebookbar-layout-one-row #object3d-light-place {
+	--object3d-sphere-size: 32px;
+}
+
+#toolbar-wrapper.notebookbar-layout-one-row #object3d-light-direction {
+	--object3d-slider-width: 46px;
+	grid-area: 1 / 3 !important;
 }
 
 #object3d-geometry-fields {
 	--object3d-slider-width: 120px;
 }
 
-#object3d-geometry-fields .object3d-slider {
+#object3d-geometry-fields .object3d-slider,
+#object3d-lights-fields .object3d-slider {
 	display: flex;
 	align-items: center;
 	align-self: center;
@@ -57,7 +144,8 @@
 	min-width: var(--object3d-slider-width);
 }
 
-#object3d-geometry-fields .ui-slider {
+#object3d-geometry-fields .ui-slider,
+#object3d-lights-fields .ui-slider {
 	width: var(--object3d-slider-width);
 	margin: 0;
 	accent-color: var(--color-primary);

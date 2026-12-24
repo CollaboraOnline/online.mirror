@@ -15,6 +15,7 @@
 #include <chrono>
 #include <cstdlib>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string_view>
 #include <utility>
@@ -502,6 +503,7 @@ public:
     void testSetObjectVerticalSmoothness();
     void testSetObjectSurface();
     void testSetObjectCamera();
+    void testSetObjectLight();
     void testFrameFitsWhatTheCameraSees();
     void testBoxKeepsItsProportionsInTheFrame();
     void testObjectGluePointCommands();
@@ -719,6 +721,7 @@ public:
     CPPUNIT_TEST(testSetObjectVerticalSmoothness);
     CPPUNIT_TEST(testSetObjectSurface);
     CPPUNIT_TEST(testSetObjectCamera);
+    CPPUNIT_TEST(testSetObjectLight);
     CPPUNIT_TEST(testFrameFitsWhatTheCameraSees);
     CPPUNIT_TEST(testBoxKeepsItsProportionsInTheFrame);
     CPPUNIT_TEST(testObjectGluePointCommands);
@@ -10099,6 +10102,100 @@ void DesktopKitTest::testBoxKeepsItsProportionsInTheFrame()
     pDocument->setObjectFocalLength(aSceneId.getStr(), 5250);
     checkCamera(4000);
     checkFrame(2000, 1500);
+}
+
+void DesktopKitTest::testSetObjectLight()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const E3dScene* pInnerScene = DynCastE3dScene(pScene->GetSubList()->GetObj(1));
+    CPPUNIT_ASSERT(pInnerScene);
+    const SdrObject* pCube = pInnerScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pCube));
+
+    auto undo = [pDocument]()
+    {
+        pDocument->postUnoCommand(".uno:Undo", "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto isOn = [pScene](TypedWhichId<SfxBoolItem> nWhich)
+    { return pScene->GetMergedItem(nWhich).GetValue(); };
+    auto secondColor = [pScene]()
+    { return pScene->GetMergedItem(SDRATTR_3DSCENE_LIGHTCOLOR_2).GetValue(); };
+    auto secondDirection = [pScene]()
+    { return pScene->GetMergedItem(SDRATTR_3DSCENE_LIGHTDIRECTION_2).GetValue(); };
+    const OString aCubeId(OString::number(pCube->GetUniqueID()));
+    CPPUNIT_ASSERT(isOn(SDRATTR_3DSCENE_LIGHTON_1));
+    CPPUNIT_ASSERT(!isOn(SDRATTR_3DSCENE_LIGHTON_2));
+
+    // The lights belong to the outermost scene, and a second one shines next to the first.
+    pDocument->setObjectLight(aCubeId.getStr(), 2, true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(isOn(SDRATTR_3DSCENE_LIGHTON_1));
+    CPPUNIT_ASSERT(isOn(SDRATTR_3DSCENE_LIGHTON_2));
+    undo();
+    CPPUNIT_ASSERT(!isOn(SDRATTR_3DSCENE_LIGHTON_2));
+
+    // There is no light 0 and no light 9: the attributes next to those of the lights stay.
+    const Color aAmbient(pScene->GetMergedItem(SDRATTR_3DSCENE_AMBIENTCOLOR).GetValue());
+    pDocument->setObjectLight(aCubeId.getStr(), 0, true);
+    pDocument->setObjectLight(aCubeId.getStr(), 9, true);
+    pDocument->setObjectLightColor(aCubeId.getStr(), 9, 0x00ff00);
+    CPPUNIT_ASSERT_EQUAL(aAmbient,
+                         pScene->GetMergedItem(SDRATTR_3DSCENE_AMBIENTCOLOR).GetValue());
+
+    // A number that is no color changes nothing.
+    const Color aColor(secondColor());
+    pDocument->setObjectLightColor(aCubeId.getStr(), 2, -1);
+    pDocument->setObjectLightColor(aCubeId.getStr(), 2, 0x1000000);
+    CPPUNIT_ASSERT_EQUAL(aColor, secondColor());
+    pDocument->setObjectLightColor(aCubeId.getStr(), 2, 0x00ff00);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(Color(0x00, 0xff, 0x00), secondColor());
+    undo();
+    CPPUNIT_ASSERT_EQUAL(aColor, secondColor());
+
+    // The light goes to the right and then up, where it keeps its side. An angle out of range
+    // changes nothing.
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, std::nullopt, 0);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, 900, std::nullopt);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, 3601, std::nullopt);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, std::nullopt, -901);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(1.0, secondDirection().getX(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.0, secondDirection().getY(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.0, secondDirection().getZ(), 1e-9);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, std::nullopt, 300);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(std::sqrt(0.75), secondDirection().getX(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.5, secondDirection().getY(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.0, secondDirection().getZ(), 1e-9);
+
+    // The light goes to a side and a height in one undo step, and stays where one of them is out
+    // of range.
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, 2700, -300);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, 3601, 0);
+    pDocument->setObjectLightPlace(aCubeId.getStr(), 2, 0, 901);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(-std::sqrt(0.75), secondDirection().getX(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(-0.5, secondDirection().getY(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.0, secondDirection().getZ(), 1e-9);
+    undo();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(std::sqrt(0.75), secondDirection().getX(), 1e-9);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(0.5, secondDirection().getY(), 1e-9);
+
+    // The light from all sides has only a color.
+    pDocument->setObjectAmbientLight(aCubeId.getStr(), 0x102030);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30),
+                         pScene->GetMergedItem(SDRATTR_3DSCENE_AMBIENTCOLOR).GetValue());
+    undo();
+    CPPUNIT_ASSERT_EQUAL(aAmbient,
+                         pScene->GetMergedItem(SDRATTR_3DSCENE_AMBIENTCOLOR).GetValue());
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

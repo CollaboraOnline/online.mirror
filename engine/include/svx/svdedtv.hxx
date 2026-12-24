@@ -26,6 +26,8 @@
 #include <svx/svxdllapi.h>
 #include <svx/svdundo.hxx>
 #include <o3tl/typed_flags_set.hxx>
+#include <utility>
+#include <vector>
 
 class SfxStyleSheet;
 class SvdProgressInfo;
@@ -353,6 +355,11 @@ public:
     void MergeAttrFromMarked(SfxItemSet& rAttr, bool bOnlyHardAttr) const;
     SfxItemSet GetAttrFromMarked(bool bOnlyHardAttr) const;
     void SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll);
+
+    // Sets one attribute on each object, marked or not, as one undo step. Every entry holds an
+    // object and its new attribute, so the objects can get different values. If a 3D object
+    // changes, the frame of its scene is fitted to the 3D content and to the camera.
+    void SetObjectItems(const std::vector<std::pair<SdrObject*, const SfxPoolItem*>>& rItems);
 
     // geometrical attribute (position, size, rotation angle)
     // A PageOrigin set at a position is taken into account.
