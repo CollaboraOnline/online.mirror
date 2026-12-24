@@ -1176,12 +1176,15 @@ def add_dependencies(files_by_package, files_by_package_extra_deps):
         # Only the directories that name dependencies are loaded.
         # Loading all would also read every exception and relocation entry.
         pe = dnfile.dnPE(abspath, fast_load=True)
+        # Only import DLL names. Otherwise, the result would only contain up to 8192 symbols, and
+        # the DLLs after those symbols would be missing from the output.
         pe.parse_data_directories(
             directories = [
                 pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
                 pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT"],
                 pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR"],
-            ])
+            ],
+            import_dllnames_only=True)
         for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
             result.add(entry.dll.decode("ascii", "replace"))
         for entry in getattr(pe, "DIRECTORY_ENTRY_DELAY_IMPORT", []):
