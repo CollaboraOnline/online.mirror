@@ -7,16 +7,27 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+#include <sal/config.h>
+
+#include <algorithm>
+
 #include <sdtiledrenderingtest.hxx>
 
 #include <comphelper/propertysequence.hxx>
+#include <comphelper/sequenceashashmap.hxx>
 #include <com/sun/star/awt/FontWeight.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/container/XEnumerationAccess.hpp>
+#include <com/sun/star/container/XIndexReplace.hpp>
+#include <com/sun/star/container/XNameAccess.hpp>
+#include <com/sun/star/style/NumberingType.hpp>
+#include <com/sun/star/style/XStyleFamiliesSupplier.hpp>
 #include <com/sun/star/table/XCellRange.hpp>
 #include <com/sun/star/text/XTextRange.hpp>
+#include <editeng/editeng.hxx>
 #include <editeng/editview.hxx>
 #include <editeng/outliner.hxx>
+#include <o3tl/unit_conversion.hxx>
 #include <sdpage.hxx>
 #include <svx/svdotable.hxx>
 #include <unomodel.hxx>
@@ -24,6 +35,8 @@
 #include <View.hxx>
 #include <DrawDocShell.hxx>
 #include <vcl/keycodes.hxx>
+#include <vcl/scheduler.hxx>
+#include <vcl/virdev.hxx>
 
 using namespace css;
 using namespace ::cpo;
@@ -185,6 +198,70 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testMergedPasteTableShapeDirectFormat
     // - Actual  : 12
     // i.e. the direct formatting to have a larger font size for the "llo" of "hello" got lost.
     CPPUNIT_ASSERT_EQUAL(20, nHeight2);
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testMasterOutlineStyleNumbersTheSlideText)
+{
+    // Given a slide with two levels of outline text that is being edited:
+    loadFromURL(u"private:factory/simpress"_ustr);
+    auto pXImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
+    CPPUNIT_ASSERT(pXImpressDocument);
+    pXImpressDocument->initializeForTiledRendering({});
+    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+    SdPage* pPage = pViewShell->GetActualPage();
+    pPage->SetAutoLayout(AUTOLAYOUT_TITLE_CONTENT, true);
+    SdrObject* pOutline = pPage->GetObj(1);
+    CPPUNIT_ASSERT(pOutline);
+    SdrView* pView = pViewShell->GetView();
+    pView->MarkObj(pOutline, pView->GetSdrPageView());
+    auto typeKey = [pXImpressDocument](int nChar, int nKey) {
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::DOWN, nChar, nKey);
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::UP, nChar, nKey);
+        Scheduler::ProcessEventsToIdle();
+    };
+    typeKey('a', 0);
+    typeKey(0, KEY_RETURN);
+    typeKey(0, KEY_TAB);
+    typeKey('b', 0);
+    CPPUNIT_ASSERT(pView->IsTextEdit());
+    SdTestViewCallback aView;
+    Scheduler::ProcessEventsToIdle();
+    aView.m_aInvalidations.clear();
+
+    // When the first two levels of the outline style of the master get numbers:
+    auto xStyles = mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
+                       ->getStyleFamilies()
+                       ->getByName(u"Default"_ustr)
+                       .queryThrow<container::XNameAccess>();
+    auto xOutline1 = xStyles->getByName(u"outline1"_ustr).queryThrow<beans::XPropertySet>();
+    auto xRules = xOutline1->getPropertyValue(u"NumberingRules"_ustr)
+                      .queryThrow<container::XIndexReplace>();
+    for (sal_Int16 nLevel = 0; nLevel < 2; ++nLevel)
+    {
+        comphelper::SequenceAsHashMap aLevel(xRules->getByIndex(nLevel));
+        aLevel[u"NumberingType"_ustr] <<= style::NumberingType::ARABIC;
+        aLevel[u"ParentNumbering"_ustr] <<= sal_Int16(nLevel + 1);
+        xRules->replaceByIndex(nLevel, uno::Any(aLevel.getAsConstPropertyValueList()));
+    }
+    xOutline1->setPropertyValue(u"NumberingRules"_ustr, uno::Any(xRules));
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the view is asked to repaint the whole text:
+    tools::Rectangle aTextArea
+        = o3tl::convert(pOutline->GetSnapRect(), o3tl::Length::mm100, o3tl::Length::twip);
+    aTextArea.shrink(15); // rounding tolerance
+    CPPUNIT_ASSERT(std::ranges::any_of(aView.m_aInvalidations, [&aTextArea](const auto& rArea) {
+        return rArea.Contains(aTextArea);
+    }));
+
+    // And the repainted text has the numbers of both levels:
+    ScopedVclPtrInstance<VirtualDevice> pDevice(DeviceFormat::WITHOUT_ALPHA);
+    pDevice->SetOutputSizePixel(Size(256, 256));
+    const Size aSlide = pXImpressDocument->getDocumentSize();
+    pXImpressDocument->paintTile(*pDevice, 256, 256, 0, 0, aSlide.Width(), aSlide.Height());
+    const EditEngine& rEditEngine = pView->GetTextEditOutlinerView()->GetOutliner().GetEditEngine();
+    CPPUNIT_ASSERT_EQUAL(u"1"_ustr, rEditEngine.GetBulletText(0));
+    CPPUNIT_ASSERT_EQUAL(u"1.1"_ustr, rEditEngine.GetBulletText(1));
 }
 }
 

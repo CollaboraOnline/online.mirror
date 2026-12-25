@@ -92,7 +92,6 @@
 #include <svx/hlnkitem.hxx>
 #include <svx/svxids.hrc>
 #include <vcl/filter/PDFiumLibrary.hxx>
-#include <editeng/editeng.hxx>
 #include <svx/documentbullets.hxx>
 #include <svx/svdoashp.hxx>
 #include <svx/scene3d.hxx>
@@ -10727,52 +10726,6 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testSublevelNumberReachesThePdf)
 
     CPPUNIT_ASSERT_MESSAGE(OUStringToOString(aAllText, RTL_TEXTENCODING_UTF8).getStr(),
                            aAllText.indexOf(u"1.1") >= 0);
-}
-
-CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testMasterOutlineStyleNumbersTheSlideText)
-{
-    // The numbering is set up once in the master's outline style, and the text already on the
-    // slide picks it up.
-    createSdImpressDoc();
-    auto pDoc = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
-    sd::ViewShell* pViewShell = pDoc->GetDocShell()->GetViewShell();
-    pViewShell->GetActualPage()->SetAutoLayout(AUTOLAYOUT_TITLE_CONTENT, true);
-
-    insertStringToObject(1, u"One", /*bUseEscape*/ false);
-    typeKey(pDoc, KEY_RETURN);
-    typeKey(pDoc, KEY_TAB);
-    typeString(pDoc, u"Two");
-
-    uno::Reference<container::XNameAccess> xStyles(
-        mxComponent.queryThrow<style::XStyleFamiliesSupplier>()
-            ->getStyleFamilies()
-            ->getByName(u"Default"_ustr),
-        uno::UNO_QUERY_THROW);
-    uno::Reference<beans::XPropertySet> xOutline1(xStyles->getByName(u"outline1"_ustr),
-                                                  uno::UNO_QUERY_THROW);
-    uno::Reference<container::XIndexReplace> xRules(
-        xOutline1->getPropertyValue(u"NumberingRules"_ustr), uno::UNO_QUERY_THROW);
-    for (sal_Int32 nLevel = 0; nLevel < 2; ++nLevel)
-    {
-        uno::Sequence<beans::PropertyValue> aLevel;
-        xRules->getByIndex(nLevel) >>= aLevel;
-        for (auto& rProp : asNonConstRange(aLevel))
-        {
-            if (rProp.Name == "NumberingType")
-                rProp.Value <<= sal_Int16(style::NumberingType::ARABIC);
-            else if (rProp.Name == "ParentNumbering")
-                rProp.Value <<= sal_Int16(nLevel + 1);
-        }
-        xRules->replaceByIndex(nLevel, uno::Any(aLevel));
-    }
-    xOutline1->setPropertyValue(u"NumberingRules"_ustr, uno::Any(xRules));
-    Scheduler::ProcessEventsToIdle();
-
-    OutlinerView* pOlView = pViewShell->GetView()->GetTextEditOutlinerView();
-    CPPUNIT_ASSERT(pOlView);
-    const EditEngine& rEditEngine = pOlView->GetOutliner().GetEditEngine();
-    CPPUNIT_ASSERT_EQUAL(u"1"_ustr, rEditEngine.GetBulletText(0));
-    CPPUNIT_ASSERT_EQUAL(u"1.1"_ustr, rEditEngine.GetBulletText(1));
 }
 
 CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testLineDashStyleArgument)
