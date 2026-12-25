@@ -77,13 +77,11 @@ void test::setUpVcl(bool const forceHeadless) {
     OUString locale = o3tl::getEnvironment(u"LO_TEST_LOCALE"_ustr);
     if (locale.isEmpty())
         locale = u"en-US"_ustr;
-    else
-    {
-        // An active Kit ignores the configured locales
-        comphelper::COKit::setLanguageTag(LanguageTag(locale));
-        comphelper::COKit::setLocale(LanguageTag(locale).makeFallback());
-        comphelper::COKit::setLoadLanguageTag(LanguageTag(locale));
-    }
+
+    // An active Kit ignores the configured locales
+    comphelper::COKit::setLanguageTag(LanguageTag(locale));
+    comphelper::COKit::setLocale(LanguageTag(locale).makeFallback());
+    comphelper::COKit::setLoadLanguageTag(LanguageTag(locale));
 
     SvtSysLocaleOptions localOptions;
     localOptions.SetLocaleConfigString(locale);
