@@ -1498,9 +1498,10 @@ gb_LinkTarget__flags = $(strip $(filter-out -DOSL_DEBUG_LEVEL=% -DTIMELOG,$(DEFS
 	$(T_CFLAGS_APPEND) $(T_CXXFLAGS_APPEND) $(T_OBJCFLAGS_APPEND) $(T_OBJCXXFLAGS_APPEND) \
 	$(T_NASMFLAGS_APPEND))
 
-# unchanged flags keep the time stamp
+# unchanged flags keep the time stamp. The strip is for GNU make before 4.4, where $(file <) can keep
+# the trailing newline, https://savannah.gnu.org/bugs/?58497
 $(WORKDIR)/LinkTarget/%.flags : $(gb_Helper_PHONY)
-	$(if $(subst x$(gb_LinkTarget__flags)x,,x$(file <$@)x),$(file >$@,$(gb_LinkTarget__flags)))
+	$(if $(subst x$(gb_LinkTarget__flags)x,,x$(strip $(file <$@))x),$(file >$@,$(gb_LinkTarget__flags)))
 
 # call gb_LinkTarget_add_generated_c_object,linktarget,sourcefile,cflags,linktargetmakefilename
 define gb_LinkTarget_add_generated_c_object
