@@ -436,8 +436,7 @@ CPPUNIT_TEST_FIXTURE(Test, testGetNameOfSavedDocument)
         = cool::get(comphelper::getProcessComponentContext())->getActiveSpreadsheet();
     // A document with a file behind it is named after that file, without the folders in front
     // of it and without the extension.
-    auto const sFile = maTempFile.GetFileName().copy(
-        maTempFile.GetFileName().lastIndexOf('/') + 1);
+    auto const sFile = maTempFile.GetURL().copy(maTempFile.GetURL().lastIndexOf('/') + 1);
     auto const sExpected = sFile.copy(0, sFile.lastIndexOf('.'));
     CPPUNIT_ASSERT_EQUAL(sExpected, xSpreadsheet->getName());
 }
