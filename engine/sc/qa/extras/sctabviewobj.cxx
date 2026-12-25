@@ -18,11 +18,18 @@
 #include <test/sheet/xviewfreezable.hxx>
 #include <test/sheet/xviewsplitable.hxx>
 
+#include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/container/XIndexAccess.hpp>
+#include <com/sun/star/frame/XController.hpp>
 #include <com/sun/star/frame/XModel.hpp>
 #include <com/sun/star/sheet/XSpreadsheet.hpp>
 #include <com/sun/star/sheet/XSpreadsheetDocument.hpp>
+#include <com/sun/star/sheet/XSpreadsheetView.hpp>
+#include <com/sun/star/sheet/XViewFreezable.hpp>
 #include <com/sun/star/sheet/XViewPane.hpp>
+#include <com/sun/star/sheet/XViewSplitable.hpp>
+#include <com/sun/star/table/XColumnRowRange.hpp>
+#include <com/sun/star/text/WritingMode2.hpp>
 #include <cpo/uno/XInterface.hpp>
 
 #include <cpo/uno/Reference.hxx>
@@ -53,6 +60,8 @@ public:
     virtual uno::Reference<cpo::uno::XInterface> getXSpreadsheet(const sal_Int16 nNumber = 0) override;
 
     virtual void setUp() override;
+
+    void testSplitCellBesideHeaders();
 
     CPPUNIT_TEST_SUITE(ScTabViewObj);
 
@@ -85,6 +94,7 @@ public:
 
     // XViewSplitable
     CPPUNIT_TEST(testSplit);
+    CPPUNIT_TEST(testSplitCellBesideHeaders);
 
     CPPUNIT_TEST_SUITE_END();
 };
@@ -122,6 +132,74 @@ void ScTabViewObj::setUp()
 {
     UnoApiTest::setUp();
     loadFromURL(u"private:factory/scalc"_ustr);
+}
+
+void ScTabViewObj::testSplitCellBesideHeaders()
+{
+    // Given a sheet with rows lower than the column header, and columns narrower than the row
+    // header:
+    auto xController = init().queryThrow<frame::XController>();
+    auto xView = xController.queryThrow<sheet::XSpreadsheetView>();
+    auto xSheet = xView->getActiveSheet().queryThrow<table::XColumnRowRange>();
+    for (sal_Int32 i = 0; i < 10; ++i)
+    {
+        auto xRow = xSheet->getRows()->getByIndex(i).queryThrow<beans::XPropertySet>();
+        xRow->setPropertyValue(u"Height"_ustr, uno::Any(sal_Int32(300)));
+        auto xColumn = xSheet->getColumns()->getByIndex(i).queryThrow<beans::XPropertySet>();
+        xColumn->setPropertyValue(u"Width"_ustr, uno::Any(sal_Int32(500)));
+    }
+    auto xFreezable = xController.queryThrow<sheet::XViewFreezable>();
+    auto xSplitable = xController.queryThrow<sheet::XViewSplitable>();
+
+    // When freezing two columns and three rows:
+    xFreezable->freezeAtPosition(2, 3);
+
+    // Then the split is before the third column and the fourth row:
+    CPPUNIT_ASSERT(xFreezable->hasFrozenPanes());
+    // Without the fix, this was 4: the column header was counted as a row.
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(3), xSplitable->getSplitRow());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xSplitable->getSplitColumn());
+
+    // When splitting at the same place without freezing:
+    const sal_Int32 nX = xSplitable->getSplitHorizontal();
+    const sal_Int32 nY = xSplitable->getSplitVertical();
+    xSplitable->splitAtPosition(nX, nY);
+
+    // Then the split is before the same cell:
+    CPPUNIT_ASSERT(!xFreezable->hasFrozenPanes());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(3), xSplitable->getSplitRow());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xSplitable->getSplitColumn());
+
+    // When the split is inside a cell, then that cell is before the split, too:
+    xSplitable->splitAtPosition(nX + 1, nY + 1);
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(4), xSplitable->getSplitRow());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(3), xSplitable->getSplitColumn());
+
+    // When all the cells beside the split are hidden, then it is before the last cell:
+    const sal_Int32 nLastColumn = xSheet->getColumns()->getCount() - 1;
+    const sal_Int32 nLastRow = xSheet->getRows()->getCount() - 1;
+    auto xHidden = xView->getActiveSheet()->getCellRangeByPosition(4, 4, nLastColumn, nLastRow);
+    auto xHiddenCells = xHidden.queryThrow<table::XColumnRowRange>();
+    auto xHiddenColumns = xHiddenCells->getColumns().queryThrow<beans::XPropertySet>();
+    auto xHiddenRows = xHiddenCells->getRows().queryThrow<beans::XPropertySet>();
+    xHiddenColumns->setPropertyValue(u"IsVisible"_ustr, uno::Any(false));
+    xHiddenRows->setPropertyValue(u"IsVisible"_ustr, uno::Any(false));
+    xSplitable->splitAtPosition(nX + 100, nY + 100);
+    CPPUNIT_ASSERT_EQUAL(nLastRow, xSplitable->getSplitRow());
+    CPPUNIT_ASSERT_EQUAL(nLastColumn, xSplitable->getSplitColumn());
+
+    // When splitting a right-to-left sheet at the same place from its right edge:
+    auto xSheetProps = xSheet.queryThrow<beans::XPropertySet>();
+    xSheetProps->setPropertyValue(u"TableLayout"_ustr, uno::Any(text::WritingMode2::RL_TB));
+    xSplitable->splitAtPosition(200, nY);
+    // getSplitHorizontal counts from the right here, and splitAtPosition from the left
+    const sal_Int32 nLastX = xSplitable->getSplitHorizontal() + 200;
+    xSplitable->splitAtPosition(nLastX - nX, nY);
+
+    // Then the split is before the same cell:
+    CPPUNIT_ASSERT_EQUAL(nX, xSplitable->getSplitHorizontal());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(3), xSplitable->getSplitRow());
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xSplitable->getSplitColumn());
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ScTabViewObj);

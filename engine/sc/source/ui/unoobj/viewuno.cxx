@@ -1593,47 +1593,52 @@ sal_Int32 ScTabViewObj::getSplitColumn()
 {
     SolarMutexGuard aGuard;
     ScTabViewShell* pViewSh = GetViewShell();
-    if (pViewSh)
-    {
-        ScViewData& rViewData = pViewSh->GetViewData();
-        if ( rViewData.GetHSplitMode() != SC_SPLIT_NONE )
-        {
-            tools::Long nSplit = rViewData.GetHSplitPos();
+    if (!pViewSh)
+        return 0;
 
-            ScSplitPos ePos = SC_SPLIT_BOTTOMLEFT;
-            if ( rViewData.GetVSplitMode() != SC_SPLIT_NONE )
-                ePos = SC_SPLIT_TOPLEFT;
+    ScViewData& rViewData = pViewSh->GetViewData();
+    if (rViewData.GetHSplitMode() == SC_SPLIT_NONE)
+        return 0;
+    if (rViewData.GetHSplitMode() == SC_SPLIT_FIX)
+        return rViewData.GetFixPosX();
 
-            SCCOL nCol;
-            SCROW nRow;
-            rViewData.GetPosFromPixel( nSplit, 0, ePos, nCol, nRow, false );
-            if ( nCol > 0 )
-                return nCol;
-        }
-    }
-    return 0;
+    // the split position includes the headers
+    const ScDocument& rDoc = rViewData.GetDocument();
+    const SCTAB nTab = rViewData.CurrentTabForData();
+    tools::Long nPixels = rViewData.GetHSplitPos() - pViewSh->GetGridOffset().X();
+    SCCOL nCol = rViewData.GetPosX(SC_SPLIT_LEFT);
+    for (; nPixels > 0 && nCol < rDoc.MaxCol(); ++nCol)
+        nPixels -= ScGlobal::TwipsToPixel(rDoc.GetColWidth(nCol, nTab), rViewData.GetPPTX());
+    return nCol;
 }
 
 sal_Int32 ScTabViewObj::getSplitRow()
 {
     SolarMutexGuard aGuard;
     ScTabViewShell* pViewSh = GetViewShell();
-    if (pViewSh)
-    {
-        ScViewData& rViewData = pViewSh->GetViewData();
-        if ( rViewData.GetVSplitMode() != SC_SPLIT_NONE )
-        {
-            tools::Long nSplit = rViewData.GetVSplitPos();
+    if (!pViewSh)
+        return 0;
 
-            // split vertically
-            SCCOL nCol;
-            SCROW nRow;
-            rViewData.GetPosFromPixel( 0, nSplit, SC_SPLIT_TOPLEFT, nCol, nRow, false );
-            if ( nRow > 0 )
-                return nRow;
-        }
+    ScViewData& rViewData = pViewSh->GetViewData();
+    if (rViewData.GetVSplitMode() == SC_SPLIT_NONE)
+        return 0;
+    if (rViewData.GetVSplitMode() == SC_SPLIT_FIX)
+        return rViewData.GetFixPosY();
+
+    // the split position includes the headers
+    const ScDocument& rDoc = rViewData.GetDocument();
+    const SCTAB nTab = rViewData.CurrentTabForData();
+    tools::Long nPixels = rViewData.GetVSplitPos() - pViewSh->GetGridOffset().Y();
+    SCROW nRow = rViewData.GetPosY(SC_SPLIT_TOP);
+    if (nPixels > 0)
+    {
+        tools::Long nHeight = 0;
+        ScViewData::AddPixelsWhile(nHeight, nPixels - 1, nRow, rDoc.MaxRow(), rViewData.GetPPTY(),
+                                   &rDoc, nTab);
+        if (nRow < rDoc.MaxRow())
+            ++nRow;
     }
-    return 0;
+    return nRow;
 }
 
 void ScTabViewObj::splitAtPosition( sal_Int32 nPixelX, sal_Int32 nPixelY )
