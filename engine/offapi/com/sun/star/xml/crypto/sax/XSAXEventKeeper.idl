@@ -75,7 +75,7 @@ interface XSAXEventKeeper : cpo::uno::XInterface
      * @param id   the keeper id of the element mark, it can be an element
      *             collector or a blocker
      */
-    com::sun::star::xml::wrapper::XXMLElementWrapper getElement([in] long id);
+    cpo::xml::wrapper::XXMLElementWrapper getElement([in] long id);
 
     /**
      * Sets the element of an element mark.
@@ -88,7 +88,7 @@ interface XSAXEventKeeper : cpo::uno::XInterface
      */
     void setElement(
         [in] long id,
-        [in] com::sun::star::xml::wrapper::XXMLElementWrapper aElement);
+        [in] cpo::xml::wrapper::XXMLElementWrapper aElement);
 
     /**
      * Sets the next document handler in the SAX chain.
@@ -115,7 +115,7 @@ interface XSAXEventKeeper : cpo::uno::XInterface
      *
      * @return   the current blocking element
      */
-    com::sun::star::xml::wrapper::XXMLElementWrapper getCurrentBlockingNode();
+    cpo::xml::wrapper::XXMLElementWrapper getCurrentBlockingNode();
 };
 
 } ; } ; } ; } ; } ; } ;

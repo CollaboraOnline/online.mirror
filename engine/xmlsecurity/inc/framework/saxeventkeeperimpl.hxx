@@ -34,7 +34,7 @@ class ElementMark;
 class ElementCollector;
 namespace com::sun::star::xml::crypto::sax { class XSAXEventKeeperStatusChangeListener; }
 namespace com::sun::star::xml::csax { class XCompressedDocumentHandler; }
-namespace com::sun::star::xml::wrapper { class XXMLDocumentWrapper; }
+namespace cpo::xml::wrapper { class XXMLDocumentWrapper; }
 
 
 class SAXEventKeeperImpl final : public cppu::WeakImplHelper
@@ -61,7 +61,7 @@ private:
      * the XMLDocumentWrapper component which maintains all buffered SAX
      * in DOM format.
      */
-    cpo::uno::Reference< css::xml::wrapper::XXMLDocumentWrapper >
+    cpo::uno::Reference< cpo::xml::wrapper::XXMLDocumentWrapper >
         m_xXMLDocument;
 
     /*
@@ -186,7 +186,7 @@ private:
     OUString printBufferNode(
         BufferNode const * pBufferNode, sal_Int32 nIndent) const;
 
-    static cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > >
+    static cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >
         collectChildWorkingElement(BufferNode const * pBufferNode);
 
     void smashBufferNode(
@@ -221,17 +221,17 @@ public:
     virtual sal_Int32 addBlocker(  ) override;
     virtual void removeBlocker( sal_Int32 id ) override;
     virtual bool isBlocking(  ) override;
-    virtual cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
+    virtual cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >
         getElement( sal_Int32 id ) override;
     virtual void setElement(
         sal_Int32 id,
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& aElement ) override;
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& aElement ) override;
     virtual cpo::uno::Reference<
         css::xml::sax::XDocumentHandler >
         setNextHandler( const cpo::uno::Reference<
             css::xml::sax::XDocumentHandler >& xNewHandler ) override;
     virtual OUString printBufferNodeTree() override;
-    virtual cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
+    virtual cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >
         getCurrentBlockingNode() override;
 
     /* XSecuritySAXEventKeeper */

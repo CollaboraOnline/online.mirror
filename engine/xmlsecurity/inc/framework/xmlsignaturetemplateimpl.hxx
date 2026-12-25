@@ -34,7 +34,7 @@
 
 namespace com::sun::star::lang { class XMultiServiceFactory; }
 namespace cpo::security { class XCertificate; }
-namespace com::sun::star::xml::wrapper { class XXMLElementWrapper; }
+namespace cpo::xml::wrapper { class XXMLElementWrapper; }
 
 class XMLSignatureTemplateImpl final : public ::cppu::WeakImplHelper<
     css::xml::crypto::XXMLSignatureTemplate ,
@@ -42,8 +42,8 @@ class XMLSignatureTemplateImpl final : public ::cppu::WeakImplHelper<
     , public xmlsecurity::ISignatureTemplateInternal
 {
     private:
-        cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > m_xTemplate ;
-        std::vector< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > > targets;
+        cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > m_xTemplate ;
+        std::vector< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > > targets;
         cpo::uno::Reference< css::xml::crypto::XUriBinding > m_xUriBinding;
         css::xml::crypto::SecurityOperationStatus m_nStatus;
         cpo::uno::Reference<cpo::security::XCertificate> m_xSigningCertificate;
@@ -68,17 +68,17 @@ class XMLSignatureTemplateImpl final : public ::cppu::WeakImplHelper<
 
         //Methods from XXMLSignatureTemplate
         virtual void setTemplate(
-            const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& aXmlElement
+            const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& aXmlElement
             ) override;
 
-        virtual cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > getTemplate(
+        virtual cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > getTemplate(
         ) override;
 
         virtual void setTarget(
-            const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& aXmlElement
+            const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& aXmlElement
         ) override;
 
-        virtual cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > > getTargets(
+        virtual cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > > getTargets(
         ) override;
 
         virtual void setBinding(

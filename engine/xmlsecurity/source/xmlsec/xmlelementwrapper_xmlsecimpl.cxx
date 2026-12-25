@@ -32,7 +32,7 @@ XMLElementWrapper_XmlSecImpl::XMLElementWrapper_XmlSecImpl(const xmlNodePtr pNod
 /* XServiceInfo */
 OUString XMLElementWrapper_XmlSecImpl::getImplementationName(  )
 {
-    return u"com.sun.star.xml.wrapper.XMLElementWrapper"_ustr;
+    return u"cpo.xml.wrapper.XMLElementWrapper"_ustr;
 }
 
 bool XMLElementWrapper_XmlSecImpl::supportsService( const OUString& rServiceName )
@@ -42,7 +42,7 @@ bool XMLElementWrapper_XmlSecImpl::supportsService( const OUString& rServiceName
 
 cpo::uno::Sequence< OUString > XMLElementWrapper_XmlSecImpl::getSupportedServiceNames(  )
 {
-    return { u"com.sun.star.xml.wrapper.XMLElementWrapper"_ustr };
+    return { u"cpo.xml.wrapper.XMLElementWrapper"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

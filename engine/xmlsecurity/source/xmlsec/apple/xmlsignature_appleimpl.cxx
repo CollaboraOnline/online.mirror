@@ -30,7 +30,7 @@
 
 using namespace css;
 using namespace cpo;
-using css::xml::wrapper::XXMLElementWrapper;
+using cpo::xml::wrapper::XXMLElementWrapper;
 using css::xml::crypto::XSecurityEnvironment;
 using css::xml::crypto::XXMLSignatureTemplate;
 using css::xml::crypto::XUriBinding;
@@ -244,7 +244,7 @@ XMLSignature_AppleImpl::generate(const uno::Reference<XXMLSignatureTemplate>& aT
         clearErrorRecorder();
     });
 
-    aTemplate->setStatus(xml::crypto::SecurityOperationStatus_UNKNOWN);
+    aTemplate->setStatus(css::xml::crypto::SecurityOperationStatus_UNKNOWN);
 
     std::unique_ptr<xmlSecDSigCtx> pDsigCtx(xmlSecDSigCtxCreate(nullptr));
     if (!pDsigCtx)
@@ -405,7 +405,7 @@ XMLSignature_AppleImpl::generate(const uno::Reference<XXMLSignatureTemplate>& aT
     xmlNodeSetContentLen(pSignatureValue, pEncoded, xmlStrlen(pEncoded));
     xmlFree(pEncoded);
 
-    aTemplate->setStatus(xml::crypto::SecurityOperationStatus_OPERATION_SUCCEEDED);
+    aTemplate->setStatus(css::xml::crypto::SecurityOperationStatus_OPERATION_SUCCEEDED);
     return aTemplate;
 }
 

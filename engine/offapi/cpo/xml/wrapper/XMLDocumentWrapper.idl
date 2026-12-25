@@ -17,17 +17,16 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module wrapper {
+module cpo { module xml { module wrapper {
 
 /**
- * Service of XMLElementWrapper
+ * Service of XMLDocumentWrapper
  */
-service XMLElementWrapper {
-    interface com::sun::star::xml::wrapper::XXMLElementWrapper ;
-    interface com::sun::star::lang::XUnoTunnel;
+service XMLDocumentWrapper {
+    interface cpo::xml::wrapper::XXMLDocumentWrapper ;
     interface com::sun::star::lang::XInitialization ;
 };
 
-} ; } ; } ; } ; } ;
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

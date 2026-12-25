@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <com/sun/star/xml/wrapper/XXMLElementWrapper.hpp>
+#include <cpo/xml/wrapper/XXMLElementWrapper.hpp>
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <cppuhelper/implbase.hxx>
 
@@ -27,7 +27,7 @@
 
 class XMLElementWrapper_XmlSecImpl : public cppu::WeakImplHelper
 <
-    css::xml::wrapper::XXMLElementWrapper,
+    cpo::xml::wrapper::XXMLElementWrapper,
     css::lang::XServiceInfo
 >
 /****** XMLElementWrapper_XmlSecImpl.hxx/CLASS XMLElementWrapper_XmlSecImpl ***

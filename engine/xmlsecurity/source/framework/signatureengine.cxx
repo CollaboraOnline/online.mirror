@@ -22,7 +22,7 @@
 #include <framework/xmlsignaturetemplateimpl.hxx>
 #include <rtl/ref.hxx>
 
-namespace com::sun::star::xml::wrapper { class XXMLElementWrapper; }
+namespace cpo::xml::wrapper { class XXMLElementWrapper; }
 
 using namespace ::cpo::uno;
 
@@ -91,7 +91,7 @@ void SignatureEngine::tryToPerform( )
 
     rtl::Reference<XMLSignatureTemplateImpl> xSignatureTemplate = new XMLSignatureTemplateImpl();
 
-    cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
+    cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >
         xXMLElement = m_xSAXEventKeeper->getElement( m_nIdOfTemplateEC );
 
     xSignatureTemplate->setTemplate(xXMLElement);

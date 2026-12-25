@@ -38,7 +38,7 @@ interface XXMLSignatureTemplate : XXMLSecurityTemplate
     /**
      * Get the target XML element, i.e. the element to be signed
      */
-    sequence< com::sun::star::xml::wrapper::XXMLElementWrapper > getTargets(
+    sequence< cpo::xml::wrapper::XXMLElementWrapper > getTargets(
     ) ;
 
     /**

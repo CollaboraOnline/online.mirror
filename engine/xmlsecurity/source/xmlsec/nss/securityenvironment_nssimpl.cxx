@@ -104,7 +104,7 @@ static char* GetPasswordFunction( PK11SlotInfo* pSlot, PRBool bRetry, void* /*ar
         task::InteractionHandler::createWithParent(xContext, nullptr) );
 
     task::PasswordRequestMode eMode = bRetry ? task::PasswordRequestMode_PASSWORD_REENTER : task::PasswordRequestMode_PASSWORD_ENTER;
-    OUString passwordLabel = xml::crypto::NSSInitializer::create(xContext)->getNSSPath();
+    OUString passwordLabel = css::xml::crypto::NSSInitializer::create(xContext)->getNSSPath();
     if (!passwordLabel.isEmpty())
         passwordLabel = ": " + passwordLabel;
     passwordLabel = OUString::createFromAscii(PK11_GetTokenName(pSlot)) + passwordLabel;

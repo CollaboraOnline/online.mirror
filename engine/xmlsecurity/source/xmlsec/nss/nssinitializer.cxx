@@ -250,7 +250,7 @@ cpo::uno::Sequence<css::xml::crypto::NSSProfile> ONSSInitializer::getNSSProfiles
 {
     ONSSInitializer::getMozillaCurrentProfile(m_xContext);
 
-    std::vector<xml::crypto::NSSProfile> aProfileList;
+    std::vector<css::xml::crypto::NSSProfile> aProfileList;
     aProfileList.reserve(10);
 
     mozilla::MozillaProductType productTypes[3] = {

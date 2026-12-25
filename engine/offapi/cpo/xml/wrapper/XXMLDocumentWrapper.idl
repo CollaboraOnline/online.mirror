@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module wrapper {
+module cpo { module xml { module wrapper {
 
 interface XXMLElementWrapper;
 
@@ -150,6 +150,6 @@ interface XXMLDocumentWrapper : cpo::uno::XInterface
     void rebuildIDLink([in] XXMLElementWrapper node);
 };
 
-} ; } ; } ; } ; } ;
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

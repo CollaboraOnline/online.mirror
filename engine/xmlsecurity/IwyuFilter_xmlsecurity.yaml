@@ -54,7 +54,7 @@ excludelist:
     - com/sun/star/lang/XServiceInfo.hpp
     xmlsecurity/inc/xmlsec/xmldocumentwrapper_xmlsecimpl.hxx:
     # Base class needs complete type
-    - com/sun/star/xml/wrapper/XXMLDocumentWrapper.hpp
+    - cpo/xml/wrapper/XXMLDocumentWrapper.hpp
     - com/sun/star/xml/csax/XCompressedDocumentHandler.hpp
     - com/sun/star/lang/XServiceInfo.hpp
     xmlsecurity/source/gpg/CipherContext.hxx:
@@ -91,7 +91,7 @@ excludelist:
     xmlsecurity/source/xmlsec/xmlelementwrapper_xmlsecimpl.hxx:
     # Base class needs complete type
     - com/sun/star/lang/XServiceInfo.hpp
-    - com/sun/star/xml/wrapper/XXMLElementWrapper.hpp
+    - cpo/xml/wrapper/XXMLElementWrapper.hpp
     xmlsecurity/source/xmlsec/nss/sanextension_nssimpl.hxx:
     # Base class needs complete type
     - cpo/security/XSanExtension.hpp

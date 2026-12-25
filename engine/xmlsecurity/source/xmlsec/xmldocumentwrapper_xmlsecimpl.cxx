@@ -352,7 +352,7 @@ OString XMLDocumentWrapper_XmlSecImpl::getNodeQName(const xmlNodePtr pNode)
     return sNodeName;
 }
 
-xmlNodePtr XMLDocumentWrapper_XmlSecImpl::checkElement( const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& xXMLElement)
+xmlNodePtr XMLDocumentWrapper_XmlSecImpl::checkElement( const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& xXMLElement)
 /****** XMLDocumentWrapper_XmlSecImpl/checkElement ****************************
  *
  *   NAME
@@ -572,12 +572,12 @@ void XMLDocumentWrapper_XmlSecImpl::rebuildIDLink(xmlNodePtr pNode) const
 }
 
 /* XXMLDocumentWrapper */
-uno::Reference< css::xml::wrapper::XXMLElementWrapper > XMLDocumentWrapper_XmlSecImpl::getCurrentElement(  )
+uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > XMLDocumentWrapper_XmlSecImpl::getCurrentElement(  )
 {
     return new XMLElementWrapper_XmlSecImpl(m_pCurrentElement);
 }
 
-void XMLDocumentWrapper_XmlSecImpl::setCurrentElement( const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& element )
+void XMLDocumentWrapper_XmlSecImpl::setCurrentElement( const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& element )
 {
     m_pCurrentElement = checkElement( element );
     saxHelper.setCurrentNode( m_pCurrentElement );
@@ -604,7 +604,7 @@ void XMLDocumentWrapper_XmlSecImpl::removeCurrentElement(  )
     removeNode(pOldCurrentElement);
 }
 
-bool XMLDocumentWrapper_XmlSecImpl::isCurrent( const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node )
+bool XMLDocumentWrapper_XmlSecImpl::isCurrent( const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node )
 {
     xmlNodePtr pNode = checkElement(node);
     return (pNode == m_pCurrentElement);
@@ -622,16 +622,16 @@ bool XMLDocumentWrapper_XmlSecImpl::isCurrentElementEmpty(  )
     return rc;
 }
 
-OUString XMLDocumentWrapper_XmlSecImpl::getNodeName( const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node )
+OUString XMLDocumentWrapper_XmlSecImpl::getNodeName( const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node )
 {
     xmlNodePtr pNode = checkElement(node);
     return OUString::fromUtf8(reinterpret_cast<char const *>(pNode->name));
 }
 
 void XMLDocumentWrapper_XmlSecImpl::clearUselessData(
-    const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node,
-    const cpo::uno::Sequence< uno::Reference< css::xml::wrapper::XXMLElementWrapper > >& reservedDescendants,
-    const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& stopAtNode )
+    const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node,
+    const cpo::uno::Sequence< uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >& reservedDescendants,
+    const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& stopAtNode )
 {
     xmlNodePtr pTargetNode = checkElement(node);
 
@@ -644,7 +644,7 @@ void XMLDocumentWrapper_XmlSecImpl::clearUselessData(
     recursiveDelete(pTargetNode);
 }
 
-void XMLDocumentWrapper_XmlSecImpl::collapse( const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node )
+void XMLDocumentWrapper_XmlSecImpl::collapse( const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node )
 {
     xmlNodePtr pTargetNode = checkElement(node);
     xmlNodePtr pParent;
@@ -704,8 +704,8 @@ void XMLDocumentWrapper_XmlSecImpl::getTree( const uno::Reference< css::xml::sax
 void XMLDocumentWrapper_XmlSecImpl::generateSAXEvents(
     const uno::Reference< css::xml::sax::XDocumentHandler >& handler,
     const uno::Reference< css::xml::sax::XDocumentHandler >& xEventKeeperHandler,
-    const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& startNode,
-    const uno::Reference< css::xml::wrapper::XXMLElementWrapper >& endNode )
+    const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& startNode,
+    const uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& endNode )
 {
         /*
          * The first SAX event is the startElement of the startNode
@@ -778,7 +778,7 @@ void XMLDocumentWrapper_XmlSecImpl::generateSAXEvents(
 }
 
 void XMLDocumentWrapper_XmlSecImpl::rebuildIDLink(
-    const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node )
+    const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node )
 {
     xmlNodePtr pNode = checkElement( node );
     rebuildIDLink(pNode);
@@ -878,7 +878,7 @@ void XMLDocumentWrapper_XmlSecImpl::compressedSetDocumentLocator( sal_Int32 /*co
 /* XServiceInfo */
 OUString XMLDocumentWrapper_XmlSecImpl::getImplementationName(  )
 {
-    return u"com.sun.star.xml.wrapper.XMLDocumentWrapper"_ustr;
+    return u"cpo.xml.wrapper.XMLDocumentWrapper"_ustr;
 }
 
 bool XMLDocumentWrapper_XmlSecImpl::supportsService( const OUString& rServiceName )
@@ -888,7 +888,7 @@ bool XMLDocumentWrapper_XmlSecImpl::supportsService( const OUString& rServiceNam
 
 cpo::uno::Sequence< OUString > XMLDocumentWrapper_XmlSecImpl::getSupportedServiceNames(  )
 {
-    return { u"com.sun.star.xml.wrapper.XMLDocumentWrapper"_ustr };
+    return { u"cpo.xml.wrapper.XMLDocumentWrapper"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

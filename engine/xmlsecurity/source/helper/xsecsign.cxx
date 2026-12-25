@@ -73,7 +73,7 @@ cpo::uno::Reference< css::xml::crypto::sax::XReferenceResolvedListener > XSecCon
     cpo::uno::Sequence<cpo::uno::Any> args
     {
         Any(OUString::number(nSecurityId)),
-        Any(uno::Reference<xml::crypto::sax::XSecuritySAXEventKeeper>(m_xSAXEventKeeper)),
+        Any(uno::Reference<css::xml::crypto::sax::XSecuritySAXEventKeeper>(m_xSAXEventKeeper)),
         Any(OUString::number(nIdOfSignatureElementCollector)),
 
         //for nss, the internal module is used for signing, which needs to be improved later
@@ -390,7 +390,7 @@ bool XSecController::WriteSignature(
     return rc;
 }
 
-bool XSecController::WriteOOXMLSignature(const uno::Reference<embed::XStorage>& xRootStorage, const uno::Reference<xml::sax::XDocumentHandler>& xDocumentHandler)
+bool XSecController::WriteOOXMLSignature(const uno::Reference<embed::XStorage>& xRootStorage, const uno::Reference<css::xml::sax::XDocumentHandler>& xDocumentHandler)
 {
     bool bRet = false;
 
@@ -407,7 +407,7 @@ bool XSecController::WriteOOXMLSignature(const uno::Reference<embed::XStorage>& 
         try
         {
             // Export the signature template.
-            cpo::uno::Reference<xml::sax::XDocumentHandler> xSEKHandler(m_xSAXEventKeeper);
+            cpo::uno::Reference<css::xml::sax::XDocumentHandler> xSEKHandler(m_xSAXEventKeeper);
 
             for (InternalSignatureInformation & rInformation : m_vInternalSignatureInformations)
             {

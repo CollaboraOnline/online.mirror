@@ -46,7 +46,7 @@ using namespace ::cpo::uno ;
 using namespace ::com::sun::star::lang ;
 using namespace ::cpo::uno;
 
-using ::com::sun::star::xml::wrapper::XXMLElementWrapper ;
+using ::cpo::xml::wrapper::XXMLElementWrapper ;
 using ::com::sun::star::xml::crypto::XSecurityEnvironment ;
 using ::com::sun::star::xml::crypto::XXMLSignature ;
 using ::com::sun::star::xml::crypto::XXMLSignatureTemplate ;

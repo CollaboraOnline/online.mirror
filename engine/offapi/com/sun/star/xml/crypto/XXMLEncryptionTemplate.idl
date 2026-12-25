@@ -63,7 +63,7 @@ interface XXMLEncryptionTemplate : XXMLSecurityTemplate
     /**
      * Get the target XML element, i.e. the element to be encrypted
      */
-    com::sun::star::xml::wrapper::XXMLElementWrapper getTarget(
+    cpo::xml::wrapper::XXMLElementWrapper getTarget(
     ) ;
 } ;
 

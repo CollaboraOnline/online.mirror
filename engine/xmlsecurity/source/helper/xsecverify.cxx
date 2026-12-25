@@ -75,7 +75,7 @@ cpo::uno::Reference< css::xml::crypto::sax::XReferenceResolvedListener > XSecCon
     cpo::uno::Sequence<cpo::uno::Any> args
     {
         Any(OUString::number(nSecurityId)),
-        Any(uno::Reference<xml::crypto::sax::XSecuritySAXEventKeeper>(m_xSAXEventKeeper)),
+        Any(uno::Reference<css::xml::crypto::sax::XSecuritySAXEventKeeper>(m_xSAXEventKeeper)),
         Any(OUString::number(nIdOfSignatureElementCollector)),
         Any(m_xSecurityContext),
         Any(m_xXMLSignature)
@@ -235,7 +235,7 @@ void XSecController::setX509Data(
         {
             data.emplace_back();
             data.back().X509Certificate = it;
-            uno::Reference<xml::crypto::XSecurityEnvironment> const xSecEnv(m_xSecurityContext->getSecurityEnvironment());
+            uno::Reference<css::xml::crypto::XSecurityEnvironment> const xSecEnv(m_xSecurityContext->getSecurityEnvironment());
             uno::Reference<security::XCertificate> const xCert(xSecEnv->createCertificateFromAscii(it));
             if (!xCert.is())
             {
@@ -418,7 +418,7 @@ void XSecController::setX509CertDigest(
             {
                 try
                 {
-                    uno::Reference<xml::crypto::XSecurityEnvironment> const xSecEnv(m_xSecurityContext->getSecurityEnvironment());
+                    uno::Reference<css::xml::crypto::XSecurityEnvironment> const xSecEnv(m_xSecurityContext->getSecurityEnvironment());
                     uno::Reference<security::XCertificate> const xCert(xSecEnv->createCertificateFromAscii(it.X509Certificate));
                     if (!xCert.is())
                     {
@@ -514,7 +514,7 @@ void XSecController::resolveSigningCertificate()
         return;
     }
 
-    uno::Reference<xml::crypto::XSecurityEnvironment> const xSecEnv{
+    uno::Reference<css::xml::crypto::XSecurityEnvironment> const xSecEnv{
         m_xSecurityContext->getSecurityEnvironment()};
     std::unordered_map<std::string, OUString> candidates;
     auto const addCandidate = [&candidates](OUString const& rCertificate)

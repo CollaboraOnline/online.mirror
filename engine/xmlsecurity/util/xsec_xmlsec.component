@@ -34,13 +34,13 @@
     <service name="com.sun.star.xml.crypto.SecurityEnvironment"/>
     <optional/>
   </implementation>
-  <implementation name="com.sun.star.xml.wrapper.XMLDocumentWrapper"
+  <implementation name="cpo.xml.wrapper.XMLDocumentWrapper"
     constructor="com_sun_star_xml_wrapper_XMLDocumentWrapper_get_implementation">
-    <service name="com.sun.star.xml.wrapper.XMLDocumentWrapper"/>
+    <service name="cpo.xml.wrapper.XMLDocumentWrapper"/>
   </implementation>
-  <implementation name="com.sun.star.xml.wrapper.XMLElementWrapper"
+  <implementation name="cpo.xml.wrapper.XMLElementWrapper"
     constructor="com_sun_star_xml_wrapper_XMLElementWrapper_get_implementation">
-    <service name="com.sun.star.xml.wrapper.XMLElementWrapper"/>
+    <service name="cpo.xml.wrapper.XMLElementWrapper"/>
   </implementation>
   <implementation name="com.sun.star.xml.crypto.XMLSecurityContext"
     constructor="com_sun_star_xml_crypto_XMLSecurityContext_get_implementation">

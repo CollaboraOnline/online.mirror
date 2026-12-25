@@ -25,7 +25,7 @@
 #include <osl/diagnose.h>
 #include <rtl/ref.hxx>
 
-namespace com::sun::star::xml::wrapper { class XXMLElementWrapper; }
+namespace cpo::xml::wrapper { class XXMLElementWrapper; }
 
 using namespace ::cpo::uno;
 using namespace cpo::uno;
@@ -82,7 +82,7 @@ void SignatureCreatorImpl::startEngine(const rtl::Reference<XMLSignatureTemplate
 
     if (m_nStatus == css::xml::crypto::SecurityOperationStatus_OPERATION_SUCCEEDED)
     {
-        cpo::uno::Reference < css::xml::wrapper::XXMLElementWrapper > xResultSignature = xResultTemplate->getTemplate();
+        cpo::uno::Reference < cpo::xml::wrapper::XXMLElementWrapper > xResultSignature = xResultTemplate->getTemplate();
         m_xSAXEventKeeper->setElement(m_nIdOfTemplateEC, xResultSignature);
     }
 }

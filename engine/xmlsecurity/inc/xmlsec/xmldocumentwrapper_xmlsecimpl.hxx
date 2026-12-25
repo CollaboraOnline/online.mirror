@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <com/sun/star/xml/wrapper/XXMLDocumentWrapper.hpp>
+#include <cpo/xml/wrapper/XXMLDocumentWrapper.hpp>
 #include <com/sun/star/xml/csax/XCompressedDocumentHandler.hpp>
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <cppuhelper/implbase.hxx>
@@ -33,7 +33,7 @@
 
 class XMLDocumentWrapper_XmlSecImpl final : public cppu::WeakImplHelper
 <
-    css::xml::wrapper::XXMLDocumentWrapper,
+    cpo::xml::wrapper::XXMLDocumentWrapper,
     css::xml::sax::XDocumentHandler,
     css::xml::csax::XCompressedDocumentHandler,
     css::lang::XServiceInfo
@@ -75,7 +75,7 @@ private:
      */
     xmlNodePtr m_pStopAtNode;
     xmlNodePtr m_pCurrentReservedNode;
-    cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > > m_aReservedNodes;
+    cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > > m_aReservedNodes;
     sal_Int32 m_nReservedNodeIndex;
 
 private:
@@ -108,7 +108,7 @@ private:
     void removeNode( const xmlNodePtr pNode) const;
 
     static xmlNodePtr checkElement(
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& xXMLElement);
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& xXMLElement);
 
     void buildIDAttr( xmlNodePtr pNode ) const;
     void rebuildIDLink( xmlNodePtr pNode ) const;
@@ -117,41 +117,41 @@ public:
     XSECXMLSEC_DLLPUBLIC XMLDocumentWrapper_XmlSecImpl();
     virtual ~XMLDocumentWrapper_XmlSecImpl() override;
 
-    /* css::xml::wrapper::XXMLDocumentWrapper */
-    virtual cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > getCurrentElement(  ) override;
+    /* cpo::xml::wrapper::XXMLDocumentWrapper */
+    virtual cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > getCurrentElement(  ) override;
 
     virtual void setCurrentElement( const cpo::uno::Reference<
-        css::xml::wrapper::XXMLElementWrapper >& element ) override;
+        cpo::xml::wrapper::XXMLElementWrapper >& element ) override;
 
     virtual void removeCurrentElement(  ) override;
 
     virtual bool isCurrent( const cpo::uno::Reference<
-        css::xml::wrapper::XXMLElementWrapper >& node ) override;
+        cpo::xml::wrapper::XXMLElementWrapper >& node ) override;
 
     virtual bool isCurrentElementEmpty(  ) override;
 
     virtual OUString getNodeName( const cpo::uno::Reference<
-        css::xml::wrapper::XXMLElementWrapper >& node ) override;
+        cpo::xml::wrapper::XXMLElementWrapper >& node ) override;
 
     virtual void clearUselessData(
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node,
-        const cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > >& reservedDescendants,
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& stopAtNode ) override;
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node,
+        const cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >& reservedDescendants,
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& stopAtNode ) override;
 
     virtual void collapse( const cpo::uno::Reference<
-        css::xml::wrapper::XXMLElementWrapper >& node ) override;
+        cpo::xml::wrapper::XXMLElementWrapper >& node ) override;
 
     virtual void generateSAXEvents(
         const cpo::uno::Reference< css::xml::sax::XDocumentHandler >& handler,
         const cpo::uno::Reference< css::xml::sax::XDocumentHandler >& xEventKeeperHandler,
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& startNode,
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& endNode ) override;
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& startNode,
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& endNode ) override;
 
     virtual void getTree(
         const cpo::uno::Reference< css::xml::sax::XDocumentHandler >& handler ) override;
 
     virtual void rebuildIDLink(
-        const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& node ) override;
+        const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& node ) override;
 
     /* css::xml::sax::XDocumentHandler */
     virtual void startDocument(  ) override;

@@ -27,7 +27,7 @@ using namespace ::cpo::uno ;
 using namespace ::cpo::uno;
 using ::com::sun::star::lang::XMultiServiceFactory ;
 
-using ::com::sun::star::xml::wrapper::XXMLElementWrapper ;
+using ::cpo::xml::wrapper::XXMLElementWrapper ;
 using ::com::sun::star::xml::crypto::XXMLSignatureTemplate ;
 
 XMLSignatureTemplateImpl::XMLSignatureTemplateImpl()
@@ -60,12 +60,12 @@ Reference< XXMLElementWrapper > XMLSignatureTemplateImpl::getTemplate()
     return m_xTemplate ;
 }
 
-void XMLSignatureTemplateImpl::setTarget( const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& aXmlElement )
+void XMLSignatureTemplateImpl::setTarget( const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& aXmlElement )
 {
     targets.push_back( aXmlElement );
 }
 
-cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > > XMLSignatureTemplateImpl::getTargets()
+cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > > XMLSignatureTemplateImpl::getTargets()
 {
     return comphelper::containerToSequence(targets);
 }

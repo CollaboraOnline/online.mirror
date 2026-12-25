@@ -195,7 +195,7 @@ void XSecController::createXSecComponent( )
         return;
 
     cpo::uno::Sequence <cpo::uno::Any> arg{ cpo::uno::Any(
-        uno::Reference<xml::wrapper::XXMLDocumentWrapper>(m_xXMLDocumentWrapper)) };
+        uno::Reference<cpo::xml::wrapper::XXMLDocumentWrapper>(m_xXMLDocumentWrapper)) };
     m_xSAXEventKeeper->initialize(arg);
 
     cpo::uno::Reference< css::xml::crypto::sax::XSAXEventKeeperStatusChangeListener >
@@ -285,7 +285,7 @@ bool XSecController::chainOn()
             /*
              * connects the next document handler on the SAX chain
              */
-            m_xSAXEventKeeper->setNextHandler(uno::Reference<xml::sax::XDocumentHandler>());
+            m_xSAXEventKeeper->setNextHandler(uno::Reference<css::xml::sax::XDocumentHandler>());
 
             m_bIsSAXEventKeeperConnected = true;
 
@@ -319,13 +319,13 @@ void XSecController::chainOff()
                 (m_xPreviousNodeOnSAXChain, cpo::uno::UNO_QUERY);
 
             cpo::uno::Sequence<cpo::uno::Any> aArgs{ cpo::uno::Any(
-                uno::Reference<xml::sax::XDocumentHandler>()) };
+                uno::Reference<css::xml::sax::XDocumentHandler>()) };
             xInitialization->initialize(aArgs);
         }
         else
         {
             cpo::uno::Reference< css::xml::sax::XParser > xParser(m_xPreviousNodeOnSAXChain, cpo::uno::UNO_QUERY);
-            xParser->setDocumentHandler(uno::Reference<xml::sax::XDocumentHandler>());
+            xParser->setDocumentHandler(uno::Reference<css::xml::sax::XDocumentHandler>());
         }
     }
 
@@ -523,19 +523,19 @@ void writeUnsignedProperties(
     {
         rtl::Reference<comphelper::AttributeList> pAttributeList(new comphelper::AttributeList());
         pAttributeList->AddAttribute(u"Id"_ustr, "idUnsignedProperties_" + signatureInfo.ouSignatureId);
-        xDocumentHandler->startElement(u"xd:UnsignedProperties"_ustr, uno::Reference<xml::sax::XAttributeList>(pAttributeList));
+        xDocumentHandler->startElement(u"xd:UnsignedProperties"_ustr, uno::Reference<css::xml::sax::XAttributeList>(pAttributeList));
     }
 
     {
-        xDocumentHandler->startElement(u"xd:UnsignedSignatureProperties"_ustr, uno::Reference<xml::sax::XAttributeList>(new comphelper::AttributeList()));
+        xDocumentHandler->startElement(u"xd:UnsignedSignatureProperties"_ustr, uno::Reference<css::xml::sax::XAttributeList>(new comphelper::AttributeList()));
 
         {
-            xDocumentHandler->startElement(u"xd:CertificateValues"_ustr, uno::Reference<xml::sax::XAttributeList>(new comphelper::AttributeList()));
+            xDocumentHandler->startElement(u"xd:CertificateValues"_ustr, uno::Reference<css::xml::sax::XAttributeList>(new comphelper::AttributeList()));
 
             {
                 for (const auto& i: signatureInfo.maEncapsulatedX509Certificates)
                 {
-                    xDocumentHandler->startElement(u"xd:EncapsulatedX509Certificate"_ustr, uno::Reference<xml::sax::XAttributeList>(new comphelper::AttributeList()));
+                    xDocumentHandler->startElement(u"xd:EncapsulatedX509Certificate"_ustr, uno::Reference<css::xml::sax::XAttributeList>(new comphelper::AttributeList()));
                     xDocumentHandler->characters(i);
                     xDocumentHandler->endElement(u"xd:EncapsulatedX509Certificate"_ustr);
                 }
@@ -908,7 +908,7 @@ void XSecController::exportSignature(
     xDocumentHandler->endElement( u"Signature"_ustr );
 }
 
-void XSecController::exportOOXMLSignature(const uno::Reference<embed::XStorage>& xRootStorage, const uno::Reference<xml::sax::XDocumentHandler>& xDocumentHandler, const SignatureInformation& rInformation)
+void XSecController::exportOOXMLSignature(const uno::Reference<embed::XStorage>& xRootStorage, const uno::Reference<css::xml::sax::XDocumentHandler>& xDocumentHandler, const SignatureInformation& rInformation)
 {
     OOXMLSecExporter aExporter(mxCtx, xRootStorage, xDocumentHandler, rInformation);
     aExporter.writeSignature();

@@ -75,7 +75,7 @@
 #include <com/sun/star/xml/csax/XCompressedDocumentHandler.hpp>
 #include <com/sun/star/xml/csax/XMLAttribute.hpp>
 #include <com/sun/star/xml/sax/XAttributeList.hpp>
-#include <com/sun/star/xml/wrapper/XXMLDocumentWrapper.hpp>
+#include <cpo/xml/wrapper/XXMLDocumentWrapper.hpp>
 #include <comphelper/comphelperdllapi.h>
 #include <comphelper/sequence.hxx>
 #include <cppu/cppudllapi.h>

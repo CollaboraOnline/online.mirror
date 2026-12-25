@@ -17,16 +17,19 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module wrapper {
+module cpo { module xml { module wrapper {
 
 /**
- * Service of XMLDocumentWrapper
+ * Interface of XML Element Wrapper.
+ * <p>
+ * This interface is used to wrap an element information, which
+ * make it enable to transfer the element information between
+ * different languages, such as C++/Java.
  */
-service XMLDocumentWrapper {
-    interface com::sun::star::xml::wrapper::XXMLDocumentWrapper ;
-    interface com::sun::star::lang::XInitialization ;
+interface XXMLElementWrapper : cpo::uno::XInterface
+{
 };
 
-} ; } ; } ; } ; } ;
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

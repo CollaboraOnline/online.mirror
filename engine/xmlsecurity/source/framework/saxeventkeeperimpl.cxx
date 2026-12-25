@@ -24,7 +24,7 @@
 #include "elementcollector.hxx"
 #include <com/sun/star/xml/sax/XDocumentHandler.hpp>
 #include <com/sun/star/xml/crypto/sax/ConstOfSecurityId.hpp>
-#include <com/sun/star/xml/wrapper/XXMLDocumentWrapper.hpp>
+#include <cpo/xml/wrapper/XXMLDocumentWrapper.hpp>
 #include <com/sun/star/xml/csax/XCompressedDocumentHandler.hpp>
 #include <cppuhelper/supportsservice.hxx>
 #include <osl/diagnose.h>
@@ -325,7 +325,7 @@ OUString SAXEventKeeperImpl::printBufferNode(
     return rc.makeStringAndClear();
 }
 
-cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > >
+cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >
     SAXEventKeeperImpl::collectChildWorkingElement(BufferNode const * pBufferNode)
 /****** SAXEventKeeperImpl/collectChildWorkingElement ************************
  *
@@ -346,7 +346,7 @@ cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
     std::vector< std::unique_ptr<BufferNode> > const & vChildren = pBufferNode->getChildren();
 
     cpo::uno::Sequence < cpo::uno::Reference<
-        css::xml::wrapper::XXMLElementWrapper > > aChildrenCollection ( vChildren.size());
+        cpo::xml::wrapper::XXMLElementWrapper > > aChildrenCollection ( vChildren.size());
 
     std::transform(vChildren.begin(), vChildren.end(), aChildrenCollection.getArray(),
                    [](const auto& i) { return i->getXMLElement(); });
@@ -407,7 +407,7 @@ void SAXEventKeeperImpl::smashBufferNode(
          */
         if (bClearRoot)
         {
-            cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > >
+            cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >
                 aChildElements = collectChildWorkingElement(m_pRootBufferNode.get());
 
             /*
@@ -458,7 +458,7 @@ void SAXEventKeeperImpl::smashBufferNode(
          */
         if ( bIsNotBlocking || bIsBlockInside || bIsBlockingAfterward )
         {
-            cpo::uno::Sequence< cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > >
+            cpo::uno::Sequence< cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > >
                 aChildElements = collectChildWorkingElement(pBufferNode);
 
             /*
@@ -832,10 +832,10 @@ bool SAXEventKeeperImpl::isBlocking(  )
     return (m_pCurrentBlockingBufferNode != nullptr);
 }
 
-cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
+cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >
     SAXEventKeeperImpl::getElement( sal_Int32 id )
 {
-    cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > rc;
+    cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > rc;
 
     ElementMark* pElementMark = findElementMarkBuffer(id);
     if (pElementMark != nullptr)
@@ -848,7 +848,7 @@ cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >
 
 void SAXEventKeeperImpl::setElement(
     sal_Int32 id,
-    const cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper >& aElement )
+    const cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper >& aElement )
 {
     if (aElement.is())
     {
@@ -897,9 +897,9 @@ OUString SAXEventKeeperImpl::printBufferNodeTree()
     return rc;
 }
 
-cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > SAXEventKeeperImpl::getCurrentBlockingNode()
+cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > SAXEventKeeperImpl::getCurrentBlockingNode()
 {
-    cpo::uno::Reference< css::xml::wrapper::XXMLElementWrapper > rc;
+    cpo::uno::Reference< cpo::xml::wrapper::XXMLElementWrapper > rc;
 
     if (m_pCurrentBlockingBufferNode != nullptr)
     {

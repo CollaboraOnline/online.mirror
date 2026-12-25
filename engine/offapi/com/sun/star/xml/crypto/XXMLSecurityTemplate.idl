@@ -31,20 +31,20 @@ interface XXMLSecurityTemplate : cpo::uno::XInterface
      * Load a XML signature template from XML signature element
      */
     void setTemplate(
-        [in] com::sun::star::xml::wrapper::XXMLElementWrapper aXmlElement
+        [in] cpo::xml::wrapper::XXMLElementWrapper aXmlElement
     ) raises( com::sun::star::lang::IllegalArgumentException ) ;
 
     /**
      * Get the XML signature element that represents the signature template
      */
-    com::sun::star::xml::wrapper::XXMLElementWrapper getTemplate(
+    cpo::xml::wrapper::XXMLElementWrapper getTemplate(
     ) ;
 
     /**
      * Load the target XML element, i.e. the element to be signed
      */
     void setTarget(
-        [in] com::sun::star::xml::wrapper::XXMLElementWrapper aXmlElement
+        [in] cpo::xml::wrapper::XXMLElementWrapper aXmlElement
     ) raises( com::sun::star::lang::IllegalArgumentException ) ;
 
     /**
