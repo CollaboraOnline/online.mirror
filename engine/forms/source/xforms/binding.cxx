@@ -55,7 +55,6 @@
 
 #include <comphelper/servicehelper.hxx>
 
-using namespace com::sun::star::xml::xpath;
 using namespace com::sun::star::xml::dom::events;
 
 using std::vector;

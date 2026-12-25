@@ -126,7 +126,7 @@
 #include <com/sun/star/table/BorderLine2.hpp>
 #include <com/sun/star/table/BorderLineStyle.hpp>
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <svtools/embedhlp.hxx>
 #include <o3tl/enumrange.hxx>
 #include <o3tl/safeint.hxx>
@@ -6500,7 +6500,7 @@ std::vector<MetroParagraphIndent> lcl_readMetroParaIndents(SvxMSDffManager& rMan
         return aIndents;
 
     auto xContext(::comphelper::getProcessComponentContext());
-    auto xXPath(css::xml::xpath::XPathAPI::create(xContext));
+    auto xXPath(cpo::xml::xpath::XPathAPI::create(xContext));
     xXPath->registerNS(u"p"_ustr, u"http://schemas.openxmlformats.org/presentationml/2006/main"_ustr);
     xXPath->registerNS(u"a"_ustr, u"http://schemas.openxmlformats.org/drawingml/2006/main"_ustr);
 

@@ -29,6 +29,6 @@
   </implementation>
   <implementation name="com.sun.star.comp.xml.xpath.XPathAPI"
     constructor="unoxml_CXPathAPI_get_implementation">
-    <service name="com.sun.star.xml.xpath.XPathAPI"/>
+    <service name="cpo.xml.xpath.XPathAPI"/>
   </implementation>
 </component>

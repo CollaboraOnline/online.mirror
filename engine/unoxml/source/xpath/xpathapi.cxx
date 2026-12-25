@@ -28,7 +28,7 @@
 #include <libxml/xpathInternals.h>
 #include <libxml/xmlIO.h>
 
-#include <com/sun/star/xml/xpath/XPathException.hpp>
+#include <cpo/xml/xpath/XPathException.hpp>
 
 #include <rtl/ustrbuf.hxx>
 #include <sal/log.hxx>
@@ -44,7 +44,7 @@
 using namespace ::cpo::uno;
 using namespace cpo::uno;
 using namespace css::xml::dom;
-using namespace css::xml::xpath;
+using namespace cpo::xml::xpath;
 
 namespace XPath
 {
@@ -56,7 +56,7 @@ namespace XPath
 
     Sequence< OUString > CXPathAPI::getSupportedServiceNames()
     {
-        return { u"com.sun.star.xml.xpath.XPathAPI"_ustr };
+        return { u"cpo.xml.xpath.XPathAPI"_ustr };
     }
 
     OUString CXPathAPI::getImplementationName()

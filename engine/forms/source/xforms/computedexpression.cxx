@@ -22,8 +22,8 @@
 #include "evaluationcontext.hxx"
 
 #include <cpo/uno/Sequence.hxx>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
-#include <com/sun/star/xml/xpath/XPathExtension.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathExtension.hpp>
 #include <com/sun/star/util/SearchAlgorithms2.hpp>
 
 #include <osl/diagnose.h>
@@ -33,11 +33,11 @@
 #include <comphelper/processfactory.hxx>
 
 using namespace ::cpo::uno;
-using com::sun::star::xml::xpath::XPathAPI;
-using com::sun::star::xml::xpath::XXPathAPI;
-using com::sun::star::xml::xpath::XPathExtension;
-using com::sun::star::xml::xpath::XXPathExtension;
-using com::sun::star::xml::xpath::XPathObjectType_XPATH_UNDEFINED;
+using cpo::xml::xpath::XPathAPI;
+using cpo::xml::xpath::XXPathAPI;
+using cpo::xml::xpath::XPathExtension;
+using cpo::xml::xpath::XXPathExtension;
+using cpo::xml::xpath::XPathObjectType_XPATH_UNDEFINED;
 
 
 namespace xforms

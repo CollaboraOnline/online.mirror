@@ -18,7 +18,7 @@
  */
 
 
-#include <com/sun/star/xml/xpath/Libxml2ExtensionHandle.hpp>
+#include <cpo/xml/xpath/Libxml2ExtensionHandle.hpp>
 #include <com/sun/star/beans/NamedValue.hpp>
 #include "extension.hxx"
 #include "xpathlib.hxx"
@@ -28,7 +28,7 @@ namespace cpo::uno { class XComponentContext; }
 using namespace ::cpo::uno;
 using namespace cpo::uno;
 using namespace com::sun::star::xforms;
-using namespace com::sun::star::xml::xpath;
+using namespace ::cpo::xml::xpath;
 using namespace com::sun::star::beans;
 
 Libxml2ExtensionHandle CLibxml2XFormsExtension::getLibxml2ExtensionHandle()

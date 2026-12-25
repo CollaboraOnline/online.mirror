@@ -62,7 +62,7 @@ using com::sun::star::lang::NoSupportException;
 using cpo::task::XInteractionHandler;
 using com::sun::star::xforms::XModel;
 using com::sun::star::xforms::InvalidDataOnSubmitException;
-using com::sun::star::xml::xpath::XXPathObject;
+using cpo::xml::xpath::XXPathObject;
 using com::sun::star::frame::XFrame;
 using xforms::Submission;
 using xforms::Model;
@@ -546,7 +546,7 @@ static void cloneNodes(Model& aModel, const Reference< XNode >& dstParent, const
 }
 Reference< XDocument > Submission::getInstanceDocument(const Reference< XXPathObject >& aObj)
 {
-    using namespace css::xml::xpath;
+    using namespace cpo::xml::xpath;
     // result
     Reference< XDocument > aDocument;
 
@@ -561,7 +561,7 @@ Reference< XDocument > Submission::getInstanceDocument(const Reference< XXPathOb
 
 Reference< XDocumentFragment > Submission::createSubmissionDocument(const Reference< XXPathObject >& aObj, bool bRemoveWSNodes)
 {
-    using namespace css::xml::xpath;
+    using namespace cpo::xml::xpath;
     Reference< XDocumentBuilder > aDocBuilder = DocumentBuilder::create(comphelper::getProcessComponentContext());
     Reference< XDocument > aDocument = aDocBuilder->newDocument();
     Reference< XDocumentFragment > aFragment = aDocument->createDocumentFragment();

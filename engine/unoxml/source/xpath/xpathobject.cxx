@@ -28,7 +28,7 @@
 
 using namespace ::cpo::uno;
 using namespace css::xml::dom;
-using namespace css::xml::xpath;
+using namespace cpo::xml::xpath;
 
 namespace XPath
 {

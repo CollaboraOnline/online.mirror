@@ -30,19 +30,19 @@
 
 #include <cpo/uno/Reference.h>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
 
 #include "../dom/document.hxx"
 
 namespace XPath
 {
-    class CXPathObject : public cppu::WeakImplHelper< css::xml::xpath::XXPathObject >
+    class CXPathObject : public cppu::WeakImplHelper< cpo::xml::xpath::XXPathObject >
     {
     private:
         ::rtl::Reference< DOM::CDocument > const m_pDocument;
         ::osl::Mutex & m_rMutex;
         std::shared_ptr<xmlXPathObject> const m_pXPathObj;
-        css::xml::xpath::XPathObjectType const m_XPathObjectType;
+        cpo::xml::xpath::XPathObjectType const m_XPathObjectType;
 
     public:
         CXPathObject( ::rtl::Reference<DOM::CDocument> pDocument,
@@ -52,7 +52,7 @@ namespace XPath
     /**
         get object type
     */
-    virtual css::xml::xpath::XPathObjectType getObjectType() override;
+    virtual cpo::xml::xpath::XPathObjectType getObjectType() override;
 
     /**
         get the nodes from a nodelist type object

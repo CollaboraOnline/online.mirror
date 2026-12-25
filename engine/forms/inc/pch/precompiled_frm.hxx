@@ -167,8 +167,8 @@
 #include <com/sun/star/xml/dom/XDocumentFragment.hpp>
 #include <com/sun/star/xml/dom/XNode.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
-#include <com/sun/star/xml/xpath/XPathObjectType.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XPathObjectType.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
 #include <cpo/xsd/DataTypeClass.hpp>
 #include <comphelper/basicio.hxx>
 #include <comphelper/bytereader.hxx>

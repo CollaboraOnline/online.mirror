@@ -35,16 +35,18 @@
 #include <com/sun/star/xml/sax/XSAXSerializable.hpp>
 #include <com/sun/star/xml/sax/XFastSAXSerializable.hpp>
 #include <com/sun/star/xml/sax/SAXParseException.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
-#include <com/sun/star/xml/xpath/XPathException.hpp>
-#include <com/sun/star/xml/xpath/XPathObjectType.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathException.hpp>
+#include <cpo/xml/xpath/XPathObjectType.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
 
 using namespace ::comphelper;
 using namespace ::com::sun::star;
+using namespace ::com::sun::star::xml;
 using namespace ::cpo;
 using namespace ::cpo::uno;
-using css::xml::dom::XDocumentBuilder;
+using namespace ::cpo::xml;
+using com::sun::star::xml::dom::XDocumentBuilder;
 
 namespace
 {
@@ -92,7 +94,7 @@ const char errorTestFile[] =
 ";
 
 struct ErrorHandler
-    : public ::cppu::WeakImplHelper< xml::sax::XErrorHandler >
+    : public ::cppu::WeakImplHelper< sax::XErrorHandler >
 {
     sal_uInt32 mnErrCount;
 //    sal_uInt32 mnFatalCount;  // No fatal error counter, as lib2xml doesn't distinguish between error and fatal error
@@ -123,10 +125,10 @@ struct ErrorHandler
 };
 
 struct DocumentHandler
-    : public ::cppu::WeakImplHelper< xml::sax::XFastDocumentHandler >
+    : public ::cppu::WeakImplHelper< sax::XFastDocumentHandler >
 {
     // XFastContextHandler
-    virtual void startFastElement( ::sal_Int32 Element, const uno::Reference< xml::sax::XFastAttributeList >& ) override
+    virtual void startFastElement( ::sal_Int32 Element, const uno::Reference< sax::XFastAttributeList >& ) override
     {
         SAL_INFO(
             "unoxml",
@@ -134,7 +136,7 @@ struct DocumentHandler
                 << (Element & 0xFFFF0000));
     }
 
-    virtual void startUnknownElement( const OUString& , const OUString& , const uno::Reference< xml::sax::XFastAttributeList >& ) override
+    virtual void startUnknownElement( const OUString& , const OUString& , const uno::Reference< sax::XFastAttributeList >& ) override
     {
     }
 
@@ -146,12 +148,12 @@ struct DocumentHandler
     {
     }
 
-    virtual uno::Reference< xml::sax::XFastContextHandler > createFastChildContext( ::sal_Int32 , const uno::Reference< xml::sax::XFastAttributeList >& ) override
+    virtual uno::Reference< sax::XFastContextHandler > createFastChildContext( ::sal_Int32 , const uno::Reference< sax::XFastAttributeList >& ) override
     {
         return this;
     }
 
-    virtual uno::Reference< xml::sax::XFastContextHandler > createUnknownChildContext( const OUString& , const OUString& , const uno::Reference< xml::sax::XFastAttributeList >& ) override
+    virtual uno::Reference< sax::XFastContextHandler > createUnknownChildContext( const OUString& , const OUString& , const uno::Reference< sax::XFastAttributeList >& ) override
     {
         return this;
     }
@@ -173,7 +175,7 @@ struct DocumentHandler
     {
     }
 
-    virtual void setDocumentLocator( const uno::Reference< xml::sax::XLocator >& ) override
+    virtual void setDocumentLocator( const uno::Reference< sax::XLocator >& ) override
     {
     }
 };
@@ -233,7 +235,7 @@ public:
             CPPUNIT_ASSERT_MESSAGE("Valid input file resulted in parse errors",
                 mxErrHandler->noErrors());
         }
-        catch (const css::xml::sax::SAXParseException&)
+        catch (const sax::SAXParseException&)
         {
             CPPUNIT_ASSERT_MESSAGE("Valid input file did not result in XDocument (exception thrown)", false);
         }
@@ -247,7 +249,7 @@ public:
             CPPUNIT_ASSERT_MESSAGE("Valid input file did not result in XDocument #2",
                 mxDomBuilder->parse(mxWarningInStream).is());
         }
-        catch (const css::xml::sax::SAXParseException& )
+        catch (const sax::SAXParseException& )
         {
             CPPUNIT_ASSERT_MESSAGE("Valid input file did not result in XDocument #2 (exception thrown)", false);
         }
@@ -266,7 +268,7 @@ public:
                 !mxDomBuilder->parse(mxErrorInStream).is());
             CPPUNIT_ASSERT_MESSAGE("No exception is thrown in unclean input file", false);
         }
-        catch (const css::xml::sax::SAXParseException&)
+        catch (const sax::SAXParseException&)
         {
             // It's OK to catch an exception here as we parse incorrect XML file
         }
@@ -281,7 +283,7 @@ public:
         mxDomBuilder->isNamespaceAware();
         mxDomBuilder->isValidating();
 
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
         try
@@ -322,16 +324,16 @@ public:
 
     void testXXPathAPI()
     {
-        uno::Reference<xml::xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"com.sun.star.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
+        uno::Reference<xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"cpo.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
 
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
-        Reference< xml::dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
-        Reference< xml::dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
-        Reference< xml::dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
+        Reference< dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
+        Reference< dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
+        Reference< dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
 
         xDocument->appendChild(xRoot);
         xRoot->appendChild(xFoo1);
@@ -344,7 +346,7 @@ public:
             xXPathAPI->eval(xRoot, u"~/-$+&#_"_ustr);
             CPPUNIT_FAIL("XXPathAPI.eval");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -353,7 +355,7 @@ public:
             xXPathAPI->evalNS(xRoot, u"~/-$+&#_"_ustr, xRoot);
             CPPUNIT_FAIL("XXPathAPI.evalNS");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -362,7 +364,7 @@ public:
             xXPathAPI->selectNodeList(xRoot, u"~/-$+&#_"_ustr);
             CPPUNIT_FAIL("XXPathAPI.selectNodeList");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -371,7 +373,7 @@ public:
             xXPathAPI->selectNodeListNS(xRoot, u"~/-$+&#_"_ustr, xRoot);
             CPPUNIT_FAIL("XXPathAPI.selectNodeListNS");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -380,7 +382,7 @@ public:
             xXPathAPI->selectSingleNode(xRoot, u"~/-$+&#_"_ustr);
             CPPUNIT_FAIL("XXPathAPI.selectSingleNode");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -389,7 +391,7 @@ public:
             xXPathAPI->selectSingleNodeNS(xRoot, u"~/-$+&#_"_ustr, xRoot);
             CPPUNIT_FAIL("XXPathAPI.selectSingleNodeNS");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
@@ -448,39 +450,39 @@ public:
         }
 
         {
-            uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(child::foo)"_ustr);
+            uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(child::foo)"_ustr);
             CPPUNIT_ASSERT(xResult);
-            CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
+            CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
             CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xResult->getLong());
         }
         {
-            uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->evalNS(xRoot, u"count(//ns:foo)"_ustr, xFooNs);
+            uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->evalNS(xRoot, u"count(//ns:foo)"_ustr, xFooNs);
             CPPUNIT_ASSERT(xResult);
-            CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
+            CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
             CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xResult->getLong());
         }
         {
-            uno::Reference<xml::dom::XNodeList> xResult = xXPathAPI->selectNodeList(xRoot, u"child::foo"_ustr);
+            uno::Reference<dom::XNodeList> xResult = xXPathAPI->selectNodeList(xRoot, u"child::foo"_ustr);
             CPPUNIT_ASSERT(xResult);
             CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xResult->getLength());
             CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFoo1, uno::UNO_QUERY),
                     Reference< XInterface >(xResult->item(0), uno::UNO_QUERY));
         }
         {
-            uno::Reference<xml::dom::XNodeList> xResult = xXPathAPI->selectNodeListNS(xRoot, u".//ns:foo"_ustr, xFooNs);
+            uno::Reference<dom::XNodeList> xResult = xXPathAPI->selectNodeListNS(xRoot, u".//ns:foo"_ustr, xFooNs);
             CPPUNIT_ASSERT(xResult);
             CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xResult->getLength());
             CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFooNs, uno::UNO_QUERY),
                     Reference< XInterface >(xResult->item(0), uno::UNO_QUERY));
         }
         {
-            uno::Reference<xml::dom::XNode> xResult = xXPathAPI->selectSingleNode(xBar, u"child::foo"_ustr);
+            uno::Reference<dom::XNode> xResult = xXPathAPI->selectSingleNode(xBar, u"child::foo"_ustr);
             CPPUNIT_ASSERT(xResult);
             CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFoo2, uno::UNO_QUERY),
                     Reference< XInterface >(xResult, uno::UNO_QUERY));
         }
         {
-            uno::Reference<xml::dom::XNode> xResult = xXPathAPI->selectSingleNodeNS(xFoo2, u"//ns:foo"_ustr, xFooNs);
+            uno::Reference<dom::XNode> xResult = xXPathAPI->selectSingleNodeNS(xFoo2, u"//ns:foo"_ustr, xFooNs);
             CPPUNIT_ASSERT(xResult);
             CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFooNs, uno::UNO_QUERY),
                     Reference< XInterface >(xResult, uno::UNO_QUERY));
@@ -491,14 +493,14 @@ public:
             xXPathAPI->selectSingleNode(xDocument, u"//pre:foo"_ustr);
             CPPUNIT_FAIL("XXPathAPI.selectSingleNode");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
 
         xXPathAPI->registerNS(u"pre"_ustr, u"http://example.com/"_ustr);
 
         {
-            uno::Reference<xml::dom::XNode> xResult = xXPathAPI->selectSingleNode(xRoot, u"//pre:foo"_ustr);
+            uno::Reference<dom::XNode> xResult = xXPathAPI->selectSingleNode(xRoot, u"//pre:foo"_ustr);
             CPPUNIT_ASSERT(xResult);
             CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFooNs, uno::UNO_QUERY),
                     Reference< XInterface >(xResult, uno::UNO_QUERY));
@@ -511,23 +513,23 @@ public:
             xXPathAPI->selectSingleNode(xDocument, u"//pre:foo"_ustr);
             CPPUNIT_FAIL("XXPathAPI.unregisterNS");
         }
-        catch (xml::xpath::XPathException&)
+        catch (xpath::XPathException&)
         {
         }
     }
 
     void testXXPathObject()
     {
-        uno::Reference<xml::xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"com.sun.star.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
+        uno::Reference<xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"cpo.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
 
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
-        Reference< xml::dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
-        Reference< xml::dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
-        Reference< xml::dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
+        Reference< dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
+        Reference< dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
+        Reference< dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
 
         xDocument->appendChild(xRoot);
         xRoot->appendChild(xFoo1);
@@ -536,9 +538,9 @@ public:
         xRoot->appendChild(xFooNs);
 
         {
-            uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(//foo)"_ustr);
+            uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(//foo)"_ustr);
             CPPUNIT_ASSERT(xResult);
-            CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
+            CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_NUMBER, xResult->getObjectType());
             CPPUNIT_ASSERT_EQUAL(sal_Int8(2), xResult->getByte());
             CPPUNIT_ASSERT_EQUAL(sal_Int16(2), xResult->getShort());
             CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xResult->getLong());
@@ -548,25 +550,25 @@ public:
             CPPUNIT_ASSERT_EQUAL(u"2"_ustr, xResult->getString());
         }
         {
-            uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(//foo) = 2"_ustr);
+            uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"count(//foo) = 2"_ustr);
             CPPUNIT_ASSERT(xResult);
-            CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_BOOLEAN, xResult->getObjectType());
+            CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_BOOLEAN, xResult->getObjectType());
             CPPUNIT_ASSERT_EQUAL(true, xResult->getBoolean());
             CPPUNIT_ASSERT_EQUAL(u"true"_ustr, xResult->getString());
         }
         {
-            uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"local-name(foo)"_ustr);
+            uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"local-name(foo)"_ustr);
             CPPUNIT_ASSERT(xResult);
-            CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_STRING, xResult->getObjectType());
+            CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_STRING, xResult->getObjectType());
             CPPUNIT_ASSERT_EQUAL(u"foo"_ustr, xResult->getString());
         }
     }
 
     void testXText()
     {
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
-        uno::Reference<xml::dom::XText> xText = xDocument->createTextNode(u"foobar"_ustr);
+        uno::Reference<dom::XText> xText = xDocument->createTextNode(u"foobar"_ustr);
         CPPUNIT_ASSERT(xText);
 
         CPPUNIT_ASSERT_EQUAL(u"foobar"_ustr, xText->getData());
@@ -582,9 +584,9 @@ public:
             xText->deleteData(999, 999);
             CPPUNIT_FAIL("XText.deleteData(999,999)");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
         }
 
         xText->deleteData(0, 3);
@@ -595,9 +597,9 @@ public:
             xText->insertData(999, u"blah"_ustr);
             CPPUNIT_FAIL("XText.insertData(999,\"blah\")");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
         }
 
         xText->insertData(1, u"arb"_ustr);
@@ -608,9 +610,9 @@ public:
             xText->replaceData(999, 999, u"x"_ustr);
             CPPUNIT_FAIL("XText.replaceData(999, 999, \"x\")");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
         }
 
         xText->replaceData(3, 3, u"foo"_ustr);
@@ -624,39 +626,39 @@ public:
             xText->subStringData(999, 999);
             CPPUNIT_FAIL("XText.subStringData(999, 999)");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_INDEX_SIZE_ERR, e.Code);
         }
 
         CPPUNIT_ASSERT_EQUAL(u"x"_ustr, xText->subStringData(3, 1));
 
         // XNode
         {
-            uno::Reference<xml::dom::XNode> xTextCloneN = xText->cloneNode(false);
+            uno::Reference<dom::XNode> xTextCloneN = xText->cloneNode(false);
             CPPUNIT_ASSERT(xTextCloneN);
-            uno::Reference<xml::dom::XText> xTextClone(xTextCloneN, uno::UNO_QUERY_THROW);
+            uno::Reference<dom::XText> xTextClone(xTextCloneN, uno::UNO_QUERY_THROW);
             CPPUNIT_ASSERT(xTextClone);
             CPPUNIT_ASSERT(!xTextClone->hasChildNodes());
         }
         {
-            uno::Reference<xml::dom::XNode> xTextCloneN = xText->cloneNode(true);
+            uno::Reference<dom::XNode> xTextCloneN = xText->cloneNode(true);
             CPPUNIT_ASSERT(xTextCloneN);
-            uno::Reference<xml::dom::XText> xTextClone(xTextCloneN, uno::UNO_QUERY_THROW);
+            uno::Reference<dom::XText> xTextClone(xTextCloneN, uno::UNO_QUERY_THROW);
             CPPUNIT_ASSERT(xTextClone);
             CPPUNIT_ASSERT(!xTextClone->hasChildNodes());
         }
 
         CPPUNIT_ASSERT(!xText->getAttributes());
 
-        uno::Reference<xml::dom::XNodeList> xChildList = xText->getChildNodes();
+        uno::Reference<dom::XNodeList> xChildList = xText->getChildNodes();
         CPPUNIT_ASSERT_EQUAL(sal_Int32(0), xChildList->getLength());
 
         CPPUNIT_ASSERT_EQUAL(u""_ustr, xText->getLocalName());
         CPPUNIT_ASSERT_EQUAL(u""_ustr, xText->getNamespaceURI());
         CPPUNIT_ASSERT(!xText->getNextSibling());
         CPPUNIT_ASSERT_EQUAL(u"#text"_ustr, xText->getNodeName());
-        CPPUNIT_ASSERT_EQUAL(xml::dom::NodeType::NodeType_TEXT_NODE, xText->getNodeType());
+        CPPUNIT_ASSERT_EQUAL(dom::NodeType::NodeType_TEXT_NODE, xText->getNodeType());
         CPPUNIT_ASSERT_EQUAL(u"quux"_ustr, xText->getNodeValue());
         CPPUNIT_ASSERT_EQUAL(xDocument, xText->getOwnerDocument());
         CPPUNIT_ASSERT(!xText->getParentNode());
@@ -675,13 +677,13 @@ public:
             xText->setPrefix(u"foo"_ustr);
             CPPUNIT_FAIL("XText.setPrefix()");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_NO_MODIFICATION_ALLOWED_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_NO_MODIFICATION_ALLOWED_ERR, e.Code);
         }
 
-        uno::Reference<xml::dom::XText> xText2 = xDocument->createTextNode(u"foobar"_ustr);
-        uno::Reference<xml::dom::XText> xText3 = xDocument->createTextNode(u"foobar"_ustr);
+        uno::Reference<dom::XText> xText2 = xDocument->createTextNode(u"foobar"_ustr);
+        uno::Reference<dom::XText> xText3 = xDocument->createTextNode(u"foobar"_ustr);
 
         try
         {
@@ -697,9 +699,9 @@ public:
             xText->appendChild(xText2);
             CPPUNIT_FAIL("XText.appendChild(xText2)");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
         }
 
         try
@@ -707,7 +709,7 @@ public:
             xText->insertBefore(xText2, xText3);
             CPPUNIT_FAIL("XText.insertBefore");
         }
-        catch (xml::dom::DOMException&)
+        catch (dom::DOMException&)
         {
         }
 
@@ -716,7 +718,7 @@ public:
             xText->replaceChild(xText2, xText3);
             CPPUNIT_FAIL("XText.replaceChild");
         }
-        catch (xml::dom::DOMException&)
+        catch (dom::DOMException&)
         {
         }
 
@@ -734,18 +736,18 @@ public:
             xText->removeChild(xText2);
             CPPUNIT_FAIL("XText.removeChild");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
         }
 
     }
 
     void testXProcessingInstruction()
     {
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
-        Reference< xml::dom::XProcessingInstruction > xPI = xDocument->createProcessingInstruction(u"foo"_ustr, u"bar"_ustr);
+        Reference< dom::XProcessingInstruction > xPI = xDocument->createProcessingInstruction(u"foo"_ustr, u"bar"_ustr);
         CPPUNIT_ASSERT(xPI);
 
         CPPUNIT_ASSERT_EQUAL(u"foo"_ustr, xPI->getTarget());
@@ -755,26 +757,26 @@ public:
         CPPUNIT_ASSERT_EQUAL(u"baz"_ustr, xPI->getData());
 
         {
-            uno::Reference< xml::dom::XProcessingInstruction> xPIClone( xPI->cloneNode(false), uno::UNO_QUERY_THROW );
+            uno::Reference< dom::XProcessingInstruction> xPIClone( xPI->cloneNode(false), uno::UNO_QUERY_THROW );
             CPPUNIT_ASSERT(xPIClone);
             CPPUNIT_ASSERT(!xPIClone->hasChildNodes());
         }
         {
-            uno::Reference< xml::dom::XProcessingInstruction> xPIClone( xPI->cloneNode(true), uno::UNO_QUERY_THROW );
+            uno::Reference< dom::XProcessingInstruction> xPIClone( xPI->cloneNode(true), uno::UNO_QUERY_THROW );
             CPPUNIT_ASSERT(xPIClone);
             CPPUNIT_ASSERT(!xPIClone->hasChildNodes());
         }
 
         CPPUNIT_ASSERT(!xPI->getAttributes());
 
-        uno::Reference<xml::dom::XNodeList> xChildList = xPI->getChildNodes();
+        uno::Reference<dom::XNodeList> xChildList = xPI->getChildNodes();
         CPPUNIT_ASSERT_EQUAL(sal_Int32(0), xChildList->getLength());
 
         CPPUNIT_ASSERT_EQUAL(u""_ustr, xPI->getLocalName());
         CPPUNIT_ASSERT_EQUAL(u""_ustr, xPI->getNamespaceURI());
         CPPUNIT_ASSERT(!xPI->getNextSibling());
         CPPUNIT_ASSERT_EQUAL(u"foo"_ustr, xPI->getNodeName());
-        CPPUNIT_ASSERT_EQUAL(xml::dom::NodeType::NodeType_PROCESSING_INSTRUCTION_NODE, xPI->getNodeType());
+        CPPUNIT_ASSERT_EQUAL(dom::NodeType::NodeType_PROCESSING_INSTRUCTION_NODE, xPI->getNodeType());
         CPPUNIT_ASSERT_EQUAL(u"baz"_ustr, xPI->getNodeValue());
         CPPUNIT_ASSERT_EQUAL(xDocument, xPI->getOwnerDocument());
         CPPUNIT_ASSERT(!xPI->getParentNode());
@@ -793,13 +795,13 @@ public:
             xPI->setPrefix(u"foo"_ustr);
             CPPUNIT_FAIL("XProcessingInstruction.setPrefix()");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_NO_MODIFICATION_ALLOWED_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_NO_MODIFICATION_ALLOWED_ERR, e.Code);
         }
 
-        uno::Reference<xml::dom::XText> xText2 = xDocument->createTextNode(u"foobar"_ustr);
-        uno::Reference<xml::dom::XText> xText3 = xDocument->createTextNode(u"foobar"_ustr);
+        uno::Reference<dom::XText> xText2 = xDocument->createTextNode(u"foobar"_ustr);
+        uno::Reference<dom::XText> xText3 = xDocument->createTextNode(u"foobar"_ustr);
 
         try
         {
@@ -815,9 +817,9 @@ public:
             xPI->appendChild(xText2);
             CPPUNIT_FAIL("XProcessingInstruction.appendChild(xText2)");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
         }
 
         try
@@ -825,7 +827,7 @@ public:
             xPI->insertBefore(xText2, xText3);
             CPPUNIT_FAIL("XProcessingInstruction.insertBefore");
         }
-        catch (xml::dom::DOMException&)
+        catch (dom::DOMException&)
         {
         }
 
@@ -834,7 +836,7 @@ public:
             xPI->replaceChild(xText2, xText3);
             CPPUNIT_FAIL("XProcessingInstruction.replaceChild");
         }
-        catch (xml::dom::DOMException&)
+        catch (dom::DOMException&)
         {
         }
 
@@ -852,19 +854,19 @@ public:
             xPI->removeChild(xText2);
             CPPUNIT_FAIL("XProcessingInstruction.removeChild");
         }
-        catch (xml::dom::DOMException& e)
+        catch (dom::DOMException& e)
         {
-            CPPUNIT_ASSERT_EQUAL(xml::dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
+            CPPUNIT_ASSERT_EQUAL(dom::DOMExceptionType::DOMExceptionType_HIERARCHY_REQUEST_ERR, e.Code);
         }
     }
 
     void testXNamedNodeMap_AttributesMap()
     {
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
-        Reference< xml::dom::XElement > xElem = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XNamedNodeMap > xAttributes = xElem->getAttributes();
+        Reference< dom::XElement > xElem = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XNamedNodeMap > xAttributes = xElem->getAttributes();
         CPPUNIT_ASSERT(xAttributes);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(0), xAttributes->getLength());
 
@@ -872,7 +874,7 @@ public:
         CPPUNIT_ASSERT(!xAttributes->item(4));
 
         xElem->setAttribute(u"bar"_ustr, u"42"_ustr);
-        Reference< xml::dom::XAttr > xAttBar = xElem->getAttributeNode(u"bar"_ustr);
+        Reference< dom::XAttr > xAttBar = xElem->getAttributeNode(u"bar"_ustr);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xAttributes->getLength());
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttBar, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->item(0), uno::UNO_QUERY));
@@ -882,7 +884,7 @@ public:
         OUString aNS(u"http://example.com/"_ustr);
 
         xElem->setAttributeNS(aNS, u"n:bar"_ustr, u"43"_ustr);
-        Reference< xml::dom::XAttr > xAttBarNS = xElem->getAttributeNodeNS(aNS, u"bar"_ustr);
+        Reference< dom::XAttr > xAttBarNS = xElem->getAttributeNodeNS(aNS, u"bar"_ustr);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xAttributes->getLength());
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttBar, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->item(0), uno::UNO_QUERY));
@@ -893,7 +895,7 @@ public:
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttBarNS, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->getNamedItemNS(aNS, u"bar"_ustr), uno::UNO_QUERY));
 
-        uno::Reference<xml::dom::XNode> xAttrBarNsRem = xAttributes->removeNamedItemNS(aNS, u"bar"_ustr);
+        uno::Reference<dom::XNode> xAttrBarNsRem = xAttributes->removeNamedItemNS(aNS, u"bar"_ustr);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xAttributes->getLength());
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttBar, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->item(0), uno::UNO_QUERY));
@@ -901,16 +903,16 @@ public:
                 Reference< XInterface >(xAttributes->getNamedItem(u"bar"_ustr), uno::UNO_QUERY));
         CPPUNIT_ASSERT(!xAttrBarNsRem->getParentNode());
 
-        uno::Reference<xml::dom::XNode> xAttrBarRem = xAttributes->removeNamedItem(u"bar"_ustr);
+        uno::Reference<dom::XNode> xAttrBarRem = xAttributes->removeNamedItem(u"bar"_ustr);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(0), xAttributes->getLength());
         CPPUNIT_ASSERT(!xAttrBarRem->getParentNode());
 
-        uno::Reference<xml::dom::XNode> xAttrBarSet = xAttributes->setNamedItem(xAttrBarRem);
+        uno::Reference<dom::XNode> xAttrBarSet = xAttributes->setNamedItem(xAttrBarRem);
         CPPUNIT_ASSERT(xAttrBarSet);
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttrBarSet, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->getNamedItem(u"bar"_ustr), uno::UNO_QUERY));
 
-        uno::Reference<xml::dom::XNode> xAttrBarNsSet = xAttributes->setNamedItemNS(xAttrBarNsRem);
+        uno::Reference<dom::XNode> xAttrBarNsSet = xAttributes->setNamedItemNS(xAttrBarNsRem);
         CPPUNIT_ASSERT(xAttrBarNsSet);
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xAttrBarNsSet, uno::UNO_QUERY),
                 Reference< XInterface >(xAttributes->getNamedItemNS(aNS, u"bar"_ustr), uno::UNO_QUERY));
@@ -919,17 +921,17 @@ public:
 
     void testXNodeList_ChildList()
     {
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
-        Reference< xml::dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
-        Reference< xml::dom::XElement > xFoo = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
-        Reference< xml::dom::XElement > xBaz = xDocument->createElement(u"baz"_ustr);
+        Reference< dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
+        Reference< dom::XElement > xFoo = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
+        Reference< dom::XElement > xBaz = xDocument->createElement(u"baz"_ustr);
 
         xDocument->appendChild(xRoot);
 
-        uno::Reference<xml::dom::XNodeList> xChildList = xRoot->getChildNodes();
+        uno::Reference<dom::XNodeList> xChildList = xRoot->getChildNodes();
         CPPUNIT_ASSERT(xChildList);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(0), xChildList->getLength());
 
@@ -967,16 +969,16 @@ public:
 
     void testXNodeList_NodeList()
     {
-        uno::Reference<xml::xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"com.sun.star.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
+        uno::Reference<xpath::XXPathAPI> xXPathAPI( getMultiServiceFactory()->createInstance(u"cpo.xml.xpath.XPathAPI"_ustr), uno::UNO_QUERY_THROW );
 
-        Reference< xml::dom::XDocument > xDocument = mxDomBuilder->newDocument();
+        Reference< dom::XDocument > xDocument = mxDomBuilder->newDocument();
         CPPUNIT_ASSERT(xDocument);
 
-        Reference< xml::dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
-        Reference< xml::dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
-        Reference< xml::dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
-        Reference< xml::dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
+        Reference< dom::XElement > xRoot = xDocument->createElement(u"root"_ustr);
+        Reference< dom::XElement > xFoo1 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFoo2 = xDocument->createElement(u"foo"_ustr);
+        Reference< dom::XElement > xFooNs = xDocument->createElementNS(u"http://example.com/"_ustr, u"ns:foo"_ustr);
+        Reference< dom::XElement > xBar = xDocument->createElement(u"bar"_ustr);
 
         xDocument->appendChild(xRoot);
         xRoot->appendChild(xFoo1);
@@ -984,10 +986,10 @@ public:
         xBar->appendChild(xFoo2);
         xRoot->appendChild(xFooNs);
 
-        uno::Reference<xml::xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"//foo"_ustr);
+        uno::Reference<xpath::XXPathObject> xResult = xXPathAPI->eval(xRoot, u"//foo"_ustr);
         CPPUNIT_ASSERT(xResult);
-        CPPUNIT_ASSERT_EQUAL(xml::xpath::XPathObjectType_XPATH_NODESET, xResult->getObjectType());
-        uno::Reference<xml::dom::XNodeList> xNodeList = xResult->getNodeList();
+        CPPUNIT_ASSERT_EQUAL(xpath::XPathObjectType_XPATH_NODESET, xResult->getObjectType());
+        uno::Reference<dom::XNodeList> xNodeList = xResult->getNodeList();
         CPPUNIT_ASSERT(xNodeList);
         CPPUNIT_ASSERT_EQUAL(sal_Int32(2), xNodeList->getLength());
         CPPUNIT_ASSERT_EQUAL(Reference< XInterface >(xFoo1, uno::UNO_QUERY),
@@ -1003,27 +1005,27 @@ public:
         cpo::uno::Sequence< beans::Pair< OUString, sal_Int32 > > aRegisteredNamespaces = {
             beans::make_Pair(
                 u"urn:oasis:names:tc:opendocument:xmlns:office:1.0"_ustr,
-                xml::sax::FastToken::NAMESPACE),
+                sax::FastToken::NAMESPACE),
             beans::make_Pair(
                 u"http://www.w3.org/1999/xlink"_ustr,
-                2*xml::sax::FastToken::NAMESPACE)
+                sax::FastToken::NAMESPACE)
         };
 
         try
         {
-            uno::Reference< xml::dom::XDocument > xDoc =
+            uno::Reference< dom::XDocument > xDoc =
                 mxDomBuilder->parse(mxValidInStream);
             CPPUNIT_ASSERT_MESSAGE("Valid input file did not result in XDocument",
                 xDoc.is());
             CPPUNIT_ASSERT_MESSAGE("Valid input file resulted in parse errors",
                 mxErrHandler->noErrors());
 
-            uno::Reference< xml::sax::XSAXSerializable > xSaxSerializer(
+            uno::Reference< sax::XSAXSerializable > xSaxSerializer(
                 xDoc, uno::UNO_QUERY);
             CPPUNIT_ASSERT_MESSAGE("XSAXSerializable not supported",
                 xSaxSerializer.is());
 
-            uno::Reference< xml::sax::XFastSAXSerializable > xFastSaxSerializer(
+            uno::Reference< sax::XFastSAXSerializable > xFastSaxSerializer(
                 xDoc, uno::UNO_QUERY);
             CPPUNIT_ASSERT_MESSAGE("XFastSAXSerializable not supported",
                 xSaxSerializer.is());
@@ -1033,7 +1035,7 @@ public:
                 cpo::uno::Sequence< beans::StringPair >(),
                 aRegisteredNamespaces);
         }
-        catch (const css::xml::sax::SAXParseException&)
+        catch (const sax::SAXParseException&)
         {
             CPPUNIT_ASSERT_MESSAGE("Valid input file did not result in XDocument (exception thrown)", false);
         }

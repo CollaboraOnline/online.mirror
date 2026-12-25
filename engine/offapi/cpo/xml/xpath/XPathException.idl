@@ -17,14 +17,17 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module xpath {
 
+module cpo { module xml { module xpath {
 
-interface XXPathExtension : cpo::uno::XInterface
+/** Exception that may occur when evaluating an XPath expression.
+
+    @see XXPathAPI
+ */
+exception XPathException : cpo::uno::Exception
 {
-    Libxml2ExtensionHandle getLibxml2ExtensionHandle();
 };
 
-}; }; }; }; };
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

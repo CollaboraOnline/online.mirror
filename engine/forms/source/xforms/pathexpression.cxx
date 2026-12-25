@@ -24,7 +24,7 @@
 
 #include <com/sun/star/xml/dom/XNode.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
 #include <osl/diagnose.h>
 
 #include <algorithm>

@@ -23,7 +23,7 @@
 #include "propertysetbase.hxx"
 #include <com/sun/star/xml/dom/XDocument.hpp>
 #include <com/sun/star/xml/dom/XDocumentFragment.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
 #include <com/sun/star/xforms/XSubmission.hpp>
 
 #include <cpo/uno/Reference.hxx>
@@ -75,10 +75,10 @@ private:
 
     // this will extract the document from the model that will be submitted
     cpo::uno::Reference< css::xml::dom::XDocumentFragment >
-        createSubmissionDocument(const cpo::uno::Reference< css::xml::xpath::XXPathObject >& aObject,
+        createSubmissionDocument(const cpo::uno::Reference< cpo::xml::xpath::XXPathObject >& aObject,
                                  bool bRemoveWSNodes);
     static cpo::uno::Reference< css::xml::dom::XDocument >
-        getInstanceDocument(const cpo::uno::Reference< css::xml::xpath::XXPathObject >& aObject);
+        getInstanceDocument(const cpo::uno::Reference< cpo::xml::xpath::XXPathObject >& aObject);
 
 public:
     Submission();

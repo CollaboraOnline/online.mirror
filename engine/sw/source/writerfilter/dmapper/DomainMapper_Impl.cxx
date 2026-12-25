@@ -81,7 +81,7 @@
 #include <com/sun/star/util/XNumberFormatsSupplier.hpp>
 #include <com/sun/star/util/XNumberFormatter.hpp>
 #include <com/sun/star/xml/dom/DocumentBuilder.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <com/sun/star/document/XViewDataSupplier.hpp>
 #include <com/sun/star/container/XIndexContainer.hpp>
 #include <com/sun/star/text/ControlCharacter.hpp>
@@ -166,7 +166,7 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo;
-using namespace ::css::xml::xpath;
+using namespace ::cpo::xml::xpath;
 using namespace oox;
 
 namespace writerfilter::dmapper{
@@ -1335,8 +1335,8 @@ void DomainMapper_Impl::loadPropertiesXMLs()
     if (!xImporter.is())
         return;
 
-    uno::Reference<xml::dom::XDocumentBuilder> xDomBuilder(
-        xml::dom::DocumentBuilder::create(m_xComponentContext));
+    uno::Reference<css::xml::dom::XDocumentBuilder> xDomBuilder(
+        css::xml::dom::DocumentBuilder::create(m_xComponentContext));
     if (!xDomBuilder.is())
         return;
 
@@ -1369,9 +1369,9 @@ void DomainMapper_Impl::loadPropertiesXMLs()
     // TODO: some other property items?
 
     // Add custom XMLs
-    uno::Sequence<uno::Reference<xml::dom::XDocument>> aCustomXmls
+    uno::Sequence<uno::Reference<css::xml::dom::XDocument>> aCustomXmls
         = getDocumentReference()->getCustomXmlDomList();
-    uno::Sequence<uno::Reference<xml::dom::XDocument>> aCustomXmlProps
+    uno::Sequence<uno::Reference<css::xml::dom::XDocument>> aCustomXmlProps
         = getDocumentReference()->getCustomXmlDomPropsList();
     if (aCustomXmls.getLength())
     {
@@ -10637,7 +10637,7 @@ void DomainMapper_Impl::substream(Id rName,
     {
         ref->resolve(m_rDMapper);
     }
-    catch (xml::sax::SAXException const&)
+    catch (css::xml::sax::SAXException const&)
     {
         m_bSaxError = true;
         UnwindSubstream(nTableManagerDepth, nStreamStateDepth, nTextAppendDepth, nRedlineDepth);

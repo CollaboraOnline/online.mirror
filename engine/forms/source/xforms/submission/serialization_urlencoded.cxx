@@ -19,7 +19,7 @@
 
 
 #include <com/sun/star/io/Pipe.hpp>
-#include <com/sun/star/xml/xpath/XPathObjectType.hpp>
+#include <cpo/xml/xpath/XPathObjectType.hpp>
 #include <com/sun/star/xml/dom/XNode.hpp>
 #include <com/sun/star/xml/dom/XText.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>

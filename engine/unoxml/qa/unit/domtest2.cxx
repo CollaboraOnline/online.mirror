@@ -31,9 +31,9 @@
 #include <com/sun/star/xml/sax/XSAXSerializable.hpp>
 #include <com/sun/star/xml/sax/XFastSAXSerializable.hpp>
 #include <com/sun/star/xml/sax/SAXParseException.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
-#include <com/sun/star/xml/xpath/XPathException.hpp>
-#include <com/sun/star/xml/xpath/XPathObjectType.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathException.hpp>
+#include <cpo/xml/xpath/XPathObjectType.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
 
 using namespace ::comphelper;

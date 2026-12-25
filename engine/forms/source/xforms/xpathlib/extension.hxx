@@ -25,12 +25,12 @@
 #include <cppuhelper/implbase.hxx>
 
 #include <com/sun/star/lang/XInitialization.hpp>
-#include <com/sun/star/xml/xpath/XXPathExtension.hpp>
+#include <cpo/xml/xpath/XXPathExtension.hpp>
 #include <com/sun/star/xforms/XModel.hpp>
 #include <com/sun/star/xml/dom/XNode.hpp>
 
 class CLibxml2XFormsExtension
-    : public cppu::WeakImplHelper<css::xml::xpath::XXPathExtension, css::lang::XInitialization>
+    : public cppu::WeakImplHelper<cpo::xml::xpath::XXPathExtension, css::lang::XInitialization>
 {
 private:
     cpo::uno::Reference<css::xforms::XModel> m_aModel;
@@ -45,7 +45,7 @@ public:
         return m_aContextNode;
     }
 
-    virtual css::xml::xpath::Libxml2ExtensionHandle getLibxml2ExtensionHandle() override;
+    virtual cpo::xml::xpath::Libxml2ExtensionHandle getLibxml2ExtensionHandle() override;
     virtual void initialize(const cpo::uno::Sequence<cpo::uno::Any>& aSequence) override;
 };
 

@@ -17,62 +17,19 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module xpath {
+
+ module cpo { module xml { module xpath {
 
 
-interface XXPathObject : cpo::uno::XInterface
+struct Libxml2ExtensionHandle
 {
-    /**
-        get object type
-    */
-    XPathObjectType getObjectType();
-
-    /**
-        get the nodes from a node list type object
-    */
-    com::sun::star::xml::dom::XNodeList getNodeList();
-
-    /**
-        get value of a boolean object
-    */
-    boolean getBoolean();
-
-    /**
-        get number as byte
-    */
-    byte getByte();
-
-    /**
-        get number as short
-    */
-    short getShort();
-
-    /**
-        get number as long
-    */
-    long getLong();
-
-    /**
-        get number as hyper
-    */
-    hyper getHyper();
-
-    /**
-        get number as float
-    */
-    float getFloat();
-
-    /**
-        get number as double
-    */
-    double getDouble();
-
-    /**
-        get string value
-    */
-    string getString();
+    hyper functionLookupFunction;
+    hyper functionData;
+    hyper variableLookupFunction;
+    hyper variableData;
 };
 
-}; }; }; }; };
+
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

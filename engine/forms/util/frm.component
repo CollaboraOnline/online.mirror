@@ -86,7 +86,7 @@
   </implementation>
   <implementation name="com.sun.star.comp.xml.xpath.XFormsExtension"
       constructor="com_sun_star_comp_xml_xpath_XFormsExtension_get_implementation">
-    <service name="com.sun.star.xml.xpath.XPathExtension"/>
+    <service name="cpo.xml.xpath.XPathExtension"/>
   </implementation>
   <implementation name="com.sun.star.form.ImageProducer"
       constructor="com_sun_star_form_ImageProducer_get_implementation">

@@ -17,24 +17,13 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com { module sun { module star { module xml { module xpath {
+module cpo { module xml { module xpath {
 
-
-enum XPathObjectType
+service XPathExtension : XXPathExtension
 {
-    XPATH_UNDEFINED,
-    XPATH_NODESET,
-    XPATH_BOOLEAN,
-    XPATH_NUMBER,
-    XPATH_STRING,
-    XPATH_POINT,
-    XPATH_RANGE,
-    XPATH_LOCATIONSET,
-    XPATH_USERS,
-    XPATH_XSLT_TREE
-
+    createWithModel([in] com::sun::star::xforms::XModel Model, [in] com::sun::star::xml::dom::XNode ContextNode);
 };
 
-}; }; }; }; };
+};};};
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

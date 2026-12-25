@@ -55,7 +55,7 @@
 #include <com/sun/star/xml/dom/XElement.hpp>
 #include <com/sun/star/xml/dom/DocumentBuilder.hpp>
 #include <com/sun/star/xml/dom/NodeType.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <com/sun/star/util/Date.hpp>
 #include <com/sun/star/util/Time.hpp>
 #include <com/sun/star/util/DateWithTimezone.hpp>

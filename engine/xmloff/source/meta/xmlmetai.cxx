@@ -24,7 +24,7 @@
 #include <com/sun/star/lang/WrappedTargetRuntimeException.hpp>
 #include <com/sun/star/xml/dom/SAXDocumentBuilder.hpp>
 #include <com/sun/star/xml/dom/XSAXDocumentBuilder2.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/beans/XPropertySetInfo.hpp>
 #include <com/sun/star/document/XDocumentProperties.hpp>
@@ -78,8 +78,8 @@ public:
 }
 
 XMLDocumentBuilderContext::XMLDocumentBuilderContext(SvXMLImport& rImport,
-        sal_Int32 /*nElement*/, const uno::Reference<xml::sax::XFastAttributeList>&,
-        uno::Reference<xml::dom::XSAXDocumentBuilder2> xDocBuilder,
+        sal_Int32 /*nElement*/, const uno::Reference<css::xml::sax::XFastAttributeList>&,
+        uno::Reference<css::xml::dom::XSAXDocumentBuilder2> xDocBuilder,
         SvXMLMetaDocumentContext *const pTopLevel)
     : SvXMLImportContext(rImport)
     , mxDocBuilder(std::move(xDocBuilder))
@@ -88,7 +88,7 @@ XMLDocumentBuilderContext::XMLDocumentBuilderContext(SvXMLImport& rImport,
 }
 
 void XMLDocumentBuilderContext::startFastElement( sal_Int32 nElement,
-        const uno::Reference< xml::sax::XFastAttributeList >& xAttribs )
+        const uno::Reference< css::xml::sax::XFastAttributeList >& xAttribs )
 {
     mxDocBuilder->startFastElement(nElement, xAttribs);
 }
@@ -106,7 +106,7 @@ void XMLDocumentBuilderContext::endFastElement( sal_Int32 nElement )
 }
 
 void XMLDocumentBuilderContext::startUnknownElement( const OUString& rNamespace,
-        const OUString& rName, const uno::Reference< xml::sax::XFastAttributeList >& xAttrList )
+        const OUString& rName, const uno::Reference< css::xml::sax::XFastAttributeList >& xAttrList )
 {
     mxDocBuilder->startUnknownElement(rNamespace, rName, xAttrList);
 }
@@ -121,15 +121,15 @@ void XMLDocumentBuilderContext::characters( const OUString& rChars )
     mxDocBuilder->characters(rChars);
 }
 
-uno::Reference< xml::sax::XFastContextHandler > XMLDocumentBuilderContext::createFastChildContext(
-    sal_Int32 nElement, const uno::Reference< xml::sax::XFastAttributeList >& xAttrList )
+uno::Reference< css::xml::sax::XFastContextHandler > XMLDocumentBuilderContext::createFastChildContext(
+    sal_Int32 nElement, const uno::Reference< css::xml::sax::XFastAttributeList >& xAttrList )
 {
     return new XMLDocumentBuilderContext(GetImport(), nElement, xAttrList, mxDocBuilder, nullptr);
 }
 
 static void
 lcl_initDocumentProperties(SvXMLImport & rImport,
-        uno::Reference<xml::dom::XSAXDocumentBuilder2> const& xDocBuilder,
+        uno::Reference<css::xml::dom::XSAXDocumentBuilder2> const& xDocBuilder,
         uno::Reference<document::XDocumentProperties> const& xDocProps)
 {
     uno::Reference< lang::XInitialization > const xInit(xDocProps,
@@ -157,17 +157,17 @@ lcl_initDocumentProperties(SvXMLImport & rImport,
 
 static void
 lcl_initGenerator(SvXMLImport & rImport,
-        uno::Reference<xml::dom::XSAXDocumentBuilder2> const& xDocBuilder)
+        uno::Reference<css::xml::dom::XSAXDocumentBuilder2> const& xDocBuilder)
 {
-    uno::Reference< xml::dom::XDocument > const xDoc(xDocBuilder->getDocument(),
+    uno::Reference< css::xml::dom::XDocument > const xDoc(xDocBuilder->getDocument(),
         uno::UNO_SET_THROW);
     try {
-        uno::Reference< xml::xpath::XXPathAPI > const xPath = xml::xpath::XPathAPI::create(
+        uno::Reference< cpo::xml::xpath::XXPathAPI > const xPath = cpo::xml::xpath::XPathAPI::create(
             rImport.GetComponentContext() );
         xPath->registerNS(GetXMLToken(XML_NP_OFFICE),GetXMLToken(XML_N_OFFICE));
         xPath->registerNS(GetXMLToken(XML_NP_META), GetXMLToken(XML_N_META));
 
-        uno::Reference< xml::xpath::XXPathObject > const xObj(
+        uno::Reference< cpo::xml::xpath::XXPathObject > const xObj(
             xPath->eval(xDoc, u"string(/office:document-meta/office:meta/meta:generator)"_ustr),
             uno::UNO_SET_THROW);
         OUString const value(xObj->getString());
@@ -187,7 +187,7 @@ SvXMLMetaDocumentContext::SvXMLMetaDocumentContext(SvXMLImport& rImport,
     SvXMLImportContext( rImport ),
     mxDocProps(std::move(xDocProps)),
     mxDocBuilder(
-        xml::dom::SAXDocumentBuilder::create(
+        css::xml::dom::SAXDocumentBuilder::create(
             comphelper::getProcessComponentContext()))
 {
 // #i103539#: must always read meta.xml for generator, xDocProps unwanted then
@@ -199,7 +199,7 @@ SvXMLMetaDocumentContext::~SvXMLMetaDocumentContext()
 }
 
 void SvXMLMetaDocumentContext::startFastElement(sal_Int32 /*nElement*/,
-            const uno::Reference< xml::sax::XFastAttributeList >& xAttrList )
+            const uno::Reference< css::xml::sax::XFastAttributeList >& xAttrList )
 {
     mxDocBuilder->startDocument();
     // hardcode office:document-meta (necessary in case of flat file ODF)
@@ -221,8 +221,8 @@ void SvXMLMetaDocumentContext::FinishMetaElement()
     }
 }
 
-uno::Reference< xml::sax::XFastContextHandler > SvXMLMetaDocumentContext::createFastChildContext(
-    sal_Int32 nElement, const uno::Reference< xml::sax::XFastAttributeList >& xAttrList )
+uno::Reference< css::xml::sax::XFastContextHandler > SvXMLMetaDocumentContext::createFastChildContext(
+    sal_Int32 nElement, const uno::Reference< css::xml::sax::XFastAttributeList >& xAttrList )
 {
     if ( nElement == XML_ELEMENT(OFFICE, XML_META) )
         return new XMLDocumentBuilderContext(

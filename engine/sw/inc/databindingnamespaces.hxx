@@ -11,7 +11,7 @@
 
 #pragma once
 
-#include <com/sun/star/xml/xpath/XXPathAPI.hpp>
+#include <cpo/xml/xpath/XXPathAPI.hpp>
 #include <comphelper/string.hxx>
 #include <sal/log.hxx>
 
@@ -24,7 +24,7 @@ namespace sw
 /// separated by spaces. A declaration in any other form is skipped.
 inline void RegisterDataBindingNamespaces(
     std::u16string_view aPrefixMappings,
-    const cpo::uno::Reference<css::xml::xpath::XXPathAPI>& xXPathAPI)
+    const cpo::uno::Reference<cpo::xml::xpath::XXPathAPI>& xXPathAPI)
 {
     for (const auto& rDeclaration : comphelper::string::split(aPrefixMappings, ' '))
     {

@@ -17,19 +17,24 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
+module cpo { module xml { module xpath {
 
- module com {  module sun {  module star {  module xml {  module xpath {
 
-
-struct Libxml2ExtensionHandle
+enum XPathObjectType
 {
-    hyper functionLookupFunction;
-    hyper functionData;
-    hyper variableLookupFunction;
-    hyper variableData;
+    XPATH_UNDEFINED,
+    XPATH_NODESET,
+    XPATH_BOOLEAN,
+    XPATH_NUMBER,
+    XPATH_STRING,
+    XPATH_POINT,
+    XPATH_RANGE,
+    XPATH_LOCATIONSET,
+    XPATH_USERS,
+    XPATH_XSLT_TREE
+
 };
 
-
-}; }; }; }; };
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

@@ -28,9 +28,9 @@
 #include <com/sun/star/util/XRefreshable.hpp>
 #include <com/sun/star/text/XTextFieldsSupplier.hpp>
 #include <ooxml/OOXMLDocument.hxx>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <databindingnamespaces.hxx>
-#include <com/sun/star/xml/xpath/XPathException.hpp>
+#include <cpo/xml/xpath/XPathException.hpp>
 #include <unotxdoc.hxx>
 #include <unobookmark.hxx>
 #include <unocontentcontrol.hxx>
@@ -43,7 +43,7 @@
 namespace writerfilter::dmapper
 {
 using namespace ::com::sun::star;
-using namespace ::css::xml::xpath;
+using namespace ::cpo::xml::xpath;
 using namespace ::comphelper;
 using namespace ::cpo;
 

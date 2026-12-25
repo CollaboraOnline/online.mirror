@@ -40,8 +40,8 @@
 #include <com/sun/star/xml/dom/XDocumentBuilder.hpp>
 #include <com/sun/star/xml/dom/XDocumentFragment.hpp>
 #include <com/sun/star/xml/dom/XNamedNodeMap.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
-#include <com/sun/star/xml/xpath/XPathObjectType.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XPathObjectType.hpp>
 #include <com/sun/star/beans/PropertyValue.hpp>
 #include <com/sun/star/io/TextInputStream.hpp>
 #include <com/sun/star/container/XEnumeration.hpp>
@@ -64,7 +64,7 @@ using namespace xforms;
 using namespace ::cpo::uno;
 using namespace cpo::uno;
 using namespace com::sun::star::xml::dom;
-using namespace com::sun::star::xml::xpath;
+using namespace ::cpo::xml::xpath;
 
 
 // implement XFormsUIHelper1

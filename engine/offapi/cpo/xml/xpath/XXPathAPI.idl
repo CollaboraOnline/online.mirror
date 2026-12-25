@@ -18,7 +18,7 @@
  */
 
 
-module com { module sun { module star { module xml { module xpath {
+module cpo { module xml { module xpath {
 
 
 interface XXPathAPI : cpo::uno::XInterface
@@ -34,7 +34,7 @@ interface XXPathAPI : cpo::uno::XInterface
 
     void registerExtension( [in] string serviceName );
     void registerExtensionInstance(
-            [in] com::sun::star::xml::xpath::XXPathExtension aExtension);
+            [in] cpo::xml::xpath::XXPathExtension aExtension);
 
     /** Evaluate XPath Expression.
 
@@ -55,7 +55,7 @@ interface XXPathAPI : cpo::uno::XInterface
     XXPathObject eval(
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
     /** Evaluate XPath Expression.
 
@@ -80,7 +80,7 @@ interface XXPathAPI : cpo::uno::XInterface
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr,
             [in] com::sun::star::xml::dom::XNode namespaceNode)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
     /** Evaluate an XPath expression to select a list of nodes.
 
@@ -101,7 +101,7 @@ interface XXPathAPI : cpo::uno::XInterface
     com::sun::star::xml::dom::XNodeList selectNodeList(
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
     /** Evaluate an XPath expression to select a list of nodes.
 
@@ -126,7 +126,7 @@ interface XXPathAPI : cpo::uno::XInterface
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr,
             [in] com::sun::star::xml::dom::XNode namespaceNode)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
     /** Evaluate an XPath expression to select a single node.
 
@@ -145,7 +145,7 @@ interface XXPathAPI : cpo::uno::XInterface
     com::sun::star::xml::dom::XNode selectSingleNode(
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
     /** Evaluate an XPath expression to select a single node.
 
@@ -168,10 +168,10 @@ interface XXPathAPI : cpo::uno::XInterface
             [in] com::sun::star::xml::dom::XNode contextNode,
             [in] string expr,
             [in] com::sun::star::xml::dom::XNode namespaceNode)
-        raises( com::sun::star::xml::xpath::XPathException );
+        raises( cpo::xml::xpath::XPathException );
 
 };
 
-}; }; }; }; };
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

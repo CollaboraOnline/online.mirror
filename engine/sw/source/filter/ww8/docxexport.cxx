@@ -41,10 +41,10 @@
 #include <com/sun/star/sdb/CommandType.hpp>
 #include <com/sun/star/text/XTextFieldsSupplier.hpp>
 #include <com/sun/star/util/XModifiable.hpp>
-#include <com/sun/star/xml/xpath/XPathAPI.hpp>
+#include <cpo/xml/xpath/XPathAPI.hpp>
 #include <com/sun/star/xml/dom/XNode.hpp>
 #include <com/sun/star/xml/dom/XNodeList.hpp>
-#include <com/sun/star/xml/xpath/XXPathObject.hpp>
+#include <cpo/xml/xpath/XXPathObject.hpp>
 #include <databindingnamespaces.hxx>
 
 #include <oox/token/namespaces.hxx>
@@ -1884,7 +1884,7 @@ void DocxExport::WriteGlossary()
     if ( !xPropSetInfo->hasPropertyByName( aName ) )
         return;
 
-    uno::Reference<xml::dom::XDocument> glossaryDocDom;
+    uno::Reference<css::xml::dom::XDocument> glossaryDocDom;
     cpo::uno::Sequence< cpo::uno::Sequence<beans::NamedValue> > glossaryDomList;
     cpo::uno::Sequence< beans::PropertyValue > propList;
     m_xTextDoc->getPropertyValue( aName ) >>= propList;
@@ -1917,15 +1917,15 @@ void DocxExport::WriteGlossary()
     uno::Reference< io::XOutputStream > xOutputStream = GetFilter().openFragmentStream( u"word/glossary/document.xml"_ustr,
             u"application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml"_ustr );
 
-    uno::Reference< xml::sax::XSAXSerializable > serializer( glossaryDocDom, uno::UNO_QUERY );
-    uno::Reference< xml::sax::XWriter > writer = xml::sax::Writer::create( comphelper::getProcessComponentContext() );
+    uno::Reference< css::xml::sax::XSAXSerializable > serializer( glossaryDocDom, uno::UNO_QUERY );
+    uno::Reference< css::xml::sax::XWriter > writer = css::xml::sax::Writer::create( comphelper::getProcessComponentContext() );
     writer->setOutputStream( xOutputStream );
     serializer->serialize(writer, cpo::uno::Sequence< beans::StringPair >());
 
     for (const cpo::uno::Sequence<beans::NamedValue>& glossaryElement : glossaryDomList)
     {
         OUString gTarget, gType, gId, contentType, targetMode;
-        uno::Reference<xml::dom::XDocument> xDom;
+        uno::Reference<css::xml::dom::XDocument> xDom;
         for (const auto& [name, value] : glossaryElement)
         {
             if (name == "Id")
@@ -1959,19 +1959,19 @@ void DocxExport::WriteGlossary()
         m_rFilter.addRelation(xOutputStream, gType, gTarget, bExternal);
         if (!xDom)
             continue; // External relation, no stream to write
-        uno::Reference< xml::sax::XSAXSerializable > gserializer( xDom, uno::UNO_QUERY );
+        uno::Reference< css::xml::sax::XSAXSerializable > gserializer( xDom, uno::UNO_QUERY );
         writer->setOutputStream(GetFilter().openFragmentStream( "word/glossary/" + gTarget, contentType ) );
         gserializer->serialize(writer, cpo::uno::Sequence< beans::StringPair >());
     }
 }
 
-static OUString lcl_GetStoreItemID(const uno::Reference<xml::dom::XDocument>& xDocumentProps)
+static OUString lcl_GetStoreItemID(const uno::Reference<css::xml::dom::XDocument>& xDocumentProps)
 {
     if (!xDocumentProps.is())
         return OUString();
 
-    uno::Reference<xml::xpath::XXPathAPI> xXPathAPI
-        = xml::xpath::XPathAPI::create(comphelper::getProcessComponentContext());
+    uno::Reference<cpo::xml::xpath::XXPathAPI> xXPathAPI
+        = cpo::xml::xpath::XPathAPI::create(comphelper::getProcessComponentContext());
     xXPathAPI->registerNS(u"ds"_ustr,
                           u"http://schemas.openxmlformats.org/officeDocument/2006/customXml"_ustr);
 
@@ -1988,20 +1988,20 @@ static OUString lcl_GetStoreItemID(const uno::Reference<xml::dom::XDocument>& xD
 }
 
 static void lcl_UpdateXmlValues(const SdtData& rSdtData,
-                                const uno::Reference<xml::dom::XDocument>& xDocument)
+                                const uno::Reference<css::xml::dom::XDocument>& xDocument)
 {
-    uno::Reference<xml::xpath::XXPathAPI> xXPathAPI
-        = xml::xpath::XPathAPI::create(comphelper::getProcessComponentContext());
+    uno::Reference<cpo::xml::xpath::XXPathAPI> xXPathAPI
+        = cpo::xml::xpath::XPathAPI::create(comphelper::getProcessComponentContext());
     sw::RegisterDataBindingNamespaces(rSdtData.namespaces, xXPathAPI);
 
     try
     {
-        uno::Reference<xml::dom::XNodeList> xNodes
+        uno::Reference<css::xml::dom::XNodeList> xNodes
             = xXPathAPI->eval(xDocument, rSdtData.xpath)->getNodeList();
         for (sal_Int32 nNode = 0; nNode < xNodes->getLength(); ++nNode)
         {
-            uno::Reference<xml::dom::XNode> xNode = xNodes->item(nNode);
-            while (uno::Reference<xml::dom::XNode> xChild = xNode->getFirstChild())
+            uno::Reference<css::xml::dom::XNode> xNode = xNodes->item(nNode);
+            while (uno::Reference<css::xml::dom::XNode> xChild = xNode->getFirstChild())
                 xNode->removeChild(xChild);
             xNode->appendChild(xDocument->createTextNode(rSdtData.data));
         }
@@ -2018,8 +2018,8 @@ void DocxExport::WriteCustomXml()
     if ( !xPropSetInfo->hasPropertyByName( UNO_NAME_MISC_OBJ_INTEROPGRABBAG ) )
         return;
 
-    cpo::uno::Sequence<uno::Reference<xml::dom::XDocument> > customXmlDomlist;
-    cpo::uno::Sequence<uno::Reference<xml::dom::XDocument> > customXmlDomPropslist;
+    cpo::uno::Sequence<uno::Reference<css::xml::dom::XDocument> > customXmlDomlist;
+    cpo::uno::Sequence<uno::Reference<css::xml::dom::XDocument> > customXmlDomPropslist;
     cpo::uno::Sequence< beans::PropertyValue > propList;
     m_xTextDoc->getPropertyValue( UNO_NAME_MISC_OBJ_INTEROPGRABBAG ) >>= propList;
     auto pProp = std::find_if(std::cbegin(propList), std::cend(propList),
@@ -2035,8 +2035,8 @@ void DocxExport::WriteCustomXml()
     for (sal_Int32 j = 0; j < customXmlDomlist.getLength(); j++)
     {
         uno::Reference < css::io::XOutputStream > xCustomXmlItemOutStream;
-        const uno::Reference<xml::dom::XDocument>& customXmlDom = customXmlDomlist[j];
-        const uno::Reference<xml::dom::XDocument>& customXmlDomProps = customXmlDomPropslist[j];
+        const uno::Reference<css::xml::dom::XDocument>& customXmlDom = customXmlDomlist[j];
+        const uno::Reference<css::xml::dom::XDocument>& customXmlDomProps = customXmlDomPropslist[j];
         if (customXmlDom.is())
         {
             m_rFilter.addRelation( m_pDocumentFS->getOutputStream(),
@@ -2046,7 +2046,7 @@ void DocxExport::WriteCustomXml()
             xCustomXmlItemOutStream = GetFilter().openFragmentStream(
                 "customXml/item" + OUString::number(j + 1) + ".xml", u"application/xml"_ustr);
 
-            uno::Reference<xml::dom::XDocument> xItemDom = customXmlDom;
+            uno::Reference<css::xml::dom::XDocument> xItemDom = customXmlDom;
             const OUString aStoreItemID = lcl_GetStoreItemID(customXmlDomProps);
             if (!aStoreItemID.isEmpty())
             {
@@ -2054,7 +2054,7 @@ void DocxExport::WriteCustomXml()
                 // document was loaded, so write the current values into the stored XML. Each
                 // value goes to the item its own data binding names. The edit goes to a copy,
                 // which leaves the document model as it is.
-                uno::Reference<xml::dom::XDocument> xCopy;
+                uno::Reference<css::xml::dom::XDocument> xCopy;
                 for (const SdtData& rSdtData : m_SdtData)
                 {
                     if (rSdtData.storeItemID != aStoreItemID)
@@ -2070,17 +2070,17 @@ void DocxExport::WriteCustomXml()
                     xItemDom = xCopy;
             }
 
-            uno::Reference<xml::sax::XSAXSerializable> xSerializer(xItemDom, uno::UNO_QUERY_THROW);
-            uno::Reference<xml::sax::XWriter> xWriter
-                = xml::sax::Writer::create(comphelper::getProcessComponentContext());
+            uno::Reference<css::xml::sax::XSAXSerializable> xSerializer(xItemDom, uno::UNO_QUERY_THROW);
+            uno::Reference<css::xml::sax::XWriter> xWriter
+                = css::xml::sax::Writer::create(comphelper::getProcessComponentContext());
             xWriter->setOutputStream(xCustomXmlItemOutStream);
             xSerializer->serialize(xWriter, cpo::uno::Sequence<beans::StringPair>());
         }
 
         if (customXmlDomProps.is())
         {
-            uno::Reference< xml::sax::XSAXSerializable > serializer( customXmlDomProps, uno::UNO_QUERY );
-            uno::Reference< xml::sax::XWriter > writer = xml::sax::Writer::create( comphelper::getProcessComponentContext() );
+            uno::Reference< css::xml::sax::XSAXSerializable > serializer( customXmlDomProps, uno::UNO_QUERY );
+            uno::Reference< css::xml::sax::XWriter > writer = css::xml::sax::Writer::create( comphelper::getProcessComponentContext() );
             writer->setOutputStream( GetFilter().openFragmentStream( "customXml/itemProps"+OUString::number(j+1)+".xml",
                 u"application/vnd.openxmlformats-officedocument.customXmlProperties+xml"_ustr ) );
             serializer->serialize(writer, cpo::uno::Sequence< beans::StringPair >());
@@ -2115,15 +2115,15 @@ void DocxExport::WriteWebSettings()
                           oox::getRelationship(oox::Relationship::WEBSETTINGS),
                           u"webSettings.xml");
 
-    uno::Reference<xml::sax::XSAXSerializable> xSerializer(xWebSettingsDom,
+    uno::Reference<css::xml::sax::XSAXSerializable> xSerializer(xWebSettingsDom,
                                                             uno::UNO_QUERY_THROW);
-    uno::Reference<xml::sax::XWriter> xWriter
-        = xml::sax::Writer::create(comphelper::getProcessComponentContext());
+    uno::Reference<css::xml::sax::XWriter> xWriter
+        = css::xml::sax::Writer::create(comphelper::getProcessComponentContext());
     xWriter->setOutputStream(GetFilter().openFragmentStream(
         u"word/webSettings.xml"_ustr,
         u"application/vnd.openxmlformats-officedocument.wordprocessingml.webSettings+xml"_ustr));
     xSerializer->serialize(
-        uno::Reference<xml::sax::XDocumentHandler>(new NamespaceAdjustmentHandler(m_rFilter,
+        uno::Reference<css::xml::sax::XDocumentHandler>(new NamespaceAdjustmentHandler(m_rFilter,
             xWriter)), cpo::uno::Sequence<beans::StringPair>());
 }
 
