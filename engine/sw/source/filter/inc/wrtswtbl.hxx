@@ -40,9 +40,8 @@ namespace editeng { class SvxBorderLine; }
 //       Code from the HTML filter for writing of tables
 
 #define COLFUZZY 20
-#define ROWFUZZY 20
 #define COL_DFLT_WIDTH ((2*COLFUZZY)+1)
-#define ROW_DFLT_HEIGHT (2*ROWFUZZY)+1
+#define ROW_DFLT_HEIGHT 41 // arbitrary, only needs to be positive
 
 class SW_DLLPUBLIC SwWriteTableCell
 {

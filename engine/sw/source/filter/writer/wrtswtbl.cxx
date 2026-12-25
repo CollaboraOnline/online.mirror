@@ -433,14 +433,7 @@ void SwWriteTable::CollectTableRowsCols( tools::Long nStartRPos,
         else
         {
             nRPos = nStartRPos + nParentLineHeight;
-#if OSL_DEBUG_LEVEL > 0
-            SwWriteTableRow aSrchRow( nRPos - (m_bUseLayoutHeights ? 0 : ROWFUZZY));
-            auto it2 = m_aRows.lower_bound(aSrchRow);
-            OSL_ENSURE( it2 != m_aRows.end() && 
-                        ( (!m_bUseLayoutHeights && (*it2)->GetEndPos() == nRPos) ||
-                          (m_bUseLayoutHeights && std::abs((*it2)->GetEndPos() - nRPos) <= ROWFUZZY ) ),
-                    "Parent-Row not found");
-#endif
+            assert(m_aRows.find(SwWriteTableRow(nRPos)) != m_aRows.end()); // the parent row's end
         }
 
         // If necessary insert a column for all boxes of the row
@@ -549,12 +542,10 @@ void SwWriteTable::FillTableRowsCols( tools::Long nStartRPos, sal_uInt16 nStartR
 
         // And their index
         sal_uInt16 nOldRow = nRow;
-        SwWriteTableRow aSrchRow( nRPos - (m_bUseLayoutHeights ? 0 : ROWFUZZY));
-        SwWriteTableRows::const_iterator it2 = m_aRows.lower_bound(aSrchRow);
+        SwWriteTableRows::const_iterator it2 = m_aRows.lower_bound(SwWriteTableRow(nRPos));
 
-        assert( it2 != m_aRows.end() );
-        assert( (!m_bUseLayoutHeights && (*it2)->GetEndPos() == nRPos) ||
-                (m_bUseLayoutHeights && std::abs((*it2)->GetEndPos() - nRPos) <= ROWFUZZY ) );
+        // CollectTableRowsCols inserted exactly this position
+        assert(it2 != m_aRows.end() && (*it2)->GetEndPos() == nRPos);
         nRow = it2 - m_aRows.begin();
 
         OSL_ENSURE( nOldRow <= nRow, "Don't look back!" );
