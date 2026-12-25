@@ -258,7 +258,7 @@ class RenderGeometrySection extends CanvasSectionObject {
 	private static linkToFollow(
 		hit: RenderGeometryHit | undefined,
 	): cool.HitResult | undefined {
-		if (!hit?.hit.linkArea || !RenderGeometrySection.urlOf(hit))
+		if (!hit || !hit.hit.linkArea || !RenderGeometrySection.urlOf(hit))
 			return undefined;
 		if (!app.activeDocument?.mouseControl?.holdsTheLinkKey()) return undefined;
 		return hit.hit;
