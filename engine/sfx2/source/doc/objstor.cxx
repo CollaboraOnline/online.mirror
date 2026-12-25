@@ -3518,7 +3518,8 @@ bool SfxObjectShell::SaveAsOwnFormat( SfxMedium& rMedium )
             // calling SwStyleNameMapper::GetTextUINameArray, which uses
             // SvtSysLocale().GetUILanguageTag() to do the mapping, saving indirectly depends
             // on the UI language. This is an unfortunate dependency. Here we use the loader's language.
-            const LanguageTag& viewLanguage = comphelper::COKit::getLanguageTag();
+            // A copy, not a reference: setLanguageTag below changes the original
+            const LanguageTag viewLanguage = comphelper::COKit::getLanguageTag();
             const LanguageTag loadLanguage = KitHelper::getLoadLanguage();
 
             // Use the default language for saving and restore later if necessary.

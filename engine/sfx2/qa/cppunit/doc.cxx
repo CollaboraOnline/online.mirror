@@ -24,6 +24,7 @@
 #include <com/sun/star/ucb/UniversalContentBroker.hpp>
 #include <com/sun/star/ucb/XContentProvider.hpp>
 
+#include <comphelper/kit.hxx>
 #include <comphelper/processfactory.hxx>
 #include <comphelper/propertyvalue.hxx>
 #include <sfx2/objsh.hxx>
@@ -33,6 +34,7 @@
 #include <comphelper/propertysequence.hxx>
 #include <comphelper/scopeguard.hxx>
 #include <comphelper/sequence.hxx>
+#include <i18nlangtag/languagetag.hxx>
 #include <svl/cryptosign.hxx>
 #include <tools/hostfilter.hxx>
 #include <unotest/mockhttpserver.hxx>
@@ -330,6 +332,25 @@ CPPUNIT_TEST_FIXTURE(Test, testRemoteDocumentReadsNoTemplate) {
               { u"RemoteDocument"_ustr, uno::Any(true) } }));
     // Then the template is not read:
     CPPUNIT_ASSERT_EQUAL(std::size_t(0), server.getRequests().size());
+}
+
+CPPUNIT_TEST_FIXTURE(Test, testSaveKeepsKitLanguage)
+{
+    // Create a document, and set a German UI; the load language is the default, en-US:
+    loadFromURL(u"private:factory/swriter"_ustr);
+    const LanguageTag aSavedKitLanguage = comphelper::COKit::getLanguageTag();
+    comphelper::COKit::setActive(true);
+    comphelper::COKit::setLanguageTag(LanguageTag(u"de"_ustr));
+    comphelper::ScopeGuard aGuard([&aSavedKitLanguage] {
+        comphelper::COKit::setLanguageTag(aSavedKitLanguage);
+        comphelper::COKit::setActive(false);
+    });
+
+    // When saving it to ODF, which uses the load language:
+    save(TestFilter::ODT);
+
+    // Then the UI is still German:
+    CPPUNIT_ASSERT_EQUAL(u"de"_ustr, comphelper::COKit::getLanguageTag().getBcp47());
 }
 }
 
