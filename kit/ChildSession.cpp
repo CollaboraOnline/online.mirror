@@ -8193,9 +8193,8 @@ void ChildSession::loKitCallback(const COKitCallbackType type, const std::string
     {
         // The request stays null when the payload is not JSON.
         Poco::JSON::Object::Ptr request;
-        JsonUtil::parseJSON(payload, request);
         // A request for the files that moved asks to link them to where they are now.
-        if (request && request->optValue<bool>("moved", false))
+        if (JsonUtil::parseJSON(payload, request) && request->optValue<bool>("moved", false))
             sendTextFrame("linkedfilesrelink: " + payload);
         else
             // The files to give fresh copies of go with the request.

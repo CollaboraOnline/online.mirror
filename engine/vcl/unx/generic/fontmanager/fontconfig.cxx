@@ -769,7 +769,7 @@ void PrintFontManager::countFontconfigFonts()
                 continue;
 
             int nFontVersion = 0;
-            FcPatternGetInteger(pFSet->fonts[i], FC_FONTVERSION, 0, &nFontVersion);
+            (void)FcPatternGetInteger(pFSet->fonts[i], FC_FONTVERSION, 0, &nFontVersion);
             if (warnIfKnownBadFont(reinterpret_cast<const char*>(family), nFontVersion,
                                    reinterpret_cast<const char*>(file)))
                 continue;
