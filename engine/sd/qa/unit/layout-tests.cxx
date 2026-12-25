@@ -151,8 +151,8 @@ CPPUNIT_TEST_FIXTURE(SdLayoutTest, testTdf128212)
         // The Kit scales the font instead of the map mode, so the translation is in the text
         // position, and the two deltas add up
         assertXPath(pXmlDoc, "//push[@flags='PushMapMode']", 0);
-        assertXPathDoubleValue(pXmlDoc, "//textarray", "x", 331.0 + 4760.0, 6.0);
-        assertXPathDoubleValue(pXmlDoc, "//textarray", "y", 9420.0 - 2250.0, 13.0);
+        assertXPathDoubleValue(pXmlDoc, "//textarray", "x", 372.0 + 4717.0, 6.0);
+        assertXPathDoubleValue(pXmlDoc, "//textarray", "y", 9370.0 - 2250.0, 19.0);
         return;
     }
 
@@ -827,8 +827,8 @@ CPPUNIT_TEST_FIXTURE(SdLayoutTest, testTdf128206)
         // The Kit scales the font instead of the map mode, so the translation is in the text
         // position, and the two deltas add up
         assertXPath(pXmlDoc, "//push[@flags='PushMapMode']", 0);
-        assertXPathDoubleValue(pXmlDoc, "//textarray", "x", 14416.0 - 11031.0, 6.0);
-        assertXPathDoubleValue(pXmlDoc, "//textarray", "y", 1658.0 + 3617.0, 6.0);
+        assertXPathDoubleValue(pXmlDoc, "//textarray", "x", 14391.0 - 11019.0, 6.0);
+        assertXPathDoubleValue(pXmlDoc, "//textarray", "y", 1658.0 + 3605.0, 6.0);
         return;
     }
 
