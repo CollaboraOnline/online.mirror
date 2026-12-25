@@ -119,7 +119,7 @@ bool FreeTypeTextRenderImpl::AddTempDevFont(vcl::font::PhysicalFontCollection* p
         int nFaceNum = rMgr.getFontFaceNumber(nFontId);
         int nVariantNum = rMgr.getFontFaceVariation(nFontId);
 
-        const OString aFileName = rMgr.getFontFileSysPath(nFontId);
+        const OString aFileName = rMgr.getFontFile(*pFont);
         rFreetypeManager.AddFontFile(aFileName, nFaceNum, nVariantNum, nFontId, aDFA);
     }
 
@@ -170,7 +170,7 @@ void FreeTypeTextRenderImpl::GetDevFontList(vcl::font::PhysicalFontCollection* p
         // inform FreetypeManager about this font provided by the PsPrint subsystem
         FontAttributes aDFA = pFont->m_aFontAttributes;
         aDFA.IncreaseQualityBy(4096);
-        const OString aFileName = rMgr.getFontFileSysPath(nFontId);
+        const OString aFileName = rMgr.getFontFile(*pFont);
         rFreetypeManager.AddFontFile(aFileName, nFaceNum, nVariantNum, nFontId, aDFA);
     }
 

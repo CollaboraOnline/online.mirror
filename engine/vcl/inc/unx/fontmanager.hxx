@@ -80,8 +80,6 @@ class VCL_PLUGIN_PUBLIC PrintFontManager
     std::unordered_map< int, OString >          m_aAtomToDir;
     int                                         m_nNextDirAtom;
 
-    OString getFontFile(const PrintFont& rFont) const;
-
     std::vector<PrintFont> analyzeFontFile(int nDirID, const OString& rFileName) const;
     bool analyzeSfntFile(PrintFont& rFont) const;
     // finds the font id for the nFaceIndex face in this font file
@@ -153,10 +151,7 @@ public:
     // routines to get font info in small pieces
 
     // get a specific fonts system dependent filename
-    OString getFontFileSysPath( fontID nFontID ) const
-    {
-        return getFontFile( *getFont( nFontID ) );
-    }
+    OString getFontFile(const PrintFont& rFont) const;
 
     // get the ttc face number
     int getFontFaceNumber( fontID nFontID ) const;
