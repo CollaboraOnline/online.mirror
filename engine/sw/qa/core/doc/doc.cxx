@@ -3187,7 +3187,8 @@ CPPUNIT_TEST_FIXTURE(SwCoreDocTest, testCompareTableCellFirstParagraphDeleted)
     // - Expected: First paragraph of the cell\nSecond paragraph of the cell
     // - Actual  : Second paragraph of the cell
     // i.e. the whole old table was tracked as deleted and the whole new table as inserted.
-    CPPUNIT_ASSERT_EQUAL(u"First paragraph of the cell\nSecond paragraph of the cell"_ustr,
+    CPPUNIT_ASSERT_EQUAL(u"First paragraph of the cell" SAL_NEWLINE_STRING
+                         "Second paragraph of the cell"_ustr,
                          xCell->getString());
 }
 

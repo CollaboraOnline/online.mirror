@@ -1419,14 +1419,17 @@ void Test::testCopyListAsPlainText()
 
     // When copying all three paragraphs, then the plain text starts each list paragraph with its
     // label, and the nested one is indented:
-    CPPUNIT_ASSERT_EQUAL(u"\u2022 First\n    1. Second\nThird"_ustr,
+    CPPUNIT_ASSERT_EQUAL(u"\u2022 First" SAL_NEWLINE_STRING "    1. Second" SAL_NEWLINE_STRING
+                         "Third"_ustr,
                          getPlainText(ESelection(0, 0, 2, 5)));
 
     // When the copy starts inside a paragraph, then that paragraph has no label:
-    CPPUNIT_ASSERT_EQUAL(u"rst\n    1. Second"_ustr, getPlainText(ESelection(0, 2, 1, 6)));
+    CPPUNIT_ASSERT_EQUAL(u"rst" SAL_NEWLINE_STRING "    1. Second"_ustr,
+                         getPlainText(ESelection(0, 2, 1, 6)));
 
     // When the copy ends at the start of the next paragraph, then that paragraph adds no label:
-    CPPUNIT_ASSERT_EQUAL(u"\u2022 First\n"_ustr, getPlainText(ESelection(0, 0, 1, 0)));
+    CPPUNIT_ASSERT_EQUAL(u"\u2022 First" SAL_NEWLINE_STRING ""_ustr,
+                         getPlainText(ESelection(0, 0, 1, 0)));
 
     // When copying a part of a single paragraph, then the plain text is just that part:
     CPPUNIT_ASSERT_EQUAL(u"First"_ustr, getPlainText(ESelection(0, 0, 0, 5)));

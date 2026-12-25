@@ -1651,7 +1651,8 @@ CPPUNIT_TEST_FIXTURE(Test, testNestedTableFirstInCellWithTblPrExRows)
     CPPUNIT_ASSERT_EQUAL(sal_uInt32(53),
                          getProperty<table::BorderLine2>(xFirstCell, u"LeftBorder"_ustr).LineWidth);
     uno::Reference<text::XText> xSecondCell(xOuterTable->getCellByName(u"B1"_ustr), uno::UNO_QUERY);
-    CPPUNIT_ASSERT_EQUAL(u"second cell\nsecond paragraph"_ustr, xSecondCell->getString());
+    CPPUNIT_ASSERT_EQUAL(u"second cell" SAL_NEWLINE_STRING "second paragraph"_ustr,
+                         xSecondCell->getString());
     CPPUNIT_ASSERT_EQUAL(
         sal_uInt32(53),
         getProperty<table::BorderLine2>(xSecondCell, u"LeftBorder"_ustr).LineWidth);
