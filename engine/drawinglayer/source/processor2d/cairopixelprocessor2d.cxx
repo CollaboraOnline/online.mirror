@@ -1241,15 +1241,6 @@ Bitmap CairoPixelProcessor2D::extractBitmap() const
         // we for now only support ARGB32 and RGB24, format not supported, not valid
         return aRetval;
 
-    // ensure surface read access, wer need CAIRO_SURFACE_TYPE_IMAGE
-    cairo_surface_t* pReadSource(pSource);
-
-    if (CAIRO_SURFACE_TYPE_IMAGE != cairo_surface_get_type(pReadSource))
-    {
-        // create mapping for read access to source
-        pReadSource = cairo_surface_map_to_image(pReadSource, nullptr);
-    }
-
     // prepare VCL/Bitmap stuff
     const Size aBitmapSize(nWidth, nHeight);
     const bool bHasAlpha(CAIRO_FORMAT_ARGB32 == aFormat);
@@ -1259,6 +1250,15 @@ Bitmap CairoPixelProcessor2D::extractBitmap() const
     {
         SAL_WARN("drawinglayer", "Could not create image, likely too large, size= " << aBitmapSize);
         return aRetval;
+    }
+
+    // ensure surface read access, wer need CAIRO_SURFACE_TYPE_IMAGE
+    cairo_surface_t* pReadSource(pSource);
+
+    if (CAIRO_SURFACE_TYPE_IMAGE != cairo_surface_get_type(pReadSource))
+    {
+        // create mapping for read access to source
+        pReadSource = cairo_surface_map_to_image(pReadSource, nullptr);
     }
 
     // prepare cairo stuff
