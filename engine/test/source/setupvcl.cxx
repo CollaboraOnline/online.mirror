@@ -13,6 +13,7 @@
 #include <com/sun/star/lang/XComponent.hpp>
 #include <com/sun/star/util/XFlushable.hpp>
 #include <com/sun/star/frame/Desktop.hpp>
+#include <comphelper/kit.hxx>
 #include <comphelper/processfactory.hxx>
 #include <i18nlangtag/languagetag.hxx>
 #include <i18nlangtag/mslangid.hxx>
@@ -76,6 +77,13 @@ void test::setUpVcl(bool const forceHeadless) {
     OUString locale = o3tl::getEnvironment(u"LO_TEST_LOCALE"_ustr);
     if (locale.isEmpty())
         locale = u"en-US"_ustr;
+    else
+    {
+        // An active Kit ignores the configured locales
+        comphelper::COKit::setLanguageTag(LanguageTag(locale));
+        comphelper::COKit::setLocale(LanguageTag(locale).makeFallback());
+        comphelper::COKit::setLoadLanguageTag(LanguageTag(locale));
+    }
 
     SvtSysLocaleOptions localOptions;
     localOptions.SetLocaleConfigString(locale);
