@@ -144,7 +144,7 @@ OString ExportPaMToHTML(SwPaM* pCursor)
         aResult = aResult.replaceAll("</ul>"_ostr, ""_ostr);
         aResult = aResult.replaceAll("<ol>"_ostr, ""_ostr);
         aResult = aResult.replaceAll("</ol>"_ostr, ""_ostr);
-        aResult = aResult.replaceAll("\n"_ostr, ""_ostr).trim();
+        aResult = aResult.replaceAll("\r"_ostr, ""_ostr).replaceAll("\n"_ostr, ""_ostr).trim();
         return aResult;
     }
     return {};
