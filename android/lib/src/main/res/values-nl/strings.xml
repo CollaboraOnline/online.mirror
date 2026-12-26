@@ -18,10 +18,10 @@
     <string name="view_only">Alleen weergeven</string>
     <string name="restarting">Opnieuw starten...</string>
     <string name="file_chromeos_read_only">Het bestand kan op deze locatie niet worden bewaard; het wordt alleen-lezen geopend. Verplaats het naar Play-bestanden voor volledige lees- en schrijftoegang.</string>
-    <string name="use_text">Gebruik Tekst-opmaak</string>
-    <string name="convert_odf_message">Dit document bevat mogelijk opmaak of inhoud die niet kan worden bewaard in het nu gekozen formaat \'Tekst\'.</string>
-    <string name="ask_for_convert_odf">Bestandsformaat bevestigen</string>
-    <string name="use_odf">ODF-formaat gebruiken</string>
+    <string name="use_text">Tekst-indeling gebruiken</string>
+    <string name="convert_odf_message">Dit document bevat mogelijk opmaak of inhoud die niet kan worden bewaard in de gekozen indeling \'Tekst\'.</string>
+    <string name="ask_for_convert_odf">Bestandsindeling bevestigen</string>
+    <string name="use_odf">ODF-indeling gebruiken</string>
     <string name="cant_open_the_document">Kon het document niet openen</string>
     <string name="all_files_access_title">Geopend in alleen-lezenmodus</string>
     <string name="all_files_access_message">De app die dit bestand deelde, stond niet toe dat er wijzigingen in werden opgeslagen.\n\nVerleen \"Volledige bestandstoegang\" om deze app het bestand te laten schrijven waar het is opgeslagen, zodat u het hier kunt bewerken.</string>
