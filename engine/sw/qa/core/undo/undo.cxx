@@ -497,6 +497,7 @@ CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf148703CopyFooterAcrossDocuments)
 
     dispatchCommand(xSrcComponent, u".uno:SelectAll"_ustr, {});
     dispatchCommand(xSrcComponent, u".uno:Copy"_ustr, {});
+    shareClipboard(xSrcComponent, mxComponent); // for Kit case
 
     // A kit process assumes it only ever works with a single document; undo takes its cursor from
     // the current view, trusting that the view is on that document. A second document in the same
@@ -531,6 +532,7 @@ CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf148703CopyFooterAcrossDocuments)
 CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf170671CopyFooterWithFlyAcrossDocuments)
 {
     createSwDoc();
+    const int nDestView = comphelper::COKit::isActive() ? KitHelper::getCurrentView() : -1;
     SwDoc* pDoc = getSwDoc();
     const auto nOriginalNodes = pDoc->GetNodes().Count();
     uno::Reference<lang::XComponent> xSource
@@ -566,6 +568,9 @@ CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf170671CopyFooterWithFlyAcrossDocumen
 
     dispatchCommand(xSource, u".uno:SelectAll"_ustr, {});
     dispatchCommand(xSource, u".uno:Copy"_ustr, {});
+    shareClipboard(xSource, mxComponent); // for Kit case
+    if (nDestView != -1)
+        KitHelper::setView(nDestView); // undo takes its cursor from the current view
     dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
     const auto nPastedNodes = pDoc->GetNodes().Count();
     CPPUNIT_ASSERT_EQUAL(2, getShapes());
@@ -590,12 +595,16 @@ CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf170671CopyFooterWithFlyAcrossDocumen
 CPPUNIT_TEST_FIXTURE(SwCoreUndoTest, testTdf170671PasteUndo)
 {
     createSwDoc();
+    const int nDestView = comphelper::COKit::isActive() ? KitHelper::getCurrentView() : -1;
     SwDoc* pDoc = getSwDoc();
     const auto nOriginalNodes = pDoc->GetNodes().Count();
     uno::Reference<lang::XComponent> xSource
         = loadFromDesktop(createFileURL(u"tdf170671.docx"), OUString(), {});
     dispatchCommand(xSource, u".uno:SelectAll"_ustr, {});
     dispatchCommand(xSource, u".uno:Copy"_ustr, {});
+    shareClipboard(xSource, mxComponent); // for Kit case
+    if (nDestView != -1)
+        KitHelper::setView(nDestView); // undo takes its cursor from the current view
     dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
     const auto nPastedNodes = pDoc->GetNodes().Count();
     const auto nPastedFormats = pDoc->GetSpzFrameFormats()->size();

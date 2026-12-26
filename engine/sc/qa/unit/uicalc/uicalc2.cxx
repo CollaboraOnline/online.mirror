@@ -1499,6 +1499,7 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf152014)
     uno::Reference<frame::XFrames> xFrames = mxDesktop->getFrames();
     CPPUNIT_ASSERT_EQUAL(static_cast<sal_Int32>(2), xFrames->getCount());
 
+    shareClipboard(mxComponent, mxComponent2); // for Kit case
     dispatchCommand(mxComponent2, u".uno:Paste"_ustr, {});
 
     ScModelObj* pModelObj2 = comphelper::getFromUnoTunnel<ScModelObj>(mxComponent2);
@@ -1581,6 +1582,7 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testCrossDocCutPasteTableUndoable)
     CPPUNIT_ASSERT(pDoc2->GetDBCollection()->getNamedDBs().empty());
 
     // Pasting into the second document recreates MyTable there.
+    shareClipboard(mxComponent, mxComponent2); // for Kit case
     dispatchCommand(mxComponent2, u".uno:Paste"_ustr, {});
     CPPUNIT_ASSERT_MESSAGE(
         "paste should have recreated the table in the destination",
@@ -2775,6 +2777,7 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testPasteWriterTextAndImage)
     dispatchCommand(mxComponent2, u".uno:Copy"_ustr, {});
 
     // When pasting it into Calc:
+    shareClipboard(mxComponent2, mxComponent); // for Kit case
     dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
 
     // Then the image arrives too:

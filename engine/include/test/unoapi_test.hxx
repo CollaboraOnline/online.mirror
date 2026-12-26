@@ -158,6 +158,10 @@ public:
 
     void createTempCopy(std::u16string_view fileName);
 
+    /// Let xTo paste what was copied in xFrom, also when each view has its own clipboard
+    static void shareClipboard(const cpo::uno::Reference<css::lang::XComponent>& xFrom,
+                               const cpo::uno::Reference<css::lang::XComponent>& xTo);
+
     void skipValidation() { mbSkipValidation = true; }
     void setFilterOptions(const OUString& rFilterOptions) { maFilterOptions = rFilterOptions; }
 

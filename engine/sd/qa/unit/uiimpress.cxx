@@ -2387,6 +2387,7 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteTextboxBackground)
     // SdModule::pTransferClip as own data and goes through the same-process
     // branch, calling our View::Paste(SdrModel) override on the source's
     // intermediate model.
+    shareClipboard(mxComponent2, mxComponent); // for Kit case
     dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
 
     CPPUNIT_ASSERT_EQUAL(nDstObjsBefore + 1, pDstPage->GetObjCount());
@@ -2442,6 +2443,7 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteTextboxBackgroundCrossProcess)
     SdPage* pDstPage = pDstViewShell->GetActualPage();
     const size_t nDstObjsBefore = pDstPage->GetObjCount();
 
+    shareClipboard(mxComponent2, mxComponent); // for Kit case
     dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
 
     CPPUNIT_ASSERT_EQUAL(nDstObjsBefore + 1, pDstPage->GetObjCount());
@@ -2578,6 +2580,7 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteFromOtherDocumentKeepsSlidePositi
     SdPage* pDstPage = pDstViewShell->GetActualPage();
     const size_t nDstObjsBefore = pDstPage->GetObjCount();
 
+    shareClipboard(mxComponent2, mxComponent); // for Kit case
     {
         comphelper::COKit::setActive(true);
         comphelper::ScopeGuard aKitGuard([] { comphelper::COKit::setActive(false); });
@@ -2676,6 +2679,7 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testSlidePasteSizeMismatch)
     SdPage* pDstLast = pDstDoc->GetSdPage(0, PageKind::Standard);
     rDstCtl.GetPageSelector().DeselectAllPages();
     rDstCtl.GetPageSelector().SelectPage(pDstLast);
+    shareClipboard(mxComponent, mxComponent2); // for Kit case
     rDstCtl.GetClipboard().PasteSlidesFromSystemClipboard();
 
     // Then make sure paste results in 2 slides:
@@ -4711,6 +4715,7 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteMasterFromOtherPresentation)
     sd::slidesorter::controller::SlideSorterController& rDstCtl
         = getSlideSorterViewShell(mxComponent2)->GetSlideSorter().GetController();
     rDstCtl.ChangeEditMode(EditMode::MasterPage);
+    shareClipboard(mxComponent, mxComponent2); // for Kit case
     {
         // The pages of the two presentations differ in size, and the kit pastes without asking
         // whether to scale the objects.

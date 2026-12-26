@@ -26,8 +26,10 @@
 
 #include <sfx2/app.hxx>
 #include <sfx2/objsh.hxx>
+#include <sfx2/viewfrm.hxx>
 #include <unotest/getargument.hxx>
 #include <unotools/mediadescriptor.hxx>
+#include <vcl/window.hxx>
 #include <utility>
 
 using namespace css;
@@ -439,6 +441,22 @@ void UnoApiTest::createTempCopy(std::u16string_view fileName)
     OUString url = createFileURL(fileName);
     auto const e = osl::File::copy(url, maTempFile.GetURL());
     CPPUNIT_ASSERT_EQUAL(osl::FileBase::E_None, e);
+}
+
+void UnoApiTest::shareClipboard(const Reference<lang::XComponent>& xFrom,
+                                const Reference<lang::XComponent>& xTo)
+{
+    if (!comphelper::COKit::isActive())
+        return;
+
+    auto getWindow = [](const Reference<lang::XComponent>& xComponent) -> vcl::Window& {
+        SfxObjectShell* pShell = SfxObjectShell::GetShellFromComponent(xComponent);
+        CPPUNIT_ASSERT(pShell);
+        SfxViewFrame* pFrame = SfxViewFrame::GetFirst(pShell);
+        CPPUNIT_ASSERT(pFrame);
+        return pFrame->GetWindow();
+    };
+    getWindow(xTo).SetClipboard(getWindow(xFrom).GetClipboard());
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
