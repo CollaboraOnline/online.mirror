@@ -56,6 +56,7 @@
 #include <com/sun/star/view/XControlAccess.hpp>
 #include <com/sun/star/view/XSelectionSupplier.hpp>
 #include <comphelper/processfactory.hxx>
+#include <comphelper/propertyvalue.hxx>
 #include <salhelper/thread.hxx>
 #include <vcl/scheduler.hxx>
 #include <vcl/svapp.hxx>
@@ -116,6 +117,8 @@ public:
                            const OUString& i_scriptURI);
     Reference<XMultiServiceFactory> getORB();
     void impl_clickButton(const Reference<XPropertySet>& i_buttonModel);
+    void impl_dispatchUndo();
+    void impl_dispatchRedo();
     void impl_testSingleModification(const Reference<XUndoManager>& i_undoManager);
     void impl_testMultipleModifications(const Reference<XUndoManager>& i_undoManager);
     void impl_testCustomUndoActions(const Reference<XUndoManager>& i_undoManager);
@@ -879,6 +882,22 @@ void Test::impl_checkUndo()
         m_undoListener->isDisposed());
 }
 
+// Without Repair, these commands only accept the actions of the current view in the Kit
+
+void Test::impl_dispatchUndo()
+{
+    dispatchCommand(mxComponent, u".uno:Undo"_ustr,
+                    { comphelper::makePropertyValue(u"Undo"_ustr, sal_uInt16(1)),
+                      comphelper::makePropertyValue(u"Repair"_ustr, true) });
+}
+
+void Test::impl_dispatchRedo()
+{
+    dispatchCommand(mxComponent, u".uno:Redo"_ustr,
+                    { comphelper::makePropertyValue(u"Redo"_ustr, sal_uInt16(1)),
+                      comphelper::makePropertyValue(u"Repair"_ustr, true) });
+}
+
 void Test::impl_testSingleModification(const Reference<XUndoManager>& i_undoManager)
 {
     m_currentTestCase->doSingleModification();
@@ -904,7 +923,7 @@ void Test::impl_testSingleModification(const Reference<XUndoManager>& i_undoMana
 
     // now do an Undo via the UI (aka the dispatch API), and see if this works, and notifies the listener as
     // expected
-    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
+    impl_dispatchUndo();
     m_currentTestCase->verifyInitialDocumentState();
     CPPUNIT_ASSERT_EQUAL_MESSAGE("UI-Undo does not notify the listener", 2,
                                  m_undoListener->getUndoActionCount());
@@ -997,7 +1016,7 @@ void Test::impl_testCustomUndoActions(const Reference<XUndoManager>& i_undoManag
         Sequence<OUString>{ action1->getTitle() }, i_undoManager->getAllUndoActionTitles());
 
     // undo the second action, via UI dispatches
-    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
+    impl_dispatchUndo();
     CPPUNIT_ASSERT_EQUAL_MESSAGE("improper action title notified during UI Undo",
                                  action1->getTitle(), m_undoListener->getMostRecentlyUndoneTitle());
     CPPUNIT_ASSERT_MESSAGE("nested custom undo action has not been undone as expected",
@@ -1295,11 +1314,11 @@ void Test::impl_testErrorHandling(const Reference<XUndoManager>& i_undoManager)
                 if (doByAPI)
                     i_undoManager->undo();
                 else
-                    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
+                    impl_dispatchUndo();
             else if (doByAPI)
                 i_undoManager->redo();
             else
-                dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
+                impl_dispatchRedo();
         }
         catch (UndoFailedException)
         {
