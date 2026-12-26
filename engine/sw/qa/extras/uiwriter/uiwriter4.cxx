@@ -1704,6 +1704,7 @@ CPPUNIT_TEST_FIXTURE(SwUiWriterTest4, testRedlineViewAuthor)
     SwView* pView = pDocShell->GetView();
     static constexpr OUString aAuthor(u"A U. Thor"_ustr);
     pView->SetRedlineAuthor(aAuthor);
+    pView->SetKitAuthor(aAuthor); // for comments in the Kit
     pDocShell->SetView(pView);
 
     // Turn on track changes, and add changes to the start of the document.
