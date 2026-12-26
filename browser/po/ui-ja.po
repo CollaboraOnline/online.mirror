@@ -8,11 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-23 15:05+0000\n"
-"Last-Translator: Shavazo <shavazo@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-24 05:46+0000\n"
+"Last-Translator: \"HI MI (coco)\" "
+"<mokacoro0301@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/collabora-"
 "online/collabora-ui/ja/>\n"
-"Language: \n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1444,151 +1445,152 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5158
 msgid "Checking level"
-msgstr ""
+msgstr "確認レベル"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5161
 msgid "Single words"
-msgstr ""
+msgstr "単語単位"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5162
 msgid "Spelling"
-msgstr ""
+msgstr "スペルチェック"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5163
 msgid "Spelling and grammar"
-msgstr ""
+msgstr "スペルと文法"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5173
 msgid "German spelling"
-msgstr ""
+msgstr "ドイツ語のスペルチェック"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5175
 msgid "Duden recommendation"
-msgstr ""
+msgstr "ドゥーデン推奨表記"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5176
 msgid "Conservative"
-msgstr ""
+msgstr "保守的な表記"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5177
 msgid "Progressive"
-msgstr ""
+msgstr "進歩的な表記"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5178
 msgid "Tolerant"
-msgstr ""
+msgstr "寛容な表記"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5179
 msgid "Press agencies"
-msgstr ""
+msgstr "通信社"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5189
 msgid "Explanations"
-msgstr ""
+msgstr "説明"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5192
 #: src/control/Control.AIChatSidebar.ts:187
 msgid "Short"
-msgstr ""
+msgstr "簡潔"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5193
-#, fuzzy
 msgid "Long"
-msgstr "ログ"
+msgstr "詳細"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5194
 msgid "Long, with an example"
-msgstr ""
+msgstr "詳細、例付き"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5204
 msgid "Correction profiles"
-msgstr ""
+msgstr "校正プロファイル"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5214
 msgid "Dictionaries"
-msgstr ""
+msgstr "辞書"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5221
 msgid "Foreign words with a German equivalent"
-msgstr ""
+msgstr "ドイツ語に相当する語がある外来語"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5222
 msgid "Archaic words"
-msgstr ""
+msgstr "古語"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5223
 msgid "Regional words"
-msgstr ""
+msgstr "地域特有の言葉"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5224
 msgid "Colloquial and vulgar words"
-msgstr ""
+msgstr "口語および俗語"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5225
 msgid "Filler words"
-msgstr ""
+msgstr "つなぎ言葉"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5226
 msgid "Offensive wording"
-msgstr ""
+msgstr "攻撃的な表現"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5227
 msgid "Gender-inclusive wording"
-msgstr ""
+msgstr "性別に配慮した表現"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5228
 msgid "Complex sentences"
-msgstr ""
+msgstr "複雑な文"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5250
 msgid "Style checks (German only)"
-msgstr ""
+msgstr "文体チェック（ドイツ語のみ）"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5374
 msgid "Translation"
-msgstr ""
+msgstr "翻訳"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5378
 msgid ""
 "Machine translation of the document text with the Translate command. The "
 "text is sent to the provider to be translated."
 msgstr ""
+"「翻訳」コマンドを使用して文書内のテキストを機械翻訳します。テキストは翻訳"
+"サービス提供に送信されます。"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5391
 msgid "The first one that is set up"
-msgstr ""
+msgstr "最初に設定されたもの"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5413
 msgid "Translating with {0}."
-msgstr ""
+msgstr "｛０｝を使用して翻訳しています."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5414
 msgid "No provider is set up: the Translate command is not offered."
-msgstr ""
+msgstr "翻訳サービスが設定されていないため、翻訳コマンドは利用できません."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5454
 msgid "API URL"
-msgstr ""
+msgstr "APIの接続先URL"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5463
 msgid "Authentication key"
-msgstr ""
+msgstr "認証キー"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5505
 msgid "Set up on this server."
-msgstr ""
+msgstr "このサーバーで設定する."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5506
 msgid "Enabled on this server, but not set up."
-msgstr ""
+msgstr "このサーバーで有効になっていますが、設定されていません."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5564
 msgid "Use the default settings"
-msgstr ""
+msgstr "デフォルト設定を使用"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5565
 msgid "Use the settings set on the server"
-msgstr ""
+msgstr "サーバーで設定された内容を使用する"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5573
 msgid "Your own settings are dropped when you save."
