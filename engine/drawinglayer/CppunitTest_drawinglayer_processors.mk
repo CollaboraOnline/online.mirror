@@ -21,6 +21,7 @@ $(eval $(call gb_CppunitTest_set_include,drawinglayer_processors,\
 
 $(eval $(call gb_CppunitTest_use_libraries,drawinglayer_processors, \
 	basegfx \
+	comphelper \
 	cppu \
 	cppuhelper \
 	sal \
