@@ -14,12 +14,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-15 12:52+0000\n"
-"Last-Translator: Halis ŞİMŞEK <halissimsek@users.noreply.hosted.weblate.org>"
-"\n"
+"PO-Revision-Date: 2026-12-24 19:18+0000\n"
+"Last-Translator: \"PhD. Ayhan YALÇINSOY\" "
+"<ayhanyalcinsoy@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/tr/>\n"
-"Language: \n"
+"Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -473,6 +473,8 @@ msgid ""
 "No WOPI host is allowed: alias_groups mode is \"groups\" but no group is "
 "defined"
 msgstr ""
+"WOPI sunucusu kullanılamaz: alias_groups kipi \"gruplar\" olarak ayarlanmış "
+"ancak hiçbir grup tanımlanmamış"
 
 #: admin/src/AdminSocketServerAudit.js:56
 #: src/control/Control.ServerAuditDialog.ts:120
@@ -480,6 +482,8 @@ msgid ""
 "The alias_groups groups are ignored because the mode is \"first\", not "
 "\"groups\""
 msgstr ""
+"alias_groups grupları göz ardı edilir, çünkü kip \"birinci\" olup "
+"\"gruplar\" değil"
 
 #: admin/src/AdminSocketServerAudit.js:59
 #: src/control/Control.ServerAuditDialog.ts:127
@@ -487,6 +491,8 @@ msgid ""
 "coolwsd.xml has no alias_groups element, so a document opened through two "
 "names of one WOPI host is opened twice"
 msgstr ""
+"coolwsd.xml dosyasında alias_groups ögesi bulunmadığından, tek bir WOPI "
+"sunucusunun iki farklı adıyla açılan bir belge iki kez açılır"
 
 #: admin/src/AdminSocketServerAudit.js:64
 #: src/control/Control.ServerAuditDialog.ts:143
@@ -532,7 +538,7 @@ msgstr "Bu sunucuyu kapatmak istediğinize emin misiniz?"
 
 #: admin/src/AdminSocketSettings.js:112
 msgid "Warning: the installed packages don't match"
-msgstr ""
+msgstr "Uyarı: Yüklü paketler uyuşmuyor"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:497
 msgid "Shared Config URL is missing in initial variables."
@@ -564,13 +570,13 @@ msgid "API key lacks permissions"
 msgstr "API anahtarı izinleri eksik"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:747
-#, fuzzy
 msgid ""
 "This AI host is not in the server's allowed AI host list "
 "(ai.allowed_hosts). Ask your administrator to permit it."
 msgstr ""
-"Bu yapay zekâ ana bilgisayarı izin verilenler listesinde (lok_allow.host) "
-"yok. İzin vermesi için sistem yöneticinize başvurun."
+"Bu YZ sunucusu, sunucunun izin verilen YZ sunucuları listesinde "
+"(ai.allowed_hosts) yer almıyor. Yöneticiye başvurarak bu sunucuya izin "
+"verilmesini isteyin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:749
 #: src/control/Control.AIChatSidebar.ts:2921
@@ -940,7 +946,7 @@ msgstr "Dosya 512 KB'den daha büyük."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1726
 msgid "The file is not a cloud provider list."
-msgstr ""
+msgstr "Bu dosya, bir bulut hizmet sağlayıcıları listesi değildir."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1736
 msgid "Autotext"
@@ -1032,17 +1038,20 @@ msgstr "Güvenlik İlkesi Yükle"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1807
 msgid "Cloud providers"
-msgstr ""
+msgstr "Bulut hizmet sağlayıcıları"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1809
 msgid ""
 "Upload a file (.json) with the labels and logos of more cloud providers. "
 "The desktop app adds these providers to the ones that it already offers."
 msgstr ""
+"Daha fazla bulut sağlayıcısının etiketlerini ve logolarını içeren bir dosya "
+"(.json) yükleyin. Masaüstü uygulaması, bu sağlayıcıları halihazırda sunduğu "
+"sağlayıcılara ekler."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1815
 msgid "Upload Cloud Providers"
-msgstr ""
+msgstr "Bulut Sağlayıcıları Yükle"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1912
 msgid "Settings are only available to signed-in users."
@@ -1176,7 +1185,7 @@ msgstr "Belge ve menüler dahil olmak üzere tüm pencereyi büyüt."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3284
 msgid "As per system"
-msgstr ""
+msgstr "Sisteme göre"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3319
 msgid ""
@@ -1187,22 +1196,24 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3328
 msgid "Zotero account API settings"
-msgstr ""
+msgstr "Zotero hesabı API ayarları"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3353
 msgid "Zotero Settings"
-msgstr ""
+msgstr "Zotero Ayarları"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3422
 #: admin/src/integrator/AdminIntegratorSettings.ts:3450
 msgid "Electronic Signature"
-msgstr ""
+msgstr "Elektronik İmza"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3425
 msgid ""
 "Credentials for the electronic signature service. They are shared by "
 "everyone on this server."
 msgstr ""
+"Elektronik imza hizmetine ait kimlik bilgileri. Bu sunucudaki herkes "
+"tarafından paylaşılmaktadır."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3506
 #: admin/src/integrator/AdminIntegratorSettings.ts:6099
@@ -1210,72 +1221,79 @@ msgstr ""
 #: src/control/Control.VersionHistory.js:29
 #: src/control/Control.VersionHistory.js:30
 msgid "Version History"
-msgstr ""
+msgstr "Sürüm Geçmişi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3510
 msgid ""
 "Copies of your documents are kept on this computer as you save, so you can "
 "go back to an earlier version."
 msgstr ""
+"Belgelerinizin kopyaları, kaydettiğinizde bu bilgisayarda saklanır; böylece "
+"daha önceki bir sürüme geri dönebilirsiniz."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3520
 msgid "Keep versions of my documents"
-msgstr ""
+msgstr "Belgelerimin sürümlerini sakla"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3548
 msgid "Maximum versions per document"
-msgstr ""
+msgstr "Belge başına izin verilen azami sürüm sayısı"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3551
 msgid "Minutes between kept versions"
-msgstr ""
+msgstr "Saklanan sürümler arasındaki dakika"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3556
 msgid "Maximum document size to version (MB)"
-msgstr ""
+msgstr "Sürüm başına azami belge boyutu (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3563
 msgid "Maximum storage for versions (MB)"
-msgstr ""
+msgstr "Sürümler için azami depolama alanı (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3575
 #: src/control/Control.VersionHistory.js:199
 msgid "in use for all documents."
-msgstr ""
+msgstr "tüm belgeler için geçerlidir."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3583
 msgid "Delete all versions"
-msgstr ""
+msgstr "Tüm sürümleri sil"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3584
 msgid "Delete all kept versions of all documents from this computer"
-msgstr ""
+msgstr "Bu bilgisayardaki tüm belgelerin saklanan tüm sürümlerini sil"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3588
 msgid "Delete all kept versions of all documents from this computer?"
 msgstr ""
+"Bu bilgisayardaki tüm belgelerin saklanan tüm sürümlerini silmek istiyor "
+"musunuz?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3653
 msgid ""
 "The new storage limit is below the storage in use. At least %1 of kept "
 "versions will be deleted. Continue?"
 msgstr ""
+"Yeni depolama sınırı, şu anda kullanılan depolama alanının altında. Saklanan "
+"sürümlerin en az %1’i silinecek. Devam etmek istiyor musunuz?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3678
 #: admin/src/integrator/AdminIntegratorSettings.ts:6079
-#, fuzzy
 msgid "Document Signing"
-msgstr "Belge Ayarları"
+msgstr "Belge İmzalama"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3682
 msgid ""
 "To use document signing, specify your signing certificate, key and CA chain "
 "here."
 msgstr ""
+"Belge imzalama özelliğini kullanmak için, imzalama sertifikanızı, "
+"anahtarınızı ve CA zincirinizi buraya girin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3703
 msgid "Document Signing Settings"
-msgstr ""
+msgstr "Belge İmzalama Ayarları"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3745
 #: admin/src/integrator/AdminIntegratorSettings.ts:3777
@@ -1293,52 +1311,56 @@ msgstr "Yardımcı YZ"
 #: admin/src/integrator/AdminIntegratorSettings.ts:5558
 #: admin/src/integrator/AdminIntegratorSettings.ts:6453
 msgid "Reset"
-msgstr ""
+msgstr "Sıfırla"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3758
 msgid "Use the AI provider set on the server"
-msgstr ""
+msgstr "Sunucuda ayarlanmış YZ sağlayıcısını kullanın"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3808
-#, fuzzy
 msgid "Providers"
-msgstr "Sağlayıcı"
+msgstr "Sağlayıcılar"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3811
 msgid "Managed by your admin"
-msgstr ""
+msgstr "Yöneticiniz tarafından yönetilir"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3817
 msgid "No providers added yet"
-msgstr ""
+msgstr "Henüz hiçbir sağlayıcı eklenmemiş"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3823
 msgid ""
 "Add a provider to start using AI for text generation, image generation, or "
 "both. Your administrator's provider is filled in for you."
 msgstr ""
+"Metin oluşturma, görüntü oluşturma veya her ikisi için YZ kullanmaya "
+"başlamak üzere bir sağlayıcı ekleyin. Yöneticinizin sağlayıcısı sizin "
+"adınıza girilmiştir."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3831
 msgid "Add provider..."
-msgstr ""
+msgstr "Sağlayıcı ekle..."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3852
 msgid "Choose the AI provider to use for text and image generation."
-msgstr ""
+msgstr "Metin ve görüntü oluşturma için kullanılacak YZ sağlayıcısını seçin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3854
 msgid ""
 "Use your own AI provider instead of the one set up by your administrator. "
 "This applies only to you."
 msgstr ""
+"Yöneticiniz tarafından ayarlanan YZ sağlayıcısı yerine kendi YZ "
+"sağlayıcınızı kullanın. Bu durum yalnızca sizin için geçerlidir."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4009
 msgid "seconds"
-msgstr ""
+msgstr "saniye"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4018
 msgid "Text generation"
-msgstr ""
+msgstr "Metin oluşturma"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4028
 #: src/control/Control.NotebookbarCalc.js:1048
@@ -1349,13 +1371,13 @@ msgstr "Öntanımlı"
 #: admin/src/integrator/AdminIntegratorSettings.ts:4055
 #: admin/src/integrator/AdminIntegratorSettings.ts:4154
 msgid "e.g."
-msgstr ""
+msgstr "örn."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4066
 #: admin/src/integrator/AdminIntegratorSettings.ts:4252
 #: admin/src/integrator/AdminIntegratorSettings.ts:4468
 msgid "Leave empty if your server does not require one"
-msgstr ""
+msgstr "Sunucunuzda bu bilgi gerekmiyorsa boş bırakın"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4087
 msgid ""
@@ -1363,65 +1385,71 @@ msgid ""
 "Models without it (e.g. base llama3, gemma) can still chat but cannot use "
 "document tools."
 msgstr ""
+"Belgeleri düzenlemek için, araç çağırma özelliğine sahip bir model seçin; "
+"örneğin gpt-4o veya llama3.1. Bu özelliğe sahip olmayan modeller (örneğin "
+"base llama3, gemma) sohbet etmeye devam edebilir, ancak belge araçlarını "
+"kullanamaz."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4106
 msgid "Image generation"
-msgstr ""
+msgstr "Resim oluşturma"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4114
 msgid "Same as text provider"
-msgstr ""
+msgstr "Metin sağlayıcısı ile aynı"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4467
 msgid "Required for this provider"
-msgstr ""
+msgstr "Bu sağlayıcı için gerekli"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4558
 msgid "Enter an API key for this provider to list its models."
-msgstr ""
+msgstr "Bu sağlayıcının modellerini listelemek için bir API anahtarı girin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4574
 #: admin/src/integrator/AdminIntegratorSettings.ts:4696
 msgid "Fetching models..."
-msgstr ""
+msgstr "Modeller yükleniyor..."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4621
 #: admin/src/integrator/AdminIntegratorSettings.ts:4636
 #: admin/src/integrator/AdminIntegratorSettings.ts:4738
 #: admin/src/integrator/AdminIntegratorSettings.ts:4752
 msgid "No models found"
-msgstr ""
+msgstr "Hiçbir model bulunamadı"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4645
 #: admin/src/integrator/AdminIntegratorSettings.ts:4763
 msgid "Connected"
-msgstr ""
+msgstr "Bağlı"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4651
 #: admin/src/integrator/AdminIntegratorSettings.ts:4769
 msgid "Failed to fetch models"
-msgstr ""
+msgstr "Modeller yüklenemedi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4665
 msgid "Invalid provider configuration"
-msgstr ""
+msgstr "Geçersiz sağlayıcı yapılandırması"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4804
 msgid "None (disable image generation)"
-msgstr ""
+msgstr "Yok (görüntü oluşturmayı devre dışı bırak)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4821
 msgid "Fetch models to select"
-msgstr ""
+msgstr "Seçilecek modelleri getir"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4872
 #: src/control/Control.AIChatSidebar.ts:2919
 msgid "API quota exceeded - check your plan and billing details"
-msgstr ""
+msgstr "API kotası aşıldı - planınızı ve fatura bilgilerinizi kontrol edin"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4877
 msgid "Could not fetch models (HTTP {0}). Check the provider URL and API key."
 msgstr ""
+"Modeller alınamadı (HTTP {0}). Sağlayıcı URL’sini ve API anahtarını kontrol "
+"edin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4999
 msgid "Lightproof Sentence Checker"
@@ -1429,42 +1457,43 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5002
 msgid "Choose what the sentence checker looks for as you type."
-msgstr ""
+msgstr "Yazarken cümle denetleyicisinin neleri kontrol edeceğini seçin."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5050
 msgid "Remote Sentence Checkers"
-msgstr ""
+msgstr "Uzaktan Cümle Denetleyicileri"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5054
 msgid ""
 "Checkers that run on a server. The text of the document is sent there to be "
 "checked."
 msgstr ""
+"Sunucu üzerinde çalışan denetleyiciler. Belgenin metni, denetlenmesi için "
+"oraya gönderilir."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5089
 #: admin/src/integrator/AdminIntegratorSettings.ts:5439
 msgid "Enabled"
-msgstr ""
+msgstr "Etkin"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5101
 #: admin/src/integrator/AdminIntegratorSettings.ts:5476
 #: src/control/backstage/CloudDialogs.tsx:173
 msgid "Server URL"
-msgstr ""
+msgstr "Sunucu URL"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5113
-#, fuzzy
 msgid "Username"
 msgstr "Kullanıcı adı"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5135
 #: admin/src/integrator/AdminIntegratorSettings.ts:5495
 msgid "Verify the server certificate"
-msgstr ""
+msgstr "Sunucu sertifikasını doğrulayın"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5143
 msgid "Enabled on this server for: {0}"
-msgstr ""
+msgstr "Bu sunucuda şunlar için etkinleştirilmiştir: {0}"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5158
 msgid "Checking level"
@@ -1476,15 +1505,15 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5162
 msgid "Spelling"
-msgstr ""
+msgstr "İmla Denetimi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5163
 msgid "Spelling and grammar"
-msgstr ""
+msgstr "İmla denetimi ve dil bilgisi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5173
 msgid "German spelling"
-msgstr ""
+msgstr "Almanca imla denetimi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5175
 msgid "Duden recommendation"
@@ -1508,21 +1537,20 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5189
 msgid "Explanations"
-msgstr ""
+msgstr "Açıklamalar"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5192
 #: src/control/Control.AIChatSidebar.ts:187
 msgid "Short"
-msgstr ""
+msgstr "Kısa"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5193
-#, fuzzy
 msgid "Long"
-msgstr "Günlük"
+msgstr "Uzun"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5194
 msgid "Long, with an example"
-msgstr ""
+msgstr "Uzun, bir örnekle"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5204
 msgid "Correction profiles"
@@ -1530,7 +1558,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5214
 msgid "Dictionaries"
-msgstr ""
+msgstr "Sözlükler"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5221
 msgid "Foreign words with a German equivalent"
@@ -1562,7 +1590,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5228
 msgid "Complex sentences"
-msgstr ""
+msgstr "Karmaşık cümleler"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5250
 msgid "Style checks (German only)"
@@ -1570,7 +1598,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5374
 msgid "Translation"
-msgstr ""
+msgstr "Çeviri"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5378
 msgid ""
@@ -6233,7 +6261,7 @@ msgstr ""
 #: src/control/Notebookbar.ImpressFormTab.ts:47
 #: src/control/Control.NotebookbarWriter.js:106
 msgid "Form"
-msgstr "Forum"
+msgstr "Form"
 
 #: src/control/Notebookbar.ImpressFormTab.ts:86
 #: src/control/Notebookbar.ImpressTableDesignTab.ts:25
