@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:26+0100\n"
+"POT-Creation-Date: 2026-12-26 12:36+0100\n"
 "PO-Revision-Date: 2026-11-21 19:16+0000\n"
 "Last-Translator: dukezas <dukezas@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/collabora-"
@@ -274,7 +274,7 @@ msgstr "Žurnalo lygiai"
 #: src/control/Control.MobileWizardWindow.js:278
 #: src/control/Control.UIManager.ts:3804 src/control/Control.Zotero.js:191
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:71 src/app/Socket.ts:1087
-#: src/app/Socket.ts:2808 src/app/Socket.ts:3233 src/app/Socket.ts:3244
+#: src/app/Socket.ts:2837 src/app/Socket.ts:3263 src/app/Socket.ts:3274
 #: welcome/welcome.html%2Bhtml.body.button:53-3
 msgid "Close"
 msgstr "Uždaryti"
@@ -332,14 +332,15 @@ msgstr "Perspėjimas"
 #: admin/src/AdminClusterOverview.js:560 admin/src/AdminSocketBase.js:63
 #: admin/src/AdminSocketBase.js:74 admin/src/AdminSocketOverview.js:108
 #: admin/src/AdminSocketOverview.js:434 admin/src/AdminSocketSettings.js:47
-#: admin/src/integrator/AdminIntegratorSettings.ts:6620 src/app/Debug.ts:2338
+#: admin/src/integrator/AdminIntegratorSettings.ts:6620 src/app/Debug.ts:2423
 #: src/canvas/sections/CommentListSection.ts:2338
 #: src/control/Control.AboutDialog.ts:262
 #: src/control/Control.AlertDialog.js:68
 #: src/control/backstage/CloudDialogs.tsx:404
 #: src/control/CrashReportPrompt.ts:132 src/control/CrashReportPrompt.ts:151
 #: src/control/CrashReportPrompt.ts:159
-#: src/control/Control.DocumentNameInput.js:68
+#: src/control/Control.DocumentNameInput.js:99
+#: src/control/Control.DocumentNameInput.js:110
 #: src/control/Control.DocumentRepair.js:77
 #: src/control/Control.ESignatureDialog.ts:132
 #: src/control/Control.LanguageDialog.js:120
@@ -352,13 +353,13 @@ msgstr "Perspėjimas"
 #: src/control/Control.Zotero.js:411 src/control/Parts.js:717
 #: src/control/Permission.js:145 src/control/Permission.js:155
 #: src/control/Permission.js:419 src/control/Toolbar.js:340
-#: src/control/Toolbar.js:880 src/app/Socket.ts:1153 src/app/Socket.ts:2187
-#: src/app/Socket.ts:2372 src/app/Socket.ts:3132 src/app/Socket.ts:3147
-#: src/app/Socket.ts:3285 src/main.js:149 src/main.js:152 src/main.js:775
+#: src/control/Toolbar.js:880 src/app/Socket.ts:1153 src/app/Socket.ts:2195
+#: src/app/Socket.ts:2402 src/app/Socket.ts:3162 src/app/Socket.ts:3177
+#: src/app/Socket.ts:3315 src/main.js:149 src/main.js:152 src/main.js:775
 #: src/map/Clipboard.js:1752 src/map/handler/Map.Feedback.js:103
 #: src/map/handler/Map.SlideShow.js:60 src/map/handler/Map.SlideShow.js:177
 #: src/map/handler/Map.SlideShow.js:305 src/map/handler/Map.SlideShow.js:316
-#: src/map/handler/Map.WOPI.js:971 src/map/handler/Map.WOPI.js:1088
+#: src/map/handler/Map.WOPI.js:972 src/map/handler/Map.WOPI.js:1089
 #: src/slideshow/SlideShowPresenter.ts:1644
 #: src/slideshow/SlideShowPresenter.ts:1659
 #: src/slideshow/SlideShowPresenter.ts:1674
@@ -400,7 +401,7 @@ msgstr "Gerai"
 #: src/control/Control.UIManager.ts:3768 src/control/Control.Zotero.js:360
 #: src/control/Parts.js:712 src/control/Permission.js:947
 #: src/control/Permission.js:1060 src/control/Permission.js:1131
-#: src/control/Permission.js:1212 src/app/Socket.ts:2118
+#: src/control/Permission.js:1212 src/app/Socket.ts:2125
 #: src/map/handler/Map.Settings.ts:262 src/control/Control.Extension.ts:1962
 msgid "Cancel"
 msgstr "Atšaukti"
@@ -513,7 +514,7 @@ msgstr ""
 
 #: admin/src/AdminSocketServerAudit.js:109
 #: admin/src/integrator/AdminIntegratorSettings.ts:6608
-#: src/control/Control.AIChatSidebar.ts:4697 src/map/handler/Map.WOPI.js:971
+#: src/control/Control.AIChatSidebar.ts:4697 src/map/handler/Map.WOPI.js:972
 msgid "Error"
 msgstr "Klaida"
 
@@ -1781,15 +1782,15 @@ msgstr "Dokumentas perkeliamas į naują serverį. Netrukus bandysime dar kartą
 msgid "Failed to get RouteToken from controller"
 msgstr "Nepavyko gauti „RouteToken“ iš valdiklio"
 
-#: src/app/Debug.ts:283
+#: src/app/Debug.ts:285
 msgid "Debug Tools"
 msgstr "Derinimo įrankiai"
 
-#: src/app/Debug.ts:288
+#: src/app/Debug.ts:290
 msgid "Ctrl+Shift+Alt+D to exit"
 msgstr "Ctrl+Shift+Alt+D kad išeiti"
 
-#: src/app/Debug.ts:2331
+#: src/app/Debug.ts:2416
 msgid "Event handling has been delayed for an unexpectedly long time: {0}ms"
 msgstr "Įvykių apdorojimas buvo atidėtas netikėtai ilgam: {0}ms"
 
@@ -2127,7 +2128,7 @@ msgstr ""
 
 #: src/canvas/sections/CommentListSection.ts:2351
 #: src/control/Permission.js:949 src/control/Styles.js:39
-#: src/app/Socket.ts:2122
+#: src/app/Socket.ts:2129
 msgid "Overwrite"
 msgstr "Perrašyti"
 
@@ -2192,8 +2193,8 @@ msgstr "Pašalintas"
 #: src/canvas/sections/CommentSection.ts:1375
 #: src/control/jsdialog/Widget.Comment.ts:177
 #: src/layer/marker/TextInput.js:613 src/layer/marker/TextInput.js:629
-#: src/layer/tile/CanvasTileLayer.js:4339
-#: src/layer/tile/CanvasTileLayer.js:4350
+#: src/layer/tile/CanvasTileLayer.js:4349
+#: src/layer/tile/CanvasTileLayer.js:4360
 msgid "Comment"
 msgstr "Komentaras"
 
@@ -3988,7 +3989,7 @@ msgstr ""
 msgid "External link"
 msgstr "Išorinė nuoroda"
 
-#: src/control/Control.AlertDialog.js:68 src/slideshow/PresenterConsole.js:854
+#: src/control/Control.AlertDialog.js:68 src/slideshow/PresenterConsole.js:879
 msgid "Open link"
 msgstr "Atidaryti nuorodą"
 
@@ -4904,18 +4905,28 @@ msgstr "Atrakinti"
 msgid "Document name"
 msgstr "Dokumento pavadinimas"
 
-#: src/control/Control.DocumentNameInput.js:49
+#: src/control/Control.DocumentNameInput.js:51
 msgid "A document name cannot contain a slash or a backslash."
 msgstr ""
 "Dokumento pavadinime negali būti pasvirojo arba atgalinio pasvirojo brūkšnio."
 
-#: src/control/Control.DocumentNameInput.js:52 src/app/Socket.ts:2976
+#: src/control/Control.DocumentNameInput.js:54 src/app/Socket.ts:3005
 msgid "Please enter a valid document name."
 msgstr "Prašom įvesti tinkamą dokumento pavadinimą."
 
-#: src/control/Control.DocumentNameInput.js:65
+#: src/control/Control.DocumentNameInput.js:84
+msgid ""
+"This document cannot be saved in another file format, so the extension of "
+"its name cannot change."
+msgstr ""
+
+#: src/control/Control.DocumentNameInput.js:96
 msgid "Invalid document name"
 msgstr "Netinkamas dokumento pavadinimas"
+
+#: src/control/Control.DocumentNameInput.js:107
+msgid "Cannot change the file format"
+msgstr ""
 
 #: src/control/Control.DocumentRepair.js:27
 #: src/control/Control.DocumentRepair.js:28
@@ -5888,7 +5899,7 @@ msgstr "Rodyti dabartinę skaidrę"
 
 #: src/control/Control.Menubar.ts:685
 #: src/control/Control.NotebookbarImpress.js:683
-#: src/slideshow/PresenterConsole.js:297
+#: src/slideshow/PresenterConsole.js:316
 msgid "Presenter View"
 msgstr "Pranešėjo rodinys"
 
@@ -6101,7 +6112,7 @@ msgstr "Rasti ir pakeisti"
 
 #: src/control/Control.NavigatorPanel.ts:777
 #: src/control/jsdialog/Widget.Combobox.js:532
-#: src/control/jsdialog/Widget.TreeView.ts:2862
+#: src/control/jsdialog/Widget.TreeView.ts:2880
 msgid "Search..."
 msgstr "Ieškoti..."
 
@@ -6280,7 +6291,7 @@ msgid "Filter Buttons"
 msgstr "Filtrų mygtukai"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:24
-#: src/slideshow/engine/SlideShowHandler.ts:410
+#: src/slideshow/engine/SlideShowHandler.ts:414
 msgid "Animation"
 msgstr "Animacija"
 
@@ -8208,7 +8219,7 @@ msgstr ""
 
 #: src/control/MediaCapture.tsx:495 src/control/Permission.js:948
 #: src/control/Permission.js:1061 src/control/Permission.js:1213
-#: src/app/Socket.ts:2121
+#: src/app/Socket.ts:2128
 msgid "Discard"
 msgstr "Atšaukti"
 
@@ -8963,7 +8974,7 @@ msgstr ""
 "Dokumente yra citatų, kurios gali būti nepasiekiamos per žiniatinklio API. "
 "Gali kilti problemų redaguojant citatas ar bibliografiją."
 
-#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3496
+#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3526
 msgid "Loading..."
 msgstr "Kraunama…"
 
@@ -9182,7 +9193,7 @@ msgstr ""
 msgid "Nobody edits a local copy any more"
 msgstr ""
 
-#: src/control/Permission.js:397 src/app/Socket.ts:3047
+#: src/control/Permission.js:397 src/app/Socket.ts:3077
 msgid "Wrong password provided. Please try again."
 msgstr "Įvestas neteisingas slaptažodis. Bandykite dar kartą."
 
@@ -9214,15 +9225,15 @@ msgstr "Tęsti savo versiją"
 msgid "Waiting for changes to be saved..."
 msgstr "Laukiama kol bus išsaugoti pakeitimai..."
 
-#: src/control/Permission.js:950 src/app/Socket.ts:2139
+#: src/control/Permission.js:950 src/app/Socket.ts:2146
 msgid "Save to new file"
 msgstr "Išsaugoti naujame faile"
 
-#: src/control/Permission.js:975 src/app/Socket.ts:2152
+#: src/control/Permission.js:975 src/app/Socket.ts:2159
 msgid "Document has been changed"
 msgstr "Dokumentas buvo pakeistas"
 
-#: src/control/Permission.js:976 src/app/Socket.ts:2154
+#: src/control/Permission.js:976 src/app/Socket.ts:2161
 msgid ""
 "Document has been changed in storage. What would you like to do with your "
 "unsaved changes?"
@@ -9937,7 +9948,7 @@ msgstr "Komentarų sąrašas"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2608
 #: src/control/jsdialog/Widget.Comment.ts:58
-#: src/layer/tile/CanvasTileLayer.js:4342
+#: src/layer/tile/CanvasTileLayer.js:4352
 msgid "Insert Comment"
 msgstr "Įterpti komentarą"
 
@@ -10276,23 +10287,23 @@ msgstr "Padidinti reikšmę"
 msgid "Decrement value"
 msgstr "Sumažinti reikšmę"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1957
+#: src/control/jsdialog/Widget.TreeView.ts:1958
 msgid "Cell value"
 msgstr "Langelio reikšmė"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1961
+#: src/control/jsdialog/Widget.TreeView.ts:1962
 msgid "row %1"
 msgstr "eilutė %1"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1970
+#: src/control/jsdialog/Widget.TreeView.ts:1971
 msgid "%1, %2"
 msgstr "%1, %2"
 
-#: src/control/jsdialog/Widget.TreeView.ts:2801
+#: src/control/jsdialog/Widget.TreeView.ts:2819
 msgid "Headings and objects that you add to the document will appear here"
 msgstr "Antraštės ir objektai, kuriuos pridedate prie dokumento, bus rodomi čia"
 
-#: src/control/jsdialog/Widget.TreeView.ts:2860
+#: src/control/jsdialog/Widget.TreeView.ts:2878
 msgid "Search items"
 msgstr "Ieškoti elementų"
 
@@ -10335,112 +10346,112 @@ msgstr "Šiame dokumente yra nuorodų į išorinį turinį."
 msgid "Allow"
 msgstr "Leisti"
 
-#: src/app/Socket.ts:2220
+#: src/app/Socket.ts:2260
 msgid ""
 "A copy was saved as {filename}. This window still shows the remote document."
 msgstr ""
 
-#: src/app/Socket.ts:2332
+#: src/app/Socket.ts:2362
 msgid "Server is now reachable. We have to refresh the page now."
 msgstr "Serveris dabar pasiekiamas. Turime atnaujinti puslapį."
 
-#: src/app/Socket.ts:2335
+#: src/app/Socket.ts:2365
 msgid "Server is now reachable..."
 msgstr "Serveris dabar pasiekiamas..."
 
-#: src/app/Socket.ts:2343
+#: src/app/Socket.ts:2373
 msgid "RELOAD"
 msgstr "PERKRAUTI"
 
-#: src/app/Socket.ts:2369
+#: src/app/Socket.ts:2399
 msgid "Cluster configuration warning"
 msgstr "Klasterio konfigūracijos įspėjimas"
 
-#: src/app/Socket.ts:2378
+#: src/app/Socket.ts:2408
 msgid "Wrong server, reconnecting..."
 msgstr "Neteisingas serveris, jungiamasi iš naujo..."
 
-#: src/app/Socket.ts:2396
+#: src/app/Socket.ts:2426
 msgid "Unsupported version."
 msgstr "Nepalaikoma versija."
 
-#: src/app/Socket.ts:2397
+#: src/app/Socket.ts:2427
 msgid "Unsupported server version."
 msgstr "Nesuderinama serverio versija."
 
-#: src/app/Socket.ts:2496
+#: src/app/Socket.ts:2526
 msgid ""
 "This file cannot be written, so the document opened read-only. Use Save As "
 "to keep your changes in a new file."
 msgstr ""
 
-#: src/app/Socket.ts:2650
+#: src/app/Socket.ts:2680
 msgid "Document is getting migrated"
 msgstr "Dokumentas yra perkeliamas"
 
-#: src/app/Socket.ts:2680
+#: src/app/Socket.ts:2710
 msgid ""
 "Document has been changed in storage, so it was reloaded with the new "
 "version."
 msgstr ""
 
-#: src/app/Socket.ts:2805
+#: src/app/Socket.ts:2834
 msgid ""
 "Waiting for %USERS to decide which version of this document to keep. The "
 "document opens here once they decide."
 msgstr ""
 
-#: src/app/Socket.ts:3039
+#: src/app/Socket.ts:3069
 msgid "Document requires password to view."
 msgstr "Dokumentui peržiūrėti reikalingas slaptažodis."
 
-#: src/app/Socket.ts:3041
+#: src/app/Socket.ts:3071
 msgid "Document requires password to modify."
 msgstr "Dokumentui modifikuoti reikalingas slaptažodis."
 
-#: src/app/Socket.ts:3043
+#: src/app/Socket.ts:3073
 msgid "Hit Cancel to open in view-only mode."
 msgstr "Spustelėkite „Atsisakyti“, jei norite dokumentą atverti tik peržiūrai."
 
-#: src/app/Socket.ts:3131
+#: src/app/Socket.ts:3161
 msgid "Only the document owner can change the password."
 msgstr "Tik dokumento savininkas gali keisti slaptažodį."
 
-#: src/app/Socket.ts:3145
+#: src/app/Socket.ts:3175
 msgid "You do not have permission to edit this document."
 msgstr "Neturite leidimo šio dokumento redagavimui."
 
-#: src/app/Socket.ts:3146
+#: src/app/Socket.ts:3176
 msgid "The document could not be made editable."
 msgstr "Negalima padaryti dokumento redaguojamu."
 
-#: src/app/Socket.ts:3230 src/app/Socket.ts:3241
+#: src/app/Socket.ts:3260 src/app/Socket.ts:3271
 msgid "Missing Fonts"
 msgstr "Trūkstami šriftai"
 
-#: src/app/Socket.ts:3274
+#: src/app/Socket.ts:3304
 msgid "Someone"
 msgstr "Kažkas"
 
-#: src/app/Socket.ts:3276
+#: src/app/Socket.ts:3306
 msgid "{username} saved this document as {filename}. Do you want to join?"
 msgstr "{username} išsaugojo dokumentą kaip {filename}. Ar norite prisijungti?"
 
-#: src/app/Socket.ts:3299
+#: src/app/Socket.ts:3329
 msgid "The document is being renamed and will reload shortly"
 msgstr "Dokumentas pervadinamas ir netrukus bus įkeltas iš naujo"
 
-#: src/app/Socket.ts:3302
+#: src/app/Socket.ts:3332
 msgid "The document is switching to Offline mode and will reload shortly"
 msgstr ""
 "Dokumentas persijungia į neprisijungus veikiantį (offline) režimą ir "
 "netrukus bus įkeltas iš naujo"
 
-#: src/app/Socket.ts:3496
+#: src/app/Socket.ts:3526
 msgid "Connecting..."
 msgstr "Jungiamasi..."
 
-#: src/app/Socket.ts:3512
+#: src/app/Socket.ts:3542
 msgid "Server is shutting down"
 msgstr "Serveris išsijungia"
 
@@ -10935,35 +10946,35 @@ msgstr "meniu „Rodymas“"
 msgid "Online Editor"
 msgstr "Internetinis redaktorius"
 
-#: src/layer/tile/CanvasTileLayer.js:1565
+#: src/layer/tile/CanvasTileLayer.js:1562
 msgid "This document links to files in a folder the app may not read."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1566
+#: src/layer/tile/CanvasTileLayer.js:1563
 msgid "Allow access"
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1592
+#: src/layer/tile/CanvasTileLayer.js:1589
 msgid "%1 started recording changes for all users."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1593
+#: src/layer/tile/CanvasTileLayer.js:1590
 msgid "Recording changes was started for all users."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1595
+#: src/layer/tile/CanvasTileLayer.js:1592
 msgid "Your changes are tracked now."
 msgstr ""
 
-#: src/layer/tile/CanvasTileLayer.js:1682
+#: src/layer/tile/CanvasTileLayer.js:1679
 msgid "Functions"
 msgstr "Funkcijos"
 
-#: src/layer/tile/CanvasTileLayer.js:2079
+#: src/layer/tile/CanvasTileLayer.js:2076
 msgid "Named Range"
 msgstr "Įvardytas diapazonas"
 
-#: src/layer/tile/CanvasTileLayer.js:4367
+#: src/layer/tile/CanvasTileLayer.js:4377
 msgid "No Comments"
 msgstr "Komentarų nėra"
 
@@ -11201,15 +11212,15 @@ msgstr "Kuriamas naujas failas iš šablono..."
 msgid "Compare Document..."
 msgstr "Palyginti dokumentą..."
 
-#: src/map/handler/Map.WOPI.js:971
+#: src/map/handler/Map.WOPI.js:972
 msgid "File name should contain an extension."
 msgstr "Failo pavadinime turėtų būti plėtinys."
 
-#: src/map/handler/Map.WOPI.js:1088
+#: src/map/handler/Map.WOPI.js:1089
 msgid "Enter a file name"
 msgstr "Įveskite failo pavadinimą"
 
-#: src/map/handler/Map.WOPI.js:1108
+#: src/map/handler/Map.WOPI.js:1109
 msgid "Creating copy..."
 msgstr "Kuriama kopija..."
 
@@ -11259,15 +11270,15 @@ msgstr "Nutraukti pristatymą"
 msgid "Resumed"
 msgstr "Tęsiamas"
 
-#: src/slideshow/engine/SlideShowHandler.ts:402
+#: src/slideshow/engine/SlideShowHandler.ts:406
 msgid "Animation: {0}, {1}"
 msgstr "Animacija: {0}, {1}"
 
-#: src/slideshow/engine/SlideShowHandler.ts:406
+#: src/slideshow/engine/SlideShowHandler.ts:410
 msgid "Animation: {0}"
 msgstr "Animacija: {0}"
 
-#: src/slideshow/engine/SlideShowHandler.ts:559
+#: src/slideshow/engine/SlideShowHandler.ts:563
 msgid "Transition: {0}"
 msgstr "Perėjimas: {0}"
 
@@ -11275,7 +11286,7 @@ msgstr "Perėjimas: {0}"
 msgid "Pause... ( %SECONDS% )"
 msgstr "Pauzė... ( %SECONDS% )"
 
-#: src/slideshow/PresenterConsole.js:35 src/slideshow/PresenterConsole.js:1230
+#: src/slideshow/PresenterConsole.js:35 src/slideshow/PresenterConsole.js:1255
 #: src/slideshow/SlideShowPresenter.ts:1076
 #: src/slideshow/SlideShowPresenter.ts:1090
 msgid "Disable Animations"
@@ -11314,39 +11325,39 @@ msgstr "Esamos skaidrės peržiūra"
 msgid "Preview of the next slide"
 msgstr "Sekančios skaidrės peržiūra"
 
-#: src/slideshow/PresenterConsole.js:201
+#: src/slideshow/PresenterConsole.js:220
 msgid "Preview Slide {1}"
 msgstr "Peržiūrėti skaidrę {1}"
 
-#: src/slideshow/PresenterConsole.js:848
+#: src/slideshow/PresenterConsole.js:873
 msgid "You are leaving the presentation."
 msgstr "Jūs išeinate iš prezentacijos."
 
-#: src/slideshow/PresenterConsole.js:849
+#: src/slideshow/PresenterConsole.js:874
 msgid "The link is not valid."
 msgstr "Nuoroda neteisinga."
 
-#: src/slideshow/PresenterConsole.js:1229
+#: src/slideshow/PresenterConsole.js:1254
 #: src/slideshow/SlideShowPresenter.ts:1089
 msgid "Enable Animations"
 msgstr "Įjungti animacijas"
 
-#: src/slideshow/PresenterConsole.js:1641
+#: src/slideshow/PresenterConsole.js:1667
 msgid "Slide {0} of {1}"
 msgstr "Skaidrė {0} iš {1}"
 
-#: src/slideshow/PresenterConsole.js:1712
+#: src/slideshow/PresenterConsole.js:1738
 msgid "No Notes"
 msgstr "Nėra pastabų"
 
-#: src/slideshow/PresenterConsole.js:1824
+#: src/slideshow/PresenterConsole.js:1850
 msgid "Repeat in %n second"
 msgid_plural "Repeat in %n seconds"
 msgstr[0] "Pakartoti po %n sekundės"
 msgstr[1] "Pakartoti po %n sekundžių"
 msgstr[2] "Pakartoti po %n sekundžių"
 
-#: src/slideshow/PresenterConsole.js:1831
+#: src/slideshow/PresenterConsole.js:1857
 #: src/slideshow/SlideShowPresenter.ts:830
 msgid "Click to exit presentation..."
 msgstr "Spustelėkite, kad išeitumėte iš pristatymo..."
