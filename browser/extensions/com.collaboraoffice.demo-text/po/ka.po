@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-text\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:26+0000\n"
-"PO-Revision-Date: 2026-12-18 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -18,7 +18,7 @@ msgstr ""
 
 #: index.html:73
 msgid "%1 (%2) applied"
-msgstr ""
+msgstr "%1 (%2) გადატარებულია"
 
 #: index.html:31
 msgid "Apply"
@@ -34,19 +34,19 @@ msgstr "შეგებება:"
 
 #: index.html:35
 msgid "Paragraph number (1-based):"
-msgstr ""
+msgstr "აბზაცის ნომერი (1-დან):"
 
 #: index.html:55
 msgid "Pick a color"
-msgstr ""
+msgstr "აირჩიეთ ფერი"
 
 #: index.html:42
 msgid "Pick paragraph color..."
-msgstr ""
+msgstr "აირჩიეთ აბზაცის ფერი..."
 
 #: index.html:37
 msgid "Read Nth paragraph"
-msgstr ""
+msgstr "მე-N-ე აბზაცის წაკითხვა"
 
 #: manifest.json:name
 msgid "Text demo"
@@ -54,7 +54,7 @@ msgstr "ტექსტის დემო"
 
 #: index.html:70
 msgid "applying %1 (%2)..."
-msgstr ""
+msgstr "%1-ს გადატარება (%2)..."
 
 #: picker.html:31
 msgid "black"
@@ -78,7 +78,7 @@ msgstr "ინდიგო"
 
 #: index.html:43
 msgid "no color picked yet"
-msgstr ""
+msgstr "ჯერ ფერი არჩეული არაა"
 
 #: picker.html:25
 msgid "orange"

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: com.collaboraoffice.librelogo\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:26+0000\n"
-"PO-Revision-Date: 2026-12-19 08:38+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -18,7 +18,7 @@ msgstr ""
 
 #: panel.js:449
 msgid "%1 has no embedded LibreLogo program."
-msgstr ""
+msgstr "%1-ს ჩაშენებული LibreLogo პროგრამა არ აქვს."
 
 #: panel.js:444
 msgid "%1 is not a valid SVG file."
@@ -58,19 +58,19 @@ msgstr ""
 
 #: panel.js:381
 msgid "Could not insert the drawing: %1"
-msgstr ""
+msgstr "ნახატის ჩასმა შეუძლებელია: %1"
 
 #: panel.js:456
 msgid "Could not read %1: %2"
-msgstr ""
+msgstr "%1-ის წაკითხვა შეუძლებელია: %2"
 
 #: panel.js:395
 msgid "Could not save %1: %2"
-msgstr ""
+msgstr "%1-ის შენახვა შეუძლებელია: %2"
 
 #: panel.js:486
 msgid "Could not start LibreLogo: %1"
-msgstr ""
+msgstr "LibreLogo-ის გაშვება შეუძლებელია: %1"
 
 #: panel.js:392
 msgid "Downloaded %1"
@@ -78,7 +78,7 @@ msgstr "%1 გადმოწერილია"
 
 #: panel.js:194
 msgid "Drawing removed from the document."
-msgstr ""
+msgstr "ნახაზი წაიშალა დოკუმენტიდან."
 
 #: index.html:58
 msgid "Empty: the Writer document (or the selected text) is the program."
@@ -90,7 +90,7 @@ msgstr "მაგალითები"
 
 #: index.html:40
 msgid "Execute the command line (Enter)"
-msgstr ""
+msgstr "ბრძანების სტრიქონის შესრულება (Enter)"
 
 #: ui.json:commands.forward
 msgid "Forward"
@@ -114,7 +114,7 @@ msgstr ""
 
 #: panel.js:123
 msgid "Internal error: %1"
-msgstr ""
+msgstr "შიდა შეცდომა: %1"
 
 #: ui.json:commands.left
 msgid "Left"
@@ -126,19 +126,19 @@ msgstr "LibreLogo"
 
 #: index.html:55
 msgid "Load an example…"
-msgstr ""
+msgstr "მაგალითის ჩატვირთვა…"
 
 #: panel.js:464
 msgid "Loaded the document text."
-msgstr ""
+msgstr "დოკუმენტის ტექსტი ჩაიტვირთა."
 
 #: panel.js:454
 msgid "Loaded the program from %1."
-msgstr ""
+msgstr "%1-დან პროგრამა ჩაიტვირთა."
 
 #: panel.js:464
 msgid "Loaded the selected text."
-msgstr ""
+msgstr "მონიშნული ტექსტი ჩაიტვირთა."
 
 #: ui.json:notebookbar.tab
 msgid "Logo"
@@ -150,7 +150,7 @@ msgstr ""
 
 #: panel.js:194
 msgid "No LibreLogo drawing in the document."
-msgstr ""
+msgstr "დოკუმენტში LibreLogo ნახატი არ არსებობს."
 
 #: index.html:65
 msgid "OK"
@@ -170,7 +170,7 @@ msgstr "პროგრამა"
 
 #: panel.js:478
 msgid "Program written to the document."
-msgstr ""
+msgstr "პროგრამა ჩაწერილია დოკუმენტში."
 
 #: index.html:48
 msgid "Recover the program embedded in an exported .svg file"
@@ -178,7 +178,7 @@ msgstr ""
 
 #: index.html:80
 msgid "Remove the drawing from the document"
-msgstr ""
+msgstr "ნახატის წაშლა დოკუმენტიდან"
 
 #: ui.json:commands.right
 msgid "Right"
@@ -194,19 +194,19 @@ msgstr "გაშვება"
 
 #: ui.json:commands.run
 msgid "Run Logo Program"
-msgstr ""
+msgstr "პროგრამის 'Logo' გაშვება"
 
 #: index.html:20
 msgid "Run the Logo program (Ctrl+Enter)"
-msgstr ""
+msgstr "Logo პროგრამის გაშვება (Ctrl+Enter)"
 
 #: panel.js:261
 msgid "Running the document text."
-msgstr ""
+msgstr "მიმდინარეობს დოკუმენტის ტექსტის შესრულება."
 
 #: panel.js:261
 msgid "Running the selected text."
-msgstr ""
+msgstr "მიმდინარეობს მონიშნული ტექსტის შესრულება."
 
 #: panel.js:393
 msgid "Saved %1"
@@ -230,7 +230,7 @@ msgstr "გაჩერება"
 
 #: index.html:21
 msgid "Stop the program"
-msgstr ""
+msgstr "პროგრამის გაჩერება"
 
 #: panel.js:258
 msgid ""
@@ -259,7 +259,7 @@ msgstr "კუს ტილო"
 
 #: panel.js:96
 msgid "Using A4 page size: %1"
-msgstr ""
+msgstr "გამოიყენება გვერდის ზომა A4: %1"
 
 #: index.html:47
 msgid ""
