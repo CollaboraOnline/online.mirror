@@ -20,6 +20,8 @@
 #include <com/sun/star/beans/XPropertySet.hpp>
 #include <com/sun/star/container/XNamed.hpp>
 #include <com/sun/star/drawing/XDrawPage.hpp>
+#include <com/sun/star/frame/XModel.hpp>
+#include <com/sun/star/style/XStyleFamiliesSupplier.hpp>
 #include <comphelper/diagnose_ex.hxx>
 
 #include <oox/drawingml/theme.hxx>
@@ -292,6 +294,33 @@ void SlideFragmentHandler::onCharacters( const OUString& rChars)
 {
     maCharVector.push_back(rChars);
 }
+
+namespace {
+
+// The styles of a master are in a style family with the name of the master, so a master needs a
+// name that no other page and no other style family has. A master whose name is taken gets the name
+// with the first free number after it.
+void setMasterName( const Reference< frame::XModel >& rxModel, const Reference< XNamed >& rxMaster,
+                    const OUString& rName )
+{
+    Reference< style::XStyleFamiliesSupplier > xSupplier( rxModel, UNO_QUERY_THROW );
+    Reference< style::XStyleFamilies > xFamilies( xSupplier->getStyleFamilies(), UNO_SET_THROW );
+
+    OUString aName = rName;
+    for( sal_Int32 nNumber = 2; rxMaster->getName() != aName && nNumber <= 100; ++nNumber )
+    {
+        if( !xFamilies->hasByName( aName ) )
+        {
+            rxMaster->setName( aName );
+            if( rxMaster->getName() == aName )
+                break;
+        }
+        aName = rName + " " + OUString::number( nNumber );
+    }
+}
+
+}
+
 void SlideFragmentHandler::finalizeImport()
 {
     try
@@ -304,17 +333,10 @@ void SlideFragmentHandler::finalizeImport()
             Reference< XNamed > xNamed( xSlide, UNO_QUERY );
             if( xNamed.is() )
             {
-                // A master keeps a name no other page has, so a master whose name is taken gets
-                // the name with the first free number after it.
-                OUString aName = maSlideName;
-                xNamed->setName( aName );
-                for (sal_Int32 nNumber = 2; mpSlidePersistPtr->isMasterPage()
-                                            && xNamed->getName() != aName && nNumber < 100;
-                     ++nNumber)
-                {
-                    aName = maSlideName + " " + OUString::number(nNumber);
-                    xNamed->setName( aName );
-                }
+                if( mpSlidePersistPtr->isMasterPage() )
+                    setMasterName( getFilter().getModel(), xNamed, maSlideName );
+                else
+                    xNamed->setName( maSlideName );
             }
         }
     }

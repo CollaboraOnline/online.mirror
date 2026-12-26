@@ -1330,6 +1330,26 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest6, testLayoutsOfOneMasterKeepDistinctNames
     CPPUNIT_ASSERT(aNames.contains(u"Cobalt 2"_ustr));
 }
 
+CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest6, testMasterNamedLikeAStyleFamily)
+{
+    // The layout comes back as a master, and "table" is also the family of the table designs.
+    createSdImpressDoc();
+    mxComponent.queryThrow<drawing::XMasterPagesSupplier>()
+        ->getMasterPages()
+        ->getDrawPageByIndex(0)
+        .queryThrow<container::XNamed>()
+        ->setName(u"table"_ustr);
+
+    saveAndReload(TestFilter::PPTX);
+
+    auto xMasterPages = mxComponent.queryThrow<drawing::XMasterPagesSupplier>()->getMasterPages();
+    CPPUNIT_ASSERT_EQUAL(
+        u"table 2"_ustr,
+        xMasterPages->getDrawPageByIndex(0).queryThrow<container::XNamed>()->getName());
+
+    saveAndReload(TestFilter::ODP);
+}
+
 CPPUNIT_PLUGIN_IMPLEMENT();
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
