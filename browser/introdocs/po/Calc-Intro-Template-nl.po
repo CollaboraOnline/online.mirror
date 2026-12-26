@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Calc-Intro-Template.ods\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-12 15:26+0000\n"
+"PO-Revision-Date: 2026-12-26 11:25+0000\n"
 "Last-Translator: Stephan Paternotte <stephan-"
 "p@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/collabora-online/"
@@ -847,7 +847,7 @@ msgstr "Overige filteropties"
 
 #. content.xml (sheet '🔍 Data & filtering')
 msgid "Additional filtering options give you more control over your data."
-msgstr "Extra filteropties geven u meer controle over uw gegevens."
+msgstr "Aanvullende filteropties geven u meer controle over uw gegevens."
 
 #. content.xml (sheet '🔍 Data & filtering')
 msgid ""

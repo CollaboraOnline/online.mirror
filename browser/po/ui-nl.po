@@ -8,12 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-19 08:38+0000\n"
+"PO-Revision-Date: 2026-12-26 11:25+0000\n"
 "Last-Translator: Stephan Paternotte <stephan-"
 "p@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/nl/>\n"
-"Language: \n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1237,7 +1237,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3520
 msgid "Keep versions of my documents"
-msgstr "Versies van mijn documenten bewaren"
+msgstr "Versies van mijn documenten bijhouden"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3548
 msgid "Maximum versions per document"
@@ -1741,7 +1741,7 @@ msgstr ""
 
 #: admin/src/integrator/WordBook.ts:471
 msgid "Invalid dictionary format. Please check the file."
-msgstr "Ongeldig woordenboekformaat. Controleer het bestand."
+msgstr "Ongeldige woordenboekindeling. Controleer het bestand."
 
 #: admin/src/integrator/WordBook.ts:488
 msgid "Something went wrong while uploading dictionary file"
@@ -2005,7 +2005,7 @@ msgstr "Aan regel"
 
 #: src/app/HandleGroups.ts:3180
 msgid "To Curve"
-msgstr "Aan curve"
+msgstr "Aan kromme"
 
 #: src/app/HandleGroups.ts:3187
 msgid "Corner Point"
@@ -3510,7 +3510,7 @@ msgid ""
 "When referencing specific cells, format each cell address as a clickable "
 "link: [A1](cell://A1)."
 msgstr ""
-"Als je naar specifieke cellen verwijst, maak je van elk celadres een "
+"Bij het verwijzen naar specifieke cellen, maak elk celadres op als een "
 "klikbare link: [A1](cell://A1)."
 
 #: src/control/Control.AIChatSidebar.ts:4732
@@ -3638,8 +3638,8 @@ msgid ""
 "When referencing specific cells, format each cell as a clickable link: [B2]"
 "(cell://B2)."
 msgstr ""
-"Als je naar specifieke cellen verwijst, maak je van elke cel een klikbare "
-"link: [B2](cell://B2)."
+"Bij het verwijzen naar specifieke cellen, formatteer elk celadres als een "
+"klikbare link: [B2](cell://B2)."
 
 #: src/control/Control.AIChatSidebar.ts:4999
 msgid "Sanity check the following spreadsheet data."
@@ -4203,7 +4203,7 @@ msgstr "Document exporteren"
 
 #: src/control/Control.BackstageView.ts:1397
 msgid "export your documents in different formats"
-msgstr "exporteer uw documenten in verschillende formaten"
+msgstr "exporteer uw documenten in verschillende indelingen"
 
 #: src/control/Control.BackstageView.ts:1417
 msgid "save your document in a different format"
@@ -6521,7 +6521,7 @@ msgstr "Beveiligen"
 #: src/control/Control.NotebookbarWriter.js:3068
 #: src/control/Control.NotebookbarWriter.js:3447
 msgid "Caption"
-msgstr "Ondertiteling"
+msgstr "Bijschrift"
 
 #: src/control/Sidebar.FromNotebookbarPanel.ts:154
 msgid "Animations"
@@ -6554,7 +6554,7 @@ msgstr "Dikte:"
 
 #: src/control/Control.Notebookbar.js:1444
 msgid "Toolbar Layout"
-msgstr ""
+msgstr "Werkbalkindeling"
 
 #: src/control/Control.NotebookbarBuilder.js:198
 #: src/control/Control.NotebookbarBuilder.js:570
@@ -7962,125 +7962,130 @@ msgstr "Ontbrekende"
 
 #: src/control/Control.SlideLinkCompare.tsx:240
 msgid "1 change is no longer there to compare."
-msgstr ""
+msgstr "1 wijziging is er niet meer om te vergelijken."
 
 #: src/control/Control.SlideLinkCompare.tsx:242
 msgid "{0} changes are no longer there to compare."
-msgstr ""
+msgstr "{0} wijzigingen zijn er niet meer om te vergelijken."
 
 #: src/control/Control.SlideLinkCompare.tsx:303
 msgid "Leave without applying?"
-msgstr ""
+msgstr "Verlaten zonder toepassen?"
 
 #: src/control/Control.SlideLinkCompare.tsx:305
 msgid "The decision for 1 slide will be dropped, and no slide is updated."
 msgstr ""
+"De beslissing voor 1 dia wordt geschrapt en er wordt geen dia bijgewerkt."
 
 #: src/control/Control.SlideLinkCompare.tsx:307
 msgid "The decisions for {0} slides will be dropped, and no slide is updated."
 msgstr ""
+"De beslissing voor {0} dia's wordt geschrapt en er wordt geen dia bijgewerkt."
 
 #: src/control/Control.SlideLinkCompare.tsx:311
 msgid "Stay"
-msgstr ""
+msgstr "Blijven"
 
 #: src/control/Control.SlideLinkCompare.tsx:312
 msgid "Leave"
-msgstr ""
+msgstr "Verlaten"
 
 #: src/control/Control.SlideLinkCompare.tsx:382
 msgid "1 change has no decision yet. Decide it before you apply."
 msgstr ""
+"1 wijziging heeft nog geen beslissing. Handel deze af alvorens toe te passen."
 
 #: src/control/Control.SlideLinkCompare.tsx:384
 msgid "{0} changes have no decision yet. Decide them before you apply."
 msgstr ""
+"{0} wijzigingen hebben nog geen beslissing. Handel deze af alvorens toe te "
+"passen."
 
 #: src/control/Control.SlideLinkCompare.tsx:435
 msgid "Every slide has a decision already."
-msgstr ""
+msgstr "Elke dia heeft al een beslissing."
 
 #: src/control/Control.SlideLinkCompare.tsx:436
 msgid "1 more slide will be updated."
-msgstr ""
+msgstr "Er wordt nog 1 dia bijgewerkt."
 
 #: src/control/Control.SlideLinkCompare.tsx:437
 msgid "{0} more slides will be updated."
-msgstr ""
+msgstr "Er wordt nog {0} dia's bijgewerkt."
 
 #: src/control/Control.SlideLinkCompare.tsx:455
 msgid "Slide {0} will be kept as it is here."
-msgstr ""
+msgstr "Dia {0} wordt bewaard zoals het hier is."
 
 #: src/control/Control.SlideLinkCompare.tsx:456
 msgid "Slide {0} will be removed."
-msgstr ""
+msgstr "Dia {0} wordt verwijderd."
 
 #: src/control/Control.SlideLinkCompare.tsx:457
 msgid "Slide {0} will be updated from the source."
-msgstr ""
+msgstr "Dia {0} wordt bijgewerkt vanaf de bron."
 
 #: src/control/Control.SlideLinkCompare.tsx:464
 msgid "Slide {0}, will be kept"
-msgstr ""
+msgstr "Dia {0}, wordt bewaard"
 
 #: src/control/Control.SlideLinkCompare.tsx:467
 msgid "Slide {0}, will be removed"
-msgstr ""
+msgstr "Dia {0}, wordt verwijderd"
 
 #: src/control/Control.SlideLinkCompare.tsx:468
 msgid "Slide {0}, will be updated"
-msgstr ""
+msgstr "Dia {0}, wordt bijgewerkt"
 
 #: src/control/Control.SlideLinkCompare.tsx:470
 msgid "Slide {0}, no longer in the source, not decided"
-msgstr ""
+msgstr "Dia {0}, niet meer in de bron, geen beslissing"
 
 #: src/control/Control.SlideLinkCompare.tsx:471
 msgid "Slide {0}, changed here, not decided"
-msgstr ""
+msgstr "Dia {0}, hier gewijzigd, geen beslissing"
 
 #: src/control/Control.SlideLinkCompare.tsx:479
-#, fuzzy
 msgid "Slide {0} of {1}."
-msgstr "Dia {0} van {1}"
+msgstr "Dia {0} van {1}."
 
 #: src/control/Control.SlideLinkCompare.tsx:482
 msgid "{0} decided, {1} left."
-msgstr ""
+msgstr "{0} besloten, {1} resterend."
 
 #: src/control/Control.SlideLinkCompare.tsx:538
 msgid "Slide {0} was changed again. Decide again."
-msgstr ""
+msgstr "Dia {0} is weer gewijzigd. Opnieuw beslissen."
 
 #: src/control/Control.SlideLinkCompare.tsx:557
 msgid ""
 "{0} no longer holds this slide. An update removes it from this presentation."
 msgstr ""
+"{0} houdt deze dia niet langer vast. Een update verwijdert het uit deze "
+"presentatie."
 
 #: src/control/Control.SlideLinkCompare.tsx:577
 #: src/control/Control.SlideLinkCompare.tsx:589
 msgid "Loading the source slide..."
-msgstr ""
+msgstr "De brondia laden…"
 
 #: src/control/Control.SlideLinkCompare.tsx:578
 #: src/control/Control.SlideLinkCompare.tsx:629
 #: src/control/Control.SlideLinkCompare.tsx:686
 msgid "The picture of the source slide is not available."
-msgstr ""
+msgstr "De afbeelding van de brondia is niet beschikbaar."
 
 #: src/control/Control.SlideLinkCompare.tsx:839
 msgid "Apply is available once every change has a decision."
-msgstr ""
+msgstr "Toepassen is beschikbaar zodra elke wijziging een beslissing heeft."
 
 #: src/control/Control.SlideLinkCompare.tsx:855
 msgid "Slides with changes"
-msgstr ""
+msgstr "Dia's met wijzigingen"
 
 #: src/control/Control.SlideLinkCompare.tsx:861
-#, fuzzy
 msgid "Compare presentations"
-msgstr "Presentaties bijwerken"
+msgstr "Presentaties vergelijken"
 
 #: src/control/Control.SlideLinkCompare.tsx:878
 #: src/slideshow/PresenterConsole.js:43
@@ -8088,17 +8093,16 @@ msgid "Exit"
 msgstr "Afsluiten"
 
 #: src/control/Control.SlideLinkCompare.tsx:886
-#, fuzzy
 msgid "This presentation"
 msgstr "Deze presentatie"
 
 #: src/control/Control.SlideLinkCompare.tsx:892
 msgid "Decision for this slide"
-msgstr ""
+msgstr "Beslissing voor deze dia"
 
 #: src/control/Control.SlideLinkCompare.tsx:904
 msgid "Keep mine"
-msgstr ""
+msgstr "De mijne behouden"
 
 #: src/control/Control.SlideLinkCompare.tsx:913
 #: src/control/Control.Zotero.js:257 src/control/Control.Zotero.js:454
@@ -8115,37 +8119,35 @@ msgstr "Alles bijwerken"
 
 #: src/control/Control.SlideLinkCompare.tsx:934
 msgid "Comparing"
-msgstr ""
+msgstr "Vergelijken"
 
 #: src/control/Control.SlideLinkCompare.tsx:995
 msgid "Change {0} of {1}"
-msgstr ""
+msgstr "Wijziging {0} van {1}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1002
 msgid "Source: {0}"
-msgstr ""
+msgstr "Bron: {0}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1010
 msgid "Slide {0} as the source holds it now"
-msgstr ""
+msgstr "Dia {0} zoals de bron het nu bevat"
 
 #: src/control/Control.SlideLinkCompare.tsx:1018
-#, fuzzy
 msgid "Loading the slide..."
-msgstr "Dia's lezen..."
+msgstr "Dia laden…"
 
 #: src/control/Control.SlideLinkCompare.tsx:1019
-#, fuzzy
 msgid "Slide {0} of this presentation"
-msgstr "{0} in deze presentatie houden"
+msgstr "Dia {0} van deze presentatie"
 
 #: src/control/Control.SlideLinkCompare.tsx:1108
 msgid "changed {0}"
-msgstr ""
+msgstr "gewijzigd {0}"
 
 #: src/control/LinkedChapters.tsx:90
 msgid "Moved to {0}"
-msgstr ""
+msgstr "Verplaatst naar {0}"
 
 #: src/control/LinkedChapters.tsx:91
 msgid "Moved"
@@ -8161,15 +8163,15 @@ msgstr "Up-to-date"
 
 #: src/control/LinkedChapters.tsx:118
 msgid "The file moved to {0}. Read it there."
-msgstr ""
+msgstr "Het bestand is verplaatst naar {0}. Lees het daar."
 
 #: src/control/LinkedChapters.tsx:122
 msgid "The file moved. Update the chapter."
-msgstr ""
+msgstr "Het bestand is verplaatst. Werk het hoofdstuk bij."
 
 #: src/control/LinkedChapters.tsx:124
 msgid "The file changed. Update the chapter."
-msgstr ""
+msgstr "Het bestand is veranderd. Werk het hoofdstuk bij."
 
 #: src/control/LinkedChapters.tsx:236
 msgid "Update {0}"
@@ -8180,9 +8182,8 @@ msgid "Link {0} to {1}"
 msgstr "{0} koppelen naar {1}"
 
 #: src/control/LinkedChapters.tsx:248
-#, fuzzy
 msgid "Link to {0}"
-msgstr "Gekoppeld aan {0}"
+msgstr "Koppelen aan {0}"
 
 #: src/control/MediaCapture.tsx:100
 msgid ""
@@ -8254,7 +8255,7 @@ msgstr "Opname niet ingevoegd"
 
 #: src/control/MediaCapture.tsx:165
 msgid "Save the recording to this computer to keep it."
-msgstr "Sla de opname op deze computer op om hem te bewaren."
+msgstr "Sla de opname op deze computer op om deze te bewaren."
 
 #: src/control/MediaCapture.tsx:166
 msgid "Save Recording"
@@ -8392,24 +8393,27 @@ msgid ""
 "Slides without a link of their own are replaced as well, and the changes "
 "made to them in this presentation will be lost."
 msgstr ""
+"Dia's zonder eigen koppeling worden ook vervangen en de wijzigingen die "
+"daarin in deze presentatie zijn aangebracht, gaan verloren."
 
 #: src/slideimport/SlideLinks.ts:968
 msgid "Compare"
-msgstr ""
+msgstr "Vergelijken"
 
 #: src/slideimport/SlideLinks.ts:1182
-#, fuzzy
 msgid "Updating the slides of {0}..."
-msgstr "Het bijwerken van de dia's van {0} is mislukt."
+msgstr "De dia's van {0} bijwerken…"
 
 #: src/slideimport/SlideLinks.ts:1267
 msgid "Checking the slides again..."
-msgstr ""
+msgstr "Dia's nogmaals controleren…"
 
 #: src/slideimport/SlideLinks.ts:1352
 msgid ""
 "The slides changed while you compared. Check the decisions and apply again."
 msgstr ""
+"De dia's zijn tijdens de verglijking gewijzigd. Controleer de beslissingen "
+"en pas deze opnieuw toe."
 
 #: src/slideimport/SlideLinks.ts:1368 src/slideimport/SlideLinks.ts:1440
 #: src/slideimport/SlideLinks.ts:2679
@@ -8418,89 +8422,100 @@ msgstr "Het bijwerken van de dia's van {0} is mislukt."
 
 #: src/slideimport/SlideLinks.ts:1374
 msgid "The other links were updated."
-msgstr ""
+msgstr "De overige koppelingen zijn bijgewerkt."
 
 #: src/slideimport/SlideLinks.ts:1409
 msgid "Nothing is left to compare."
-msgstr ""
+msgstr "Er valt niets meer te vergelijken."
 
 #: src/slideimport/SlideLinks.ts:1446
 msgid "Links updated"
-msgstr ""
+msgstr "Koppelingen bijgewerkt"
 
 #: src/slideimport/SlideLinks.ts:1479
 msgid "1 slide was removed."
-msgstr ""
+msgstr "1 dia is verwijderd."
 
 #: src/slideimport/SlideLinks.ts:1482
 msgid "{0} slides were removed."
-msgstr ""
+msgstr "{0} dia's zijn verwijderd."
 
 #: src/slideimport/SlideLinks.ts:1492
 msgid "Slide {0} was kept as it is here."
-msgstr ""
+msgstr "Dia {0} is gehouden zoals het hier is."
 
 #: src/slideimport/SlideLinks.ts:1493
 msgid "1 slide was kept as it is here."
-msgstr ""
+msgstr "1 dia is gehouden zoals het hier is."
 
 #: src/slideimport/SlideLinks.ts:1498
 msgid "Slides {0} were kept as they are here."
-msgstr ""
+msgstr "Dia's {0} zijn gehouden zoals ze hier zijn."
 
 #: src/slideimport/SlideLinks.ts:1499
 msgid "{0} slides were kept as they are here."
-msgstr ""
+msgstr "{0} dia's zijn gehouden zoals ze hier zijn."
 
 #: src/slideimport/SlideLinks.ts:1508
 msgid "Slide {0} was not updated, because the source holds no slide for it."
-msgstr ""
+msgstr "Dia {0} is niet bijgewerkt, omdat de bron er geen dia voor bevat."
 
 #: src/slideimport/SlideLinks.ts:1511
 msgid ""
 "Slides {0} were not updated, because the source holds no slides for them."
-msgstr ""
+msgstr "Dia's {0} zijn niet bijgewerkt, omdat de bron er geen dia's voor bevat."
 
 #: src/slideimport/SlideLinks.ts:1557
 msgid ""
 "Slide {0} was changed in this presentation and differs from {1}. The update "
 "replaces it, and the change made here will be lost."
 msgstr ""
+"Dia {0} is in deze presentatie gewijzigd en verschilt van {1}. De update "
+"vervangt deze en de hier aangebrachte wijziging gaat verloren."
 
 #: src/slideimport/SlideLinks.ts:1560
 msgid ""
 "Slides {0} were changed in this presentation and differ from {1}. The "
 "update replaces them, and the changes made here will be lost."
 msgstr ""
+"Dia's {0} zijn in deze presentatie gewijzigd en verschillen van {1}. De "
+"update vervangt ze en de hier aangebrachte wijzigingen gaan verloren."
 
 #: src/slideimport/SlideLinks.ts:1570
 msgid ""
 "Slide {0} was changed in this presentation and {1} no longer holds it. The "
 "update removes it."
 msgstr ""
+"Dia {0} is in deze presentatie gewijzigd en {1} bevat het niet meer. De "
+"update verwijdert het."
 
 #: src/slideimport/SlideLinks.ts:1573
 msgid ""
 "Slides {0} were changed in this presentation and {1} no longer holds them. "
 "The update removes them."
 msgstr ""
+"Dia's {0} zijn in deze presentatie gewijzigd en {1} bevat ze niet meer. De "
+"update verwijdert ze."
 
 #: src/slideimport/SlideLinks.ts:1588
 msgid ""
 "Other slides that were changed in this presentation differ from {0} as "
 "well, and the update replaces them too."
 msgstr ""
+"Andere dia's die in deze presentatie zijn gewijzigd, verschillen ook van {0}"
+", en de update vervangt ze ook."
 
 #: src/slideimport/SlideLinks.ts:1591
 msgid ""
 "Slides that were changed in this presentation differ from {0}. The update "
 "replaces them, and the changes made here will be lost."
 msgstr ""
+"Dia's die in deze presentatie zijn gewijzigd, verschillen van {0}. De update "
+"vervangt ze en de hier aangebrachte wijzigingen gaan verloren."
 
 #: src/slideimport/SlideLinks.ts:1705
-#, fuzzy
 msgid "Update slides"
-msgstr "Koppelingen bijwerken"
+msgstr "Dia's bijwerken"
 
 #: src/slideimport/SlideLinks.ts:1708
 msgid "Update links"
@@ -8518,38 +8533,46 @@ msgstr "Secties bijwerken"
 msgid ""
 "The linked presentation will hold the slides and sections that {0} holds "
 "now."
-msgstr ""
+msgstr "De gekoppelde presentatie bevat de dia's en secties die {0} nu bevat."
 
 #: src/slideimport/SlideLinks.ts:1727
 msgid ""
 "The section will hold the slides that {0} keeps outside its sections now."
 msgstr ""
+"In de sectie worden de dia's bewaard die {0} nu buiten de secties houdt."
 
 #: src/slideimport/SlideLinks.ts:1730
 msgid "The section will hold the slides that its section in {0} holds now."
-msgstr ""
+msgstr "De sectie bevat de dia's die de sectie in {0} nu bevat."
 
 #: src/slideimport/SlideLinks.ts:1745
 msgid ""
 "{0} linked sections will hold the slides that their sections in the source "
 "files hold now."
 msgstr ""
+"{0} gekoppelde secties bevatten de dia's die hun secties in de bronbestanden "
+"nu bevatten."
 
 #: src/slideimport/SlideLinks.ts:1749
 msgid ""
 "{0} linked presentations will hold the slides and sections that their "
 "source files hold now."
 msgstr ""
+"{0} gekoppelde presentaties bevatten de dia's en secties die hun "
+"bronbestanden nu bevatten."
 
 #: src/slideimport/SlideLinks.ts:1752
 msgid ""
 "{0} linked sections and presentations will hold the slides that their "
 "source files hold now."
 msgstr ""
+"{0} gekoppelde secties en presentaties bevatten de dia's die hun "
+"bronbestanden nu bevatten."
 
 #: src/slideimport/SlideLinks.ts:1850
 msgid "Checking {0} for changes made in this presentation."
 msgstr ""
+"{0} controleren op wijzigingen die in deze presentatie zijn aangebracht."
 
 #: src/slideimport/SlideLinks.ts:2044
 msgid ""
@@ -9441,7 +9464,7 @@ msgstr "Andere gebruikers bekijken dit document. Kies hoe u verder wilt gaan:"
 
 #: src/control/Permission.js:1343
 msgid "Save as ODF format"
-msgstr "Opslaan in ODF-formaat"
+msgstr "Opslaan in ODF-indeling"
 
 #: src/control/Permission.js:1344
 msgid "Continue editing"
@@ -9457,7 +9480,7 @@ msgid ""
 "current file format."
 msgstr ""
 "Dit document kan formattering of inhoud bevatten dat in het huidige "
-"bestandsformaat niet kan worden opgeslagen."
+"bestandsindeling niet kan worden opgeslagen."
 
 #: src/control/Signing.js:27
 msgid "This document is digitally signed and the signature is valid."
@@ -9871,11 +9894,11 @@ msgstr "Standaard"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1880
 msgid "One Row"
-msgstr ""
+msgstr "Een rij"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1886
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1930
 msgid "This user"
@@ -10494,7 +10517,7 @@ msgid ""
 msgstr ""
 "Dit bestand kan niet worden geschreven, dus het document is alleen-lezen "
 "geopend. Gebruik 'Opslaan als' om uw wijzigingen in een nieuw bestand te "
-"behouden."
+"bewaren."
 
 #: src/app/Socket.ts:2650
 msgid "Document is getting migrated"
@@ -10513,8 +10536,8 @@ msgid ""
 "Waiting for %USERS to decide which version of this document to keep. The "
 "document opens here once they decide."
 msgstr ""
-"Wachten tot %USERS beslissen welke versie van dit document wordt bewaard. "
-"Het document wordt hier geopend zodra zij een beslissing hebben genomen."
+"Wachten tot %USERS beslissen welke versie van dit document wordt behouden. "
+"Het document wordt hier geopend zodra een beslissing is genomen."
 
 #: src/app/Socket.ts:3039
 msgid "Document requires password to view."
@@ -11550,7 +11573,7 @@ msgstr "Bijenkorf"
 
 #: templates/templates.js:86 templates/templates.js:90
 msgid "Blue Curve"
-msgstr "Blauwe curve"
+msgstr "Blauwe kromme"
 
 #: templates/templates.js:96 templates/templates.js:100
 msgid "Blueprint Plans"
