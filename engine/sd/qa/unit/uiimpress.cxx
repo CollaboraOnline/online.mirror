@@ -300,13 +300,13 @@ void SdUiImpressTest::insertStringToObject(sal_uInt16 nObj, std::u16string_view 
 sd::slidesorter::SlideSorterViewShell*
 SdUiImpressTest::getSlideSorterViewShell(const cpo::uno::Reference<css::lang::XComponent>& xComp)
 {
-    // The slide sorter is created in the slide panel, which a unit test with the Kit does not get
-    if (comphelper::COKit::isActive())
-        dispatchCommand(xComp.is() ? xComp : mxComponent, u".uno:LeftPaneImpress"_ustr, {});
-
     auto pXImpressDocument
         = dynamic_cast<SdXImpressDocument*>(xComp.is() ? xComp.get() : mxComponent.get());
     sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+    // The slide sorter is created in the slide panel, which a unit test with the Kit does not get
+    if (comphelper::COKit::isActive()
+        && !sd::slidesorter::SlideSorterViewShell::GetSlideSorter(pViewShell->GetViewShellBase()))
+        dispatchCommand(xComp.is() ? xComp : mxComponent, u".uno:LeftPaneImpress"_ustr, {});
     sd::slidesorter::SlideSorterViewShell* pSSVS = nullptr;
     // Same as in sd/qa/unit/misc-tests.cxx
     for (int i = 0; i < 1000; i++)

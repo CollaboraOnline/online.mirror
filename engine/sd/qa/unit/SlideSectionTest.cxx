@@ -13,8 +13,11 @@
 #include <drawdoc.hxx>
 #include <SlideLinkManager.hxx>
 #include <SlideSectionManager.hxx>
+#include <SlideSorterViewShell.hxx>
 #include <UndoSlideSection.hxx>
 #include <DrawDocShell.hxx>
+#include <ViewShellBase.hxx>
+#include <osl/thread.hxx>
 #include <sfx2/objsh.hxx>
 #include <svl/undo.hxx>
 #include <sdpage.hxx>
@@ -72,6 +75,23 @@ public:
         CPPUNIT_ASSERT(pXImpressDocument);
         pXImpressDocument->setPart(nSlideIndex);
         Scheduler::ProcessEventsToIdle();
+    }
+
+    // The Kit does not open the slide panel in unit tests, and the panel executes slide commands.
+    void openSlidePanelInKit()
+    {
+        if (!comphelper::COKit::isActive())
+            return;
+        dispatchCommand(mxComponent, u".uno:LeftPaneImpress"_ustr, {});
+        sd::ViewShellBase& rBase = getSdDocShell()->GetViewShell()->GetViewShellBase();
+        for (int i = 0; i < 1000; ++i)
+        {
+            Scheduler::ProcessEventsToIdle();
+            if (sd::slidesorter::SlideSorterViewShell::GetSlideSorter(rBase))
+                return;
+            osl::Thread::wait(std::chrono::milliseconds(100));
+        }
+        CPPUNIT_FAIL("no slide sorter");
     }
 
     // Insert a new slide after the slide at nSlideIndex, the way the user does.
@@ -1138,6 +1158,8 @@ CPPUNIT_TEST_FIXTURE(SlideSectionTest, testSectionLinkEndsWhenASlideIsMovedWithi
     CPPUNIT_ASSERT(getDoc()->GetSlideLinkManager().Set({ makeTopicsLink(*getDoc(), 1) },
                                                        OUString()));
 
+    openSlidePanelInKit();
+
     // The first slide of the section moves behind the second.
     const sal_Int32 nStart = rMgr.GetSection(1).mnStartIndex;
     SdPage* pMoved = getDoc()->GetSdPage(static_cast<sal_uInt16>(nStart), PageKind::Standard);
@@ -1160,6 +1182,8 @@ CPPUNIT_TEST_FIXTURE(SlideSectionTest, testSectionLinkMoveAndUndoReachViews)
     sd::SlideSectionManager& rMgr = getSectionManager();
     CPPUNIT_ASSERT(getDoc()->GetSlideLinkManager().Set({ makeTopicsLink(*getDoc(), 1) },
                                                        OUString()));
+
+    openSlidePanelInKit();
 
     // The views hear of a change of the links through the view callback, which a kit session
     // has.
