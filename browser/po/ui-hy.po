@@ -8,11 +8,11 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-20 04:01+0000\n"
+"PO-Revision-Date: 2026-12-24 19:18+0000\n"
 "Last-Translator: tigran54 <tigran54@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Armenian <https://hosted.weblate.org/projects/collabora-"
 "online/collabora-ui/hy/>\n"
-"Language: \n"
+"Language: hy\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -6519,7 +6519,7 @@ msgstr "Հաստություն:"
 
 #: src/control/Control.Notebookbar.js:1444
 msgid "Toolbar Layout"
-msgstr ""
+msgstr "Գործիքագոտու դասավորություն"
 
 #: src/control/Control.NotebookbarBuilder.js:198
 #: src/control/Control.NotebookbarBuilder.js:570
@@ -7929,125 +7929,130 @@ msgstr "Բացակայող"
 
 #: src/control/Control.SlideLinkCompare.tsx:240
 msgid "1 change is no longer there to compare."
-msgstr ""
+msgstr "1 փոփոխությունն այլևս չկա՝ համեմատելու համար։"
 
 #: src/control/Control.SlideLinkCompare.tsx:242
 msgid "{0} changes are no longer there to compare."
-msgstr ""
+msgstr "{0} փոփոխություններն այլևս առկա չեն՝ համեմատելու համար։"
 
 #: src/control/Control.SlideLinkCompare.tsx:303
 msgid "Leave without applying?"
-msgstr ""
+msgstr "Հեռանա՞լ առանց կիրառելու։"
 
 #: src/control/Control.SlideLinkCompare.tsx:305
 msgid "The decision for 1 slide will be dropped, and no slide is updated."
-msgstr ""
+msgstr "1 սահիկի վերաբերյալ որոշումը կչեղարկվի, և ոչ մի սահիկ չի թարմացվի։"
 
 #: src/control/Control.SlideLinkCompare.tsx:307
 msgid "The decisions for {0} slides will be dropped, and no slide is updated."
 msgstr ""
+"{0} սահիկի համար նախատեսված որոշումները կչեղարկվեն, և ոչ մի սահիկ չի թարմացվի"
+"։"
 
 #: src/control/Control.SlideLinkCompare.tsx:311
 msgid "Stay"
-msgstr ""
+msgstr "Մնա՛"
 
 #: src/control/Control.SlideLinkCompare.tsx:312
 msgid "Leave"
-msgstr ""
+msgstr "Հեռացիր"
 
 #: src/control/Control.SlideLinkCompare.tsx:382
 msgid "1 change has no decision yet. Decide it before you apply."
-msgstr ""
+msgstr "1 փոփոխության վերաբերյալ դեռ որոշում չկա։ Որոշեք դա նախքան կիրառելը։"
 
 #: src/control/Control.SlideLinkCompare.tsx:384
 msgid "{0} changes have no decision yet. Decide them before you apply."
 msgstr ""
+"{0} փոփոխությունների վերաբերյալ դեռ որոշում չկա։ Կիրառելուց առաջ որոշում "
+"կայացրեք դրանց վերաբերյալ։"
 
 #: src/control/Control.SlideLinkCompare.tsx:435
 msgid "Every slide has a decision already."
-msgstr ""
+msgstr "Յուրաքանչյուր սահիկ արդեն իսկ պարունակում է որոշում։"
 
 #: src/control/Control.SlideLinkCompare.tsx:436
 msgid "1 more slide will be updated."
-msgstr ""
+msgstr "Եվս 1 սահիկ կթարմացվի։"
 
 #: src/control/Control.SlideLinkCompare.tsx:437
 msgid "{0} more slides will be updated."
-msgstr ""
+msgstr "Կթարմացվի ևս {0} սահիկ։"
 
 #: src/control/Control.SlideLinkCompare.tsx:455
 msgid "Slide {0} will be kept as it is here."
-msgstr ""
+msgstr "{0}-րդ սահիկը կմնա այնպես, ինչպես այստեղ է։"
 
 #: src/control/Control.SlideLinkCompare.tsx:456
 msgid "Slide {0} will be removed."
-msgstr ""
+msgstr "Սահիկ {0}-ն կհեռացվի։"
 
 #: src/control/Control.SlideLinkCompare.tsx:457
 msgid "Slide {0} will be updated from the source."
-msgstr ""
+msgstr "{0} սահիկը կթարմացվի աղբյուրից։"
 
 #: src/control/Control.SlideLinkCompare.tsx:464
 msgid "Slide {0}, will be kept"
-msgstr ""
+msgstr "Սահիկ {0}-ն կպահպանվի"
 
 #: src/control/Control.SlideLinkCompare.tsx:467
 msgid "Slide {0}, will be removed"
-msgstr ""
+msgstr "Սահիկ {0}-ն կհեռացվի"
 
 #: src/control/Control.SlideLinkCompare.tsx:468
 msgid "Slide {0}, will be updated"
-msgstr ""
+msgstr "Սահիկ {0}-ն կթարմացվի"
 
 #: src/control/Control.SlideLinkCompare.tsx:470
 msgid "Slide {0}, no longer in the source, not decided"
-msgstr ""
+msgstr "Սահիկ {0} այլևս աղբյուրում չկա, որոշված չէ"
 
 #: src/control/Control.SlideLinkCompare.tsx:471
 msgid "Slide {0}, changed here, not decided"
-msgstr ""
+msgstr "Սահիկ {0} այստեղ փոխվել է, որոշված չէ"
 
 #: src/control/Control.SlideLinkCompare.tsx:479
-#, fuzzy
 msgid "Slide {0} of {1}."
-msgstr "Սահիկ {0} ընդ․ {1}"
+msgstr "Սահիկ {0} ընդ․ {1}."
 
 #: src/control/Control.SlideLinkCompare.tsx:482
 msgid "{0} decided, {1} left."
-msgstr ""
+msgstr "{0}-ը որոշեց, {1}-ը հեռացավ։"
 
 #: src/control/Control.SlideLinkCompare.tsx:538
 msgid "Slide {0} was changed again. Decide again."
-msgstr ""
+msgstr "Սահիկ {0}-ն կրկին փոխվել է։ Կրկին որոշում կայացրեք։"
 
 #: src/control/Control.SlideLinkCompare.tsx:557
 msgid ""
 "{0} no longer holds this slide. An update removes it from this presentation."
 msgstr ""
+"{0}-ն այլևս չունի այս սահիկը։ Թարմացումը հեռացնում է այն այս շնորհանդեսից։"
 
 #: src/control/Control.SlideLinkCompare.tsx:577
 #: src/control/Control.SlideLinkCompare.tsx:589
 msgid "Loading the source slide..."
-msgstr ""
+msgstr "Սկզբնաղբյուր սահիկի բեռնում..."
 
 #: src/control/Control.SlideLinkCompare.tsx:578
 #: src/control/Control.SlideLinkCompare.tsx:629
 #: src/control/Control.SlideLinkCompare.tsx:686
 msgid "The picture of the source slide is not available."
-msgstr ""
+msgstr "Սկզբնաղբյուր սահիկի պատկերը հասանելի չէ։"
 
 #: src/control/Control.SlideLinkCompare.tsx:839
 msgid "Apply is available once every change has a decision."
 msgstr ""
+"Կիրառելը հասանելի է դառնում, երբ յուրաքանչյուր փոփոխության վերաբերյալ "
+"որոշում է կայացվել։"
 
 #: src/control/Control.SlideLinkCompare.tsx:855
 msgid "Slides with changes"
-msgstr ""
+msgstr "Սահիկներ փոփոխություններով"
 
 #: src/control/Control.SlideLinkCompare.tsx:861
-#, fuzzy
 msgid "Compare presentations"
-msgstr "Թարմացրեք ներկայացումները"
+msgstr "Համեմատեք շնորհանդեսները"
 
 #: src/control/Control.SlideLinkCompare.tsx:878
 #: src/slideshow/PresenterConsole.js:43
@@ -8055,17 +8060,16 @@ msgid "Exit"
 msgstr "Ելք"
 
 #: src/control/Control.SlideLinkCompare.tsx:886
-#, fuzzy
 msgid "This presentation"
 msgstr "Այս շնորհանդեսը"
 
 #: src/control/Control.SlideLinkCompare.tsx:892
 msgid "Decision for this slide"
-msgstr ""
+msgstr "Որոշում այս սահիկի համար"
 
 #: src/control/Control.SlideLinkCompare.tsx:904
 msgid "Keep mine"
-msgstr ""
+msgstr "Իմը պահի՛ր"
 
 #: src/control/Control.SlideLinkCompare.tsx:913
 #: src/control/Control.Zotero.js:257 src/control/Control.Zotero.js:454
@@ -8082,37 +8086,35 @@ msgstr "Թարմացնել բոլորը"
 
 #: src/control/Control.SlideLinkCompare.tsx:934
 msgid "Comparing"
-msgstr ""
+msgstr "Համեմատում"
 
 #: src/control/Control.SlideLinkCompare.tsx:995
 msgid "Change {0} of {1}"
-msgstr ""
+msgstr "Փոխեք {0}-ն ընդ․ {1}-ից"
 
 #: src/control/Control.SlideLinkCompare.tsx:1002
 msgid "Source: {0}"
-msgstr ""
+msgstr "Աղբյուր: {0}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1010
 msgid "Slide {0} as the source holds it now"
-msgstr ""
+msgstr "Սահիկ {0}-ն այնպես, ինչպես այն ներկայումս ներկայացված է աղբյուրում"
 
 #: src/control/Control.SlideLinkCompare.tsx:1018
-#, fuzzy
 msgid "Loading the slide..."
-msgstr "Սահիկների ընթերցում..."
+msgstr "Սահիկների բեռնում..."
 
 #: src/control/Control.SlideLinkCompare.tsx:1019
-#, fuzzy
 msgid "Slide {0} of this presentation"
-msgstr "Պահել {0}-ը այս ներկայացման մեջ"
+msgstr "Այս ներկայացման սահիկ {0}-ն"
 
 #: src/control/Control.SlideLinkCompare.tsx:1108
 msgid "changed {0}"
-msgstr ""
+msgstr "փոխված է {0}"
 
 #: src/control/LinkedChapters.tsx:90
 msgid "Moved to {0}"
-msgstr ""
+msgstr "Տեղափոխվել է դեպի {0}"
 
 #: src/control/LinkedChapters.tsx:91
 msgid "Moved"
@@ -8128,15 +8130,15 @@ msgstr "Թարմացված է"
 
 #: src/control/LinkedChapters.tsx:118
 msgid "The file moved to {0}. Read it there."
-msgstr ""
+msgstr "Նիշքը տեղափոխվել է {0}։ Կարդացեք այն այնտեղ։"
 
 #: src/control/LinkedChapters.tsx:122
 msgid "The file moved. Update the chapter."
-msgstr ""
+msgstr "Նիշքը տեղափոխվել է։ Թարմացրեք գլուխը։"
 
 #: src/control/LinkedChapters.tsx:124
 msgid "The file changed. Update the chapter."
-msgstr ""
+msgstr "Նիշքը փոխվել է։ Թարմացրեք գլուխը։"
 
 #: src/control/LinkedChapters.tsx:236
 msgid "Update {0}"
@@ -8147,9 +8149,8 @@ msgid "Link {0} to {1}"
 msgstr "Կապել {0}-ն {1}-ին"
 
 #: src/control/LinkedChapters.tsx:248
-#, fuzzy
 msgid "Link to {0}"
-msgstr "Կապված է {0} -ին"
+msgstr "Կապել {0} -ին"
 
 #: src/control/MediaCapture.tsx:100
 msgid ""
@@ -8361,24 +8362,27 @@ msgid ""
 "Slides without a link of their own are replaced as well, and the changes "
 "made to them in this presentation will be lost."
 msgstr ""
+"Սեփական հղում չունեցող սահիկները նույնպես փոխարինվում են, և այս "
+"շնորհանդեսում դրանցում կատարված փոփոխությունները կկորչեն։"
 
 #: src/slideimport/SlideLinks.ts:968
 msgid "Compare"
-msgstr ""
+msgstr "Համեմատել"
 
 #: src/slideimport/SlideLinks.ts:1182
-#, fuzzy
 msgid "Updating the slides of {0}..."
-msgstr "{0} սահիկների թարմացումը ձախողվեց։"
+msgstr "{0} սահիկների թարմացում..."
 
 #: src/slideimport/SlideLinks.ts:1267
 msgid "Checking the slides again..."
-msgstr ""
+msgstr "Կրկին ստուգվում են սահիկները..."
 
 #: src/slideimport/SlideLinks.ts:1352
 msgid ""
 "The slides changed while you compared. Check the decisions and apply again."
 msgstr ""
+"Մինչ դուք համեմատում եք սահիկները փոխվել են։ Ստուգե՛ք որոշումները և կրկին "
+"կիրառե՛ք դրանք։"
 
 #: src/slideimport/SlideLinks.ts:1368 src/slideimport/SlideLinks.ts:1440
 #: src/slideimport/SlideLinks.ts:2679
@@ -8387,89 +8391,101 @@ msgstr "{0} սահիկների թարմացումը ձախողվեց։"
 
 #: src/slideimport/SlideLinks.ts:1374
 msgid "The other links were updated."
-msgstr ""
+msgstr "Մյուս հղումները թարմացվեցին։"
 
 #: src/slideimport/SlideLinks.ts:1409
 msgid "Nothing is left to compare."
-msgstr ""
+msgstr "Համեմատելու ոչինչ չի մնացել։"
 
 #: src/slideimport/SlideLinks.ts:1446
 msgid "Links updated"
-msgstr ""
+msgstr "Հղումները թարմացված են"
 
 #: src/slideimport/SlideLinks.ts:1479
 msgid "1 slide was removed."
-msgstr ""
+msgstr "1 սահիկ հեռացվեց։"
 
 #: src/slideimport/SlideLinks.ts:1482
 msgid "{0} slides were removed."
-msgstr ""
+msgstr "Հեռացվել է {0} սահիկ։"
 
 #: src/slideimport/SlideLinks.ts:1492
 msgid "Slide {0} was kept as it is here."
-msgstr ""
+msgstr "{0} սահիկն այստեղ պահպանվել է այնպես, ինչպես կա։"
 
 #: src/slideimport/SlideLinks.ts:1493
 msgid "1 slide was kept as it is here."
-msgstr ""
+msgstr "1 սահիկ այստեղ պահպանվել է այնպես, ինչպես կա։"
 
 #: src/slideimport/SlideLinks.ts:1498
 msgid "Slides {0} were kept as they are here."
-msgstr ""
+msgstr "{0} սահիկները պահպանվել են այստեղ եղած տեսքով։"
 
 #: src/slideimport/SlideLinks.ts:1499
 msgid "{0} slides were kept as they are here."
-msgstr ""
+msgstr "{0} սահիկները այստեղ պահպանվել են այնպես, ինչպես կային։"
 
 #: src/slideimport/SlideLinks.ts:1508
 msgid "Slide {0} was not updated, because the source holds no slide for it."
-msgstr ""
+msgstr "Սահիկ {0}-ն չի թարմացվել, քանի որ աղբյուրում դրա համար սահիկ չկա։"
 
 #: src/slideimport/SlideLinks.ts:1511
 msgid ""
 "Slides {0} were not updated, because the source holds no slides for them."
 msgstr ""
+"{0} սահիկները չեն թարմացվել, քանի որ աղբյուրում դրանց համար սահիկներ չկան։"
 
 #: src/slideimport/SlideLinks.ts:1557
 msgid ""
 "Slide {0} was changed in this presentation and differs from {1}. The update "
 "replaces it, and the change made here will be lost."
 msgstr ""
+"Այս շնորհանդեսում {0}-րդ սահիկը փոփոխվել է և տարբերվում է {1}-ից։ Թարմացումը "
+"փոխարինում է այն, և այստեղ կատարված փոփոխությունը կկորչի։"
 
 #: src/slideimport/SlideLinks.ts:1560
 msgid ""
 "Slides {0} were changed in this presentation and differ from {1}. The "
 "update replaces them, and the changes made here will be lost."
 msgstr ""
+"Այս շնորհանդեսում {0} սահիկները փոփոխվել են և տարբերվում են {1}-ից։ "
+"Թարմացումը փոխարինում է դրանք, և այստեղ կատարված փոփոխությունները կկորչեն։"
 
 #: src/slideimport/SlideLinks.ts:1570
 msgid ""
 "Slide {0} was changed in this presentation and {1} no longer holds it. The "
 "update removes it."
 msgstr ""
+"Այս շնորհանդեսում {0} սահիկը փոփոխվել է, և {1}-ն այն այլևս չի պարունակում։ "
+"Թարմացումը հեռացնում է այն։"
 
 #: src/slideimport/SlideLinks.ts:1573
 msgid ""
 "Slides {0} were changed in this presentation and {1} no longer holds them. "
 "The update removes them."
 msgstr ""
+"Այս շնորհանդեսում {0} սահիկներ են փոփոխվել, և {1}-ը դրանք այլևս չի "
+"պարունակում։ Թարմացումը հեռացնում է դրանք։"
 
 #: src/slideimport/SlideLinks.ts:1588
 msgid ""
 "Other slides that were changed in this presentation differ from {0} as "
 "well, and the update replaces them too."
 msgstr ""
+"Այս շնորհանդեսում փոփոխված այլ սահիկներ նույնպես տարբերվում են {0}-ից, և "
+"թարմացումը փոխարինում է նաև դրանք։"
 
 #: src/slideimport/SlideLinks.ts:1591
 msgid ""
 "Slides that were changed in this presentation differ from {0}. The update "
 "replaces them, and the changes made here will be lost."
 msgstr ""
+"Այս շնորհանդեսում փոփոխված սահիկները տարբերվում են {0}-ից։ Թարմացումը "
+"փոխարինում է դրանք, և այստեղ կատարված փոփոխությունները կկորչեն։"
 
 #: src/slideimport/SlideLinks.ts:1705
-#, fuzzy
 msgid "Update slides"
-msgstr "Թարմացրեք հղումները"
+msgstr "Թարմացրեք սահիկները"
 
 #: src/slideimport/SlideLinks.ts:1708
 msgid "Update links"
@@ -8488,37 +8504,51 @@ msgid ""
 "The linked presentation will hold the slides and sections that {0} holds "
 "now."
 msgstr ""
+"Հղված շնորհանդեսը կպարունակի այն սահիկներն ու բաժինները, որոնք ներկայումս "
+"պարունակում է {0}-ը։"
 
 #: src/slideimport/SlideLinks.ts:1727
 msgid ""
 "The section will hold the slides that {0} keeps outside its sections now."
 msgstr ""
+"Այս բաժինը կպարունակի այն սահիկները, որոնք {0}-ն այժմ պահում է իր բաժիններից "
+"դուրս։"
 
 #: src/slideimport/SlideLinks.ts:1730
 msgid "The section will hold the slides that its section in {0} holds now."
 msgstr ""
+"Այս բաժինը կպարունակի այն սահիկները, որոնք ներկայումս պարունակվում են {0}-"
+"ում գտնվող համապատասխան բաժնում։"
 
 #: src/slideimport/SlideLinks.ts:1745
 msgid ""
 "{0} linked sections will hold the slides that their sections in the source "
 "files hold now."
 msgstr ""
+"{0} կապակցված բաժինները կպարունակեն այն սահիկները, որոնք ներկայումս գտնվում "
+"են սկզբնաղբյուր նիշքերի համապատասխան բաժիններում։"
 
 #: src/slideimport/SlideLinks.ts:1749
 msgid ""
 "{0} linked presentations will hold the slides and sections that their "
 "source files hold now."
 msgstr ""
+"{0} կապակցված շնորհանդեսները կպարունակեն այն սահիկներն ու բաժինները, որոնք "
+"ներկայումս առկա են դրանց սկզբնաղբյուր նիշքերում։"
 
 #: src/slideimport/SlideLinks.ts:1752
 msgid ""
 "{0} linked sections and presentations will hold the slides that their "
 "source files hold now."
 msgstr ""
+"{0} կապակցված բաժինները և շնորհանդեսները կպարունակեն այն սահիկները, որոնք "
+"ներկայումս առկա են դրանց սկզբնաղբյուր նիշքերում։"
 
 #: src/slideimport/SlideLinks.ts:1850
 msgid "Checking {0} for changes made in this presentation."
 msgstr ""
+"Ստուգվում է {0}-ը՝ այս շնորհանդեսում կատարված փոփոխությունների առկայությունը "
+"պարզելու համար։"
 
 #: src/slideimport/SlideLinks.ts:2044
 msgid ""
@@ -9849,11 +9879,11 @@ msgstr "Ստանդարտ"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1880
 msgid "One Row"
-msgstr ""
+msgstr "Մեկ տող"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1886
 msgid "Compact"
-msgstr ""
+msgstr "Կոմպակտ"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1930
 msgid "This user"
