@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-wordcloud\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:26+0000\n"
-"PO-Revision-Date: 2026-12-19 09:55+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -18,11 +18,11 @@ msgstr ""
 
 #: index.html:36
 msgid "Generate & insert"
-msgstr ""
+msgstr "გენერაცია & ჩასმა"
 
 #: index.html:33
 msgid "Insert width (cm):"
-msgstr ""
+msgstr "ჩასმის სიგანე (სმ):"
 
 #: index.html:30
 msgid "Maximum words:"
@@ -46,7 +46,7 @@ msgstr "სიტყვების ღრუბელი"
 
 #: index.html:167
 msgid "document is empty"
-msgstr ""
+msgstr "დოკუმენტი ცარიელია"
 
 #: index.html:161
 msgid "gathering text..."
@@ -55,25 +55,25 @@ msgstr "ტექსტის მოგროვება..."
 #: index.html:197
 msgid "inserted %1 word"
 msgid_plural "inserted %1 words"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ჩასმულია %1 სიტყვა"
+msgstr[1] "ჩასმულია %1 სიტყვა"
 
 #: index.html:187
 msgid "inserting %1 / %2 words..."
-msgstr ""
+msgstr "ჩასმულია %1 სიტყვა %2-დან..."
 
 #: index.html:38
 msgid "no cloud yet"
-msgstr ""
+msgstr "ჯერჯერობით ღრუბლის გარეშე"
 
 #: index.html:166
 msgid "no text selected"
-msgstr ""
+msgstr "ტექსტი მონიშნული არაა"
 
 #: index.html:174
 msgid "no words left after filtering"
-msgstr ""
+msgstr "გაფილტვრის შემდეგ სიტყვები არ დარჩა"
 
 #: index.html:181
 msgid "nothing fit on the canvas"
-msgstr ""
+msgstr "ტილოზე არაფერი დაეტია"

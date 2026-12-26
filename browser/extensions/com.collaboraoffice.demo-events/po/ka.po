@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-events\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:26+0000\n"
-"PO-Revision-Date: 2026-12-19 08:38+0000\n"
+"PO-Revision-Date: 2026-12-26 03:22+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -33,11 +33,11 @@ msgstr "მოვლენების დემო"
 
 #: index.html:32
 msgid "Last comment activity:"
-msgstr ""
+msgstr "ბოლო აქტივობა კომენტარებში:"
 
 #: index.html:20
 msgid "Live document state:"
-msgstr ""
+msgstr "დოკუმენტის მიმდინარე მდგომარეობა:"
 
 #: index.html:26
 msgid "Modifications:"
@@ -53,12 +53,12 @@ msgstr "მონიშნულის ცვლილებები:"
 
 #: index.html:56 index.html:75
 msgid "added by %1"
-msgstr ""
+msgstr "დაამატა %1-მა"
 
 #: index.html:80
 msgid "changed by %1"
-msgstr ""
+msgstr "შეცვალა %1-მა"
 
 #: index.html:85
 msgid "removed by %1"
-msgstr ""
+msgstr "წაშალა %1-მა"

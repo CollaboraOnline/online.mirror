@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0200\n"
-"PO-Revision-Date: 2026-12-20 04:01+0000\n"
+"PO-Revision-Date: 2026-12-26 03:22+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Translate Toolkit 3.18.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: html/cool-help.html%2Bdiv.h1:10-5
 msgid "Keyboard Shortcuts"
@@ -1287,7 +1287,7 @@ msgstr ""
 
 #: html/cool-help.html%2Bdiv.nav.ul.li:351-13
 msgid "Editing documents"
-msgstr ""
+msgstr "დოკუმენტების ჩასწორება"
 
 #: html/cool-help.html%2Bdiv.nav.ul.li:352-13
 msgid "Advanced features"

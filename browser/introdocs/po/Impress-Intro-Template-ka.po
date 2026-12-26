@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Impress-Intro-Template.odp\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-19 08:38+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -35,11 +35,11 @@ msgstr ""
 
 #. content.xml (slide 'page1')
 msgid "Here's what you'll discover"
-msgstr ""
+msgstr "აღმოაჩენთ აი, რას"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page2')
 msgid "🖼 Slides & Layouts"
-msgstr ""
+msgstr "🖼 სლაიდები და განლაგებები"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page3')
 msgid "🎨 Design & Master Slides"
@@ -47,11 +47,11 @@ msgstr ""
 
 #. content.xml (slide 'page1'); content.xml (slide 'page4')
 msgid "✏️ Style & Visual"
-msgstr ""
+msgstr "✏️ სტილი და ვიზუალი"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page5')
 msgid "🎬 Slide Transitions"
-msgstr ""
+msgstr "🎬 სლაიდის გადასვლები"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page6')
 msgid "🎤 Presenting"
@@ -59,7 +59,7 @@ msgstr "🎤 წარმოგიდგენთ"
 
 #. content.xml (slide 'page1'); content.xml (slide 'page7')
 msgid "🤝 Productivity & Collaboration"
-msgstr ""
+msgstr "🤝 პროდუქტიულობა და კოლაბორაცია"
 
 #. content.xml (slide 'page2')
 msgid "Every presentation is a sequence of slides."
@@ -258,7 +258,7 @@ msgstr ""
 
 #. content.xml (slide 'page7')
 msgid "📤 Document sharing"
-msgstr ""
+msgstr "📤 დოკუმენტის გაზიარება"
 
 #. content.xml (slide 'page7')
 msgid ""
@@ -279,7 +279,7 @@ msgstr ""
 
 #. content.xml (slide 'page7')
 msgid "▶️ Video tutorials"
-msgstr ""
+msgstr "▶️ ვიდეოსახელმძღვანელოები"
 
 #. content.xml (slide 'page7')
 msgid ""

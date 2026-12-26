@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Writer-Intro-Template.odt\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-19 08:38+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -17,7 +17,7 @@ msgstr ""
 
 #. content.xml
 msgid "Collabora Office Text Document"
-msgstr ""
+msgstr "Collabora Office-ის ტექსტური დოკუმენტი"
 
 #. content.xml
 msgid "Introduction template — get to know the product in 8 short chapters"
@@ -25,11 +25,11 @@ msgstr ""
 
 #. content.xml
 msgid "01 👋 INTRODUCTION"
-msgstr ""
+msgstr "01 👋 გაცნობა"
 
 #. content.xml
 msgid "Get to know the product"
-msgstr ""
+msgstr "გაიცანით პროდუქტი"
 
 #. content.xml
 msgid ""
@@ -86,11 +86,11 @@ msgstr ""
 
 #. content.xml
 msgid "→ Next Chapter: <1>🖋</1> Text & Formatting"
-msgstr ""
+msgstr "→ შემდეგი თავი: <1>🖋</1> ტექსტი და დაფორმატება"
 
 #. content.xml
 msgid "02 🖋 TEXT & FORMATTING"
-msgstr ""
+msgstr "02 🖋 ტექსტი და დაფორმატება"
 
 #. content.xml
 msgid "Format your text using direct formatting or styles"
@@ -153,15 +153,15 @@ msgstr ""
 
 #. content.xml
 msgid "→ Next Chapter: <1>📐</1> Page Layout"
-msgstr ""
+msgstr "→ შემდეგი თავი: <1>📐</1> გვერდის განლაგება"
 
 #. content.xml
 msgid "03 📐 PAGE LAYOUT"
-msgstr ""
+msgstr "03 📐 გვერდის განლაგება"
 
 #. content.xml
 msgid "Margins, orientation, headers, and page styles"
-msgstr ""
+msgstr "მინდვრები, ორიენტაცია, სათაურები და გვერდის სტილები"
 
 #. content.xml
 msgid ""
@@ -216,7 +216,7 @@ msgstr ""
 
 #. content.xml
 msgid "04 🖼️ TABLES & IMAGES"
-msgstr ""
+msgstr "04 🖼️ ცხრილები და გამოსახულებები"
 
 #. content.xml
 msgid "Add structure and visual support to your document"
@@ -273,11 +273,11 @@ msgstr ""
 
 #. content.xml
 msgid "→ Next Chapter:<1> 🔗 </1><2>Navigation</2>"
-msgstr ""
+msgstr "→ შემდეგი თავი:<1> 🔗 </1><2>ნავიგაცია</2>"
 
 #. content.xml
 msgid "05 🔗 NAVIGATION"
-msgstr ""
+msgstr "05 🔗 ნავიგაცია"
 
 #. content.xml
 msgid "Move through long documents using the Navigation panel"
@@ -327,7 +327,7 @@ msgstr ""
 
 #. content.xml
 msgid "06 🔁 TRACK CHANGES & REVIEW"
-msgstr ""
+msgstr "06 🔁 ცვლილებების თვალყურის დევნება და მიმოხილვა"
 
 #. content.xml
 msgid "Review edits with track changes and comments"
@@ -392,11 +392,11 @@ msgstr ""
 
 #. content.xml
 msgid "→ Next Chapter: <1>✨</1> AI Assistant"
-msgstr ""
+msgstr "→ შემდეგი თავი: <1>✨</1> ხი დამხმარე"
 
 #. content.xml
 msgid "07 ✨ AI ASSISTANT"
-msgstr ""
+msgstr "07 ✨ ხი დამხმარე"
 
 #. content.xml
 msgid "Bring your own model. Keep your data. Know the ethics."
@@ -467,11 +467,11 @@ msgstr ""
 
 #. content.xml
 msgid "08 🤝 PRODUCTIVITY & COLLABORATION"
-msgstr ""
+msgstr "08 🤝 პროდუქტიულობა და კოლაბორაცია"
 
 #. content.xml
 msgid "Work together in real time"
-msgstr ""
+msgstr "იმუშავეთ ერთად რეალურ დროში"
 
 #. content.xml
 msgid ""

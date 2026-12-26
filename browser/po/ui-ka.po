@@ -8,12 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-20 12:42+0000\n"
+"PO-Revision-Date: 2026-12-26 09:05+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
 "online/collabora-ui/ka/>\n"
-"Language: \n"
+"Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -604,7 +604,7 @@ msgstr "საბაზისო URL"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:835
 msgid "Image size"
-msgstr ""
+msgstr "გამოსახულების ზომა"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:836
 msgid "Request timeout"
@@ -632,7 +632,7 @@ msgstr ""
 #: src/control/Control.NotebookbarImpress.js:896
 #: src/control/Control.NotebookbarWriter.js:1927
 msgid "Dark Mode"
-msgstr ""
+msgstr "მუქი რეჟიმი"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:845
 msgid "Automatic Spell Checking"
@@ -982,7 +982,7 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1786
 msgid "Upload Extension"
-msgstr ""
+msgstr "გაფართოების ატვირთვა"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1793
 msgid "Security policies"
@@ -1220,9 +1220,8 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3678
 #: admin/src/integrator/AdminIntegratorSettings.ts:6079
-#, fuzzy
 msgid "Document Signing"
-msgstr "დოკუმენტის მორგება"
+msgstr "დოკუმენტის ხელმოწერა"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3682
 msgid ""
@@ -1550,7 +1549,7 @@ msgstr "API URL"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5463
 msgid "Authentication key"
-msgstr ""
+msgstr "ავთენტიკაციის გასაღები"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5505
 msgid "Set up on this server."
@@ -2153,9 +2152,8 @@ msgid "Remove"
 msgstr "წაშლა"
 
 #: src/canvas/sections/CommentSection.ts:1395
-#, fuzzy
 msgid "Remove Thread"
-msgstr "დისკუსიის გადაჭრა"
+msgstr "დისკუსიის წაშლა"
 
 #: src/canvas/sections/CommentSection.ts:1402
 msgid "Resolve"
@@ -2513,9 +2511,8 @@ msgid "Chat messages"
 msgstr "ჩატის შეტყობინებები"
 
 #: src/control/Control.AIChatSidebar.ts:954
-#, fuzzy
 msgid "AI generated image"
-msgstr "გენერირებული გამოსახულება"
+msgstr "ხი-ის მიერ გენერირებული გამოსახულება"
 
 #: src/control/Control.AIChatSidebar.ts:993
 #: src/control/Control.SlideImportPane.tsx:1572
@@ -2735,7 +2732,7 @@ msgstr ""
 #: src/control/Control.AIChatSidebar.ts:1538
 #: src/control/Control.AIChatSidebar.ts:2243
 msgid "Cancel delete"
-msgstr ""
+msgstr "წაშლის გაუქმება"
 
 #: src/control/Control.AIChatSidebar.ts:1634
 msgid "You have reached the maximum of {0} saved prompts."
@@ -2836,7 +2833,6 @@ msgid "Sanity check data"
 msgstr ""
 
 #: src/control/Control.AIChatSidebar.ts:2524
-#, fuzzy
 msgid "Create a formula"
 msgstr "ფორმულის შექმნა"
 
@@ -3086,11 +3082,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/control/Control.AIChatSidebar.ts:3374
-#, fuzzy
 msgid "delete %n slide"
 msgid_plural "delete %n slides"
-msgstr[0] "გნებავთ %n სლაიდის წაშლა?"
-msgstr[1] "გნებავთ %n სლაიდის წაშლა?"
+msgstr[0] "%n სლაიდის წაშლა"
+msgstr[1] "%n სლაიდის წაშლა"
 
 #: src/control/Control.AIChatSidebar.ts:3379
 msgid "duplicate %n slide"
@@ -3129,10 +3124,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/control/Control.AIChatSidebar.ts:3413
-#, fuzzy
 msgid "generate %n image"
 msgid_plural "generate %n images"
-msgstr[0] "გენერირებული გამოსახულება"
+msgstr[0] "%n გამოსახულების გენერაცია"
+msgstr[1] "%n გამოსახულების გენერაცია"
 
 #: src/control/Control.AIChatSidebar.ts:3421
 msgid "run %n document command"
@@ -3282,7 +3277,7 @@ msgstr ""
 
 #: src/control/Control.AIChatSidebar.ts:4410
 msgid "Slide title"
-msgstr ""
+msgstr "სლაიდის სათაური"
 
 #: src/control/Control.AIChatSidebar.ts:4422
 msgid "What this slide should cover"
@@ -3602,7 +3597,7 @@ msgstr ""
 
 #: src/control/Control.CleanupSidebar.ts:224
 msgid "High-resolution images"
-msgstr ""
+msgstr "მაღალი გარჩევადობის გამოსახულებები"
 
 #: src/control/Control.CleanupSidebar.ts:230
 msgid "Cropped images"
@@ -3627,7 +3622,7 @@ msgstr ""
 
 #: src/control/Control.CleanupSidebar.ts:252
 msgid "For sharing"
-msgstr ""
+msgstr "გაზიარებისთვის"
 
 #: src/control/Control.CleanupSidebar.ts:254
 msgid "Speaker notes"
@@ -3684,7 +3679,6 @@ msgid "Fix %1"
 msgstr "%1-ის გასწორება"
 
 #: src/control/Control.CleanupSidebar.ts:558
-#, fuzzy
 msgid "Master slide"
 msgstr "მთავარი სლაიდი"
 
@@ -4013,7 +4007,7 @@ msgstr ""
 
 #: src/control/Control.BackstageView.ts:1396
 msgid "Export Document"
-msgstr ""
+msgstr "დოკუმენტის გატანა"
 
 #: src/control/Control.BackstageView.ts:1397
 msgid "export your documents in different formats"
@@ -4213,9 +4207,8 @@ msgid "Templates you add will appear here and in New."
 msgstr ""
 
 #: src/control/backstage/MyTemplatesView.tsx:183
-#, fuzzy
 msgid "Search my templates"
-msgstr "შაბლონების ძებნა"
+msgstr "ჩემი შაბლონების ძებნა"
 
 #: src/control/backstage/MyTemplatesView.tsx:192
 msgid "No templates yet"
@@ -5144,7 +5137,7 @@ msgstr "სერბეთი"
 
 #: src/control/Control.ESignature.ts:188
 msgid "Russian Federation"
-msgstr ""
+msgstr "რუსეთი"
 
 #: src/control/Control.ESignature.ts:189
 msgid "Saudi Arabia"
@@ -5383,7 +5376,6 @@ msgstr ""
 #: src/control/Control.NotebookbarCalc.js:333
 #: src/control/Control.NotebookbarImpress.js:424
 #: src/control/Control.NotebookbarWriter.js:377
-#, fuzzy
 msgid "Export as"
 msgstr "გატანა, როგორც"
 
@@ -5566,7 +5558,7 @@ msgstr "ბიბლიოგრაფიის დამატება"
 #: src/control/Control.Menubar.ts:402
 #: src/control/Notebookbar.WriterReferencesTab.ts:262
 msgid "Refresh Citations"
-msgstr ""
+msgstr "ციტატების განახლება"
 
 #: src/control/Control.Menubar.ts:403
 #: src/control/Notebookbar.WriterReferencesTab.ts:279
@@ -5637,7 +5629,7 @@ msgstr "ფორუმი"
 #: src/control/Control.Menubar.ts:885 src/control/Control.Menubar.ts:1212
 #: src/control/Control.NotebookbarWriter.js:581
 msgid "Report an Issue"
-msgstr ""
+msgstr "ანგარიში პრობლემის შესახებ"
 
 #: src/control/Control.Menubar.ts:492 src/control/Control.Menubar.ts:713
 #: src/control/Control.Menubar.ts:887 src/control/Control.Menubar.ts:1214
@@ -5801,9 +5793,8 @@ msgid "More highlights..."
 msgstr "მეტი გამოკვეთა..."
 
 #: src/control/Control.Menubar.ts:1078
-#, fuzzy
 msgid "Top/Bottom Rules..."
-msgstr "ზედას/ქვედას წესები"
+msgstr "ზედას/ქვედას წესები..."
 
 #: src/control/Control.Menubar.ts:1079
 #: src/control/jsdialog/Definitions.Menu.ts:2020
@@ -5886,9 +5877,8 @@ msgid "Menu"
 msgstr "მენიუ"
 
 #: src/control/Control.Menubar.ts:2381
-#, fuzzy
 msgid "Use Compact View"
-msgstr "კომპაქტური ხედი"
+msgstr "კომპაქტური ხედის გამოყენება"
 
 #: src/control/Control.Menubar.ts:2383
 msgid "Use Tabbed View"
@@ -5929,7 +5919,7 @@ msgstr ""
 
 #: src/control/Control.MobileWizardBuilder.js:621
 msgid "Background Color"
-msgstr ""
+msgstr "ფონის ფერი"
 
 #: src/control/Control.MobileWizardBuilder.js:623
 msgid "Gradient Start"
@@ -5944,9 +5934,8 @@ msgid "Navigation"
 msgstr "ნავიგაცია"
 
 #: src/control/Control.NavigatorPanel.ts:156
-#, fuzzy
 msgid "Close Navigation"
-msgstr "ნავიგაცია სლაიდებში"
+msgstr "ნავიგაციის დახურვა"
 
 #: src/control/Control.NavigatorPanel.ts:266
 msgid "Results"
@@ -6101,7 +6090,7 @@ msgstr "ცხრილის მორგება"
 #: src/control/Notebookbar.CalcTableTab.ts:204
 #: src/control/Notebookbar.TableDesignTabBase.ts:106
 msgid "Header Row"
-msgstr ""
+msgstr "თავსართის მწკრივი"
 
 #: src/control/Notebookbar.CalcTableTab.ts:219
 #: src/control/Notebookbar.TableDesignTabBase.ts:123
@@ -6120,9 +6109,8 @@ msgstr "რიგრიგობით გადასვლა"
 
 #: src/control/Notebookbar.CalcTableTab.ts:279
 #: src/control/Notebookbar.TableDesignTabBase.ts:186
-#, fuzzy
 msgid "First Column"
-msgstr "ბოლო სვეტი"
+msgstr "პირველი სვეტი"
 
 #: src/control/Notebookbar.CalcTableTab.ts:295
 #: src/control/Notebookbar.TableDesignTabBase.ts:203
@@ -6323,9 +6311,8 @@ msgstr ""
 
 #: src/control/Control.NotebookbarBuilder.js:198
 #: src/control/Control.NotebookbarBuilder.js:570
-#, fuzzy
 msgid "Unsaved changes. Save"
-msgstr "შეუნახავი ცვლილებები."
+msgstr "შეუნახავი ცვლილებები. შენახვა"
 
 #: src/control/Control.NotebookbarBuilder.js:246
 msgid "Click to expand"
@@ -6361,9 +6348,8 @@ msgstr "ფაილი"
 
 #: src/control/Control.NotebookbarCalc.js:48
 #: src/control/Control.NotebookbarDraw.js:1336
-#, fuzzy
 msgid "Page Layout"
-msgstr "განლაგების შეცვლა"
+msgstr "გვერდის განლაგება"
 
 #: src/control/Control.NotebookbarCalc.js:54
 msgid "Formulas"
@@ -6967,7 +6953,6 @@ msgid "Spacing & Color"
 msgstr ""
 
 #: src/control/Control.NotebookbarImpress.js:1696
-#, fuzzy
 msgid "Import Slides"
 msgstr "სლაიდების შემოტანა"
 
@@ -6984,9 +6969,8 @@ msgid "This Presentation"
 msgstr "ეს პრეზენტაცია"
 
 #: src/control/Control.NotebookbarImpress.js:2087
-#, fuzzy
 msgid "Presentation Templates"
-msgstr "პრეზენტაციის შაბლონი"
+msgstr "პრეზენტაციის შაბლონები"
 
 #: src/control/Control.NotebookbarImpress.js:2157
 msgid "Slide Size"
@@ -7073,7 +7057,7 @@ msgstr ""
 
 #: src/control/Control.NotebookbarWriter.js:2721
 msgid "Element Categories"
-msgstr ""
+msgstr "ელემენტის კატეგორიები"
 
 #: src/control/Control.ContextToolbar.ts:220
 msgid "Switch to Editing"
@@ -7219,9 +7203,8 @@ msgid "Linked to the presentation %1, disconnected"
 msgstr ""
 
 #: src/control/Control.PartsPreview.js:1559
-#, fuzzy
 msgid "Linked to the presentation %1"
-msgstr "მიბმული პრეზენტაცია %1"
+msgstr "მიბმულია პრეზენტაციაზე %1"
 
 #: src/control/Control.PartsPreview.js:1564
 msgid "Linked to the slides outside the sections of %1, which is missing"
@@ -7271,9 +7254,8 @@ msgid "Rename Section"
 msgstr "სექციის სახელის გადარქმევა"
 
 #: src/control/Control.PartsPreview.js:2276
-#, fuzzy
 msgid "Remove Section"
-msgstr "სექციის სახელის გადარქმევა"
+msgstr "სექციის წაშლა"
 
 #: src/control/Control.PartsPreview.js:2284
 msgid "Remove Section & Slides"
@@ -7444,7 +7426,7 @@ msgstr ""
 
 #: src/control/Control.SlideImportPane.tsx:1048
 msgid "Choose file…"
-msgstr ""
+msgstr "ფაილის არჩევა…"
 
 #: src/control/Control.SlideImportPane.tsx:1056
 msgid "Try again"
@@ -7480,14 +7462,12 @@ msgid "Insert {0} from {1}"
 msgstr ""
 
 #: src/control/Control.SlideImportPane.tsx:1180
-#, fuzzy
 msgid "Insert 1 slide"
-msgstr "სლაიდების ჩასმა"
+msgstr "1 სლაიდის ჩასმა"
 
 #: src/control/Control.SlideImportPane.tsx:1181
-#, fuzzy
 msgid "Insert {0} slides"
-msgstr "სლაიდების ჩასმა"
+msgstr "{0} სლაიდის ჩასმა"
 
 #: src/control/Control.SlideImportPane.tsx:1237
 msgid "How the section goes in"
@@ -7512,7 +7492,7 @@ msgstr ""
 #: src/control/Control.SlideImportPane.tsx:1310
 #: src/control/Control.SlideImportPane.tsx:2141
 msgid "{0} slides"
-msgstr ""
+msgstr "{0} სლაიდი"
 
 #: src/control/Control.SlideImportPane.tsx:1317
 msgid "Inserts at the end"
@@ -7528,7 +7508,7 @@ msgstr "ფაილის გახსნა..."
 
 #: src/control/Control.SlideImportPane.tsx:1323
 msgid "Inserting slides..."
-msgstr ""
+msgstr "სლაიდების ჩასმა..."
 
 #: src/control/Control.SlideImportPane.tsx:1408
 msgid "Import slides"
@@ -7591,7 +7571,7 @@ msgstr ""
 
 #: src/control/Control.SlideImportPane.tsx:1672
 msgid "{0} picked"
-msgstr ""
+msgstr "არჩეულია {0}"
 
 #: src/control/Control.SlideImportPane.tsx:1693
 msgid "Actions for {0}"
@@ -7731,11 +7711,11 @@ msgstr ""
 
 #: src/control/Control.SlideLinkCompare.tsx:311
 msgid "Stay"
-msgstr ""
+msgstr "დარჩენა"
 
 #: src/control/Control.SlideLinkCompare.tsx:312
 msgid "Leave"
-msgstr ""
+msgstr "გასვლა"
 
 #: src/control/Control.SlideLinkCompare.tsx:382
 msgid "1 change has no decision yet. Decide it before you apply."
@@ -7826,9 +7806,8 @@ msgid "Slides with changes"
 msgstr ""
 
 #: src/control/Control.SlideLinkCompare.tsx:861
-#, fuzzy
 msgid "Compare presentations"
-msgstr "პრეზენტაციების განახლება"
+msgstr "პრეზენტაციების შედარება"
 
 #: src/control/Control.SlideLinkCompare.tsx:878
 #: src/slideshow/PresenterConsole.js:43
@@ -7836,7 +7815,6 @@ msgid "Exit"
 msgstr "გასვლა"
 
 #: src/control/Control.SlideLinkCompare.tsx:886
-#, fuzzy
 msgid "This presentation"
 msgstr "ეს პრეზენტაცია"
 
@@ -7863,7 +7841,7 @@ msgstr "ყველას განახლება"
 
 #: src/control/Control.SlideLinkCompare.tsx:934
 msgid "Comparing"
-msgstr ""
+msgstr "მიმდინარეობს შედარება"
 
 #: src/control/Control.SlideLinkCompare.tsx:995
 msgid "Change {0} of {1}"
@@ -7871,7 +7849,7 @@ msgstr ""
 
 #: src/control/Control.SlideLinkCompare.tsx:1002
 msgid "Source: {0}"
-msgstr ""
+msgstr "წყარო: {0}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1010
 msgid "Slide {0} as the source holds it now"
@@ -7887,7 +7865,7 @@ msgstr ""
 
 #: src/control/Control.SlideLinkCompare.tsx:1108
 msgid "changed {0}"
-msgstr ""
+msgstr "შეიცვალა {0}"
 
 #: src/control/LinkedChapters.tsx:90
 msgid "Moved to {0}"
@@ -8121,7 +8099,7 @@ msgstr ""
 
 #: src/slideimport/SlideLinks.ts:968
 msgid "Compare"
-msgstr ""
+msgstr "შედარება"
 
 #: src/slideimport/SlideLinks.ts:1182
 msgid "Updating the slides of {0}..."
@@ -8223,9 +8201,8 @@ msgid ""
 msgstr ""
 
 #: src/slideimport/SlideLinks.ts:1705
-#, fuzzy
 msgid "Update slides"
-msgstr "სლაიდების შექმნა"
+msgstr "სლაიდების განახლება"
 
 #: src/slideimport/SlideLinks.ts:1708
 msgid "Update links"
@@ -8800,7 +8777,7 @@ msgstr ""
 
 #: src/control/Control.Zotero.js:528 src/control/Control.Zotero.js:748
 msgid "My Library"
-msgstr ""
+msgstr "ჩემი ბიბლიოთეკა"
 
 #: src/control/Control.Zotero.js:529
 msgid "Group Libraries"
@@ -8877,9 +8854,8 @@ msgid "Citations update failed"
 msgstr ""
 
 #: src/control/Control.Zotero.js:1488
-#, fuzzy
 msgid "Updating citations"
-msgstr "ციტირებები განახლდა"
+msgstr "ციტირებების განახლება"
 
 #: src/control/Control.Zotero.js:1538
 msgid "Unlinked citations"
@@ -8913,7 +8889,7 @@ msgstr ""
 
 #: src/control/HRuler.ts:1363
 msgid "Insert tabstop"
-msgstr ""
+msgstr "ტაბულაციის წერტილის ჩასმა"
 
 #: src/control/HRuler.ts:1371
 msgid "Delete tabstop"
@@ -9107,9 +9083,8 @@ msgid "started editing"
 msgstr "დაიწყო ჩასწორება"
 
 #: src/control/Permission.js:1287
-#, fuzzy
 msgid "{0} started editing"
-msgstr "დაიწყო ჩასწორება"
+msgstr "{0}-მა ჩასწორება დაიწყო"
 
 #: src/control/Permission.js:1297
 msgid ""
@@ -9128,7 +9103,7 @@ msgstr ""
 
 #: src/control/Permission.js:1344
 msgid "Continue editing"
-msgstr ""
+msgstr "ჩასწორების გაგრძელება"
 
 #: src/control/Permission.js:1344
 msgid "Continue read only"
@@ -9183,9 +9158,8 @@ msgid "Title Only"
 msgstr "მხოლოდ, სათაური"
 
 #: src/control/Styles.js:23 src/control/jsdialog/Definitions.Menu.ts:2344
-#, fuzzy
 msgid "Blank Slide"
-msgstr "სლაიდის მიბმის გაუქმება"
+msgstr "ცარიელი სლაიდი"
 
 #: src/control/Styles.js:24 src/control/jsdialog/Definitions.Menu.ts:2349
 msgid "Centered Text"
@@ -9553,7 +9527,7 @@ msgstr ""
 
 #: src/control/jsdialog/Definitions.Menu.ts:1886
 msgid "Compact"
-msgstr ""
+msgstr "კომპაქტური"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1930
 msgid "This user"
@@ -9801,7 +9775,7 @@ msgstr ""
 #: src/control/jsdialog/Widget.ColorPicker.ts:79
 #: src/control/jsdialog/Widget.ColorPicker.ts:192
 msgid "Unknown color"
-msgstr ""
+msgstr "უცნობი ფერი"
 
 #: src/control/jsdialog/Widget.ColorPicker.ts:272
 msgid "No fill"
@@ -9899,7 +9873,7 @@ msgstr "ზედა: {top}"
 
 #: src/control/jsdialog/Widget.PageMarginEntry.ts:190
 msgid "Left: {left}"
-msgstr ""
+msgstr "მარცხნივ {left}"
 
 #: src/control/jsdialog/Widget.PageMarginEntry.ts:200
 msgid "Bottom: {bottom}"
@@ -10152,7 +10126,7 @@ msgstr ""
 
 #: src/app/Socket.ts:2396
 msgid "Unsupported version."
-msgstr ""
+msgstr "მხარდაუჭერელი ვერსია."
 
 #: src/app/Socket.ts:2397
 msgid "Unsupported server version."
@@ -10255,11 +10229,10 @@ msgid "Delete pages"
 msgstr "გვერდების წაშლა"
 
 #: src/docdispatcher.ts:1218
-#, fuzzy
 msgid "Delete %n page?"
 msgid_plural "Delete %n pages?"
-msgstr[0] "გნებავთ %n სლაიდის წაშლა?"
-msgstr[1] "გნებავთ %n სლაიდის წაშლა?"
+msgstr[0] "გნებავთ %n გვერდის წაშლა?"
+msgstr[1] "გნებავთ %n გვერდის წაშლა?"
 
 #: src/docstate.ts:185 src/layer/tile/CanvasTileLayer.js:704
 msgid "Theme colors"
@@ -10267,16 +10240,15 @@ msgstr "თემის ფერები"
 
 #: src/docstate.ts:186 src/layer/tile/CanvasTileLayer.js:705
 msgid "Document colors"
-msgstr ""
+msgstr "დოკუმენტის ფერები"
 
 #: src/docstatefunctions.js:272
 msgid ", cluster configuration error: mis-matching serverid"
 msgstr ""
 
 #: src/dom/NotebookbarAccessibility.js:353
-#, fuzzy
 msgid "{0} tab selected"
-msgstr "{0} მონიშვნა მოიხსნა"
+msgstr "მონიშნულია {0} ჩანართი"
 
 #: src/errormessages.ts:17
 msgid "No disk space left."
@@ -10502,9 +10474,8 @@ msgstr "სლაიდი"
 
 #: src/layer/marker/A11yTextInput.js:163
 #: src/layer/marker/A11yTextInput.js:2386
-#, fuzzy
 msgid "{0} selected"
-msgstr "{0} მონიშვნა მოიხსნა"
+msgstr "{0} მონიშნულია"
 
 #: src/layer/marker/A11yTextInput.js:569
 #: src/layer/marker/A11yTextInput.js:1335
@@ -10572,9 +10543,8 @@ msgid "Row {0} through {1}"
 msgstr ""
 
 #: src/layer/marker/A11yTextInput.js:2295
-#, fuzzy
 msgid "Row {0}"
-msgstr "ახლა: {0}"
+msgstr "მწკრივი: {0}"
 
 #: src/layer/marker/A11yTextInput.js:2303
 msgid "Column {0} through {1}"
@@ -10618,11 +10588,11 @@ msgstr "ადგილმჭერი"
 
 #: src/layer/marker/TextInput.js:664
 msgid "Drop-down list"
-msgstr ""
+msgstr "ჩამოსაშლელი სია"
 
 #: src/layer/marker/TextInput.js:666
 msgid "Combo box"
-msgstr ""
+msgstr "ველი სიით"
 
 #: src/layer/marker/TextInput.js:672
 msgid "Content control"
@@ -11043,9 +11013,8 @@ msgstr ""
 
 #: src/slideshow/PresenterConsole.js:1229
 #: src/slideshow/SlideShowPresenter.ts:1089
-#, fuzzy
 msgid "Enable Animations"
-msgstr "ანიმაციების გამორთვა"
+msgstr "ანიმაციების ჩართვა"
 
 #: src/slideshow/PresenterConsole.js:1641
 msgid "Slide {0} of {1}"

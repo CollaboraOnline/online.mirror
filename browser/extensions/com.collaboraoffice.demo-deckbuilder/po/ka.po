@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: com.collaboraoffice.demo-deckbuilder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:26+0000\n"
-"PO-Revision-Date: 2026-12-18 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 03:22+0000\n"
 "Last-Translator: Temuri Doghonadze "
 "<norwayfun@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/collabora-"
@@ -22,7 +22,7 @@ msgstr "სლაიდების აგება"
 
 #: index.html:189
 msgid "Choose a theme"
-msgstr ""
+msgstr "აირჩიეთ თემა"
 
 #: index.html:38
 msgid "Choose theme..."
@@ -52,6 +52,8 @@ msgstr "ოკეანე"
 msgid ""
 "Outline (# title, - bullet, indent to nest, **bold**, *italic*, ~~strike~~):"
 msgstr ""
+"გეგმა (# სათაური, - სიის პუნქტი, შეწევა ჩალაგებისთვის, **სქელი**, *კურსივი*, "
+"~~გადახაზული~~):"
 
 #: themes.html:29
 msgid "Plum"
@@ -64,13 +66,13 @@ msgstr "ქვიშა"
 #: index.html:211
 msgid "built %1 slide, now %2 in total"
 msgid_plural "built %1 slides, now %2 in total"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "აგებულია %1 სლაიდი. ახლა სულ %2"
+msgstr[1] "აგებულია %1 სლაიდი. ახლა სულ %2"
 
 #: index.html:43
 msgid "nothing to preview yet"
-msgstr ""
+msgstr "ჯერ დასათვალიერებელი არაფერია"
 
 #: index.html:205
 msgid "the outline is empty"
-msgstr ""
+msgstr "გეგმა ცარიელია"

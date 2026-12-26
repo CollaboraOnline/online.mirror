@@ -8,4 +8,22 @@
     <string name="rate_now">ახლა შეფასება</string>
     <string name="view_only">მხოლოდ დათვალიერება</string>
     <string name="all_files_access_grant">წვდომის დაშვება</string>
+    <string name="edit_copy">ასლის ჩასწორება</string>
+    <string name="ask_for_convert_odf">ფაილის ფორმატის დადასტუება</string>
+    <string name="use_odf">ODF ფორმატის გამოყენება</string>
+    <string name="use_text">ტექსტური ფორმატის გამოყენება</string>
+    <string name="webview_too_old_title">საჭიროა ვებხედის განახლება</string>
+    <string name="webview_update">განახლების შესწორება</string>
+    <string name="storage_permission_required">საჭიროა წვდომა საცავთან</string>
+    <string name="do_not_ask_again">აღარ მკითხო</string>
+    <string name="failed_to_insert_image">გამოსახულების ჩასმა ჩავარდა</string>
+    <string name="cannot_open_file_chooser">ფაილის ამრჩევის გახსნა შეუძლებელია</string>
+    <string name="cant_open_the_document">დოკუმენტის გახსნა შეუძლებელია</string>
+    <string name="all_files_access_title">გაიხსნა, მხოლოდ, წაკითხვის რეჟიმში</string>
+    <string name="rate_our_app_title">მადლობა, რომ იყენებთ %1$s-ს!</string>
+    <string name="failed_to_load_file">ჩასატვირთი ფაილის დადგენა შეუძლებელია</string>
+    <string name="failed_to_save_file">ფაილის ცვლილებების შენახვა შეუძლებელია</string>
+    <string name="preparing_for_the_first_start_after_an_update">განახლების შემდეგ პირველი გაშვების მომზადება.</string>
+    <string name="ask_for_copy">ეს დოკუმენტი, მხოლოდ, წაკითხვადია. გნებავთ მისი ასლის შექმნა ჩასწორებისთვის?</string>
+    <string name="temp_file_saving_disabled">გაზიარებულია, როგორც, მხოლოდ, წაკითხვადი წყარო აპის მიერ. ცვლილებების შესატანად გამოიყენეთ \'ასლის ჩასწორება\'.</string>
 </resources>
