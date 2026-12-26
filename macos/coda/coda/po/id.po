@@ -3,16 +3,16 @@ msgstr ""
 "Project-Id-Version: coolwsd 25.04.7.3\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 15:27+0200\n"
-"PO-Revision-Date: 2026-01-01 17:01+0000\n"
-"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 03:22+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/collabora-"
-"online/collabora-office-macos-app/id/>\n"
+"online/desktop-apps/collabora-office-macos-app/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "1UK-8n-QPP.title"
 msgid "Customize Toolbar…"
@@ -206,12 +206,12 @@ msgstr "Salin"
 #. Window title of a further view of an open document; %1$@ is the document's name, %2$d the number of the view
 #, objc-format
 msgid "%1$@ (view %2$d)"
-msgstr ""
+msgstr "%1$@ (tampilan %2$d)"
 
 #. Alert when a download from a cloud account window fails; %1$@ is the file name, %2$@ the reason macOS gives
 #, objc-format
 msgid "%1$@ could not be downloaded. %2$@"
-msgstr ""
+msgstr "%1$@ tidak dapat diunduh. %2$@"
 
 #. Notice above the server's own editor; %1$@ is the server's host name, %2$@ the name of this app
 #, objc-format
@@ -220,11 +220,14 @@ msgid ""
 "own editor. To edit documents from %1$@ in %2$@, ask the server's "
 "administrator to allow that (client_document_loading.enable in coolwsd.xml)."
 msgstr ""
+"%1$@ tidak mengizinkan pengeditan di %2$@, sehingga dokumen dibuka di editor "
+"milik server. Untuk mengedit dokumen dari %1$@ di %2$@, minta administrator "
+"server untuk mengizinkannya (client_document_loading.enable di coolwsd.xml)."
 
 #. Alert when a cloud account's address redirects elsewhere; %1$@ is the account's address, %2$@ the address it redirected to
 #, objc-format
 msgid "%1$@ redirected to %2$@, so the account was not opened."
-msgstr ""
+msgstr "%1$@ dialihkan ke %2$@, sehingga akun tidak dibuka."
 
 #. Notice above the server's own editor; %1$@ is the server's host name, %2$@ the name of this app
 #, objc-format
@@ -232,40 +235,39 @@ msgid ""
 "%1$@ runs a version of Collabora Office for Web that does not support editing in "
 "%2$@, so the document is open in the server's own editor."
 msgstr ""
+"%1$@ menjalankan versi Collabora Office for Web yang tidak mendukung "
+"pengeditan di %2$@, sehingga dokumen dibuka di editor milik server."
 
 #. Text of the dialog that asks for a login; %@ is the server's host name
 #, objc-format
 msgid "%@ asks for a user name and password."
-msgstr ""
+msgstr "%@ meminta nama pengguna dan kata sandi."
 
 #. Title of the alert when a cloud account's address redirects elsewhere
 msgid "Account not opened"
-msgstr ""
+msgstr "Akun tidak dibuka"
 
 #. Title of the alert when a cloud account window does not open an address in the browser
 msgid "Address not opened"
-msgstr ""
+msgstr "Alamat tidak dibuka"
 
 #. Folder access panel button
 msgid "Allow Access"
-msgstr ""
+msgstr "Izinkan Akses"
 
 #. Button of the dialog that asks for a login
 msgid "Cancel"
-msgstr ""
+msgstr "Batal"
 
 #. Title of the page shown instead of a document that could not be opened from a server
 msgid "Cannot open remote document"
-msgstr ""
+msgstr "Tidak dapat membuka dokumen jarak jauh"
 
 #. Title of the alert when the editor closed before its changes reached the server
 msgid "Changes not saved"
-msgstr ""
+msgstr "Perubahan tidak disimpan"
 
 #. The button that hides the notice that says why the server's own editor is shown
-#, fuzzy
-#| msgctxt "DVo-aG-piG.title"
-#| msgid "Close"
 msgid "Close"
 msgstr "Tutup"
 
@@ -273,72 +275,71 @@ msgstr "Tutup"
 #, objc-format
 msgid "Content from another site, shown on %@, asked to open a window."
 msgstr ""
+"Konten dari situs lain, yang ditampilkan di %@, meminta untuk membuka "
+"jendela."
 
 #. %@ is the server's address
 #, objc-format
 msgid "Could not open the document from %@."
-msgstr ""
+msgstr "Tidak dapat membuka dokumen dari %@."
 
 #. %@ is an error message
 #, objc-format
 msgid "Details: %@"
-msgstr ""
+msgstr "Detail: %@"
 
 #. Title of the alert when a cloud account window does not open a document in its editor frame
 msgid "Document not opened"
-msgstr ""
+msgstr "Dokumen tidak dibuka"
 
 #. Button under the notice that says why the server's own editor is shown
 msgid "Don't show again"
-msgstr ""
+msgstr "Jangan tampilkan lagi"
 
 #. Title of the alert when a download from a cloud account window fails
 msgid "Download failed"
-msgstr ""
+msgstr "Pengunduhan gagal"
 
 #. Title of the alert when a cloud account window refuses a download from another site
 msgid "Download not saved"
-msgstr ""
+msgstr "Unduhan tidak disimpan"
 
 #. Shown over a new cloud account window that only downloads a file; %@ is the file name
 #, objc-format
 msgid "Downloading %@..."
-msgstr ""
+msgstr "Mengunduh %@..."
 
 #. Help menu
 msgid "Forum"
-msgstr ""
+msgstr "Forum"
 
 #. Help menu
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Pintasan Keyboard"
 
 #. Help menu
 msgid "Latest Updates"
-msgstr ""
+msgstr "Pembaruan Terbaru"
 
 #. About panel
 msgid "License Information"
-msgstr ""
+msgstr "Informasi Lisensi"
 
 #. Toolbar button that opens a new document
-#, fuzzy
-#| msgctxt "Was-JA-tGl.title"
-#| msgid "New"
 msgid "New"
 msgstr "Baru"
 
 #. In the dialog that asks for a login over http
 msgid "Not secure: the connection is not encrypted."
-msgstr ""
+msgstr "Tidak aman: koneksi tidak dienkripsi."
 
 #. Title of the alert when the user closes the sign-in window of a cloud account
 msgid "Not signed in"
-msgstr ""
+msgstr "Belum masuk"
 
 #. Button of the dialog that asks for a login
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #. Alert when a cloud account window refuses a download from another site; %@ is the account's address
 #, objc-format
@@ -346,53 +347,53 @@ msgid ""
 "Only downloads from %@ and its COOL server are saved. This one came from "
 "another site."
 msgstr ""
+"Hanya unduhan dari %@ dan server COOL-nya yang disimpan. Unduhan ini berasal "
+"dari situs lain."
 
 #. Alert when a cloud account window does not open an address; %@ is its scheme, such as mailto
 #, objc-format
 msgid "Only web addresses open in the browser. This one starts with \"%@:\"."
 msgstr ""
+"Hanya alamat web yang dibuka di browser. Alamat ini diawali dengan \"%@:\"."
 
 #. Field in the dialog that asks for a login
 msgid "Password"
-msgstr ""
+msgstr "Kata sandi"
 
 #. Accessible name of the card that appears while the pointer rests on a document tab, read by screen readers and not shown on screen; %@ is the document's name
 #, objc-format
 msgid "Preview of %@"
-msgstr ""
+msgstr "Pratinjau %@"
 
 #. Help menu
 msgid "Report an Issue"
-msgstr ""
+msgstr "Laporkan Masalah"
 
 #. Button that saves the document on this computer
 msgid "Save Locally..."
-msgstr ""
+msgstr "Simpan Secara Lokal..."
 
 #. Help menu
-#, fuzzy
-#| msgctxt "snW-S8-Cw5.title"
-#| msgid "Show Toolbar"
 msgid "Show Tour"
-msgstr "Tampilkan Bilah Alat"
+msgstr "Tampilkan Tur"
 
 #. Title of the window for a sign-in at another site; %@ is the site's host name
 #, objc-format
 msgid "Sign in - %@"
-msgstr ""
+msgstr "Masuk - %@"
 
 #. Shown over a cloud account window while it waits for a login; %@ is the server's host name
 #, objc-format
 msgid "Signing in to %@..."
-msgstr ""
+msgstr "Masuk ke %@..."
 
 #. Error when the template of a new document is missing from the app
 msgid "Template not found."
-msgstr ""
+msgstr "Templat tidak ditemukan."
 
 #. Used when the account's address cannot be read, in an alert of the account window
 msgid "The account address"
-msgstr ""
+msgstr "Alamat akun"
 
 #. Alert when the editor closed before its changes reached the server
 msgid ""
@@ -400,44 +401,49 @@ msgid ""
 "are still here. Save them on this computer, then upload the file to the "
 "server."
 msgstr ""
+"Dokumen tertutup sebelum perubahan terbaru Anda sampai ke server. Perubahan "
+"tersebut masih tersimpan di sini. Simpan di komputer ini, lalu unggah berkas "
+"ke server."
 
 #. Alert when a cloud account window does not open a document; %@ is the account's address
 #, objc-format
 msgid "The document from %@ was not opened."
-msgstr ""
+msgstr "Dokumen dari %@ tidak dibuka."
 
 #. Alert when CODA's editor in a cloud account window asks for a new window; %@ is the account's address
 #, objc-format
 msgid ""
 "The editor asked to open a window, which a document from %@ cannot open yet."
 msgstr ""
+"Editor meminta untuk membuka jendela, yang belum dapat dibuka oleh dokumen "
+"dari %@."
 
 #. Reason in the alert that a document was not opened in a cloud account window
 msgid "The editor frame loaded a page from another site."
-msgstr ""
+msgstr "Frame editor memuat halaman dari situs lain."
 
 #. Reason in the alert that a document was not opened in a cloud account window
 msgid "The editor frame went to another site before CODA's editor could start."
-msgstr ""
+msgstr "Frame editor beralih ke situs lain sebelum editor CODA dapat dimulai."
 
 #. Reason in the alert that a document was not opened in a cloud account window
 msgid ""
 "The editor frame went to another site before the server's editor could start."
-msgstr ""
+msgstr "Frame editor beralih ke situs lain sebelum editor server dapat dimulai."
 
 #. Stands in for the name of a server that has no host name, in the notices that say why the server's own editor is shown
 msgid "The server"
-msgstr ""
+msgstr "Server"
 
 #. Alert when the user cancels a sign-in before the cloud account opens; %@ is the account's address
 #, objc-format
 msgid "The sign-in to %@ was cancelled, so the account was not opened."
-msgstr ""
+msgstr "Proses masuk ke %@ dibatalkan, sehingga akun tidak dibuka."
 
 #. Alert when the user closes a sign-in window after the cloud account opened; %@ is the account's address
 #, objc-format
 msgid "The sign-in to %@ was cancelled."
-msgstr ""
+msgstr "Proses masuk ke %@ dibatalkan."
 
 #. Folder access panel for the files a document links to
 #, objc-format
@@ -445,6 +451,8 @@ msgid ""
 "This document links to files the app may not read yet: %@. Choose the folder "
 "that holds them."
 msgstr ""
+"Dokumen ini menautkan ke berkas yang mungkin belum dapat dibaca aplikasi: "
+"%@. Pilih folder yang berisi berkas tersebut."
 
 #. Notice above the server's own editor; %1$@ is the server's host name, %2$@ the name of this app
 #, objc-format
@@ -453,35 +461,38 @@ msgid ""
 "is open in the server's own editor. To edit documents from %1$@ in %2$@, "
 "update your copy of %2$@."
 msgstr ""
+"Versi %2$@ ini terlalu lama untuk mengedit dokumen dari %1$@, sehingga "
+"dokumen dibuka di editor milik server. Untuk mengedit dokumen dari %1$@ di "
+"%2$@, perbarui salinan %2$@ Anda."
 
 #. Internal error when a document is not of the app's own kind
 msgid "Unexpected document class"
-msgstr ""
+msgstr "Kelas dokumen tidak terduga"
 
 #. File name of a document that has not been saved yet; it has to be valid as a file name
 msgid "Untitled"
-msgstr ""
+msgstr "Tanpa judul"
 
 #. Help menu
 msgid "User Manual"
-msgstr ""
+msgstr "Panduan Pengguna"
 
 #. Field in the dialog that asks for a login
 msgid "User name"
-msgstr ""
+msgstr "Nama pengguna"
 
 #. About panel
 msgid "View source revision"
-msgstr ""
+msgstr "Lihat revisi sumber"
 
 #. Title of the alert when a cloud account window refuses a new window
 msgid "Window not opened"
-msgstr ""
+msgstr "Jendela tidak dibuka"
 
 #. Name offered in the save panel for a file an extension made, when it has no name
 msgid "file"
-msgstr ""
+msgstr "berkas"
 
 #. Stands in for the address of a server that has none, in the message that a document could not be opened from it
 msgid "the Collabora Office for Web server"
-msgstr ""
+msgstr "server Collabora Office for Web"
