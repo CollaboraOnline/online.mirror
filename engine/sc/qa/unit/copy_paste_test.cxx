@@ -13,6 +13,7 @@
 #include <docuno.hxx>
 #include <com/sun/star/frame/Desktop.hpp>
 #include <com/sun/star/util/XCloseable.hpp>
+#include <comphelper/kit.hxx>
 #include <comphelper/propertysequence.hxx>
 #include <comphelper/servicehelper.hxx>
 #include <cppu/unotype.hxx>
@@ -1644,6 +1645,10 @@ void ScCopyPasteTest::testHtmlImportDataUrlIncompleteBase64()
 }
 
 void ScCopyPasteTest::testLocalDocumentCopiesExternalValue() {
+    // The Kit does not offer copied cells as images
+    if (comphelper::COKit::isActive())
+        return;
+
     // Given a local document, with a cell that reads a cell of another file:
     loadFromFile(u"fods/text-cell.fods");
     getScDoc()->SetString(
@@ -1668,6 +1673,10 @@ void ScCopyPasteTest::testLocalDocumentCopiesExternalValue() {
 }
 
 void ScCopyPasteTest::testRemoteDocumentCopiesNoExternalValue() {
+    // The Kit does not offer copied cells as images
+    if (comphelper::COKit::isActive())
+        return;
+
     // Given a document from a remote server, with a cell that reads a cell of another file:
     loadWithParams(
         createFileURL(u"fods/text-cell.fods"),

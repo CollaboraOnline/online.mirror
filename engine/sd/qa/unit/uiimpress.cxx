@@ -2690,6 +2690,10 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testSlidePasteSizeMismatch)
 
 CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testCopiedSlidesPasteFromTheirHtml)
 {
+    // The Kit does not offer copied slides as HTML
+    if (comphelper::COKit::isActive())
+        return;
+
     // Given a presentation with its first slide selected in the slide sorter:
     createSdImpressDoc("odp/4-3.odp");
     sd::slidesorter::controller::SlideSorterController& rSrcCtl
@@ -10296,6 +10300,10 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testSpellCheckPassesByHiddenObjects)
 
 CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testEffects3DDockOnTheDesktop)
 {
+    // The Kit shows the 3D effects in a dialog
+    if (comphelper::COKit::isActive())
+        return;
+
     // on the desktop the 3D effects are a docking window, and the view reaches its controls
     createSdImpressDoc();
     auto pImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());

@@ -10,6 +10,7 @@
 #include <test/bootstrapfixture.hxx>
 
 #include <com/sun/star/container/XNameAccess.hpp>
+#include <comphelper/kit.hxx>
 #include <osl/file.hxx>
 #include <rtl/bootstrap.hxx>
 #include <vcl/ImageTree.hxx>
@@ -127,7 +128,8 @@ CPPUNIT_TEST_FIXTURE(IconSizeTest, testSizeWithoutDrawing)
 
     // And its bitmap is drawn when it is asked for, at that size.
     CPPUNIT_ASSERT_EQUAL(aSize, aImage.GetBitmap().GetSizePixel());
-    CPPUNIT_ASSERT(fileExists(aCacheUrl));
+    if (!comphelper::COKit::isActive()) // the Kit does not cache drawn icons on disk
+        CPPUNIT_ASSERT(fileExists(aCacheUrl));
 }
 
 CPPUNIT_TEST_FIXTURE(IconSizeTest, testGraphicWithoutDrawing)
@@ -152,7 +154,8 @@ CPPUNIT_TEST_FIXTURE(IconSizeTest, testGraphicWithoutDrawing)
 
     // And the icon is drawn when the bitmap of the graphic is asked for, at that size.
     CPPUNIT_ASSERT_EQUAL(aSize, aGraphic.GetBitmap().GetSizePixel());
-    CPPUNIT_ASSERT(fileExists(aCacheUrl));
+    if (!comphelper::COKit::isActive()) // the Kit does not cache drawn icons on disk
+        CPPUNIT_ASSERT(fileExists(aCacheUrl));
 
     // And a graphic of an icon that the theme does not have is empty.
     const Graphic aMissing{ Image(StockImage::Yes, u"cmd/sc_nosuchicon.png"_ustr) };

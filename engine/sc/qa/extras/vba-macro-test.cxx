@@ -92,6 +92,10 @@ CPPUNIT_TEST_FIXTURE(VBAMacroTest, testSimpleCopyAndPaste)
 
 CPPUNIT_TEST_FIXTURE(VBAMacroTest, testMultiDocumentCopyAndPaste)
 {
+    // Each view has its own clipboard in the Kit by default
+    if (comphelper::COKit::isActive())
+        return;
+
     // Creates a new workbook (document) and copy-pastes values
     // between the documents.
 

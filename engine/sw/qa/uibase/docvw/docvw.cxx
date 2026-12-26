@@ -498,6 +498,10 @@ CPPUNIT_TEST_FIXTURE(Test, testClickBesideInlineImageFollowsPointer)
 
 CPPUNIT_TEST_FIXTURE(Test, testClickBesideTableRowWithChangeBarFollowsPointer)
 {
+    // The Kit does not set the row selection pointer
+    if (comphelper::COKit::isActive())
+        return;
+
     // Given a document with a table of one row and two columns, where the second cell has a
     // tracked insertion, so the row has a change bar left of the table:
     createSwDoc();

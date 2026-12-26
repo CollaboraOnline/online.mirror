@@ -283,6 +283,10 @@ CPPUNIT_TEST_FIXTURE(test::AccessibleTestBase, BasicTestFrameDialog)
  */
 CPPUNIT_TEST_FIXTURE(test::AccessibleTestBase, SpellingDialog)
 {
+    // The Kit creates no menu bar
+    if (comphelper::COKit::isActive())
+        return;
+
     // spell check depends on dictionary being available, so skip test if unavailable
     uno::Reference<linguistic2::XLinguServiceManager2> xLSM2
         = linguistic2::LinguServiceManager::create(m_xContext);
