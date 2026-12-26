@@ -8,12 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 16:26+0100\n"
-"PO-Revision-Date: 2026-12-18 21:12+0000\n"
+"PO-Revision-Date: 2026-12-23 19:23+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/sv/>\n"
-"Language: \n"
+"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -6505,7 +6505,7 @@ msgstr "Tjocklek:"
 
 #: src/control/Control.Notebookbar.js:1444
 msgid "Toolbar Layout"
-msgstr ""
+msgstr "Verktygsfältslayout"
 
 #: src/control/Control.NotebookbarBuilder.js:198
 #: src/control/Control.NotebookbarBuilder.js:570
@@ -7911,125 +7911,129 @@ msgstr "Saknas"
 
 #: src/control/Control.SlideLinkCompare.tsx:240
 msgid "1 change is no longer there to compare."
-msgstr ""
+msgstr "1 ändring finns inte längre kvar att jämföra."
 
 #: src/control/Control.SlideLinkCompare.tsx:242
 msgid "{0} changes are no longer there to compare."
-msgstr ""
+msgstr "{0} ändringar finns inte längre kvar att jämföra."
 
 #: src/control/Control.SlideLinkCompare.tsx:303
 msgid "Leave without applying?"
-msgstr ""
+msgstr "Lämna utan att verkställa?"
 
 #: src/control/Control.SlideLinkCompare.tsx:305
 msgid "The decision for 1 slide will be dropped, and no slide is updated."
-msgstr ""
+msgstr "Beslutet för 1 bild kommer att tas bort och ingen bild uppdateras."
 
 #: src/control/Control.SlideLinkCompare.tsx:307
 msgid "The decisions for {0} slides will be dropped, and no slide is updated."
-msgstr ""
+msgstr "Besluten för {0} bilder kommer att tas bort, och ingen bild uppdateras."
 
 #: src/control/Control.SlideLinkCompare.tsx:311
 msgid "Stay"
-msgstr ""
+msgstr "Stanna"
 
 #: src/control/Control.SlideLinkCompare.tsx:312
 msgid "Leave"
-msgstr ""
+msgstr "Lämna"
 
 #: src/control/Control.SlideLinkCompare.tsx:382
 msgid "1 change has no decision yet. Decide it before you apply."
 msgstr ""
+"1 ändring har ännu inget beslut. Ta ställning till den innan du verkställer."
 
 #: src/control/Control.SlideLinkCompare.tsx:384
 msgid "{0} changes have no decision yet. Decide them before you apply."
 msgstr ""
+"{0} ändringar väntar fortfarande på beslut. Ta beslut om dem innan du "
+"verkställer."
 
 #: src/control/Control.SlideLinkCompare.tsx:435
 msgid "Every slide has a decision already."
-msgstr ""
+msgstr "Varje bild innehåller redan ett beslut."
 
 #: src/control/Control.SlideLinkCompare.tsx:436
 msgid "1 more slide will be updated."
-msgstr ""
+msgstr "Ytterligare 1 bild kommer att uppdateras."
 
 #: src/control/Control.SlideLinkCompare.tsx:437
 msgid "{0} more slides will be updated."
-msgstr ""
+msgstr "{0} fler bilder kommer att uppdateras."
 
 #: src/control/Control.SlideLinkCompare.tsx:455
 msgid "Slide {0} will be kept as it is here."
-msgstr ""
+msgstr "Bild {0} kommer att behållas som den är här."
 
 #: src/control/Control.SlideLinkCompare.tsx:456
 msgid "Slide {0} will be removed."
-msgstr ""
+msgstr "Bild {0} kommer att tas bort."
 
 #: src/control/Control.SlideLinkCompare.tsx:457
 msgid "Slide {0} will be updated from the source."
-msgstr ""
+msgstr "Bild {0} kommer att uppdateras från källan."
 
 #: src/control/Control.SlideLinkCompare.tsx:464
 msgid "Slide {0}, will be kept"
-msgstr ""
+msgstr "Bild {0}, kommer att behållas"
 
 #: src/control/Control.SlideLinkCompare.tsx:467
 msgid "Slide {0}, will be removed"
-msgstr ""
+msgstr "Bild {0}, kommer att tas bort"
 
 #: src/control/Control.SlideLinkCompare.tsx:468
 msgid "Slide {0}, will be updated"
-msgstr ""
+msgstr "Bild {0}, kommer att uppdateras"
 
 #: src/control/Control.SlideLinkCompare.tsx:470
 msgid "Slide {0}, no longer in the source, not decided"
-msgstr ""
+msgstr "Bild {0}, finns inte längre i källan, inte bestämt"
 
 #: src/control/Control.SlideLinkCompare.tsx:471
 msgid "Slide {0}, changed here, not decided"
-msgstr ""
+msgstr "Bild {0}, ändrad här, inte bestämt"
 
 #: src/control/Control.SlideLinkCompare.tsx:479
-#, fuzzy
 msgid "Slide {0} of {1}."
-msgstr "Bild {0} av {1}"
+msgstr "Bild {0} av {1}."
 
 #: src/control/Control.SlideLinkCompare.tsx:482
 msgid "{0} decided, {1} left."
-msgstr ""
+msgstr "{0} bestämd, {1} kvar."
 
 #: src/control/Control.SlideLinkCompare.tsx:538
 msgid "Slide {0} was changed again. Decide again."
-msgstr ""
+msgstr "Bild {0} ändrades igen. Ta ställning på nytt."
 
 #: src/control/Control.SlideLinkCompare.tsx:557
 msgid ""
 "{0} no longer holds this slide. An update removes it from this presentation."
 msgstr ""
+"{0} har inte längre kvar den här bilden. En uppdatering tar bort den från "
+"den här presentationen."
 
 #: src/control/Control.SlideLinkCompare.tsx:577
 #: src/control/Control.SlideLinkCompare.tsx:589
 msgid "Loading the source slide..."
-msgstr ""
+msgstr "Laddar källbilden..."
 
 #: src/control/Control.SlideLinkCompare.tsx:578
 #: src/control/Control.SlideLinkCompare.tsx:629
 #: src/control/Control.SlideLinkCompare.tsx:686
 msgid "The picture of the source slide is not available."
-msgstr ""
+msgstr "Bilden av källbilden är inte tillgänglig."
 
 #: src/control/Control.SlideLinkCompare.tsx:839
 msgid "Apply is available once every change has a decision."
 msgstr ""
+"”Verkställ” blir tillgängligt när ett beslut har fattats för varje ändring."
 
 #: src/control/Control.SlideLinkCompare.tsx:855
 msgid "Slides with changes"
-msgstr ""
+msgstr "Bildspel med ändringar"
 
 #: src/control/Control.SlideLinkCompare.tsx:861
-#, fuzzy
 msgid "Compare presentations"
-msgstr "Uppdatera presentationer"
+msgstr "Jämför presentationer"
 
 #: src/control/Control.SlideLinkCompare.tsx:878
 #: src/slideshow/PresenterConsole.js:43
@@ -8037,17 +8041,16 @@ msgid "Exit"
 msgstr "Avsluta"
 
 #: src/control/Control.SlideLinkCompare.tsx:886
-#, fuzzy
 msgid "This presentation"
 msgstr "Denna presentation"
 
 #: src/control/Control.SlideLinkCompare.tsx:892
 msgid "Decision for this slide"
-msgstr ""
+msgstr "Beslut för denna bild"
 
 #: src/control/Control.SlideLinkCompare.tsx:904
 msgid "Keep mine"
-msgstr ""
+msgstr "Behåll min"
 
 #: src/control/Control.SlideLinkCompare.tsx:913
 #: src/control/Control.Zotero.js:257 src/control/Control.Zotero.js:454
@@ -8064,37 +8067,35 @@ msgstr "Uppdatera alla"
 
 #: src/control/Control.SlideLinkCompare.tsx:934
 msgid "Comparing"
-msgstr ""
+msgstr "Jämför"
 
 #: src/control/Control.SlideLinkCompare.tsx:995
 msgid "Change {0} of {1}"
-msgstr ""
+msgstr "Ändring {0} av {1}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1002
 msgid "Source: {0}"
-msgstr ""
+msgstr "Källa: {0}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1010
 msgid "Slide {0} as the source holds it now"
-msgstr ""
+msgstr "Bild {0}, så som källan har den just nu"
 
 #: src/control/Control.SlideLinkCompare.tsx:1018
-#, fuzzy
 msgid "Loading the slide..."
-msgstr "Läser bilderna..."
+msgstr "Laddar bilden..."
 
 #: src/control/Control.SlideLinkCompare.tsx:1019
-#, fuzzy
 msgid "Slide {0} of this presentation"
-msgstr "Behåll {0} i den här presentationen"
+msgstr "Bild {0} av den här presentationen"
 
 #: src/control/Control.SlideLinkCompare.tsx:1108
 msgid "changed {0}"
-msgstr ""
+msgstr "ändrad {0}"
 
 #: src/control/LinkedChapters.tsx:90
 msgid "Moved to {0}"
-msgstr ""
+msgstr "Flyttad till {0}"
 
 #: src/control/LinkedChapters.tsx:91
 msgid "Moved"
@@ -8110,15 +8111,15 @@ msgstr "Uppdaterad"
 
 #: src/control/LinkedChapters.tsx:118
 msgid "The file moved to {0}. Read it there."
-msgstr ""
+msgstr "Filen flyttades till {0}. Läs den där."
 
 #: src/control/LinkedChapters.tsx:122
 msgid "The file moved. Update the chapter."
-msgstr ""
+msgstr "Filen flyttades. Uppdatera kapitlet."
 
 #: src/control/LinkedChapters.tsx:124
 msgid "The file changed. Update the chapter."
-msgstr ""
+msgstr "Filen ändrades. Uppdatera kapitlet."
 
 #: src/control/LinkedChapters.tsx:236
 msgid "Update {0}"
@@ -8129,9 +8130,8 @@ msgid "Link {0} to {1}"
 msgstr "Länk {0} till {1}"
 
 #: src/control/LinkedChapters.tsx:248
-#, fuzzy
 msgid "Link to {0}"
-msgstr "Länkad till {0}"
+msgstr "Länk till {0}"
 
 #: src/control/MediaCapture.tsx:100
 msgid ""
@@ -8340,24 +8340,25 @@ msgid ""
 "Slides without a link of their own are replaced as well, and the changes "
 "made to them in this presentation will be lost."
 msgstr ""
+"Bildspel som saknar en egen länk ersätts också, och de ändringar som gjorts "
+"i dem i den här presentationen går förlorade."
 
 #: src/slideimport/SlideLinks.ts:968
 msgid "Compare"
-msgstr ""
+msgstr "Jämför"
 
 #: src/slideimport/SlideLinks.ts:1182
-#, fuzzy
 msgid "Updating the slides of {0}..."
-msgstr "Uppdateringen av bilderna för {0} misslyckades."
+msgstr "Uppdaterar bilderna i {0}..."
 
 #: src/slideimport/SlideLinks.ts:1267
 msgid "Checking the slides again..."
-msgstr ""
+msgstr "Kollar bilderna igen..."
 
 #: src/slideimport/SlideLinks.ts:1352
 msgid ""
 "The slides changed while you compared. Check the decisions and apply again."
-msgstr ""
+msgstr "Bilderna ändrades medan du jämförde. Kontrollera besluten och gör om."
 
 #: src/slideimport/SlideLinks.ts:1368 src/slideimport/SlideLinks.ts:1440
 #: src/slideimport/SlideLinks.ts:2679
@@ -8366,89 +8367,107 @@ msgstr "Uppdateringen av bilderna för {0} misslyckades."
 
 #: src/slideimport/SlideLinks.ts:1374
 msgid "The other links were updated."
-msgstr ""
+msgstr "De andra länkarna uppdaterades."
 
 #: src/slideimport/SlideLinks.ts:1409
 msgid "Nothing is left to compare."
-msgstr ""
+msgstr "Det finns inget kvar att jämföra."
 
 #: src/slideimport/SlideLinks.ts:1446
 msgid "Links updated"
-msgstr ""
+msgstr "Länkar uppdaterade"
 
 #: src/slideimport/SlideLinks.ts:1479
 msgid "1 slide was removed."
-msgstr ""
+msgstr "1 bild togs bort."
 
 #: src/slideimport/SlideLinks.ts:1482
 msgid "{0} slides were removed."
-msgstr ""
+msgstr "{0} bilder togs bort."
 
 #: src/slideimport/SlideLinks.ts:1492
 msgid "Slide {0} was kept as it is here."
-msgstr ""
+msgstr "Bild {0} behölls som den är här."
 
 #: src/slideimport/SlideLinks.ts:1493
 msgid "1 slide was kept as it is here."
-msgstr ""
+msgstr "1 bild behölls som den är här."
 
 #: src/slideimport/SlideLinks.ts:1498
 msgid "Slides {0} were kept as they are here."
-msgstr ""
+msgstr "Bilderna {0} behölls som de är här."
 
 #: src/slideimport/SlideLinks.ts:1499
 msgid "{0} slides were kept as they are here."
-msgstr ""
+msgstr "{0} bilder behölls som de är här."
 
 #: src/slideimport/SlideLinks.ts:1508
 msgid "Slide {0} was not updated, because the source holds no slide for it."
 msgstr ""
+"Bild {0} uppdaterades inte, eftersom källan inte innehåller någon bild för "
+"den."
 
 #: src/slideimport/SlideLinks.ts:1511
 msgid ""
 "Slides {0} were not updated, because the source holds no slides for them."
 msgstr ""
+"Bilderna {0} uppdaterades inte, eftersom källan inte innehåller några bilder "
+"för dem."
 
 #: src/slideimport/SlideLinks.ts:1557
 msgid ""
 "Slide {0} was changed in this presentation and differs from {1}. The update "
 "replaces it, and the change made here will be lost."
 msgstr ""
+"Bild {0} har ändrats i den här presentationen och skiljer sig från {1}. "
+"Uppdateringen ersätter den, och ändringen som gjorts här kommer att gå "
+"förlorad."
 
 #: src/slideimport/SlideLinks.ts:1560
 msgid ""
 "Slides {0} were changed in this presentation and differ from {1}. The "
 "update replaces them, and the changes made here will be lost."
 msgstr ""
+"Bilderna {0} i den här presentationen har ändrats och skiljer sig från {1}. "
+"Uppdateringen ersätter dem, och de ändringar som har gjorts här kommer att "
+"gå förlorade."
 
 #: src/slideimport/SlideLinks.ts:1570
 msgid ""
 "Slide {0} was changed in this presentation and {1} no longer holds it. The "
 "update removes it."
 msgstr ""
+"Bild {0} ändrades i den här presentationen och {1} innehåller den inte "
+"längre. Uppdateringen tar bort den."
 
 #: src/slideimport/SlideLinks.ts:1573
 msgid ""
 "Slides {0} were changed in this presentation and {1} no longer holds them. "
 "The update removes them."
 msgstr ""
+"Bilderna {0} i den här presentationen har ändrats, och {1} innehåller dem "
+"inte längre. Uppdateringen tar bort dem."
 
 #: src/slideimport/SlideLinks.ts:1588
 msgid ""
 "Other slides that were changed in this presentation differ from {0} as "
 "well, and the update replaces them too."
 msgstr ""
+"Andra bilder som har ändrats i den här presentationen skiljer sig också från "
+"{0}, och uppdateringen ersätter även dem."
 
 #: src/slideimport/SlideLinks.ts:1591
 msgid ""
 "Slides that were changed in this presentation differ from {0}. The update "
 "replaces them, and the changes made here will be lost."
 msgstr ""
+"De bildspelssidor som har ändrats i den här presentationen skiljer sig från "
+"{0}. Uppdateringen ersätter dem, och de ändringar som har gjorts här kommer "
+"att gå förlorade."
 
 #: src/slideimport/SlideLinks.ts:1705
-#, fuzzy
 msgid "Update slides"
-msgstr "Uppdatera länkar"
+msgstr "Uppdatera bildspel"
 
 #: src/slideimport/SlideLinks.ts:1708
 msgid "Update links"
@@ -8467,37 +8486,49 @@ msgid ""
 "The linked presentation will hold the slides and sections that {0} holds "
 "now."
 msgstr ""
+"Den länkade presentationen kommer att innehålla de bildspel och avsnitt som "
+"{0} innehåller nu."
 
 #: src/slideimport/SlideLinks.ts:1727
 msgid ""
 "The section will hold the slides that {0} keeps outside its sections now."
 msgstr ""
+"Avsnittet kommer att innehålla de bildspel som {0} för närvarande förvarar "
+"utanför sina avsnitt."
 
 #: src/slideimport/SlideLinks.ts:1730
 msgid "The section will hold the slides that its section in {0} holds now."
 msgstr ""
+"Avsnittet kommer att innehålla de bildspel som dess avsnitt i {0} innehåller "
+"nu."
 
 #: src/slideimport/SlideLinks.ts:1745
 msgid ""
 "{0} linked sections will hold the slides that their sections in the source "
 "files hold now."
 msgstr ""
+"{0} länkade avsnitt kommer att innehålla de bildspel som deras avsnitt i "
+"källfilerna innehåller nu."
 
 #: src/slideimport/SlideLinks.ts:1749
 msgid ""
 "{0} linked presentations will hold the slides and sections that their "
 "source files hold now."
 msgstr ""
+"{0} länkade presentationer kommer att innehålla de bildspel och avsnitt som "
+"deras källfiler innehåller nu."
 
 #: src/slideimport/SlideLinks.ts:1752
 msgid ""
 "{0} linked sections and presentations will hold the slides that their "
 "source files hold now."
 msgstr ""
+"{0} länkade avsnitt och presentationer kommer att innehålla de bildspel som "
+"deras källfiler innehåller nu."
 
 #: src/slideimport/SlideLinks.ts:1850
 msgid "Checking {0} for changes made in this presentation."
-msgstr ""
+msgstr "Kontrollerar {0} efter ändringar som gjorts i den här presentationen."
 
 #: src/slideimport/SlideLinks.ts:2044
 msgid ""
@@ -9816,11 +9847,11 @@ msgstr "Standard"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1880
 msgid "One Row"
-msgstr ""
+msgstr "En rad"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1886
 msgid "Compact"
-msgstr ""
+msgstr "Kompakt"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1930
 msgid "This user"
