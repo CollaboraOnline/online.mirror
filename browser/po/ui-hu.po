@@ -7,12 +7,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:26+0100\n"
+"POT-Creation-Date: 2026-12-26 12:36+0100\n"
 "PO-Revision-Date: 2026-12-23 22:08+0000\n"
 "Last-Translator: Andras Timar <andras.timar@collabora.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/collabora-"
 "online/collabora-ui/hu/>\n"
-"Language: hu\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -276,7 +276,7 @@ msgstr "Naplózási szintek"
 #: src/control/Control.MobileWizardWindow.js:278
 #: src/control/Control.UIManager.ts:3804 src/control/Control.Zotero.js:191
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:71 src/app/Socket.ts:1087
-#: src/app/Socket.ts:2808 src/app/Socket.ts:3233 src/app/Socket.ts:3244
+#: src/app/Socket.ts:2837 src/app/Socket.ts:3263 src/app/Socket.ts:3274
 #: welcome/welcome.html%2Bhtml.body.button:53-3
 msgid "Close"
 msgstr "Bezárás"
@@ -336,14 +336,15 @@ msgstr "Figyelmeztetés"
 #: admin/src/AdminClusterOverview.js:560 admin/src/AdminSocketBase.js:63
 #: admin/src/AdminSocketBase.js:74 admin/src/AdminSocketOverview.js:108
 #: admin/src/AdminSocketOverview.js:434 admin/src/AdminSocketSettings.js:47
-#: admin/src/integrator/AdminIntegratorSettings.ts:6620 src/app/Debug.ts:2338
+#: admin/src/integrator/AdminIntegratorSettings.ts:6620 src/app/Debug.ts:2423
 #: src/canvas/sections/CommentListSection.ts:2338
 #: src/control/Control.AboutDialog.ts:262
 #: src/control/Control.AlertDialog.js:68
 #: src/control/backstage/CloudDialogs.tsx:404
 #: src/control/CrashReportPrompt.ts:132 src/control/CrashReportPrompt.ts:151
 #: src/control/CrashReportPrompt.ts:159
-#: src/control/Control.DocumentNameInput.js:68
+#: src/control/Control.DocumentNameInput.js:99
+#: src/control/Control.DocumentNameInput.js:110
 #: src/control/Control.DocumentRepair.js:77
 #: src/control/Control.ESignatureDialog.ts:132
 #: src/control/Control.LanguageDialog.js:120
@@ -356,13 +357,13 @@ msgstr "Figyelmeztetés"
 #: src/control/Control.Zotero.js:411 src/control/Parts.js:717
 #: src/control/Permission.js:145 src/control/Permission.js:155
 #: src/control/Permission.js:419 src/control/Toolbar.js:340
-#: src/control/Toolbar.js:880 src/app/Socket.ts:1153 src/app/Socket.ts:2187
-#: src/app/Socket.ts:2372 src/app/Socket.ts:3132 src/app/Socket.ts:3147
-#: src/app/Socket.ts:3285 src/main.js:149 src/main.js:152 src/main.js:775
+#: src/control/Toolbar.js:880 src/app/Socket.ts:1153 src/app/Socket.ts:2195
+#: src/app/Socket.ts:2402 src/app/Socket.ts:3162 src/app/Socket.ts:3177
+#: src/app/Socket.ts:3315 src/main.js:149 src/main.js:152 src/main.js:775
 #: src/map/Clipboard.js:1752 src/map/handler/Map.Feedback.js:103
 #: src/map/handler/Map.SlideShow.js:60 src/map/handler/Map.SlideShow.js:177
 #: src/map/handler/Map.SlideShow.js:305 src/map/handler/Map.SlideShow.js:316
-#: src/map/handler/Map.WOPI.js:971 src/map/handler/Map.WOPI.js:1088
+#: src/map/handler/Map.WOPI.js:972 src/map/handler/Map.WOPI.js:1089
 #: src/slideshow/SlideShowPresenter.ts:1644
 #: src/slideshow/SlideShowPresenter.ts:1659
 #: src/slideshow/SlideShowPresenter.ts:1674
@@ -404,7 +405,7 @@ msgstr "OK"
 #: src/control/Control.UIManager.ts:3768 src/control/Control.Zotero.js:360
 #: src/control/Parts.js:712 src/control/Permission.js:947
 #: src/control/Permission.js:1060 src/control/Permission.js:1131
-#: src/control/Permission.js:1212 src/app/Socket.ts:2118
+#: src/control/Permission.js:1212 src/app/Socket.ts:2125
 #: src/map/handler/Map.Settings.ts:262 src/control/Control.Extension.ts:1962
 msgid "Cancel"
 msgstr "Mégse"
@@ -523,7 +524,7 @@ msgstr ""
 
 #: admin/src/AdminSocketServerAudit.js:109
 #: admin/src/integrator/AdminIntegratorSettings.ts:6608
-#: src/control/Control.AIChatSidebar.ts:4697 src/map/handler/Map.WOPI.js:971
+#: src/control/Control.AIChatSidebar.ts:4697 src/map/handler/Map.WOPI.js:972
 msgid "Error"
 msgstr "Hiba"
 
@@ -1819,15 +1820,15 @@ msgstr ""
 msgid "Failed to get RouteToken from controller"
 msgstr "Nem sikerült megszerezni a RouteTokent a kontrollertől."
 
-#: src/app/Debug.ts:283
+#: src/app/Debug.ts:285
 msgid "Debug Tools"
 msgstr "Hibakereső eszközök"
 
-#: src/app/Debug.ts:288
+#: src/app/Debug.ts:290
 msgid "Ctrl+Shift+Alt+D to exit"
 msgstr "Kilépés: Ctrl+Shift+Alt+D"
 
-#: src/app/Debug.ts:2331
+#: src/app/Debug.ts:2416
 msgid "Event handling has been delayed for an unexpectedly long time: {0}ms"
 msgstr "Az eseménykezelést váratlanul hosszú ideig késleltették: {0} ms"
 
@@ -2159,7 +2160,7 @@ msgstr ""
 
 #: src/canvas/sections/CommentListSection.ts:2351
 #: src/control/Permission.js:949 src/control/Styles.js:39
-#: src/app/Socket.ts:2122
+#: src/app/Socket.ts:2129
 msgid "Overwrite"
 msgstr "Felülírás"
 
@@ -2223,8 +2224,8 @@ msgstr "Törölve"
 #: src/canvas/sections/CommentSection.ts:1375
 #: src/control/jsdialog/Widget.Comment.ts:177
 #: src/layer/marker/TextInput.js:613 src/layer/marker/TextInput.js:629
-#: src/layer/tile/CanvasTileLayer.js:4339
-#: src/layer/tile/CanvasTileLayer.js:4350
+#: src/layer/tile/CanvasTileLayer.js:4349
+#: src/layer/tile/CanvasTileLayer.js:4360
 msgid "Comment"
 msgstr "Megjegyzés"
 
@@ -4020,7 +4021,7 @@ msgstr "A tisztítás nem válaszolt. Próbálja újra."
 msgid "External link"
 msgstr "Külső hivatkozás"
 
-#: src/control/Control.AlertDialog.js:68 src/slideshow/PresenterConsole.js:854
+#: src/control/Control.AlertDialog.js:68 src/slideshow/PresenterConsole.js:879
 msgid "Open link"
 msgstr "Hivatkozás megnyitása"
 
@@ -4974,17 +4975,27 @@ msgstr "Feloldás"
 msgid "Document name"
 msgstr "Dokumentum neve"
 
-#: src/control/Control.DocumentNameInput.js:49
+#: src/control/Control.DocumentNameInput.js:51
 msgid "A document name cannot contain a slash or a backslash."
 msgstr "A dokumentum neve nem tartalmazhat perjelet vagy fordított perjelet."
 
-#: src/control/Control.DocumentNameInput.js:52 src/app/Socket.ts:2976
+#: src/control/Control.DocumentNameInput.js:54 src/app/Socket.ts:3005
 msgid "Please enter a valid document name."
 msgstr "Adjon meg egy érvényes dokumentumnevet."
 
-#: src/control/Control.DocumentNameInput.js:65
+#: src/control/Control.DocumentNameInput.js:84
+msgid ""
+"This document cannot be saved in another file format, so the extension of "
+"its name cannot change."
+msgstr ""
+
+#: src/control/Control.DocumentNameInput.js:96
 msgid "Invalid document name"
 msgstr "Érvénytelen dokumentumnév"
+
+#: src/control/Control.DocumentNameInput.js:107
+msgid "Cannot change the file format"
+msgstr ""
 
 #: src/control/Control.DocumentRepair.js:27
 #: src/control/Control.DocumentRepair.js:28
@@ -5956,7 +5967,7 @@ msgstr "Aktuális dia kivetítése"
 
 #: src/control/Control.Menubar.ts:685
 #: src/control/Control.NotebookbarImpress.js:683
-#: src/slideshow/PresenterConsole.js:297
+#: src/slideshow/PresenterConsole.js:316
 msgid "Presenter View"
 msgstr "Előadói nézet"
 
@@ -6171,7 +6182,7 @@ msgstr "Keresés és csere"
 
 #: src/control/Control.NavigatorPanel.ts:777
 #: src/control/jsdialog/Widget.Combobox.js:532
-#: src/control/jsdialog/Widget.TreeView.ts:2862
+#: src/control/jsdialog/Widget.TreeView.ts:2880
 msgid "Search..."
 msgstr "Keresés..."
 
@@ -6347,7 +6358,7 @@ msgid "Filter Buttons"
 msgstr "Szűrőgombok"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:24
-#: src/slideshow/engine/SlideShowHandler.ts:410
+#: src/slideshow/engine/SlideShowHandler.ts:414
 msgid "Animation"
 msgstr "Animáció"
 
@@ -8288,7 +8299,7 @@ msgstr "A kamera indítása..."
 
 #: src/control/MediaCapture.tsx:495 src/control/Permission.js:948
 #: src/control/Permission.js:1061 src/control/Permission.js:1213
-#: src/app/Socket.ts:2121
+#: src/app/Socket.ts:2128
 msgid "Discard"
 msgstr "Elvetés"
 
@@ -9068,7 +9079,7 @@ msgstr ""
 "keresztül nem érhető el. Ez problémákat okozhat a hivatkozások vagy az "
 "irodalomjegyzék szerkesztése során."
 
-#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3496
+#: src/control/Control.Zotero.js:246 src/app/Socket.ts:3526
 msgid "Loading..."
 msgstr "Betöltés…"
 
@@ -9290,7 +9301,7 @@ msgstr "Várakozás a mentésre és a közös szerkesztésre: {0}..."
 msgid "Nobody edits a local copy any more"
 msgstr "Már senki sem szerkeszt helyi másolatot"
 
-#: src/control/Permission.js:397 src/app/Socket.ts:3047
+#: src/control/Permission.js:397 src/app/Socket.ts:3077
 msgid "Wrong password provided. Please try again."
 msgstr "A megadott jelszó nem jó. Próbálja újra."
 
@@ -9322,15 +9333,15 @@ msgstr "Folytatás a saját verziójával"
 msgid "Waiting for changes to be saved..."
 msgstr "Várakozás a módosítások mentésére…"
 
-#: src/control/Permission.js:950 src/app/Socket.ts:2139
+#: src/control/Permission.js:950 src/app/Socket.ts:2146
 msgid "Save to new file"
 msgstr "Új fájlba mentés"
 
-#: src/control/Permission.js:975 src/app/Socket.ts:2152
+#: src/control/Permission.js:975 src/app/Socket.ts:2159
 msgid "Document has been changed"
 msgstr "A dokumentum megváltozott"
 
-#: src/control/Permission.js:976 src/app/Socket.ts:2154
+#: src/control/Permission.js:976 src/app/Socket.ts:2161
 msgid ""
 "Document has been changed in storage. What would you like to do with your "
 "unsaved changes?"
@@ -10057,7 +10068,7 @@ msgstr "Megjegyzések listája"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2608
 #: src/control/jsdialog/Widget.Comment.ts:58
-#: src/layer/tile/CanvasTileLayer.js:4342
+#: src/layer/tile/CanvasTileLayer.js:4352
 msgid "Insert Comment"
 msgstr "Megjegyzés beszúrása"
 
@@ -10394,23 +10405,23 @@ msgstr "Érték növelése"
 msgid "Decrement value"
 msgstr "Érték csökkentése"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1957
+#: src/control/jsdialog/Widget.TreeView.ts:1958
 msgid "Cell value"
 msgstr "Cellaérték"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1961
+#: src/control/jsdialog/Widget.TreeView.ts:1962
 msgid "row %1"
 msgstr "%1. sor"
 
-#: src/control/jsdialog/Widget.TreeView.ts:1970
+#: src/control/jsdialog/Widget.TreeView.ts:1971
 msgid "%1, %2"
 msgstr "%1, %2"
 
-#: src/control/jsdialog/Widget.TreeView.ts:2801
+#: src/control/jsdialog/Widget.TreeView.ts:2819
 msgid "Headings and objects that you add to the document will appear here"
 msgstr "Itt jelennek meg a dokumentumhoz hozzáadott címsorok és objektumok."
 
-#: src/control/jsdialog/Widget.TreeView.ts:2860
+#: src/control/jsdialog/Widget.TreeView.ts:2878
 msgid "Search items"
 msgstr "Elemek keresése"
 
@@ -10454,42 +10465,42 @@ msgstr "A dokumentum külső tartalomra hivatkozik."
 msgid "Allow"
 msgstr "Engedélyezés"
 
-#: src/app/Socket.ts:2220
+#: src/app/Socket.ts:2260
 msgid ""
 "A copy was saved as {filename}. This window still shows the remote document."
 msgstr ""
 "Egy másolat mentve {filename} néven. Ez az ablak továbbra is a távoli "
 "dokumentumot mutatja."
 
-#: src/app/Socket.ts:2332
+#: src/app/Socket.ts:2362
 msgid "Server is now reachable. We have to refresh the page now."
 msgstr "A kiszolgáló most már elérhető. Most frissítenünk kell az oldalt."
 
-#: src/app/Socket.ts:2335
+#: src/app/Socket.ts:2365
 msgid "Server is now reachable..."
 msgstr "A kiszolgáló már elérhető..."
 
-#: src/app/Socket.ts:2343
+#: src/app/Socket.ts:2373
 msgid "RELOAD"
 msgstr "ÚJRATÖLTÉS"
 
-#: src/app/Socket.ts:2369
+#: src/app/Socket.ts:2399
 msgid "Cluster configuration warning"
 msgstr "Klaszterkonfigurációs figyelmeztetés"
 
-#: src/app/Socket.ts:2378
+#: src/app/Socket.ts:2408
 msgid "Wrong server, reconnecting..."
 msgstr "Rossz kiszolgáló, újrakapcsolás..."
 
-#: src/app/Socket.ts:2396
+#: src/app/Socket.ts:2426
 msgid "Unsupported version."
 msgstr "Nem támogatott verzió."
 
-#: src/app/Socket.ts:2397
+#: src/app/Socket.ts:2427
 msgid "Unsupported server version."
 msgstr "Nem támogatott kiszolgálóverzió."
 
-#: src/app/Socket.ts:2496
+#: src/app/Socket.ts:2526
 msgid ""
 "This file cannot be written, so the document opened read-only. Use Save As "
 "to keep your changes in a new file."
@@ -10497,11 +10508,11 @@ msgstr ""
 "Ez a fájl nem írható, ezért a dokumentum csak olvasásra nyílt meg. A "
 "módosítások megtartásához mentse őket új fájlba a Mentés másként paranccsal."
 
-#: src/app/Socket.ts:2650
+#: src/app/Socket.ts:2680
 msgid "Document is getting migrated"
 msgstr "A dokumentum áttelepítése folyamatban van"
 
-#: src/app/Socket.ts:2680
+#: src/app/Socket.ts:2710
 msgid ""
 "Document has been changed in storage, so it was reloaded with the new "
 "version."
@@ -10509,7 +10520,7 @@ msgstr ""
 "A dokumentum megváltozott a tárhelyen, ezért újra be lett töltve az új "
 "verzióval."
 
-#: src/app/Socket.ts:2805
+#: src/app/Socket.ts:2834
 msgid ""
 "Waiting for %USERS to decide which version of this document to keep. The "
 "document opens here once they decide."
@@ -10517,58 +10528,58 @@ msgstr ""
 "Várakozás %USERS döntésére arról, hogy a dokumentum melyik verziója maradjon "
 "meg. A dokumentum a döntés után itt nyílik meg."
 
-#: src/app/Socket.ts:3039
+#: src/app/Socket.ts:3069
 msgid "Document requires password to view."
 msgstr "A dokumentum megnyitásához jelszó szükséges."
 
-#: src/app/Socket.ts:3041
+#: src/app/Socket.ts:3071
 msgid "Document requires password to modify."
 msgstr "A dokumentum módosításához jelszó szükséges."
 
-#: src/app/Socket.ts:3043
+#: src/app/Socket.ts:3073
 msgid "Hit Cancel to open in view-only mode."
 msgstr ""
 "A Mégse gombra kattintva a dokumentum csak olvasható módban fog megnyílni."
 
-#: src/app/Socket.ts:3131
+#: src/app/Socket.ts:3161
 msgid "Only the document owner can change the password."
 msgstr "Csak a dokumentum tulajdonosa módosíthatja a jelszót."
 
-#: src/app/Socket.ts:3145
+#: src/app/Socket.ts:3175
 msgid "You do not have permission to edit this document."
 msgstr "Nincs jogosultsága a dokumentum szerkesztésére."
 
-#: src/app/Socket.ts:3146
+#: src/app/Socket.ts:3176
 msgid "The document could not be made editable."
 msgstr "A dokumentumot nem sikerült szerkeszthetővé tenni."
 
-#: src/app/Socket.ts:3230 src/app/Socket.ts:3241
+#: src/app/Socket.ts:3260 src/app/Socket.ts:3271
 msgid "Missing Fonts"
 msgstr "Hiányzó betűkészletek"
 
-#: src/app/Socket.ts:3274
+#: src/app/Socket.ts:3304
 msgid "Someone"
 msgstr "Valaki"
 
-#: src/app/Socket.ts:3276
+#: src/app/Socket.ts:3306
 msgid "{username} saved this document as {filename}. Do you want to join?"
 msgstr ""
 "{username} a következő néven mentette ezt a dokumentumot: {filename}. "
 "Csatlakozik?"
 
-#: src/app/Socket.ts:3299
+#: src/app/Socket.ts:3329
 msgid "The document is being renamed and will reload shortly"
 msgstr "A dokumentum átnevezése folyamatban van, és hamarosan újratöltődik"
 
-#: src/app/Socket.ts:3302
+#: src/app/Socket.ts:3332
 msgid "The document is switching to Offline mode and will reload shortly"
 msgstr "A dokumentum az Offline módra vált, és hamarosan újratöltődik"
 
-#: src/app/Socket.ts:3496
+#: src/app/Socket.ts:3526
 msgid "Connecting..."
 msgstr "Kapcsolódás..."
 
-#: src/app/Socket.ts:3512
+#: src/app/Socket.ts:3542
 msgid "Server is shutting down"
 msgstr "A kiszolgáló leáll"
 
@@ -11062,37 +11073,37 @@ msgstr "a Nézet menü"
 msgid "Online Editor"
 msgstr "Online szerkesztő"
 
-#: src/layer/tile/CanvasTileLayer.js:1565
+#: src/layer/tile/CanvasTileLayer.js:1562
 msgid "This document links to files in a folder the app may not read."
 msgstr ""
 "Ez a dokumentum olyan mappában lévő fájlokra hivatkozik, amelyet az "
 "alkalmazás nem olvashat."
 
-#: src/layer/tile/CanvasTileLayer.js:1566
+#: src/layer/tile/CanvasTileLayer.js:1563
 msgid "Allow access"
 msgstr "Hozzáférés engedélyezése"
 
-#: src/layer/tile/CanvasTileLayer.js:1592
+#: src/layer/tile/CanvasTileLayer.js:1589
 msgid "%1 started recording changes for all users."
 msgstr "%1 minden felhasználó számára bekapcsolta a változások követését."
 
-#: src/layer/tile/CanvasTileLayer.js:1593
+#: src/layer/tile/CanvasTileLayer.js:1590
 msgid "Recording changes was started for all users."
 msgstr "A változások követése minden felhasználó számára be lett kapcsolva."
 
-#: src/layer/tile/CanvasTileLayer.js:1595
+#: src/layer/tile/CanvasTileLayer.js:1592
 msgid "Your changes are tracked now."
 msgstr "A változásai mostantól követve vannak."
 
-#: src/layer/tile/CanvasTileLayer.js:1682
+#: src/layer/tile/CanvasTileLayer.js:1679
 msgid "Functions"
 msgstr "Függvények"
 
-#: src/layer/tile/CanvasTileLayer.js:2079
+#: src/layer/tile/CanvasTileLayer.js:2076
 msgid "Named Range"
 msgstr "Nevesített tartomány"
 
-#: src/layer/tile/CanvasTileLayer.js:4367
+#: src/layer/tile/CanvasTileLayer.js:4377
 msgid "No Comments"
 msgstr "Nincsenek megjegyzések"
 
@@ -11334,15 +11345,15 @@ msgstr "Új fájl létrehozása sablonból..."
 msgid "Compare Document..."
 msgstr "Dokumentumok összehasonlítása..."
 
-#: src/map/handler/Map.WOPI.js:971
+#: src/map/handler/Map.WOPI.js:972
 msgid "File name should contain an extension."
 msgstr "A fájlnévnek tartalmaznia kell kiterjesztést."
 
-#: src/map/handler/Map.WOPI.js:1088
+#: src/map/handler/Map.WOPI.js:1089
 msgid "Enter a file name"
 msgstr "Fájlnév megadása"
 
-#: src/map/handler/Map.WOPI.js:1108
+#: src/map/handler/Map.WOPI.js:1109
 msgid "Creating copy..."
 msgstr "Másolat létrehozása..."
 
@@ -11394,15 +11405,15 @@ msgstr "Bemutató vége"
 msgid "Resumed"
 msgstr "Folytatva"
 
-#: src/slideshow/engine/SlideShowHandler.ts:402
+#: src/slideshow/engine/SlideShowHandler.ts:406
 msgid "Animation: {0}, {1}"
 msgstr "Animáció: {0}, {1}"
 
-#: src/slideshow/engine/SlideShowHandler.ts:406
+#: src/slideshow/engine/SlideShowHandler.ts:410
 msgid "Animation: {0}"
 msgstr "Animáció: {0}"
 
-#: src/slideshow/engine/SlideShowHandler.ts:559
+#: src/slideshow/engine/SlideShowHandler.ts:563
 msgid "Transition: {0}"
 msgstr "Átmenet: {0}"
 
@@ -11410,7 +11421,7 @@ msgstr "Átmenet: {0}"
 msgid "Pause... ( %SECONDS% )"
 msgstr "Szünet... ( %SECONDS% )"
 
-#: src/slideshow/PresenterConsole.js:35 src/slideshow/PresenterConsole.js:1230
+#: src/slideshow/PresenterConsole.js:35 src/slideshow/PresenterConsole.js:1255
 #: src/slideshow/SlideShowPresenter.ts:1076
 #: src/slideshow/SlideShowPresenter.ts:1090
 msgid "Disable Animations"
@@ -11449,38 +11460,38 @@ msgstr "A jelenlegi dia előnézete"
 msgid "Preview of the next slide"
 msgstr "A következő dia előnézete"
 
-#: src/slideshow/PresenterConsole.js:201
+#: src/slideshow/PresenterConsole.js:220
 msgid "Preview Slide {1}"
 msgstr "{1}. dia előnézete"
 
-#: src/slideshow/PresenterConsole.js:848
+#: src/slideshow/PresenterConsole.js:873
 msgid "You are leaving the presentation."
 msgstr "Kilép a bemutatóból."
 
-#: src/slideshow/PresenterConsole.js:849
+#: src/slideshow/PresenterConsole.js:874
 msgid "The link is not valid."
 msgstr "A hivatkozás érvénytelen."
 
-#: src/slideshow/PresenterConsole.js:1229
+#: src/slideshow/PresenterConsole.js:1254
 #: src/slideshow/SlideShowPresenter.ts:1089
 msgid "Enable Animations"
 msgstr "Animációk engedélyezése"
 
-#: src/slideshow/PresenterConsole.js:1641
+#: src/slideshow/PresenterConsole.js:1667
 msgid "Slide {0} of {1}"
 msgstr "{0}/{1} dia"
 
-#: src/slideshow/PresenterConsole.js:1712
+#: src/slideshow/PresenterConsole.js:1738
 msgid "No Notes"
 msgstr "Nincsenek jegyzetek"
 
-#: src/slideshow/PresenterConsole.js:1824
+#: src/slideshow/PresenterConsole.js:1850
 msgid "Repeat in %n second"
 msgid_plural "Repeat in %n seconds"
 msgstr[0] "Ismétlés %n másodperc múlva"
 msgstr[1] "Ismétlés %n másodperc múlva"
 
-#: src/slideshow/PresenterConsole.js:1831
+#: src/slideshow/PresenterConsole.js:1857
 #: src/slideshow/SlideShowPresenter.ts:830
 msgid "Click to exit presentation..."
 msgstr "Kattintson bárhova a bemutató befejezéséhez..."
