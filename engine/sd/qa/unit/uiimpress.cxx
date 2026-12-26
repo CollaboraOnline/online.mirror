@@ -2512,6 +2512,39 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteSpreadsheetRangeFitsOnSlide)
     CPPUNIT_ASSERT_LESS(10.0f, xPortion->getPropertyValue(u"CharHeight"_ustr).get<float>());
 }
 
+CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteWideSpreadsheetRangeFillsSlideWidth)
+{
+    // Given a slide with an even width, and a clipboard with a cell much wider than the slide:
+    createSdImpressDoc();
+    sd::ViewShell* pViewShell = getSdDocShell()->GetViewShell();
+    SdrPage* pPage = pViewShell->GetActualPage();
+    pPage->SetSize(Size(28000, 21000));
+
+    rtl::Reference<TransferDataContainer> xTransferable(new TransferDataContainer);
+    xTransferable->CopyByteString(SotClipboardFormatId::RTF,
+                                  "{\\rtf\\ansi{\\fonttbl{\\f0\\fswiss Liberation Sans;}}{\n"
+                                  "\\trowd\\trgaph30\\trleft0\\trrh256\\clvertalb\\cellx30000\n"
+                                  "\\pard\\plain\\intbl\\f0\\fs20\\ql Cell\\cell\\row\n}\n}"_ostr);
+    if (comphelper::COKit::isActive())
+        pViewShell->GetActiveWindow()->SetClipboard(GetSystemClipboard());
+    xTransferable->CopyToClipboard(pViewShell->GetActiveWindow()->GetClipboard());
+    const size_t nObjectsBefore = pPage->GetObjCount();
+
+    // When it is pasted onto the slide:
+    dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
+
+    // Then the table spans the slide exactly from its left to its right edge.
+    CPPUNIT_ASSERT_EQUAL(nObjectsBefore + 1, pPage->GetObjCount());
+    auto* pTable = dynamic_cast<sdr::table::SdrTableObj*>(pPage->GetObj(nObjectsBefore));
+    CPPUNIT_ASSERT(pTable);
+    const tools::Rectangle aTable = pTable->GetSnapRect();
+    CPPUNIT_ASSERT_EQUAL(tools::Long(28000), aTable.GetWidth());
+    // Without the fix in place, this test would have failed with
+    // - Expected: 0
+    // - Actual  : 1
+    CPPUNIT_ASSERT_EQUAL(tools::Long(0), aTable.Left());
+}
+
 CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testPasteFromOtherDocumentKeepsSlidePosition)
 {
     // A shape pasted from another presentation lands where it was on its own slide, the same as

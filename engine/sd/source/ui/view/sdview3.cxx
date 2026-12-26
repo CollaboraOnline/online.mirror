@@ -180,8 +180,11 @@ static Point ImpFitTableToPage(const SdDrawDocument& rTableModel, const SdrPage&
 
     // The pasted objects are centered on the returned point.
     Point aCenter(rDropPos);
-    ImpCheckInsertPos(aCenter, pTable->GetSnapRect().GetSize(), aPageArea);
-    return aCenter;
+    const Size aSize = pTable->GetSnapRect().GetSize();
+    ImpCheckInsertPos(aCenter, aSize, aPageArea);
+    // Round the center as SdrExchangeView::Paste does
+    const Point aTopLeft(aCenter.X() - aSize.Width() / 2, aCenter.Y() - aSize.Height() / 2);
+    return ::tools::Rectangle(aTopLeft, aSize).Center();
 }
 
 bool View::InsertMetaFile( const TransferableDataHelper& rDataHelper, const Point& rPos, ImageMap const * pImageMap, bool bOptimize )
