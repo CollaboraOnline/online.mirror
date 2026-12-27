@@ -1,10 +1,22 @@
-/* global describe expect it cy before require */
+/* global describe expect it cy before afterEach require */
 
 const helper = require('../../common/helper');
 const a11yHelper = require('../../common/a11y_helper');
 
 describe(['tagdesktop'], 'Writer list given to the reader', { testIsolation: false }, function () {
 	let win;
+	let wasWindows;
+
+	// also when a failure cuts the test short, so its retry starts on the real platform
+	function undoWindowsTest() {
+		if (wasWindows === undefined)
+			return;
+		delete win.app.map._textInput._jumpToContextParagraph;
+		win.L.Browser.win = wasWindows;
+		wasWindows = undefined;
+	}
+
+	afterEach(undoWindowsTest);
 
 	const FRUIT = ['Apples', 'Citrus', 'Lemons', 'Oranges', 'Pears'];
 	const NESTED = ['Lemons', 'Oranges'];
@@ -260,6 +272,99 @@ describe(['tagdesktop'], 'Writer list given to the reader', { testIsolation: fal
 
 		cy.then(function () {
 			win.L.Browser.win = platform;
+		});
+		move('{ctrl}{home}{downarrow}');
+		editing('Apples');
+	});
+
+	// as Orca's lists of list items and of lists do it
+	function activate(element) {
+		element.dispatchEvent(new win.MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		element.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true }));
+	}
+
+	// Firefox moves the selection, which is Orca's position, to where a press lands
+	it('a press on an entry is cancelled', function () {
+		cy.then(function () {
+			const press = new win.MouseEvent('mousedown', { bubbles: true, cancelable: true });
+			expect(entry('Lemons').dispatchEvent(press), 'the press let through').to.equal(false);
+		});
+	});
+
+	// the editable shares the copies' container, and a press there places the caret
+	it('a press on the editable is let through', function () {
+		cy.then(function () {
+			const press = new win.MouseEvent('mousedown', { bubbles: true, cancelable: true });
+			const editable = win.document.getElementById('clipboard-area');
+			expect(editable.dispatchEvent(press), 'the press let through').to.equal(true);
+		});
+	});
+
+	// Firefox gives the focus to the page as Orca sets its position on the entry
+	it('activating an entry with the focus on the page puts the caret on it', function () {
+		move('{ctrl}{home}{downarrow}{downarrow}{downarrow}');
+		editing('Lemons');
+		cy.then(function () {
+			const apples = entry('Apples');
+			win.document.activeElement.blur();
+			win.getSelection().collapse(apples.firstChild, 0);
+			activate(apples);
+		});
+		cy.then(function () {
+			return a11yHelper.processToIdleWithA11yContext(win);
+		});
+		editing('Apples');
+		backInTheEditable('Apples');
+	});
+
+	it('activating a list puts the caret on its first entry', function () {
+		move('{ctrl}{home}{downarrow}');
+		editing('Apples');
+		[
+			{ list: '#a11y-context-list-after > ul', first: 'Citrus' },
+			{ list: '#a11y-context-list-after li > ul', first: 'Lemons' },
+		].forEach(function (step) {
+			cy.then(function () {
+				activate(win.document.querySelector(step.list));
+			});
+			cy.then(function () {
+				return a11yHelper.processToIdleWithA11yContext(win);
+			});
+			editing(step.first);
+			backInTheEditable(step.first);
+			move('{ctrl}{home}{downarrow}');
+			editing('Apples');
+		});
+	});
+
+	// a reader on Windows can focus the entry it activates
+	it('on Windows an entry focused and activated gets the caret once', function () {
+		move('{ctrl}{home}{downarrow}');
+		editing('Apples');
+		cy.then(function () {
+			wasWindows = win.L.Browser.win;
+		});
+		onWindows(true);
+		let jumps = 0;
+		cy.then(function () {
+			const textInput = win.app.map._textInput;
+			const jump = textInput._jumpToContextParagraph;
+			textInput._jumpToContextParagraph = function () {
+				++jumps;
+				return jump.apply(this, arguments);
+			};
+			const lemons = entry('Lemons');
+			lemons.focus();
+			expect(jumps, 'the jumps on the focus').to.equal(1);
+			activate(lemons);
+		});
+		cy.then(function () {
+			return a11yHelper.processToIdleWithA11yContext(win);
+		});
+		editing('Lemons');
+		cy.then(function () {
+			expect(jumps, 'the jumps').to.equal(1);
+			undoWindowsTest();
 		});
 		move('{ctrl}{home}{downarrow}');
 		editing('Apples');

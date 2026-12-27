@@ -416,6 +416,34 @@ describe(['tagdesktop'], 'Writer headings given to the reader', { testIsolation:
 		editableHasFocus();
 	});
 
+	[
+		{ keys: '{ctrl}{home}{downarrow}', region: '#a11y-context-after' },
+		{ keys: '{ctrl}{end}', region: '#a11y-headings-above' },
+	].forEach(function (step) {
+		it('activating a heading in ' + step.region + ' puts the caret on it', function () {
+			move(step.keys);
+			let heading;
+			cy.cGet(step.region + ' > [role="heading"]').first().then(function ($heading) {
+				heading = OUTLINE.find(function (entry) { return entry.text === $heading.text(); });
+				expect(heading, 'a heading of the outline: ' + $heading.text())
+					.to.not.equal(undefined);
+				// as Orca's list of headings does it in Firefox
+				win.document.activeElement.blur();
+				const options = { bubbles: true, cancelable: true };
+				$heading[0].dispatchEvent(new win.MouseEvent('mousedown', options));
+				$heading[0].dispatchEvent(new win.MouseEvent('click', options));
+			});
+			cy.then(function () {
+				return a11yHelper.processToIdleWithA11yContext(win);
+			});
+			cy.then(function () {
+				editing(heading.text);
+				toldLevel(heading.level);
+			});
+			editableHasFocus();
+		});
+	});
+
 	it('a heading activated from the keyboard moves the caret to it', function () {
 		const last = OUTLINE[OUTLINE.length - 1];
 		move('{ctrl}{home}');

@@ -219,6 +219,36 @@ class A11yTextInput extends window.L.TextInput {
 			this._jumpToContextParagraph(paragraph.dataset.twips);
 	}
 
+	_onContextEvent(ev) {
+		// the container holds the editable too
+		if (!ev.target.closest || !ev.target.closest('.a11y-context'))
+			return;
+		if (ev.target.closest('a')) {
+			// heading and comment links have their own handlers
+			if (ev.type !== 'mousedown' && ev.target.closest('.a11y-context > span'))
+				this._onLinkEvent(ev);
+			return;
+		}
+		if (ev.type !== 'mousedown' && ev.type !== 'click')
+			return;
+		// no mouse reaches the copies, and a press moves the reader's position
+		ev.preventDefault();
+		if (ev.type !== 'click' || this._contextJump || this._headingJump)
+			return;
+		const heading = ev.target.closest('[role="heading"]');
+		const link = heading ? heading.querySelector('a[data-target]') : null;
+		if (link) {
+			this._jumpToHeading(parseInt(link.dataset.index), link.dataset.target);
+			return;
+		}
+		const selector = '.a11y-context > span, .a11y-context li, .a11y-context td';
+		// a list or a table activated as a whole: the first entry in it
+		const paragraph = ev.target.matches('ul, table')
+			? ev.target.querySelector('li, td') : ev.target.closest(selector);
+		if (paragraph)
+			this._jumpToContext(paragraph);
+	}
+
 	_bindCanvasFocusGuard() {
 		var canvas = document.getElementById('document-canvas');
 		if (canvas)
@@ -1114,14 +1144,15 @@ class A11yTextInput extends window.L.TextInput {
 		this._contextAfter = createContextRegion('a11y-context-after');
 		this._headingsBelow = createContextRegion('a11y-headings-below');
 		this._commentsBelow = createContextRegion('a11y-comments-below');
-		for (const region of [this._contextBefore, this._contextAfter]) {
+		for (const region of [this._contextBefore, this._contextAfter])
 			window.L.DomEvent.on(region, 'focusin', this._onContextFocus, this);
-			window.L.DomEvent.on(region, 'click auxclick contextmenu dragstart', this._onLinkEvent,
-				this);
-		}
 		window.L.DomEvent.on(this._contextList, 'focusin', this._onContextFocus, this);
 		window.L.DomEvent.on(this._contextTable, 'focusin', this._onContextFocus, this);
 		window.L.DomEvent.on(this._contextListAfter, 'focusin', this._onContextFocus, this);
+		// one listener for all copies, as NVDA announces each region with one as clickable
+		window.L.DomEvent.on(this._container,
+			'mousedown click auxclick contextmenu dragstart',
+			this._onContextEvent, this);
 		this._container.insertBefore(this._headingsAbove, this._textArea);
 		this._container.insertBefore(this._contextBefore, this._textArea);
 		this._container.insertBefore(this._contextList, this._textArea);

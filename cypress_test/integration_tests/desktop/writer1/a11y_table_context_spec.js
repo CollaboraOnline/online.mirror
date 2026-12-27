@@ -227,6 +227,28 @@ describe(['tagdesktop'], 'Writer table given to the reader', { testIsolation: fa
 		backInTheEditable(ROWS[2][1]);
 	});
 
+	// as a reader's activation does it, with the focus taken to the page as in Firefox
+	it('activating a cell or the table as a whole puts the caret in it', function () {
+		const activate = function (find, to) {
+			cy.then(function () {
+				const element = find();
+				win.document.activeElement.blur();
+				const options = { bubbles: true, cancelable: true };
+				element.dispatchEvent(new win.MouseEvent('mousedown', options));
+				element.dispatchEvent(new win.MouseEvent('click', options));
+			});
+			cy.then(function () {
+				return a11yHelper.processToIdleWithA11yContext(win);
+			});
+			editing(to);
+			backInTheEditable(to);
+		};
+		toFirstCell();
+		activate(function () { return cell(ROWS[2][1]); }, ROWS[2][1]);
+		activate(function () { return win.document.querySelector('#a11y-context-table table'); },
+			ROWS[0][0]);
+	});
+
 	[
 		{ from: ROWS[1][1], key: 'ArrowDown', keyCode: 40, to: ROWS[2][0] },
 		{ from: ROWS[2][0], key: 'ArrowUp', keyCode: 38, to: ROWS[1][1] },
