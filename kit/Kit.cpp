@@ -735,39 +735,6 @@ namespace
         }
     }
 
-    /// One group of shared configuration presets, for the jails that hold a copy of the engine
-    /// installation: the path of its staging directory below the presets of a configuration, and
-    /// the engine installation directory that holds the same kind of file.
-    struct SharedPresetGroup
-    {
-        std::string_view stagingPath;
-        std::string_view sharePath;
-    };
-
-    constexpr SharedPresetGroup SharedPresetGroups[] = {
-        { "autotext", "share/autotext/common" },
-        { "wordbook", "share/wordbook" },
-        { "template/presnt", "share/template/common/presnt" },
-    };
-
-    /// Copies the presets of a configuration into an engine installation.
-    void linkOrCopySharedPresets(const std::string& configIdPresets,
-                                 const std::string& loJailDestPath,
-                                 const std::string& linkablePath)
-    {
-        for (const auto& group : SharedPresetGroups)
-        {
-            const std::string source
-                = Poco::Path(configIdPresets, std::string(group.stagingPath)).toString();
-            if (FileUtil::isEmptyDirectory(source))
-                continue;
-
-            const std::string destination
-                = Poco::Path(loJailDestPath, std::string(group.sharePath)).toString();
-            linkOrCopy(source, destination + "/", linkablePath, LinkOrCopyType::All);
-        }
-    }
-
 #if CODE_COVERAGE
     std::string childRootForGCDAFiles;
     std::string sourceForGCDAFiles;
@@ -4901,8 +4868,7 @@ void lokit_main(
     std::string userdir_url;
     std::string instdir_path;
     // Where this kit finds the shared presets of its configuration once the jail is ready. It
-    // stays empty when the jail holds a copy of the engine installation and the presets went
-    // into it, i.e. when no group is left that has to be read from the presets root.
+    // stays empty when there are none.
     std::string presetsPathInKit;
     int ProcSMapsFile = -1;
 
@@ -5189,27 +5155,22 @@ void lokit_main(
 
                 if (!configId.empty())
                 {
-                    // Only copy presets the host actually configured; an empty
-                    // source would just make the overlayfs probe stat a
-                    // not-yet-created target and log spuriously.
-                    linkOrCopySharedPresets(configIdPresets, loJailDestPath, linkablePath);
-
-                    // The SPIF security-label policies have no engine share dir to
-                    // overlay: the engine dir-scans the group itself, off the presets
-                    // root. So stage them where the mount path puts the whole tree and
-                    // hand the engine the same root, rather than inventing a second
-                    // location for the one group that needs it.
-                    const std::string sharedSpif = Poco::Path(configIdPresets, "spif").toString();
-                    if (!FileUtil::isEmptyDirectory(sharedSpif))
+                    // The groups that the engine reads from the presets root.
+                    for (const char* group :
+                         { "autotext", "spif", "template", "themes", "wordbook" })
                     {
-                        const std::string jailPresetsSpif = Poco::Path(jailPresets, "spif").toString();
-                        Poco::File(jailPresetsSpif).createDirectories();
-                        linkOrCopy(sharedSpif, jailPresetsSpif + "/", linkablePath,
-                                   LinkOrCopyType::All);
+                        const std::string source = Poco::Path(configIdPresets, group).toString();
+                        if (FileUtil::isEmptyDirectory(source))
+                            continue;
+
+                        const std::string destination = Poco::Path(jailPresets, group).toString();
+                        Poco::File(destination).createDirectories();
+                        linkOrCopy(source, destination + "/", linkablePath, LinkOrCopyType::All);
                         presetsPathInKit = '/' + JailUtil::PRESETS_JAIL_SUBPATH;
-                        allowedPaths.emplace_back(presetsPathInKit,
-                                                  Landlock::Access::ReadOnlyDir);
                     }
+
+                    if (!presetsPathInKit.empty())
+                        allowedPaths.emplace_back(presetsPathInKit, Landlock::Access::ReadOnlyDir);
                 }
 
 #if CODE_COVERAGE
