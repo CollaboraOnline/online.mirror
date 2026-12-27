@@ -1649,7 +1649,9 @@ class A11yTextInput extends window.L.TextInput {
 					span.setAttribute('aria-level', level);
 				else if (level === 0 && span.hasAttribute('aria-level'))
 					span.removeAttribute('aria-level');
-				if (Array.isArray(rects) && typeof rects[index] === 'string')
+				// only Writer sends document coordinates, where a jump clicks
+				if (this._map.getDocType() === 'text'
+					&& Array.isArray(rects) && typeof rects[index] === 'string')
 					span.dataset.twips = rects[index];
 				else
 					delete span.dataset.twips;
@@ -1915,10 +1917,15 @@ class A11yTextInput extends window.L.TextInput {
 		let paragraph = element && element.closest ? element.closest('.a11y-context > span, .a11y-context li, .a11y-context td') : null;
 		if (!paragraph && inContext) // the link NVDA left the focus on
 			paragraph = active.closest('.a11y-context > span, .a11y-context li, .a11y-context td');
-		if (!paragraph || (!paragraph.dataset.twips && paragraph.tagName !== 'TD'))
+		if (!paragraph)
 			return;
 
 		window.L.DomEvent.stop(ev);
+		// outside Writer, no rectangle to jump to
+		if (!paragraph.dataset.twips && paragraph.tagName !== 'TD') {
+			this._textArea.focus({ preventScroll: true });
+			return;
+		}
 		let target = paragraph;
 		if (paragraph.tagName === 'TD' && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
 			const down = ev.key === 'ArrowDown';
@@ -2054,12 +2061,10 @@ class A11yTextInput extends window.L.TextInput {
 		};
 
 		// Each paragraph goes down to where the document draws it, but not over another one.
-		// Only Writer sends the rectangles in document coordinates.
-		const isText = this._map.getDocType() === 'text';
 		const containerRect = this._container.getBoundingClientRect();
 		const canvasRect = app.sectionContainer.getCanvasBoundingClientRect();
 		const getDocumentRect = function (span) {
-			if (!isText || !span.dataset.twips)
+			if (!span.dataset.twips)
 				return null;
 			const twips = span.dataset.twips.split(',').map(Number);
 			return new cool.SimpleRectangle(twips[0], twips[1], twips[2], twips[3]);
