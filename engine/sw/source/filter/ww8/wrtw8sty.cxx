@@ -589,6 +589,18 @@ void MSWordStyles::SetStyleDefaults( const SwFormat& rFormat, bool bPap )
         aFlags[ RES_CHRATR_LANGUAGE - RES_CHRATR_BEGIN ] = true;
     }
 
+    // OutputItemSet has already written the inherited indent of a style that switches off numbering
+    const SwNumRuleItem* pRuleItem
+        = bPap ? rFormat.GetAttrSet().GetItemIfSet(RES_PARATR_NUMRULE, false) : nullptr;
+    if (pRuleItem && pRuleItem->GetValue().isEmpty())
+    {
+        for (auto nIndent : { sal_uInt16(RES_MARGIN_FIRSTLINE), sal_uInt16(RES_MARGIN_TEXTLEFT) })
+        {
+            if (rFormat.GetItemState(nIndent) == SfxItemState::SET)
+                aFlags[nIndent - RES_CHRATR_BEGIN] = false;
+        }
+    }
+
     const SfxItemSet* pOldI = m_rExport.GetCurItemSet();
     m_rExport.SetCurItemSet( &rFormat.GetAttrSet() );
 

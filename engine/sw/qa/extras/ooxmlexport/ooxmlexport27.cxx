@@ -1265,6 +1265,19 @@ CPPUNIT_TEST_FIXTURE(Test, testTdf174604AcceptAllStackedFormatDeleteRoundtrip)
     assertXPath(pXmlDoc, "//w:pPrChange", 0);
 }
 
+CPPUNIT_TEST_FIXTURE(Test, testInheritedIndentWithoutNumbering)
+{
+    // A style without a parent switches off numbering and takes its hanging indent from the
+    // document defaults.
+    createSwDoc("inherited-indent-no-numbering.docx");
+    save(TestFilter::DOCX);
+
+    xmlDocUniquePtr pStyles = parseExport(u"word/styles.xml"_ustr);
+    static constexpr char sIndent[] = "/w:styles/w:style[@w:styleId='NoList']/w:pPr/w:ind";
+    assertXPath(pStyles, sIndent, "hanging", u"360");
+    assertXPath(pStyles, sIndent, "start", u"480");
+}
+
 } // end of anonymous namespace
 CPPUNIT_PLUGIN_IMPLEMENT();
 
