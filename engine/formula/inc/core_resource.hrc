@@ -709,7 +709,7 @@ const std::pair<const char *, int> RID_STRLIST_FUNCTION_NAMES_ENGLISH_OOXML[] =
     { "STDEVPA" , ocStDevPA },
     { "_xlfn.STDEV.P" , ocStDevP_MS },
     { "_xlfn.STDEV.S" , ocStDevS },
-    { "B" , ocB },
+    { "_xlfn.BINOM.DIST.RANGE" , ocB },
     { "NORMDIST" , ocNormDist },
     { "_xlfn.NORM.DIST" , ocNormDist_MS },
     { "EXPONDIST" , ocExpDist },

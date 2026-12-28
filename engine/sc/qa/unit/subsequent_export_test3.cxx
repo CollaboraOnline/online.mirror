@@ -1024,6 +1024,60 @@ CPPUNIT_TEST_FIXTURE(ScExportTest3, testFunctionsExcel2010ODS)
     testFunctionsExcel2010(TestFilter::ODS);
 }
 
+CPPUNIT_TEST_FIXTURE(ScExportTest3, testTdf60032_XLSXPrefixedFunctions)
+{
+    // Functions not yet defined in ISO/IEC 29500-1 calculate after XLSX import, and
+    // they keep their _xlfn. prefix on export
+    createScDoc("xlsx/tdf60032_prefixedFunctions.xlsx");
+    ScDocument* pDoc = getScDoc();
+    pDoc->CalcAll();
+
+    save(TestFilter::XLSX);
+    xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
+    CPPUNIT_ASSERT(pSheet);
+    static constexpr std::u16string_view aFormulas[] = {
+        u"_xlfn.BINOM.DIST.RANGE(60,0.75,48)",
+        u"_xlfn.BINOM.DIST.RANGE(60,0.75,45,50)",
+        u"_xlfn.IMCOSH(\"4+3i\")",
+        u"_xlfn.IMCOT(\"4+3i\")",
+        u"_xlfn.IMCSC(\"4+3i\")",
+        u"_xlfn.IMCSCH(\"4+3i\")",
+        u"_xlfn.IMSEC(\"4+3i\")",
+        u"_xlfn.IMSECH(\"4+3i\")",
+        u"_xlfn.IMSINH(\"4+3i\")",
+        u"_xlfn.IMTAN(\"4+3i\")",
+        // IMSIN is defined in ISO/IEC 29500-1, so it has no prefix
+        u"IMSIN(\"4+3i\")",
+    };
+    for (size_t i = 0; i < std::size(aFormulas); ++i)
+    {
+        const ScAddress aPos(0, static_cast<SCROW>(i), 0);
+        CPPUNIT_ASSERT_MESSAGE("row " + std::to_string(i + 1), isFormulaWithoutError(*pDoc, aPos));
+        const OString sXPath
+            = "/x:worksheet/x:sheetData/x:row[" + OString::number(i + 1) + "]/x:c[1]/x:f";
+        assertXPathContent(pSheet, sXPath, aFormulas[i]);
+    }
+}
+
+CPPUNIT_TEST_FIXTURE(ScExportTest3, testTdf60032_XLSXBareNames)
+{
+    // Functions written to XLSX without the _xlfn. prefix in the past, eg. B and IMCOSH, still calculate,
+    // and they are now correctly saved with the prefix
+    createScDoc("xlsx/tdf60032_bareNames.xlsx");
+    ScDocument* pDoc = getScDoc();
+    pDoc->CalcAll();
+    CPPUNIT_ASSERT(isFormulaWithoutError(*pDoc, ScAddress(0, 0, 0)));
+    CPPUNIT_ASSERT(isFormulaWithoutError(*pDoc, ScAddress(0, 1, 0)));
+
+    save(TestFilter::XLSX);
+    xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
+    CPPUNIT_ASSERT(pSheet);
+    assertXPathContent(pSheet, "/x:worksheet/x:sheetData/x:row[1]/x:c[1]/x:f",
+                       u"_xlfn.BINOM.DIST.RANGE(60,0.75,48)");
+    assertXPathContent(pSheet, "/x:worksheet/x:sheetData/x:row[2]/x:c[1]/x:f",
+                       u"_xlfn.IMCOSH(\"4+3i\")");
+}
+
 void ScExportTest3::testCeilingFloor(TestFilter eFormatType)
 {
     createScDoc("xlsx/ceiling-floor.xlsx");

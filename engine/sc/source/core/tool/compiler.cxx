@@ -21,6 +21,7 @@
 
 #include <compiler.hxx>
 
+#include <algorithm>
 #include <mutex>
 #include <vcl/svapp.hxx>
 #include <vcl/settings.hxx>
@@ -288,6 +289,21 @@ const std::array<ScCharFlags, 128>& getCharTable(FormulaGrammar::AddressConventi
     }
 }
 
+/** Whether the parameter is the compatibility name of an Add-In function that is not defined
+ *  in ISO/IEC 29500-1, and got introduced in OOXML later.
+ *
+ *  Those functions are have the _xlfn. prefix in OOXML formulas (eg. _xlfn.IMCOSH), but the
+ *  Add-In gives its compatibility name without the prefix (eg. IMCOSH). Other Add-In functions,
+ *  such as IMSIN, are defined in ISO/IEC 29500-1 and have no prefix.
+ */
+bool isPrefixedOOXMLAddInName(std::u16string_view rExcelName)
+{
+    static constexpr std::u16string_view aNames[]
+        = { u"IMCOSH", u"IMCOT", u"IMCSC", u"IMCSCH", u"IMSEC", u"IMSECH", u"IMSINH", u"IMTAN" };
+    return std::any_of(std::begin(aNames), std::end(aNames), [rExcelName](std::u16string_view rName)
+                       { return o3tl::equalsIgnoreAsciiCase(rName, rExcelName); });
+}
+
 }
 
 using namespace ::com::sun::star::i18n;
@@ -381,10 +397,12 @@ void ScCompiler::fillFromAddInCollectionExcelName( const NonConstOpCodeMapPtr& x
         const ScUnoAddInFuncData* pFuncData = pColl->GetFuncData(i);
         if (pFuncData && pFuncData->GetExcelName( aDestLang, aExcelName, true))
         {
-            // Note that function names not defined in OOXML but implemented by
-            // Excel should have the "_xlfn." prefix. We have no way to check
-            // though what an Add-In actually implements.
-            xMap->putExternalSoftly( GetCharClassEnglish()->uppercase(aExcelName), pFuncData->GetOriginalName());
+            // Also register functions not defined in ISO/IEC 29500-1 with the "_xlfn."
+            // prefix added
+            const OUString aUpperName(GetCharClassEnglish()->uppercase(aExcelName));
+            xMap->putExternalSoftly( aUpperName, pFuncData->GetOriginalName());
+            if (isPrefixedOOXMLAddInName(aUpperName))
+                xMap->putExternalSoftly("_XLFN." + aUpperName, pFuncData->GetOriginalName());
         }
     }
 }
@@ -3211,6 +3229,7 @@ bool ScCompiler::ParseOpCode( const OUString& rName, bool bInArray )
         };
         static const FunctionName aOoxmlAliases[] = {
             { "EFFECTIVE",      ocEffect },         // EFFECTIVE -> EFFECT
+            { "B",              ocB },              // B -> _xlfn.BINOM.DIST.RANGE
             { "ERRORTYPE",      ocErrorType },      // ERRORTYPE -> _xlfn.ORG.OPENOFFICE.ERRORTYPE
             { "MULTIRANGE",     ocMultiArea },      // MULTIRANGE -> _xlfn.ORG.OPENOFFICE.MULTIRANGE
             { "GOALSEEK",       ocBackSolver },     // GOALSEEK -> _xlfn.ORG.OPENOFFICE.GOALSEEK
@@ -6643,7 +6662,12 @@ void ScCompiler::LocalizeString( OUString& rName ) const
 
 bool ScCompiler::GetExcelName( OUString& rName ) const
 {
-    return ScGlobal::GetAddInCollection()->GetExcelName( rName, LANGUAGE_ENGLISH_US, rName);
+    if (!ScGlobal::GetAddInCollection()->GetExcelName( rName, LANGUAGE_ENGLISH_US, rName))
+        return false;
+    // Add the _xlfn. prefix to functions that got introduced after ISO/IEC 29500-1
+    if (isPrefixedOOXMLAddInName(rName))
+        rName = "_xlfn." + rName;
+    return true;
 }
 
 FormulaTokenRef ScCompiler::ExtendRangeReference( FormulaToken & rTok1, FormulaToken & rTok2 )
