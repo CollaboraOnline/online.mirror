@@ -146,6 +146,15 @@ class JSDialogModelState {
 			else if (data.data.action_type === 'hide') found.visible = false;
 			else if (data.data.action_type === 'redraw' && data.data.control)
 				this.widgetUpdate({ control: data.data.control } as JSDialogJSON);
+			else if (data.data.action_type === 'setValue') {
+				const spinField = found as SpinFieldWidgetJSON;
+				if (!data.data.value) {
+					spinField.text = '';
+				} else {
+					spinField.value = parseFloat(data.data.value);
+					delete spinField.text;
+				}
+			}
 		}
 	}
 

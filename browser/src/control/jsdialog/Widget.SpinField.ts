@@ -28,7 +28,9 @@ interface SpinFieldContainer extends HTMLDivElement {
 	_step: number;
 	_min?: number;
 	_max?: number;
+	_digits?: number;
 	_unit: string;
+	onSetValue?: (value: string) => void;
 }
 
 type SpinFieldControls = {
@@ -89,6 +91,27 @@ const _preventNonNumericalInput = function (e: KeyboardEvent) {
 	}
 };
 
+const _showSpinFieldValue = function (
+	container: SpinFieldContainer,
+	spinfield: HTMLInputElement,
+	value: number | null,
+) {
+	if (value === null || isNaN(value)) {
+		spinfield.value = '';
+		spinfield.removeAttribute('aria-valuenow');
+		spinfield.removeAttribute('aria-valuetext');
+		return;
+	}
+
+	const shown =
+		container._digits != undefined ? value.toFixed(container._digits) : value;
+	const text =
+		spinfield.type === 'number'
+			? '' + shown
+			: JSDialog._formatSpinFieldValue(shown, container._unit || '');
+	JSDialog._setSpinFieldValue(spinfield, text, value);
+};
+
 const _spinFieldStep = function (
 	div: SpinFieldContainer,
 	spinfield: HTMLInputElement,
@@ -97,7 +120,6 @@ const _spinFieldStep = function (
 	const step = div._step || 1;
 	const min = div._min;
 	const max = div._max;
-	const unit = div._unit || '';
 	let current = parseFloat(JSDialog._parseSpinFieldValue(spinfield.value));
 	if (isNaN(current)) current = 0;
 
@@ -108,11 +130,7 @@ const _spinFieldStep = function (
 	if (min != undefined && newVal < min) newVal = min;
 	if (max != undefined && newVal > max) newVal = max;
 
-	JSDialog._setSpinFieldValue(
-		spinfield,
-		JSDialog._formatSpinFieldValue(newVal, unit),
-		newVal,
-	);
+	_showSpinFieldValue(div, spinfield, newVal);
 	spinfield.dispatchEvent(new Event('change'));
 };
 
@@ -128,9 +146,12 @@ const _cleanValueFromUnits = function (text: string) {
 
 const _clampSpinFieldValue = function (
 	container: SpinFieldContainer,
-	displayValue: string,
+	spinfield: HTMLInputElement,
 ) {
-	let value = JSDialog._parseSpinFieldValue(displayValue);
+	let value =
+		spinfield.type === 'number'
+			? spinfield.value
+			: JSDialog._parseSpinFieldValue(spinfield.value);
 	let num = parseFloat(value);
 	if (!isNaN(num)) {
 		if (container._min != undefined && num < container._min)
@@ -156,7 +177,7 @@ const listenNumericChanges = function (
 ) {
 	controls.spinfield.addEventListener('change', function () {
 		if (controls.container.hasAttribute('disabled')) return;
-		const value = _clampSpinFieldValue(controls.container, this.value);
+		const value = _clampSpinFieldValue(controls.container, this);
 		if (customCallback) {
 			customCallback('spinfield', 'change', controls.container, value, builder);
 		} else {
@@ -220,9 +241,9 @@ JSDialog.baseSpinField = function (
 	}
 
 	var unitStr = '';
-	if (data.unit && data.unit !== ':') {
-		unitStr = builder._unitToVisibleString(data.unit);
-	} else if (!data.unit) {
+	if (typeof data.unit === 'string') {
+		if (data.unit !== ':') unitStr = builder._unitLabel(data);
+	} else {
 		const textForUnits =
 			data.text || (data.value != undefined ? '' + data.value : '');
 		if (textForUnits) {
@@ -244,6 +265,7 @@ JSDialog.baseSpinField = function (
 	}
 
 	div._step = data.step != undefined ? data.step : 1;
+	if (data.digits != undefined) div._digits = data.digits;
 
 	const isDisabled = data.enabled === false;
 	spinfield.setAttribute('aria-disabled', isDisabled.toString());
@@ -320,21 +342,11 @@ JSDialog.baseSpinField = function (
 			_spinFieldStep(div, spinfield, -1);
 		} else if (e.key === 'Home' && ctrlKey && div._min != undefined) {
 			e.preventDefault();
-			var unit = div._unit || '';
-			JSDialog._setSpinFieldValue(
-				spinfield,
-				JSDialog._formatSpinFieldValue(div._min, unit),
-				div._min,
-			);
+			_showSpinFieldValue(div, spinfield, div._min);
 			spinfield.dispatchEvent(new Event('change'));
 		} else if (e.key === 'End' && ctrlKey && div._max != undefined) {
 			e.preventDefault();
-			var unit = div._unit || '';
-			JSDialog._setSpinFieldValue(
-				spinfield,
-				JSDialog._formatSpinFieldValue(div._max, unit),
-				div._max,
-			);
+			_showSpinFieldValue(div, spinfield, div._max);
 			spinfield.dispatchEvent(new Event('change'));
 		}
 	});
@@ -380,7 +392,7 @@ JSDialog.spinfieldControl = function (
 
 	controls.spinfield.addEventListener('change', function () {
 		if (controls.container.hasAttribute('disabled')) return;
-		const value = _clampSpinFieldValue(controls.container, this.value);
+		const value = _clampSpinFieldValue(controls.container, this);
 		if (customCallback)
 			customCallback('spinfield', 'change', controls.container, value, builder);
 		else
@@ -437,11 +449,18 @@ const _createBaseSpinField = function (
 
 	listenNumericChanges(data, builder, controls, customCallback);
 
-	const value = parseFloat(data.value);
-	JSDialog._setSpinFieldValue(
+	controls.container.onSetValue = function (value: string) {
+		_showSpinFieldValue(
+			controls.container,
+			controls.spinfield,
+			value === '' ? null : parseFloat(value),
+		);
+	};
+
+	_showSpinFieldValue(
+		controls.container,
 		controls.spinfield,
-		JSDialog._formatSpinFieldValue(value, controls.container._unit),
-		value,
+		parseFloat(data.value),
 	);
 
 	return false;
@@ -462,14 +481,14 @@ JSDialog.formattedfieldControl = function (
 	builder: JSBuilder,
 	customCallback: JSDialogCallback,
 ) {
-	if (!data.unit && data.text) {
+	if (data.unit === undefined && data.text) {
 		const units = data.text.split(' ');
 		if (units.length == 2) {
 			data.unit = units[1];
 		}
 	}
 
-	if (!data.unit && data.text) {
+	if (data.unit === undefined && data.text) {
 		data.unit = _extractUnits(data.text.toString());
 	}
 
@@ -493,7 +512,11 @@ JSDialog._formatSpinFieldValue = function (value: number, unit: string) {
 	if (getDecimal() !== '.') str = str.replace('.', getDecimal());
 	if (unit) {
 		var noSpace =
-			unit === '°' || unit === '"' || unit === '\u2033' || unit === '%';
+			unit === '°' ||
+			unit === '"' ||
+			unit === '\u2033' ||
+			unit === '\u2032' ||
+			unit === '%';
 		return noSpace ? str + unit : str + ' ' + unit;
 	}
 	return str;

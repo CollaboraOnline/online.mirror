@@ -1064,6 +1064,12 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
 		return unit;
 	},
 
+	_unitLabel: function(data) {
+		if (typeof data.unitLabel === 'string')
+			return data.unitLabel;
+		return this._unitToVisibleString(data.unit);
+	},
+
 	_getUnoStateForItemId: function(id, builder) {
 		var items = builder.map['stateChangeHandler'];
 		var state = null;
@@ -2176,6 +2182,13 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
 		case 'disable':
 			control.setAttribute('disabled', 'true');
 			control.disabled = true;
+			break;
+
+		case 'setValue':
+			if (typeof control.onSetValue === 'function')
+				control.onSetValue(data.value);
+			else
+				window.app.console.warn('widget "' + data.control_id + '" doesn\'t support "setValue" action');
 			break;
 
 		case 'setText':

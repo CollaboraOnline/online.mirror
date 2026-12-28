@@ -84,6 +84,7 @@ interface JSBuilder {
 	_stressAccessKey: (element: HTMLElement, accessKey: string) => void;
 	_expanderHandler: any; // FIXME: use handlers getter instead
 	_unitToVisibleString: (unit: string) => string;
+	_unitLabel: (data: any) => string;
 }
 
 // widget handler, returns true if child nodes should be still processed by the builder
@@ -140,6 +141,7 @@ interface ActionData {
 	action_type: string;
 	data: any;
 	control?: WidgetJSON;
+	value?: string; // setValue: a number in the neutral locale, empty for no value
 }
 
 // JSDialog message (full, update or action)
@@ -305,6 +307,17 @@ interface PanelWidgetJSON extends WidgetJSON {
 }
 
 type ExpanderWidgetJSON = any;
+
+// type: 'spinfield'
+interface SpinFieldWidgetJSON extends WidgetJSON {
+	value?: number;
+	min?: number;
+	max?: number;
+	step?: number;
+	unit?: string;
+	unitLabel?: string;
+	digits?: number;
+}
 
 // type: 'fixedtext'
 interface TextWidget extends WidgetJSON {
