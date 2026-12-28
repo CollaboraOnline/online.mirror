@@ -442,6 +442,9 @@ class UserList extends window.L.Control {
 			userList.tooltip({
 				content: text,
 			});
+			// The page has a live region of its own for these messages, so the one
+			// that the tooltip widget adds goes away and each is read once.
+			(userList.tooltip('instance') as any).liveRegion?.remove();
 			userList.tooltip('enable');
 			userList.tooltip('open');
 		}
@@ -453,6 +456,13 @@ class UserList extends window.L.Control {
 			userList.get(0).title = undefined;
 			userList.tooltip('option', 'disabled', true);
 		}
+	}
+
+	// The region is in the page from the start, because a screen reader reads only
+	// what changes in a live region that it already knows.
+	writeLiveRegion(text: string) {
+		const region = document.getElementById('user-list-live-region');
+		if (region) region.textContent = text;
 	}
 
 	showJoinLeaveMessage(
@@ -477,10 +487,12 @@ class UserList extends window.L.Control {
 		sanitizer.innerText = message;
 
 		this.showTooltip(sanitizer.innerHTML);
+		this.writeLiveRegion(message);
 
 		clearTimeout(this.options.userPopupTimeout);
 		this.options.userPopupTimeout = setTimeout(() => {
 			this.hideTooltip();
+			this.writeLiveRegion('');
 		}, 3000);
 	}
 
