@@ -326,6 +326,17 @@ static inline bool findCompare(const SmTokenTableEntry& lhs, const OUString& s)
 //Returns the SmTokenTableEntry for a keyword
 const SmTokenTableEntry* GetTokenTableEntry(const OUString& rName)
 {
+    static bool bSorted = false;
+    if (!bSorted)
+    {
+        bSorted = true;
+        assert(std::is_sorted(std::begin(aTokenTable), std::end(aTokenTable),
+            [](const SmTokenTableEntry& lhs, const SmTokenTableEntry& rhs)
+            {
+                return lhs.aIdent.compareToIgnoreAsciiCase(rhs.aIdent) < 0;
+            }));
+    }
+
     if (rName.isEmpty())
         return nullptr; //avoid null pointer exceptions
     //Looks for the first keyword after or equal to rName in alphabetical order.
