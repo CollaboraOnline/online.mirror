@@ -64,6 +64,21 @@ public:
         : SdModelTestBase(u"/sd/qa/unit/data/"_ustr)
     {
     }
+
+protected:
+    // The exported slide layout part of the slide at the given index
+    xmlDocUniquePtr parseLayoutOfSlide(int nSlide)
+    {
+        xmlDocUniquePtr pXmlDocRels = parseExport("ppt/slides/_rels/slide"
+                                                  + OUString::number(nSlide + 1) + ".xml.rels");
+        CPPUNIT_ASSERT(pXmlDocRels);
+        OUString sTarget = getXPath(pXmlDocRels,
+                                    "/rels:Relationships/rels:Relationship[@Type='http://"
+                                    "schemas.openxmlformats.org/officeDocument/2006/"
+                                    "relationships/slideLayout']",
+                                    "Target");
+        return parseExport(sTarget.replaceFirst("..", "ppt"));
+    }
 };
 
 CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest5, testDeduplicateMasters)
@@ -740,6 +755,39 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest5, testtdf170102_layout_type)
             "Unexpected \"pic\" element in exported PPTX slide layout", 0,
             countXPathNodes(pXmlDocLayout, "/p:sldLayout/p:cSld/p:spTree/p:pic"));
     }
+}
+
+CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest5, testObjLayoutIsTitleContent)
+{
+    // Slide 2 uses the "Title and Content" layout of type obj, and has a body with text,
+    // but no title
+    createSdImpressDoc("pptx/tdf149314.pptx");
+    saveAndReload(TestFilter::PPTX);
+
+    xmlDocUniquePtr pXmlDocLayout = parseLayoutOfSlide(1);
+    CPPUNIT_ASSERT(pXmlDocLayout);
+    assertXPath(pXmlDocLayout, "/p:sldLayout", "type", u"obj");
+
+    uno::Reference<drawing::XDrawPage> xPage(getPage(1));
+    uno::Reference<beans::XPropertySet> xPageProperties(xPage, uno::UNO_QUERY_THROW);
+    CPPUNIT_ASSERT_EQUAL(sal_Int16(AUTOLAYOUT_TITLE_CONTENT),
+                         xPageProperties->getPropertyValue(u"Layout"_ustr).get<sal_Int16>());
+    // The body is still the only shape on the slide
+    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xPage->getCount());
+}
+
+CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest5, testTitleContentLayoutExportedAsObj)
+{
+    createSdImpressDoc();
+    uno::Reference<beans::XPropertySet> xPage(getPage(0), uno::UNO_QUERY_THROW);
+    xPage->setPropertyValue(u"Layout"_ustr, uno::Any(sal_Int16(AUTOLAYOUT_TITLE_CONTENT)));
+
+    save(TestFilter::PPTX);
+
+    xmlDocUniquePtr pXmlDocLayout = parseLayoutOfSlide(0);
+    CPPUNIT_ASSERT(pXmlDocLayout);
+    assertXPath(pXmlDocLayout, "/p:sldLayout", "type", u"obj");
+    assertXPath(pXmlDocLayout, "/p:sldLayout/p:cSld/p:spTree/p:pic", 0);
 }
 
 CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest5, testFooterIdxConsistency)

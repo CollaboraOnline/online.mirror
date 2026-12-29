@@ -729,13 +729,13 @@ sal_Int64 lcl_ConvertPageSizeToEMU(sal_Int32 nMasterUnits, sal_Int32 nMm100)
 
 // the function 'SlidePersist::getLayoutFromValueToken()'
 // likely needs to be updated after any changes here
-// unsupported PPTX layouts: txAndMedia, twoColTx, twoTxTwoObj,
-//  twoObjAndObj, objTx, picTx, secHead, objOnly, objAndTwoObj,
+// PPTX layouts that are not written: tx, txAndMedia, twoColTx,
+//  twoTxTwoObj, twoObjAndObj, objTx, picTx, secHead, objAndTwoObj,
 //  mediaAndTx, dgm, cust
 const PPTXLayoutInfo aLayoutInfo[] =
 {
     { "Title Slide", "title" },
-    { "Title and text", "tx" },
+    { "Title and content", "obj" },
     { "Title and chart", "chart" },
     { "Title, text on left, text on right", "twoObj" },
     { "Title, text on left and chart on right", "txAndChart" },

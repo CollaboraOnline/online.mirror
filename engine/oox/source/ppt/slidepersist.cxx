@@ -125,7 +125,6 @@ sal_Int16 SlidePersist::getLayoutFromValueToken() const
         case XML_clipArtAndTx:      nLayout =  9; break;
         case XML_clipArtAndVertTx:  nLayout = 30; break;
         case XML_fourObj:           nLayout = 18; break;
-        case XML_obj:               nLayout = 11; break;
         case XML_objAndTx:          nLayout = 13; break;
         case XML_objOverTx:         nLayout = 14; break;
         case XML_tbl:               nLayout =  8; break;
@@ -136,6 +135,7 @@ sal_Int16 SlidePersist::getLayoutFromValueToken() const
         case XML_twoObjAndObj:
         case XML_twoObjAndTx:       nLayout = 15; break;
         case XML_twoObjOverTx:      nLayout = 16; break;
+        case XML_obj:
         case XML_tx:                nLayout =  1; break;
         case XML_txAndChart:        nLayout =  4; break;
         case XML_txAndClipArt:
