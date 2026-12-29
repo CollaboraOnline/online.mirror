@@ -3985,10 +3985,6 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneSendsItsShadowSlant)
     CPPUNIT_ASSERT(oScene);
     CPPUNIT_ASSERT_DOUBLES_EQUAL(basegfx::deg2rad(30),
                                  oScene->getDouble("scene3D/shadowSlant").value_or(0.0), 1e-9);
-    // the camera of the scene stands 4.2 cm away and has a focal length of 10 cm
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(4200.0, oScene->getDouble("scene3D/distance").value_or(0.0), 1e-9);
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(10000.0, oScene->getDouble("scene3D/focalLength").value_or(0.0),
-                                 1e-9);
 }
 
 CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneSendsItsEightLights)
@@ -4015,7 +4011,7 @@ CPPUNIT_TEST_FIXTURE(VectorRenderingTest, testSceneSendsItsEightLights)
     }
     CPPUNIT_ASSERT(oScene);
     CPPUNIT_ASSERT_EQUAL(size_t(8), oScene->getSize("scene3D/lightSources").value_or(0));
-    CPPUNIT_ASSERT_EQUAL(OString("#123456"),
+    CPPUNIT_ASSERT_EQUAL("#123456"_ostr,
                          oScene->getString("scene3D/lightSources/2/color").value_or(OString()));
     CPPUNIT_ASSERT_DOUBLES_EQUAL(
         1.0, oScene->getDouble("scene3D/lightSources/2/direction/0").value_or(0.0), 1e-9);

@@ -3118,6 +3118,7 @@ lib/collaboraoffice/share/config/soffice.cfg/svx/ui/mediawindow.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/metricfieldbox.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/namespacedialog.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/navigationbar.ui
+lib/collaboraoffice/share/config/soffice.cfg/svx/ui/notebookbarobject3dline.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/notebookbarpictureline.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/notebookbarshapeline.ui
 lib/collaboraoffice/share/config/soffice.cfg/svx/ui/numberingwindow.ui

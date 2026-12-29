@@ -689,9 +689,27 @@ window.L.Control.Notebookbar = window.L.Control.extend({
 		};
 	},
 
+	// The settings of the line. With opts.compact there is no list of ready thicknesses next to the
+	// field for the thickness, and the style has its name in front of it, among the fields.
 	_getLineSection: function(opts) {
 		var p = opts.prefix;
-		return {
+		// has to match core .ui file toolbox id!
+		const styleBox = {
+			'type': 'toolbox',
+			'id': opts.weldedToolbarId,
+			'children': [
+				{
+					'id': p + '-linestyle',
+					'type': 'toolitem',
+					'noLabel': true,
+					'dropdown': true,
+					'text': _UNO('.uno:XLineStyle', 'text'),
+					'command': '.uno:XLineStyle',
+					'accessibility': { focusBack: true, combination: 'LS', de: null }
+				}
+			]
+		};
+		const section = {
 			'type': 'overflowgroup',
 			'id': opts.panelId,
 			'name': _('Line'),
@@ -711,21 +729,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
 				{
 					'type': 'container',
 					'children': [
-						{
-							'type': 'toolbox',
-							'id': opts.weldedToolbarId,
-							'children': [
-								{
-									'id': p + '-linestyle',
-									'type': 'toolitem',
-									'noLabel': true,
-									'dropdown': true,
-									'text': _UNO('.uno:XLineStyle', 'text'),
-									'command': '.uno:XLineStyle',
-									'accessibility': { focusBack: true, combination: 'LS', de: null }
-								}
-							]
-						},
+						styleBox,
 						{
 							'type': 'toolbox',
 							'id': p + '-linewidth-box',
@@ -810,6 +814,26 @@ window.L.Control.Notebookbar = window.L.Control.extend({
 				}
 			]
 		};
+
+		if (opts.compact) {
+			const [color, , fields] = section.children;
+			const styleLabel = {
+				'id': p + '-stylelabel',
+				'type': 'fixedtext',
+				'text': _('Style:')
+			};
+			const [transparencyLabel, transparency, thicknessLabel, thickness] = fields.children;
+			fields.children = [
+				Object.assign({}, styleLabel, { 'top': '0', 'left': '0' }),
+				Object.assign({}, styleBox, { 'top': '0', 'left': '1' }),
+				Object.assign({}, transparencyLabel, { 'top': '0', 'left': '2' }),
+				Object.assign({}, transparency, { 'top': '0', 'left': '3' }),
+				Object.assign({}, thicknessLabel, { 'top': '1', 'left': '0' }),
+				Object.assign({}, thickness, { 'top': '1', 'left': '1' })
+			];
+			section.children = [color, fields];
+		}
+		return section;
 	},
 
 	getPictureFillColorButton: function() {

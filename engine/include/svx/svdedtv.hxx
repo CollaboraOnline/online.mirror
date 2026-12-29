@@ -356,10 +356,12 @@ public:
     SfxItemSet GetAttrFromMarked(bool bOnlyHardAttr) const;
     void SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll);
 
-    // Sets one attribute on each object, marked or not, as one undo step. Every entry holds an
-    // object and its new attribute, so the objects can get different values. If a 3D object
-    // changes, the frame of its scene is fitted to the 3D content and to the camera.
-    void SetObjectItems(const std::vector<std::pair<SdrObject*, const SfxPoolItem*>>& rItems);
+    // Sets attributes on each object, marked or not, as one undo step. Every entry holds an object
+    // and its new attributes, so the objects can get different values. If a 3D object changes, the
+    // frame of its scene is fitted once to the 3D content and to the camera, after all of the new
+    // attributes of that object are set.
+    void SetObjectItems(
+        const std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>>& rItems);
 
     // geometrical attribute (position, size, rotation angle)
     // A PageOrigin set at a position is taken into account.

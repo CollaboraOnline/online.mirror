@@ -331,6 +331,38 @@ SdrUndoAttrObj::~SdrUndoAttrObj()
     m_pTextRedo.reset();
 }
 
+void SdrUndoAttrObj::TakeRedoSet()
+{
+    if (!m_bHaveToTakeRedoSet)
+        return;
+    m_bHaveToTakeRedoSet = false;
+
+    if (!m_pUndoGroup || DynCastE3dScene(mxObj.get()))
+    {
+        moRedoSet.emplace(mxObj->GetMergedItemSet());
+
+        if (m_bStyleSheet)
+            mxRedoStyleSheet = mxObj->GetStyleSheet();
+
+        if (m_pTextUndo)
+        {
+            // #i8508#
+            auto p = mxObj->GetOutlinerParaObject();
+            if (p)
+                m_pTextRedo = *p;
+        }
+    }
+
+    if (!m_pUndoGroup)
+        return;
+
+    for (sal_Int32 i = 0; i < m_pUndoGroup->GetActionCount(); ++i)
+    {
+        if (auto pAction = dynamic_cast<SdrUndoAttrObj*>(m_pUndoGroup->GetAction(i)))
+            pAction->TakeRedoSet();
+    }
+}
+
 void SdrUndoAttrObj::Undo()
 {
     E3DModifySceneSnapRectUpdater aUpdater(mxObj.get());
@@ -339,26 +371,12 @@ void SdrUndoAttrObj::Undo()
     // Trigger PageChangeCall
     ImpShowPageOfThisObject();
 
+    // A 3D scene shares its attributes with the objects inside it, so all of them are kept before
+    // the first one changes.
+    TakeRedoSet();
+
     if(!m_pUndoGroup || bIs3DScene)
     {
-        if(m_bHaveToTakeRedoSet)
-        {
-            m_bHaveToTakeRedoSet = false;
-
-            moRedoSet.emplace( mxObj->GetMergedItemSet() );
-
-            if(m_bStyleSheet)
-                mxRedoStyleSheet = mxObj->GetStyleSheet();
-
-            if(m_pTextUndo)
-            {
-                // #i8508#
-                auto p = mxObj->GetOutlinerParaObject();
-                if(p)
-                    m_pTextRedo = *p;
-            }
-        }
-
         if(m_bStyleSheet)
         {
             mxRedoStyleSheet = mxObj->GetStyleSheet();

@@ -561,7 +561,15 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 		if (!cool.VectorRenderingConfig.isEnabled())
 			return null;
 		const tab = JSDialog.ImpressObject3DTab;
-		return this.getTabPage(tab.getName(), tab.getContent());
+		const line = this._getLineSection({
+			prefix: 'object3d',
+			panelId: 'object3d-line-panel',
+			weldedToolbarId: 'Object3DLineWeldedToolbar',
+			combination: 'PR',
+			compact: true
+		});
+		const area = this._getAreaSection({ prefix: 'object3d', panelId: 'object3d-area-panel' });
+		return this.getTabPage(tab.getName(), tab.getContent({ area, line }));
 	},
 
 	getAnimationTab: function() {

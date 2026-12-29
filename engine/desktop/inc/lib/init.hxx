@@ -293,13 +293,16 @@ namespace desktop {
         void setObjectBackFaces(const char* pObjectIds, bool bShown) override;
         void setObjectBackFaceLighting(const char* pObjectIds, bool bLit) override;
         void setObjectPerspective(const char* pObjectIds, bool bPerspective) override;
-        void setObjectCameraDistance(const char* pObjectIds, int nDistance) override;
-        void setObjectFocalLength(const char* pObjectIds, int nLength) override;
+        void usePreciseLightingForScene(const char* pObjectIds, bool bPrecise) override;
         void setObjectLight(const char* pObjectIds, int nLight, bool bOn) override;
         void setObjectLightColor(const char* pObjectIds, int nLight, int nColor) override;
         void setObjectLightPlace(const char* pObjectIds, int nLight, std::optional<int> oDirection,
                                  std::optional<int> oElevation) override;
         void setObjectAmbientLight(const char* pObjectIds, int nColor) override;
+        void setObjectMaterial(const char* pObjectIds, int nColor, int nEmission, int nSpecular,
+                               int nSpecularIntensity) override;
+        void setObjectTextureWrap(const char* pObjectIds, int nKind) override;
+        void setObjectShadowVisibility(const char* pObjectIds, bool bShown) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
                              const char* pStep) override;
         void splitObjectPath(unsigned long long nObjectId, int nPolygon, int nPoint,
@@ -342,7 +345,10 @@ namespace desktop {
         /// Finds the objects to change for the 3D objects in pObjectIds. Returns an empty list if
         /// they cannot be changed. The caller must hold the SolarMutex.
         std::vector<SdrObject*> objects3DToChange(const char* pObjectIds, Target3D eTarget);
-        /// Sets rItem on the objects that eTarget selects for the 3D objects in pObjectIds.
+        /// Sets rItems on the objects that eTarget selects for the 3D objects in pObjectIds.
+        void setObjects3DItems(const char* pObjectIds,
+                               const std::vector<const SfxPoolItem*>& rItems, Target3D eTarget);
+        /// Like setObjects3DItems, for one attribute.
         void setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
                               Target3D eTarget = Target3D::Objects);
         /// Like setObjects3DItem, for a whole number from nLeast to nMost.

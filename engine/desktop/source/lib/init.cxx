@@ -222,6 +222,7 @@
 #include <com/sun/star/i18n/ScriptType.hpp>
 #include <com/sun/star/i18n/BreakIterator.hpp>
 #include <com/sun/star/lang/DisposedException.hpp>
+#include <com/sun/star/drawing/ShadeMode.hpp>
 #include <com/sun/star/drawing/XShape.hpp>
 #include <com/sun/star/util/XModifiable.hpp>
 #include <cpo/view/XSelectionSupplier.hpp>
@@ -270,6 +271,9 @@
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/svx3ditems.hxx>
+#include <svx/sdooitm.hxx>
+#include <svx/sdshitm.hxx>
+#include <svx/xflclit.hxx>
 #include <svx/svditer.hxx>
 #include <svx/svddef.hxx>
 #include <svx/svxids.hrc>
@@ -6356,11 +6360,12 @@ std::vector<SdrObject*> COKitDocumentImpl::objects3DToChange(const char* pObject
 }
 
 /*
-    Sets rItem on the objects that objects3DToChange returns, as one undo step. A 3D scene passes
+    Sets rItems on the objects that objects3DToChange returns, as one undo step. A 3D scene passes
     the attributes of 3D objects on to every 3D object inside it, at any depth.
 */
-void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
-                                         Target3D eTarget)
+void COKitDocumentImpl::setObjects3DItems(const char* pObjectIds,
+                                          const std::vector<const SfxPoolItem*>& rItems,
+                                          Target3D eTarget)
 {
     SolarMutexGuard aGuard;
     auto const scope = createRemoteDocumentScope();
@@ -6368,10 +6373,17 @@ void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolIt
     if (aObjects.empty())
         return;
 
-    std::vector<std::pair<SdrObject*, const SfxPoolItem*>> aItems;
+    std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>> aItems;
     for (SdrObject* pObject : aObjects)
-        aItems.emplace_back(pObject, &rItem);
+        aItems.emplace_back(pObject, rItems);
     SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
+}
+
+/// Sets rItem in the same way as setObjects3DItems.
+void COKitDocumentImpl::setObjects3DItem(const char* pObjectIds, const SfxPoolItem& rItem,
+                                         Target3D eTarget)
+{
+    setObjects3DItems(pObjectIds, { &rItem }, eTarget);
 }
 
 /*
@@ -6509,39 +6521,64 @@ void COKitDocumentImpl::setObjectBackFaceLighting(const char* pObjectIds, bool b
 
 /*
     Sets whether the outermost 3D scenes that contain the 3D objects in pObjectIds are shown in
-    perspective or in parallel projection. Works like setObjects3DItem.
+    perspective or in parallel projection, as one undo step. A scene that changes to a perspective
+    gets a camera at a distance that fits its own size, so the perspective looks alike on small and
+    large scenes. A scene that has a perspective already keeps its camera.
 */
 void COKitDocumentImpl::setObjectPerspective(const char* pObjectIds, bool bPerspective)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectPerspective");
-    setObjects3DItem(pObjectIds,
-                     Svx3DPerspectiveItem(bPerspective ? ProjectionType::Perspective
-                                                       : ProjectionType::Parallel),
+
+    SolarMutexGuard aGuard;
+    auto const scope = createRemoteDocumentScope();
+    const std::vector<SdrObject*> aScenes(
+        objects3DToChange(pObjectIds, Target3D::OutermostScenes));
+
+    // The angle, in degrees, that the content takes up in the eye of the camera. It is large enough
+    // for the perspective to be seen well.
+    constexpr double fViewAngle = 60.0;
+    // In hundredths of a millimetre. The focal length moves the eye away as well, so a short one
+    // lets the eye come as near as that angle needs.
+    constexpr sal_uInt32 nFocalLength = 1000;
+
+    const ProjectionType eProjection
+        = bPerspective ? ProjectionType::Perspective : ProjectionType::Parallel;
+    const Svx3DPerspectiveItem aProjection(eProjection);
+    const SfxUInt32Item aFocalLength(makeSvx3DFocalLengthItem(nFocalLength));
+    // aItems points into aDistances, so aDistances gets its full size first.
+    std::vector<SfxUInt32Item> aDistances;
+    aDistances.reserve(aScenes.size());
+    std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>> aItems;
+    for (SdrObject* pObject : aScenes)
+    {
+        const E3dScene* pScene = DynCastE3dScene(pObject);
+        if (pScene->GetPerspective() == eProjection)
+            continue;
+
+        std::vector<const SfxPoolItem*> aNew{ &aProjection };
+        if (bPerspective)
+        {
+            aNew.push_back(&aDistances.emplace_back(makeSvx3DDistanceItem(
+                pScene->GetDistanceForViewAngle(fViewAngle, nFocalLength))));
+            aNew.push_back(&aFocalLength);
+        }
+        aItems.emplace_back(pObject, std::move(aNew));
+    }
+    if (!aItems.empty())
+        SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
+}
+
+/*
+    Sets whether the outermost 3D scenes that contain the 3D objects in pObjectIds work out the
+    light at each point of a face, or only at its corners. Works like setObjects3DItems.
+*/
+void COKitDocumentImpl::usePreciseLightingForScene(const char* pObjectIds, bool bPrecise)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::usePreciseLightingForScene");
+    const css::drawing::ShadeMode eMode
+        = bPrecise ? css::drawing::ShadeMode_PHONG : css::drawing::ShadeMode_SMOOTH;
+    setObjects3DItem(pObjectIds, Svx3DShadeModeItem(static_cast<sal_uInt16>(eMode)),
                      Target3D::OutermostScenes);
-}
-
-/*
-    Sets the camera distance of the outermost 3D scenes that contain the 3D objects in pObjectIds,
-    from 100 to 100000 hundredths of a millimetre. Works like setObjects3DValue. The camera looks at
-    the origin of the scene, so it needs some distance to have a direction.
-*/
-void COKitDocumentImpl::setObjectCameraDistance(const char* pObjectIds, int nDistance)
-{
-    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectCameraDistance");
-    setObjects3DValue(pObjectIds, nDistance, SDRATTR_3DSCENE_DISTANCE, 100, 100000,
-                      Target3D::OutermostScenes);
-}
-
-/*
-    Sets the focal length of the camera of the outermost 3D scenes that contain the 3D objects in
-    pObjectIds, from 500 to 100000 hundredths of a millimetre. Works like setObjects3DValue. The
-    camera does not accept a focal length below 500.
-*/
-void COKitDocumentImpl::setObjectFocalLength(const char* pObjectIds, int nLength)
-{
-    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectFocalLength");
-    setObjects3DValue(pObjectIds, nLength, SDRATTR_3DSCENE_FOCAL_LENGTH, 500, 100000,
-                      Target3D::OutermostScenes);
 }
 
 /// Whether nLight is the number of a light. A 3D scene has the lights 1 to 8.
@@ -6633,7 +6670,7 @@ void COKitDocumentImpl::setObjectLightPlace(const char* pObjectIds, int nLight,
     // aItems points into aLights, so aLights gets its full size first.
     std::vector<SvxB3DVectorItem> aLights;
     aLights.reserve(aScenes.size());
-    std::vector<std::pair<SdrObject*, const SfxPoolItem*>> aItems;
+    std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>> aItems;
     for (SdrObject* pScene : aScenes)
     {
         const basegfx::B3DVector aWas(pScene->GetMergedItem(nWhich).GetValue());
@@ -6645,7 +6682,7 @@ void COKitDocumentImpl::setObjectLightPlace(const char* pObjectIds, int nLight,
         const basegfx::B3DVector aNow(std::cos(fElevation) * std::sin(fDirection),
                                       std::sin(fElevation),
                                       std::cos(fElevation) * std::cos(fDirection));
-        aItems.emplace_back(pScene, &aLights.emplace_back(nWhich, aNow));
+        aItems.push_back({ pScene, { &aLights.emplace_back(nWhich, aNow) } });
     }
     SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
 }
@@ -6663,6 +6700,69 @@ void COKitDocumentImpl::setObjectAmbientLight(const char* pObjectIds, int nColor
 
     setObjects3DItem(pObjectIds, makeSvx3DAmbientcolorItem(Color(ColorTransparency, nColor)),
                      Target3D::OutermostScenes);
+}
+
+/*
+    Sets the fill color of the 3D objects in pObjectIds and how their surface answers to light. The
+    colors are 0xRRGGBB: nEmission is what the surface shows without any light, nSpecular the
+    highlight on it. nSpecularIntensity, from 0 to 128, says how small and sharp the highlight is.
+    Works like setObjects3DItems.
+*/
+void COKitDocumentImpl::setObjectMaterial(const char* pObjectIds, int nColor, int nEmission,
+                                          int nSpecular, int nSpecularIntensity)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectMaterial");
+    SolarMutexGuard aGuard;
+    if (!lcl_isColor(nColor) || !lcl_isColor(nEmission) || !lcl_isColor(nSpecular))
+        return;
+    if (nSpecularIntensity < 0 || nSpecularIntensity > 128)
+    {
+        SetLastExceptionMsg(u"The intensity lies outside 0 to 128"_ustr);
+        return;
+    }
+
+    const XFillColorItem aColor(OUString(), Color(ColorTransparency, nColor));
+    const SvxColorItem aEmission(
+        makeSvx3DMaterialEmissionItem(Color(ColorTransparency, nEmission)));
+    const SvxColorItem aSpecular(
+        makeSvx3DMaterialSpecularItem(Color(ColorTransparency, nSpecular)));
+    const SfxUInt16Item aIntensity(
+        makeSvx3DMaterialSpecularIntensityItem(static_cast<sal_uInt16>(nSpecularIntensity)));
+    setObjects3DItems(pObjectIds, { &aColor, &aEmission, &aSpecular, &aIntensity },
+                      Target3D::Objects);
+}
+
+/*
+    Sets how a gradient, a hatch or a picture is laid on the 3D objects in pObjectIds, in both
+    directions: 0 follows the shape of the object, 1 lays it on flat, 2 wraps it around. Changes
+    nothing for any other nKind. Works like setObjects3DItems.
+*/
+void COKitDocumentImpl::setObjectTextureWrap(const char* pObjectIds, int nKind)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectTextureWrap");
+    SolarMutexGuard aGuard;
+
+    if (nKind < 0 || nKind > 2)
+    {
+        SetLastExceptionMsg(u"There is no such way to lay a texture on an object"_ustr);
+        return;
+    }
+
+    const Svx3DTextureProjectionXItem aAcross(static_cast<sal_uInt16>(nKind));
+    const Svx3DTextureProjectionYItem aDown(static_cast<sal_uInt16>(nKind));
+    setObjects3DItems(pObjectIds, { &aAcross, &aDown }, Target3D::Objects);
+}
+
+/*
+    Sets whether the 3D objects in pObjectIds have a shadow. The shadow falls on a plane in the 3D
+    scene. Works like setObjects3DItems.
+*/
+void COKitDocumentImpl::setObjectShadowVisibility(const char* pObjectIds, bool bShown)
+{
+    comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectShadowVisibility");
+    const SdrOnOffItem aShadow(makeSdrShadowItem(bShown));
+    const SfxBoolItem aShadow3D(makeSvx3DShadow3DItem(bShown));
+    setObjects3DItems(pObjectIds, { &aShadow, &aShadow3D }, Target3D::Objects);
 }
 
 /*

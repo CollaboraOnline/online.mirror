@@ -174,6 +174,10 @@ class SVXCORE_DLLPUBLIC SdrUndoAttrObj : public SdrUndoObj
     // If we have a group object:
     std::unique_ptr<SdrUndoGroup> m_pUndoGroup;
 
+    // Keeps the current attributes of the object, and of the objects inside it, for Redo. Only the
+    // first call has an effect.
+    void TakeRedoSet();
+
 protected:
     // Helper to ensure StyleSheet is in pool (provided by SdrModel from SdrObject)
     static void ensureStyleSheetInStyleSheetPool(SfxStyleSheetBasePool& rStyleSheetPool, SfxStyleSheet& rSheet);

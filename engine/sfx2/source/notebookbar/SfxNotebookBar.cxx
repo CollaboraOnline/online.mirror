@@ -320,6 +320,11 @@ bool SfxNotebookBar::CreateForView(SfxViewShell& rViewShell)
           OUString() },
     };
 
+    // Only the Impress notebookbar has a 3D tab
+    if (eApp == vcl::EnumContext::Application::Impress)
+        aExtraPanels.push_back({ u"svx/ui/notebookbarobject3dline.ui"_ustr,
+                                 u"Object3DLineWeldedToolbar"_ustr, OUString() });
+
     // Only the Writer notebookbar has a Formula tab to carry Math elements
     if (eApp == vcl::EnumContext::Application::Writer)
         aExtraPanels.push_back({ u"modules/smath/ui/notebookbarelements_math.ui"_ustr,

@@ -92,8 +92,6 @@ ObjectContent::Scene3D sceneOf(const E3dScene& rScene)
                   rContact.getSdrLightingAttribute(),
                   basegfx::utils::createScaleB2DHomMatrix(constTwipsPerUnit, constTwipsPerUnit)
                       * rContact.getObjectTransformation());
-    aScene.mnDistance = static_cast<sal_Int32>(rScene.GetDistance());
-    aScene.mnFocalLength = static_cast<sal_Int32>(rScene.GetFocalLength());
     // the attributes of the eight lights follow each other
     for (sal_uInt16 nLight = 0; nLight < 8; ++nLight)
     {
@@ -150,10 +148,6 @@ void writeScene(tools::JsonWriter& rWriter, const ObjectContent::Scene3D& rScene
     putMatrix(rWriter, "projection", rScene.maProjection);
     putMatrix(rWriter, "deviceToView", rScene.maDeviceToView);
     rWriter.put("perspective", rScene.mbPerspective);
-    if (rScene.mnDistance)
-        rWriter.put("distance", rScene.mnDistance);
-    if (rScene.mnFocalLength)
-        rWriter.put("focalLength", rScene.mnFocalLength);
     rWriter.put("shadeMode", static_cast<sal_Int32>(rScene.meShadeMode));
     if (rScene.mbTwoSidedLighting)
         rWriter.put("twoSidedLighting", true);

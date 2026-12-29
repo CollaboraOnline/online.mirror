@@ -55,6 +55,8 @@ public:
     // Focal length in mm
     void SetFocalLength(double fLen);
     double GetFocalLength() const { return m_fFocalLength; }
+    // How far a focal length moves the eye behind the position of the camera
+    double GetEyeOffset(double fLen) const;
 
     // Bank angle left/right
     void SetBankAngle(double fAngle);

@@ -36,6 +36,7 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
 		this._controlHandlers['object3dslider'] = JSDialog.Object3DSlider;
 		this._controlHandlers['object3dswitch'] = JSDialog.Object3DSwitch;
 		this._controlHandlers['object3dcolor'] = JSDialog.Object3DColor;
+		this._controlHandlers['object3dlist'] = JSDialog.Object3DList;
 		this._controlHandlers['object3dlights'] = JSDialog.Object3DLights;
 		this._controlHandlers['object3dlightsphere'] = JSDialog.Object3DLightSphere;
 

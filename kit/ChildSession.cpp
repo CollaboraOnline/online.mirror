@@ -735,11 +735,13 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "setobjectbackfaces") ||
                tokens.equals(0, "setobjectbackfacelighting") ||
                tokens.equals(0, "setobjectperspective") ||
-               tokens.equals(0, "setobjectcameradistance") ||
-               tokens.equals(0, "setobjectfocallength") ||
+               tokens.equals(0, "usepreciselightingforscene") ||
                tokens.equals(0, "setobjectlight") ||
                tokens.equals(0, "setobjectlightcolor") ||
                tokens.equals(0, "setobjectlightplace") ||
+               tokens.equals(0, "setobjectmaterial") ||
+               tokens.equals(0, "setobjecttexturewrap") ||
+               tokens.equals(0, "setobjectshadowvisibility") ||
                tokens.equals(0, "setobjectambientlight") ||
                tokens.equals(0, "setobjectpoints") ||
                tokens.equals(0, "splitobjectpath") ||
@@ -865,10 +867,11 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                  tokens.equals(0, "setobjectbackfaces") ||
                  tokens.equals(0, "setobjectbackfacelighting") ||
                  tokens.equals(0, "setobjectperspective") ||
-                 tokens.equals(0, "setobjectcameradistance") ||
-                 tokens.equals(0, "setobjectfocallength") ||
+                 tokens.equals(0, "usepreciselightingforscene") ||
                  tokens.equals(0, "setobjectlight") ||
                  tokens.equals(0, "setobjectlightcolor") ||
+                 tokens.equals(0, "setobjecttexturewrap") ||
+                 tokens.equals(0, "setobjectshadowvisibility") ||
                  tokens.equals(0, "setobjectambientlight"))
         {
             return setObjects3DValue(tokens);
@@ -876,6 +879,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
         else if (tokens.equals(0, "setobjectlightplace"))
         {
             return setObjectLightPlace(tokens);
+        }
+        else if (tokens.equals(0, "setobjectmaterial"))
+        {
+            return setObjectMaterial(tokens);
         }
         else if (tokens.equals(0, "deleteobjects"))
         {
@@ -2708,10 +2715,10 @@ bool ChildSession::convertObjects(const StringVector& tokens)
 bool ChildSession::setObjects3DValue(const StringVector& tokens)
 {
     const std::string command = tokens[0];
-    // The angles come in tenths of a degree, the depth, the distance of the camera and its focal
-    // length in hundredths of a millimetre, the smoothness in both directions as a number of
-    // segments, the surface as its kind, a color as its red, green and blue in one number, a
-    // setting that is on or off as 1 or 0, the other settings in percent.
+    // The angle comes in tenths of a degree, the depth in hundredths of a millimetre, the
+    // smoothness in both directions as a number of segments, the surface and the way a texture is
+    // laid on as their kind, a color as its red, green and blue in one number, a setting that is on
+    // or off as 1 or 0, the other settings in percent.
     const std::string valueName = command == "setobjectsweepangle"           ? "angle"
                                   : command == "setobjectdepth"              ? "depth"
                                   : command == "setobjectsmoothness"         ? "segments"
@@ -2721,11 +2728,12 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
                                   : command == "setobjectbackfaces"          ? "enabled"
                                   : command == "setobjectbackfacelighting"   ? "enabled"
                                   : command == "setobjectperspective"        ? "enabled"
-                                  : command == "setobjectcameradistance"     ? "distance"
-                                  : command == "setobjectfocallength"        ? "length"
+                                  : command == "usepreciselightingforscene"  ? "enabled"
                                   : command == "setobjectlight"              ? "enabled"
                                   : command == "setobjectlightcolor"         ? "color"
                                   : command == "setobjectambientlight"       ? "color"
+                                  : command == "setobjecttexturewrap"        ? "kind"
+                                  : command == "setobjectshadowvisibility"   ? "enabled"
                                                                              : "percent";
     // The settings of one light name it by its number, before the value.
     const bool ofOneLight = command == "setobjectlight" || command == "setobjectlightcolor";
@@ -2772,16 +2780,50 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
         getLOKitDocument()->setObjectBackFaceLighting(objectIds.c_str(), value != 0);
     else if (command == "setobjectperspective")
         getLOKitDocument()->setObjectPerspective(objectIds.c_str(), value != 0);
-    else if (command == "setobjectcameradistance")
-        getLOKitDocument()->setObjectCameraDistance(objectIds.c_str(), value);
-    else if (command == "setobjectfocallength")
-        getLOKitDocument()->setObjectFocalLength(objectIds.c_str(), value);
+    else if (command == "usepreciselightingforscene")
+        getLOKitDocument()->usePreciseLightingForScene(objectIds.c_str(), value != 0);
     else if (command == "setobjectlight")
         getLOKitDocument()->setObjectLight(objectIds.c_str(), light, value != 0);
     else if (command == "setobjectlightcolor")
         getLOKitDocument()->setObjectLightColor(objectIds.c_str(), light, value);
+    else if (command == "setobjecttexturewrap")
+        getLOKitDocument()->setObjectTextureWrap(objectIds.c_str(), value);
+    else if (command == "setobjectshadowvisibility")
+        getLOKitDocument()->setObjectShadowVisibility(objectIds.c_str(), value != 0);
     else
         getLOKitDocument()->setObjectAmbientLight(objectIds.c_str(), value);
+    return true;
+}
+
+/// Sets the color of 3D objects and how their surface answers to light. Each color is its red,
+/// green and blue in one number.
+bool ChildSession::setObjectMaterial(const StringVector& tokens)
+{
+    std::string objectIds;
+    int color = 0;
+    int emission = 0;
+    int specular = 0;
+    int intensity = 0;
+
+    if (tokens.size() != 6 || !getTokenString(tokens[1], "ids", objectIds)
+        || !getTokenInteger(tokens[2], "color", color)
+        || !getTokenInteger(tokens[3], "emission", emission)
+        || !getTokenInteger(tokens[4], "specular", specular)
+        || !getTokenInteger(tokens[5], "intensity", intensity))
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectmaterial kind=syntax");
+        return false;
+    }
+
+    // The material is part of the document, which a read-only view may not change.
+    if (isReadOnly())
+    {
+        sendTextFrameAndLogError("error: cmd=setobjectmaterial kind=failure");
+        return false;
+    }
+
+    getLOKitDocument()->setView(_viewId);
+    getLOKitDocument()->setObjectMaterial(objectIds.c_str(), color, emission, specular, intensity);
     return true;
 }
 

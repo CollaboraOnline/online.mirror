@@ -1464,7 +1464,7 @@ void SdrEditView::SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll)
 }
 
 void SdrEditView::SetObjectItems(
-    const std::vector<std::pair<SdrObject*, const SfxPoolItem*>>& rItems)
+    const std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>>& rItems)
 {
     if (rItems.empty())
         return;
@@ -1478,11 +1478,11 @@ void SdrEditView::SetObjectItems(
                                                            : rFirst.TakeObjNamePlural()));
     }
 
-    for (const auto& [pObject, pItem] : rItems)
+    for (const auto& [pObject, rNewItems] : rItems)
     {
         if (bUndo)
         {
-            // The new attribute can change the size of the object, so the undo keeps both. For a
+            // The new attributes can change the size of the object, so the undo keeps both. For a
             // 3D scene it also keeps the attributes of the objects inside the scene.
             AddUndo(GetModel().GetSdrUndoFactory().CreateUndoGeoObject(*pObject));
             AddUndo(GetModel().GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
@@ -1491,7 +1491,8 @@ void SdrEditView::SetObjectItems(
         {
             // fits the frame of the 3D scene when it goes out of scope
             const E3DModifySceneSnapRectUpdater aUpdater(pObject, true);
-            pObject->SetMergedItem(*pItem);
+            for (const SfxPoolItem* pItem : rNewItems)
+                pObject->SetMergedItem(*pItem);
         }
         pObject->SetChanged();
         pObject->BroadcastObjectChange();

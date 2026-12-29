@@ -34,6 +34,7 @@
 #include <svx/svddrag.hxx>
 #include "helperminimaldepth3d.hxx"
 #include <algorithm>
+#include <cmath>
 #include <drawinglayer/geometry/viewinformation3d.hxx>
 #include <basegfx/polygon/b2dpolypolygontools.hxx>
 #include <svx/e3dsceneupdater.hxx>
@@ -361,6 +362,30 @@ void E3dScene::SetCamera(const Camera3D& rNewCamera)
     ImpCleanup3DDepthMapper();
 }
 
+sal_uInt32 E3dScene::GetDistanceForViewAngle(double fDegrees, sal_uInt32 nFocalLength) const
+{
+    // The camera looks at the origin, so it needs some distance to have a direction.
+    constexpr double fLeast = 100.0;
+    const auto& rContact
+        = static_cast<const sdr::contact::ViewContactOfE3dScene&>(GetViewContact());
+    const basegfx::B3DRange aRange(rContact.getAllContentRange3D());
+    if (aRange.isEmpty())
+        return static_cast<sal_uInt32>(fLeast);
+
+    // The range is in the space of the scene. Its edges keep their right angles when the scene is
+    // turned, so their lengths give the diagonal, which is the width of the ball.
+    const basegfx::B3DHomMatrix& rTransform(GetTransform());
+    const basegfx::B3DVector aX(rTransform * basegfx::B3DVector(aRange.getWidth(), 0.0, 0.0));
+    const basegfx::B3DVector aY(rTransform * basegfx::B3DVector(0.0, aRange.getHeight(), 0.0));
+    const basegfx::B3DVector aZ(rTransform * basegfx::B3DVector(0.0, 0.0, aRange.getDepth()));
+    const double fRadius(std::hypot(aX.getLength(), aY.getLength(), aZ.getLength()) / 2.0);
+    const basegfx::B3DPoint aCenter(rTransform * aRange.getCenter());
+
+    const double fEye(aCenter.getZ() + fRadius / std::sin(basegfx::deg2rad(fDegrees) / 2.0));
+    const double fDistance(fEye - m_aCamera.GetEyeOffset(nFocalLength / 100.0));
+    return static_cast<sal_uInt32>(std::max(fDistance, fLeast) + 0.5);
+}
+
 // Inform parent of changes of a child
 
 void E3dScene::StructureChanged()
@@ -504,7 +529,9 @@ void E3dScene::SaveGeoData(SdrObjGeoData& rGeo) const
 {
     E3dObject::SaveGeoData (rGeo);
 
-    static_cast<E3DSceneGeoData &>(rGeo).aCamera = m_aCamera;
+    E3DSceneGeoData& rSceneGeo = static_cast<E3DSceneGeoData&>(rGeo);
+    rSceneGeo.aCamera = m_aCamera;
+    rSceneGeo.aCameraSet = m_aCameraSet;
 }
 
 void E3dScene::RestoreGeoData(const SdrObjGeoData& rGeo)
@@ -512,7 +539,10 @@ void E3dScene::RestoreGeoData(const SdrObjGeoData& rGeo)
     // #i94832# removed E3DModifySceneSnapRectUpdater here.
     // It should not be needed, is already part of E3dObject::RestoreGeoData
     E3dObject::RestoreGeoData (rGeo);
-    SetCamera (static_cast<const E3DSceneGeoData &>(rGeo).aCamera);
+    const E3DSceneGeoData& rSceneGeo = static_cast<const E3DSceneGeoData&>(rGeo);
+    SetCamera(rSceneGeo.aCamera);
+    // SetCamera works out the viewport from the camera, and a file can hold another one.
+    m_aCameraSet = rSceneGeo.aCameraSet;
 }
 
 // Something was changed in the style sheet, so change scene

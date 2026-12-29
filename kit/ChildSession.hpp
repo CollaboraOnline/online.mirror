@@ -243,12 +243,14 @@ private:
     /// Converts the objects the client names to curves, polygons, contours or editable paths,
     /// and each new object keeps the id of the object it replaces.
     bool convertObjects(const StringVector& tokens);
-    /// Sets a setting of the 3D objects the client names: how far their edges are rounded, how
-    /// large their back face is against the front face, how far their outline is turned, how
-    /// deep they are extruded, in how many segments they are turned, or how many segments a
-    /// sphere has from its top to its bottom.
+    /// Sets one setting of the 3D objects the client names, or of the 3D scene they lie in, that
+    /// is a single number: a size, an angle, a number of segments, a kind, a color, or 1 or 0 for
+    /// a setting that is on or off.
     bool setObjects3DValue(const StringVector& tokens);
+    /// Sets where a light of the 3D scene comes from, by its direction, its elevation, or both.
     bool setObjectLightPlace(const StringVector& tokens);
+    /// Sets the color of the 3D objects the client names and how their surface answers to light.
+    bool setObjectMaterial(const StringVector& tokens);
     /// Deletes the objects the client names. The client is told when nothing is deleted.
     bool deleteObjects(const StringVector& tokens);
     /// Moves, adds and removes the points and weights of a drawing object's path which the client

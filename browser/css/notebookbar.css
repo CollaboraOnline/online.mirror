@@ -26,16 +26,13 @@
 }
 
 /* The numbers in the fields of the 3D tab line up at the end, next to their step buttons. */
-#object3d-geometry-fields .spinfield,
-#object3d-camera-fields .spinfield {
+#object3d-geometry-fields .spinfield {
 	text-align: end;
 	padding-inline-end: 4px;
 }
 
-/* The labels under the fields of the 3D tab sit in the middle of their column. */
-#object3d-geometry-fields .ui-text,
-#object3d-camera-fields .ui-text,
-#object3d-lights-fields .ui-text {
+/* The name of the color button of the 3D tab sits in the middle under the button. */
+#object3d-light-color-label {
 	justify-self: center;
 	text-align: center;
 }
@@ -68,7 +65,7 @@
 }
 
 /* The grid adds an empty cell under the sphere, which is two rows high. */
-#object3d-lights-fields > .ui-grid-cell:empty {
+#object3d-scene-fields > .ui-grid-cell:empty {
 	display: none;
 }
 
@@ -129,23 +126,43 @@
 	--object3d-slider-width: 120px;
 }
 
+#object3d-scene-fields {
+	--object3d-slider-width: 100px;
+}
+
+/* In the popup of a folded group each setting has a row of its own, with its name in front of it.
+   The settings that do not show and the empty cells take no row. */
+.ui-overflow-group-popup :is(#object3d-geometry-fields, #object3d-line-fields) {
+	grid-template-rows: none !important;
+	grid-template-columns: auto auto !important;
+	gap: var(--spacing-m) var(--spacing-s);
+}
+
+.ui-overflow-group-popup :is(#object3d-geometry-fields, #object3d-line-fields) > * {
+	grid-area: auto !important;
+}
+
+.ui-overflow-group-popup :is(#object3d-geometry-fields, #object3d-line-fields) > :is(.hidden, :empty) {
+	display: none !important;
+}
+
+/* The popup of the folded line group is a column too, with the color above the fields. */
+.ui-overflow-group-popup .top-row-overflow-group:has(> #object3d-line-fields) {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spacing-m);
+}
+
 #object3d-geometry-fields .object3d-slider,
-#object3d-lights-fields .object3d-slider {
+#object3d-scene-fields .object3d-slider {
 	display: flex;
 	align-items: center;
 	align-self: center;
 	gap: 4px;
 }
 
-/* The label of a slider sits in the middle under the slider, and the number on the right of the
-   slider is no part of it. */
-#object3d-geometry-fields .ui-text.object3d-slider-label {
-	justify-self: start;
-	min-width: var(--object3d-slider-width);
-}
-
 #object3d-geometry-fields .ui-slider,
-#object3d-lights-fields .ui-slider {
+#object3d-scene-fields .ui-slider {
 	width: var(--object3d-slider-width);
 	margin: 0;
 	accent-color: var(--color-primary);
@@ -163,12 +180,6 @@
 #object3d-geometry-fields .object3d-slider:hover .object3d-slider-number,
 #object3d-geometry-fields .object3d-slider:focus-within .object3d-slider-number {
 	visibility: visible;
-}
-
-/* The choices of the surface stand side by side, each as wide as its name. */
-#object3d-surface-fields .ui-radiobutton {
-	width: max-content;
-	white-space: nowrap;
 }
 
 /* A dropdown is at least as wide as the entry it shows, and stretches further

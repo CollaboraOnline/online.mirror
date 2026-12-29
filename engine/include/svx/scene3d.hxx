@@ -38,6 +38,8 @@ class E3DSceneGeoData final : public E3DObjGeoData
 {
 public:
     Camera3D                    aCamera;
+    // Where the scene is seen from. A file can set it apart from the camera.
+    B3dCamera                   aCameraSet;
 
     E3DSceneGeoData() {}
 };
@@ -120,6 +122,12 @@ public:
     virtual E3dScene* getRootE3dSceneFromE3dObject() const override;
     void SetCamera(const Camera3D& rNewCamera);
     const Camera3D& GetCamera() const { return m_aCamera; }
+
+    // The distance attribute that lets a ball around the whole content take up this angle in the
+    // eye of the camera, together with this focal length attribute. The angle is above 0 and below
+    // 180 degrees.
+    sal_uInt32 GetDistanceForViewAngle(double fDegrees, sal_uInt32 nFocalLength) const;
+
     void removeAllNonSelectedObjects();
 
     virtual std::unique_ptr<SdrObjGeoData> NewGeoData() const override;

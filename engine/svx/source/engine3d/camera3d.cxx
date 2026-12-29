@@ -19,6 +19,8 @@
 
 #include <svx/camera3d.hxx>
 
+#include <algorithm>
+
 Camera3D::Camera3D(const basegfx::B3DPoint& rPos, const basegfx::B3DPoint& rLookAt,
                    double fFocalLen)
     : m_fBankAngle(0)
@@ -169,12 +171,18 @@ void Camera3D::SetBankAngle(double fAngle)
     SetVUV(aTf * aPrj);
 }
 
+// The shortest focal length of a camera, in mm
+constexpr double constShortestFocalLength = 5.0;
+
+double Camera3D::GetEyeOffset(double fLen) const
+{
+    return (std::max(fLen, constShortestFocalLength) / 35.0) * m_aViewWin.W;
+}
+
 void Camera3D::SetFocalLength(double fLen)
 {
-    if (fLen < 5)
-        fLen = 5;
-    SetPRP(basegfx::B3DPoint(0.0, 0.0, fLen / 35.0 * m_aViewWin.W));
-    m_fFocalLength = fLen;
+    SetPRP(basegfx::B3DPoint(0.0, 0.0, GetEyeOffset(fLen)));
+    m_fFocalLength = std::max(fLen, constShortestFocalLength);
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

@@ -34,6 +34,7 @@
 #include <com/sun/star/awt/XReschedule.hpp>
 #include <com/sun/star/awt/Toolkit.hpp>
 #include <com/sun/star/awt/Size.hpp>
+#include <com/sun/star/drawing/ShadeMode.hpp>
 #include <com/sun/star/drawing/XDrawPage.hpp>
 #include <com/sun/star/drawing/XDrawPageSupplier.hpp>
 #include <com/sun/star/drawing/XDrawPagesSupplier.hpp>
@@ -149,6 +150,9 @@
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
 #include <svx/svx3ditems.hxx>
+#include <svx/sdooitm.hxx>
+#include <svx/xdef.hxx>
+#include <svx/xflclit.hxx>
 #include <basegfx/matrix/b3dhommatrix.hxx>
 #include <basegfx/numeric/ftools.hxx>
 
@@ -504,6 +508,8 @@ public:
     void testSetObjectSurface();
     void testSetObjectCamera();
     void testSetObjectLight();
+    void testSetObjectMaterial();
+    void testSetObjectShadowVisibility();
     void testFrameFitsWhatTheCameraSees();
     void testBoxKeepsItsProportionsInTheFrame();
     void testObjectGluePointCommands();
@@ -722,6 +728,8 @@ public:
     CPPUNIT_TEST(testSetObjectSurface);
     CPPUNIT_TEST(testSetObjectCamera);
     CPPUNIT_TEST(testSetObjectLight);
+    CPPUNIT_TEST(testSetObjectMaterial);
+    CPPUNIT_TEST(testSetObjectShadowVisibility);
     CPPUNIT_TEST(testFrameFitsWhatTheCameraSees);
     CPPUNIT_TEST(testBoxKeepsItsProportionsInTheFrame);
     CPPUNIT_TEST(testObjectGluePointCommands);
@@ -9939,6 +9947,22 @@ void DesktopKitTest::testSetObjectSurface()
     CPPUNIT_ASSERT(backsLitIn(pScene));
     undo();
     CPPUNIT_ASSERT(!backsLitIn(pScene));
+
+    // So does the way the light is worked out: smoothly between the corners, or at each point.
+    auto shadeModeOf = [pScene]()
+    { return pScene->GetMergedItem(SDRATTR_3DSCENE_SHADE_MODE).GetValue(); };
+    constexpr sal_uInt16 nSmooth = static_cast<sal_uInt16>(css::drawing::ShadeMode_SMOOTH);
+    constexpr sal_uInt16 nPhong = static_cast<sal_uInt16>(css::drawing::ShadeMode_PHONG);
+    const sal_uInt16 nMode = shadeModeOf();
+    pDocument->usePreciseLightingForScene(aCubeId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(nPhong, shadeModeOf());
+    undo();
+    CPPUNIT_ASSERT_EQUAL(nMode, shadeModeOf());
+    pDocument->usePreciseLightingForScene(aCubeId.getStr(), true);
+    pDocument->usePreciseLightingForScene(aCubeId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(nSmooth, shadeModeOf());
 }
 
 void DesktopKitTest::testSetObjectCamera()
@@ -9961,42 +9985,36 @@ void DesktopKitTest::testSetObjectCamera()
     };
     auto seenFrom = [pScene]() { return pScene->GetCameraSet().GetVRP().getZ(); };
     const OString aCubeId(OString::number(pCube->GetUniqueID()));
-    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Perspective);
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Perspective, pScene->GetPerspective());
+    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
+    CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
+
+    // A scene that has a perspective already keeps its camera.
+    pDocument->setObjectPerspective(aCubeId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
     CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
     CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
 
     // The projection belongs to the outermost scene.
+    const double fPlace = seenFrom();
     pDocument->setObjectPerspective(aCubeId.getStr(), false);
     Scheduler::ProcessEventsToIdle();
-    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Parallel);
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Parallel, pScene->GetPerspective());
     undo();
-    CPPUNIT_ASSERT(pScene->GetPerspective() == ProjectionType::Perspective);
-
-    // A distance out of range changes nothing. A larger one moves the camera away, and one undo
-    // step brings it back.
-    const double fPlace = seenFrom();
-    pDocument->setObjectCameraDistance(aCubeId.getStr(), 99);
-    pDocument->setObjectCameraDistance(aCubeId.getStr(), 100001);
-    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
-    pDocument->setObjectCameraDistance(aCubeId.getStr(), 50000);
-    Scheduler::ProcessEventsToIdle();
-    CPPUNIT_ASSERT_EQUAL(50000.0, pScene->GetDistance());
-    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
-    undo();
-    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Perspective, pScene->GetPerspective());
     CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
 
-    // The same holds for the focal length.
-    pDocument->setObjectFocalLength(aCubeId.getStr(), 499);
-    pDocument->setObjectFocalLength(aCubeId.getStr(), 100001);
-    CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
-    pDocument->setObjectFocalLength(aCubeId.getStr(), 50000);
+    // A scene that changes to a perspective gets a nearer camera than the one in the file. One undo
+    // step puts the projection and the camera back.
+    pDocument->setObjectPerspective(aCubeId.getStr(), false);
+    pDocument->setObjectPerspective(aCubeId.getStr(), true);
     Scheduler::ProcessEventsToIdle();
-    CPPUNIT_ASSERT_EQUAL(50000.0, pScene->GetFocalLength());
-    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Perspective, pScene->GetPerspective());
+    CPPUNIT_ASSERT_LESS(fPlace, seenFrom());
     undo();
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Parallel, pScene->GetPerspective());
+    CPPUNIT_ASSERT_EQUAL(4200.0, pScene->GetDistance());
     CPPUNIT_ASSERT_EQUAL(10000.0, pScene->GetFocalLength());
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
 }
 
 void DesktopKitTest::testFrameFitsWhatTheCameraSees()
@@ -10028,31 +10046,32 @@ void DesktopKitTest::testFrameFitsWhatTheCameraSees()
     const OString aSceneId(OString::number(pScene->GetUniqueID()));
     const tools::Rectangle aNear(pScene->GetSnapRect());
 
-    // From farther away the parts behind the front look larger. The front is as wide as before, and
-    // the frame grows in height to hold what is behind it.
-    pDocument->setObjectCameraDistance(aSceneId.getStr(), 50000);
+    // In a parallel projection nothing behind the front looks smaller. The front is as wide as
+    // before, and the frame grows in height to hold what is behind it.
+    pDocument->setObjectPerspective(aSceneId.getStr(), false);
     Scheduler::ProcessEventsToIdle();
-    const tools::Rectangle aFar(pScene->GetSnapRect());
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(double(aNear.GetWidth()), double(aFar.GetWidth()), 2.0);
-    CPPUNIT_ASSERT_GREATER(aNear.GetHeight() + 100, aFar.GetHeight());
+    const tools::Rectangle aParallel(pScene->GetSnapRect());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(double(aNear.GetWidth()), double(aParallel.GetWidth()), 4.0);
+    CPPUNIT_ASSERT_GREATER(aNear.GetHeight() + 100, aParallel.GetHeight());
 
     // One undo step brings the frame back, and redo fits it again.
     post(".uno:Undo");
     CPPUNIT_ASSERT_EQUAL(aNear, pScene->GetSnapRect());
     post(".uno:Redo");
-    checkFrame(aFar);
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Parallel, pScene->GetPerspective());
+    checkFrame(aParallel);
 
-    // In a parallel projection nothing behind the front looks smaller.
-    pDocument->setObjectPerspective(aSceneId.getStr(), false);
-    Scheduler::ProcessEventsToIdle();
-    const tools::Rectangle aParallel(pScene->GetSnapRect());
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(double(aFar.GetWidth()), double(aParallel.GetWidth()), 4.0);
-    CPPUNIT_ASSERT_GREATER(aFar.GetHeight() + 100, aParallel.GetHeight());
-
-    // The way back leads to the same frame.
+    // In a perspective the parts behind the front look smaller again.
     pDocument->setObjectPerspective(aSceneId.getStr(), true);
     Scheduler::ProcessEventsToIdle();
-    checkFrame(aFar);
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Perspective, pScene->GetPerspective());
+    CPPUNIT_ASSERT_EQUAL(1000.0, pScene->GetFocalLength());
+    CPPUNIT_ASSERT_GREATER(pScene->GetSnapRect().GetHeight() + 100, aParallel.GetHeight());
+
+    // The way back leads to the same frame.
+    pDocument->setObjectPerspective(aSceneId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    checkFrame(aParallel);
 }
 
 void DesktopKitTest::testBoxKeepsItsProportionsInTheFrame()
@@ -10088,20 +10107,13 @@ void DesktopKitTest::testBoxKeepsItsProportionsInTheFrame()
     // A parallel projection shows the real height: 20 mm, a square.
     pDocument->setObjectPerspective(aSceneId.getStr(), false);
     checkFrame(2000, 2000);
+
+    // The ball around the box has a radius of 14.14 mm and takes up 60 degrees in a perspective
+    // that is switched on, so the camera is 14.14 / sin(30) = 28.28 mm from the middle:
+    // 20 * 18.28 / 28.28 = 12.93 mm.
     pDocument->setObjectPerspective(aSceneId.getStr(), true);
-    checkFrame(2000, 1000);
-
-    // A distance larger by 20 mm puts the camera 40 mm from the middle: 20 * 30 / 40 = 15 mm.
-    pDocument->setObjectCameraDistance(aSceneId.getStr(), 3000);
-    checkCamera(4000);
-    checkFrame(2000, 1500);
-    pDocument->setObjectCameraDistance(aSceneId.getStr(), 1000);
-    checkFrame(2000, 1000);
-
-    // A focal length of 52.5 mm in place of 17.5 mm puts the camera in the same place.
-    pDocument->setObjectFocalLength(aSceneId.getStr(), 5250);
-    checkCamera(4000);
-    checkFrame(2000, 1500);
+    checkFrame(2000, 1293);
+    checkCamera(2828);
 }
 
 void DesktopKitTest::testSetObjectLight()
@@ -10196,6 +10208,136 @@ void DesktopKitTest::testSetObjectLight()
     undo();
     CPPUNIT_ASSERT_EQUAL(aAmbient,
                          pScene->GetMergedItem(SDRATTR_3DSCENE_AMBIENTCOLOR).GetValue());
+}
+
+void DesktopKitTest::testSetObjectMaterial()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const SdrObject* pSphere = pScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pSphere));
+    const E3dScene* pInnerScene = DynCastE3dScene(pScene->GetSubList()->GetObj(1));
+    CPPUNIT_ASSERT(pInnerScene);
+    const SdrObject* pCube = pInnerScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pCube));
+
+    auto undo = [pDocument]()
+    {
+        pDocument->postUnoCommand(".uno:Undo", "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto colorOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(XATTR_FILLCOLOR).GetColorValue(); };
+    auto emissionOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_MAT_EMISSION).GetValue(); };
+    auto specularOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_MAT_SPECULAR).GetValue(); };
+    auto intensityOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_MAT_SPECULAR_INTENSITY).GetValue(); };
+    auto acrossOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_TEXTURE_PROJ_X).GetValue(); };
+    auto downOf = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_TEXTURE_PROJ_Y).GetValue(); };
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+    const OString aSphereId(OString::number(pSphere->GetUniqueID()));
+    const Color aColor(colorOf(pSphere));
+    const Color aEmission(emissionOf(pSphere));
+    const Color aSpecular(specularOf(pSphere));
+    const sal_uInt16 nIntensity(intensityOf(pSphere));
+
+    // One value out of its range leaves all of them as they are.
+    pDocument->setObjectMaterial(aSphereId.getStr(), -1, 0, 0, 20);
+    pDocument->setObjectMaterial(aSphereId.getStr(), 0, 0x1000000, 0, 20);
+    pDocument->setObjectMaterial(aSphereId.getStr(), 0, 0, -1, 20);
+    pDocument->setObjectMaterial(aSphereId.getStr(), 0, 0, 0, 129);
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pSphere));
+
+    // An object takes the whole material, the others stay as they are, and one undo step puts
+    // all of it back.
+    pDocument->setObjectMaterial(aSphereId.getStr(), 0x102030, 0x040506, 0x708090, 60);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30), colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(Color(0x04, 0x05, 0x06), emissionOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(Color(0x70, 0x80, 0x90), specularOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(60), intensityOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pCube));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(aEmission, emissionOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(aSpecular, specularOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(nIntensity, intensityOf(pSphere));
+
+    // The scene passes the material on to all its objects.
+    pDocument->setObjectMaterial(aSceneId.getStr(), 0x102030, 0x040506, 0x708090, 60);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30), colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30), colorOf(pCube));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pCube));
+
+    // A texture is laid on in the same way in both directions. There are three ways.
+    pDocument->setObjectTextureWrap(aSphereId.getStr(), -1);
+    pDocument->setObjectTextureWrap(aSphereId.getStr(), 3);
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), acrossOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), downOf(pSphere));
+    pDocument->setObjectTextureWrap(aSphereId.getStr(), 2);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), acrossOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), downOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), acrossOf(pCube));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), acrossOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), downOf(pSphere));
+}
+
+void DesktopKitTest::testSetObjectShadowVisibility()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const SdrObject* pSphere = pScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pSphere));
+    const E3dScene* pInnerScene = DynCastE3dScene(pScene->GetSubList()->GetObj(1));
+    CPPUNIT_ASSERT(pInnerScene);
+    const SdrObject* pCube = pInnerScene->GetSubList()->GetObj(0);
+    CPPUNIT_ASSERT(DynCastE3dObject(pCube));
+
+    auto undo = [pDocument]()
+    {
+        pDocument->postUnoCommand(".uno:Undo", "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto hasShadow = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_SHADOW).GetValue(); };
+    auto isShadow3D = [](const SdrObject* pObject)
+    { return pObject->GetMergedItem(SDRATTR_3DOBJ_SHADOW_3D).GetValue(); };
+    const OString aSphereId(OString::number(pSphere->GetUniqueID()));
+    CPPUNIT_ASSERT(!hasShadow(pSphere));
+
+    // An object gets a shadow that falls into the scene, and one undo step takes it away.
+    pDocument->setObjectShadowVisibility(aSphereId.getStr(), true);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(hasShadow(pSphere));
+    CPPUNIT_ASSERT(isShadow3D(pSphere));
+    CPPUNIT_ASSERT(!hasShadow(pCube));
+    undo();
+    CPPUNIT_ASSERT(!hasShadow(pSphere));
+    CPPUNIT_ASSERT(!isShadow3D(pSphere));
+
+    // Without the shadow of the scene no other shadow is left.
+    pDocument->setObjectShadowVisibility(aSphereId.getStr(), true);
+    pDocument->setObjectShadowVisibility(aSphereId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(!hasShadow(pSphere));
+    CPPUNIT_ASSERT(!isShadow3D(pSphere));
 }
 
 void DesktopKitTest::testObjectGluePointCommands()

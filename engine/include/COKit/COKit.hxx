@@ -1619,7 +1619,9 @@ struct COKitDocument
 
     /**
      * Sets whether 3D objects are seen in perspective, as one undo step. The front of the scene
-     * keeps its size on the page, and the frame of the scene fits what is seen then.
+     * keeps its size on the page, and the frame of the scene fits what is seen then. A scene that
+     * changes to a perspective gets a camera at a distance that fits its own size. A scene that has
+     * a perspective already keeps its camera.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
      * @param bPerspective true for a perspective, false for a parallel projection.
@@ -1629,32 +1631,16 @@ struct COKitDocument
     virtual void setObjectPerspective(const char* pObjectIds, bool bPerspective) = 0;
 
     /**
-     * Sets the distance of the camera that 3D objects are seen through, on the page the view shows,
-     * as one undo step. A larger distance makes the perspective weaker. The front of the scene
-     * keeps its size on the page, and the frame of the scene fits what is seen then. The value
-     * belongs to the outermost 3D scene each object lies in.
+     * Sets whether the light on 3D objects is worked out at each point of a face, or only at its
+     * corners with a smooth change of color between them, as one undo step. The value belongs to
+     * the outermost 3D scene each object lies in.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
-     * @param nDistance the distance in hundredths of a millimetre, from 100 to 100000.
+     * @param bPrecise true for each point, false for the corners.
      *
-     * Nothing changes for a value outside that range, and in the other cases where
-     * setObjectEdgeRounding changes nothing.
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
      */
-    virtual void setObjectCameraDistance(const char* pObjectIds, int nDistance) = 0;
-
-    /**
-     * Sets the focal length of the camera that 3D objects are seen through, on the page the view
-     * shows, as one undo step. A larger focal length makes the perspective weaker. The front of the
-     * scene keeps its size on the page, and the frame of the scene fits what is seen then. The
-     * value belongs to the outermost 3D scene each object lies in.
-     *
-     * @param pObjectIds the objects, as for setObjectEdgeRounding.
-     * @param nLength the focal length in hundredths of a millimetre, from 500 to 100000.
-     *
-     * Nothing changes for a value outside that range, and in the other cases where
-     * setObjectEdgeRounding changes nothing.
-     */
-    virtual void setObjectFocalLength(const char* pObjectIds, int nLength) = 0;
+    virtual void usePreciseLightingForScene(const char* pObjectIds, bool bPrecise) = 0;
 
     /**
      * Switches one of the eight lights that shine on 3D objects on or off, on the page the view
@@ -1710,6 +1696,46 @@ struct COKitDocument
      * setObjectEdgeRounding changes nothing.
      */
     virtual void setObjectAmbientLight(const char* pObjectIds, int nColor) = 0;
+
+    /**
+     * Sets the color of 3D objects and how their surface answers to light, on the page the view
+     * shows, as one undo step. A gradient, a hatch or a picture that fills an object stays.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nColor the color of the fill as 0xRRGGBB.
+     * @param nEmission the color the surface has without any light, as 0xRRGGBB.
+     * @param nSpecular the color of the highlight on the surface, as 0xRRGGBB.
+     * @param nSpecularIntensity how small and sharp the highlight is, from 0 to 128.
+     *
+     * Nothing changes for a value outside its range, and in the other cases where
+     * setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectMaterial(const char* pObjectIds, int nColor, int nEmission, int nSpecular,
+                                   int nSpecularIntensity) = 0;
+
+    /**
+     * Sets how a gradient, a hatch or a picture is laid on 3D objects, on the page the view shows,
+     * as one undo step.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param nKind 0 to follow the shape of the object, 1 to lay it on flat from the front, 2 to
+     *              wrap it around the object as around a sphere.
+     *
+     * Nothing changes for another kind, and in the other cases where setObjectEdgeRounding changes
+     * nothing.
+     */
+    virtual void setObjectTextureWrap(const char* pObjectIds, int nKind) = 0;
+
+    /**
+     * Sets whether 3D objects throw a shadow in the 3D scene, on the page the view shows, as one
+     * undo step. Without it the objects have no shadow at all.
+     *
+     * @param pObjectIds the objects, as for setObjectEdgeRounding.
+     * @param bShown whether there is a shadow.
+     *
+     * Nothing changes in the cases where setObjectEdgeRounding changes nothing.
+     */
+    virtual void setObjectShadowVisibility(const char* pObjectIds, bool bShown) = 0;
 
     /**
      * Moves, adds and removes points and weights of the path an object is drawn along, for an
