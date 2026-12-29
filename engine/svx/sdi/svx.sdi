@@ -10748,7 +10748,7 @@ SfxBoolItem FillUseSlideBackground SID_ATTR_FILL_USE_SLIDE_BACKGROUND
     GroupId = SfxGroupId::Format;
 ]
 
-SfxUInt16Item FillTransparence SID_ATTR_FILL_TRANSPARENCE
+XFillTransparenceItem FillTransparence SID_ATTR_FILL_TRANSPARENCE
 [
     AutoUpdate = TRUE,
     FastCall = FALSE,
@@ -10782,7 +10782,7 @@ XFillFloatTransparenceItem FillFloatTransparence SID_ATTR_FILL_FLOATTRANSPARENCE
 
 
 
-SfxUInt16Item LineTransparence SID_ATTR_LINE_TRANSPARENCE
+XLineTransparenceItem LineTransparence SID_ATTR_LINE_TRANSPARENCE
 [
     AutoUpdate = TRUE,
     FastCall = FALSE,

@@ -55,6 +55,8 @@
 #include <tools/XmlWriter.hxx>
 #include <boost/property_tree/ptree.hpp>
 
+SfxPoolItem* XLineTransparenceItem::CreateDefault() { return new XLineTransparenceItem; }
+
 XLineTransparenceItem::XLineTransparenceItem(sal_uInt16 nLineTransparence) :
     SfxUInt16Item(XATTR_LINETRANSPARENCE, nLineTransparence)
 {
@@ -304,6 +306,8 @@ css::drawing::LineCap XLineCapItem::GetValue() const
 
     return eRetval;
 }
+
+SfxPoolItem* XFillTransparenceItem::CreateDefault() { return new XFillTransparenceItem; }
 
 XFillTransparenceItem::XFillTransparenceItem(sal_uInt16 nFillTransparence) :
     SfxPoolItem(XATTR_FILLTRANSPARENCE), m_nValue(nFillTransparence)

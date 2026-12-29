@@ -79,6 +79,8 @@
 #include <svx/chrtitem.hxx>
 #include <svx/zoomslideritem.hxx>
 #include <svx/xflftrit.hxx>
+#include <svx/xfltrit.hxx>
+#include <svx/xlntrit.hxx>
 #include <svx/xlncapit.hxx>
 #include <svx/xlinjoit.hxx>
 #include <svx/galleryitem.hxx>

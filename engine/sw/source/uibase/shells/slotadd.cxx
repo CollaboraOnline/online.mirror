@@ -124,6 +124,8 @@
 #define avmedia_MediaItem ::avmedia::MediaItem
 
 #include <svx/xflftrit.hxx>
+#include <svx/xfltrit.hxx>
+#include <svx/xlntrit.hxx>
 #include <svx/xlncapit.hxx>
 #include <svx/xlinjoit.hxx>
 #include <svx/galleryitem.hxx>

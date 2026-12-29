@@ -34,8 +34,7 @@ class SVXCORE_DLLPUBLIC XFillTransparenceItem final : public SfxPoolItem
 {
     sal_uInt16 m_nValue;
 public:
-//    static SfxPoolItem* CreateDefault();
-
+    static SfxPoolItem* CreateDefault();
     DECLARE_ITEM_TYPE_FUNCTION(XFillTransparenceItem)
     XFillTransparenceItem(sal_uInt16 nFillTransparence = 0);
     virtual XFillTransparenceItem* Clone(SfxItemPool* pPool = nullptr) const override;

@@ -92,6 +92,8 @@
 #include <sfx2/frame.hxx>
 #include <svx/xlncapit.hxx>
 #include <svx/xflftrit.hxx>
+#include <svx/xfltrit.hxx>
+#include <svx/xlntrit.hxx>
 #include <svx/xlinjoit.hxx>
 #include <svx/galleryitem.hxx>
 #include <svx/sdangitm.hxx>

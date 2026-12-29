@@ -161,6 +161,8 @@ enum SvxLineCap
 item SvxLineCap XLineCapItem;
 
 item INT32  XLineWidthItem;
+item UINT16 XLineTransparenceItem;
+item UINT16 XFillTransparenceItem;
 item INT32  XFormTextStyleItem;
 item INT32  XFormTextAdjustItem;
 

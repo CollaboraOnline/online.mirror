@@ -81,6 +81,7 @@
 #include <svx/xfltrit.hxx>
 #include <svx/xlnedit.hxx>
 #include <svx/xlnstit.hxx>
+#include <svx/xlntrit.hxx>
 #include <svx/xlineit0.hxx>
 #include <svx/xflgrit.hxx>
 #include <svx/xlnwtit.hxx>
@@ -10376,6 +10377,44 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testCreateLineBetweenPoints)
     CPPUNIT_ASSERT(pLine->GetMergedItem(XATTR_LINEEND).GetLineEndValue().count() > 0);
     CPPUNIT_ASSERT_EQUAL(sal_uInt32(0),
                          pLine->GetMergedItem(XATTR_LINESTART).GetLineStartValue().count());
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testSetTransparencyOfSelectedShape)
+{
+    // the transparency given for the line and for the area reaches the selected shape, can be
+    // read back from the selection, and is undone in one step
+    SdXImpressDocument* pXImpressDocument = createDoc("dummy.odp");
+    SdDrawDocument* pDocument = pXImpressDocument->GetDoc();
+    SdPage* pSlide = pDocument->GetSdPage(0, PageKind::Standard);
+    rtl::Reference<SdrRectObj> xShape(
+        new SdrRectObj(*pDocument, tools::Rectangle(Point(1000, 1000), Size(4000, 2000))));
+    pSlide->NbcInsertObject(xShape.get());
+    SdrView* pView = pXImpressDocument->GetDocShell()->GetViewShell()->GetView();
+    pView->UnmarkAll();
+    pView->MarkObj(xShape.get(), pView->GetSdrPageView());
+
+    SfxUndoManager* pUndoManager = pDocument->GetUndoManager();
+    const auto testTransparency = [&](const OUString& rName, auto nWhich) {
+        const SfxItemType eType = xShape->GetMergedItem(nWhich).ItemType();
+        const sal_uInt16 nBefore = xShape->GetMergedItem(nWhich).GetValue();
+        const size_t nUndoCount = pUndoManager->GetUndoActionCount();
+
+        dispatchCommand(mxComponent, ".uno:" + rName,
+                        { comphelper::makePropertyValue(rName, sal_Int16(35)) });
+
+        // the shape keeps the value as the same kind of item as before
+        CPPUNIT_ASSERT_EQUAL(eType, xShape->GetMergedItem(sal_uInt16(nWhich)).ItemType());
+        CPPUNIT_ASSERT_EQUAL(sal_uInt16(35), xShape->GetMergedItem(nWhich).GetValue());
+        const SfxItemSet aSelection(pView->GetAttrFromMarked(false));
+        CPPUNIT_ASSERT_EQUAL(sal_uInt16(35), aSelection.Get(nWhich).GetValue());
+
+        CPPUNIT_ASSERT_EQUAL(nUndoCount + 1, pUndoManager->GetUndoActionCount());
+        pUndoManager->Undo();
+        CPPUNIT_ASSERT_EQUAL(nBefore, xShape->GetMergedItem(nWhich).GetValue());
+    };
+
+    testTransparency(u"LineTransparence"_ustr, XATTR_LINETRANSPARENCE);
+    testTransparency(u"FillTransparence"_ustr, XATTR_FILLTRANSPARENCE);
 }
 
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testCreateFormControlInRectangle)
