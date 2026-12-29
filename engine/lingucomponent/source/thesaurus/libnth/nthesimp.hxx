@@ -62,13 +62,29 @@ class Thesaurus :
     ::comphelper::OInterfaceContainerHelper3<css::lang::XEventListener> aEvtListeners;
     linguistic::PropertyHelper_Thesaurus*       pPropHelper;
     bool                                    bDisposing;
+
+    // The data of one thesaurus: the path of its .idx/.dat file pair without the extension, the
+    // index loaded from those files, and their text encoding. mpThes stays null until Load has run.
+    struct ThesInstance
+    {
+        OUString maName;
+        std::unique_ptr<MyThes> mpThes;
+        rtl_TextEncoding meEnc = RTL_TEXTENCODING_DONTKNOW;
+
+        explicit ThesInstance(OUString const& rName)
+            : maName(rName)
+        {}
+
+        void Load();
+    };
+
+    // One entry per locale. A thesaurus that names several locales gets one ThesInfo for each of
+    // them, and those entries point to the same ThesInstance.
     struct ThesInfo
     {
         std::unique_ptr<CharClass> aCharSetInfo;
-        std::unique_ptr<MyThes> aThes;
-        rtl_TextEncoding aEncoding;
+        std::shared_ptr<ThesInstance> mpInstance;
         css::lang::Locale aLocale;
-        OUString aName;
     };
     std::vector<ThesInfo>                   mvThesInfo;
 

@@ -37,15 +37,31 @@
 #include <linguistic/lngprophelp.hxx>
 
 #include <lingutil.hxx>
+#include <memory>
 #include <stdio.h>
 
 #include <hyphen.h>
 
+// The patterns of one dictionary: the path of its .dic file without the extension, the patterns
+// loaded from that file, and their text encoding. mpDict stays null until Load has run.
+struct HyphenInstance
+{
+    OUString maName;
+    std::unique_ptr<HyphenDict, decltype(&hnj_hyphen_free)> mpDict{ nullptr, hnj_hyphen_free };
+    rtl_TextEncoding meEnc = RTL_TEXTENCODING_DONTKNOW;
+
+    explicit HyphenInstance(OUString const& rName)
+        : maName(rName)
+    {}
+
+    bool Load();
+};
+
+// One entry per locale. A dictionary that names several locales gets one HDInfo for each of them,
+// and those entries point to the same HyphenInstance.
 struct HDInfo {
-  HyphenDict *     aPtr;
-  OUString         aName;
+  std::shared_ptr<HyphenInstance> mpInstance;
   css::lang::Locale aLoc;
-  rtl_TextEncoding eEnc;
   std::unique_ptr<CharClass> apCC;
 };
 

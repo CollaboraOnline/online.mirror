@@ -12,6 +12,7 @@
 $(eval $(call gb_CppunitTest_CppunitTest,lingucomponent_spell))
 
 $(eval $(call gb_CppunitTest_add_exception_objects,lingucomponent_spell, \
+    lingucomponent/qa/unit/SharedDictionaryTest \
     lingucomponent/qa/unit/SpellCheckTest \
 ))
 

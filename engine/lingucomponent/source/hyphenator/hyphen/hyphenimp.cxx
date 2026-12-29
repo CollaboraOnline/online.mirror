@@ -82,12 +82,6 @@ Hyphenator::Hyphenator() :
 
 Hyphenator::~Hyphenator()
 {
-    for (auto & rInfo : mvDicts)
-    {
-        if (rInfo.aPtr)
-            hnj_hyphen_free(rInfo.aPtr);
-    }
-
     if (pPropHelper)
     {
         pPropHelper->RemoveAsPropListener();
@@ -171,23 +165,24 @@ void Hyphenator::ensureLocales()
                 if (dict.aLocaleNames.hasElements() &&
                     dict.aLocations.hasElements())
                 {
+                    // also both files have to be in the same directory and the
+                    // file names must only differ in the extension (.aff/.dic).
+                    // Thus we use the first location only and strip the extension part.
+                    OUString aLocation = dict.aLocations[0];
+                    sal_Int32 nPos = aLocation.lastIndexOf( '.' );
+                    aLocation = aLocation.copy( 0, nPos );
+
                     // currently only one language per dictionary is supported in the actual implementation...
                     // Thus here we work-around this by adding the same dictionary several times.
-                    // Once for each of its supported locales.
+                    // Once for each of its supported locales. The entries share one instance, so
+                    // the patterns behind them are loaded only once.
+                    std::shared_ptr<HyphenInstance> pInstance = std::make_shared<HyphenInstance>(aLocation);
                     for (const auto& rLocaleName : dict.aLocaleNames)
                     {
                         LanguageTag aLanguageTag(rLocaleName);
-                        mvDicts[k].aPtr = nullptr;
-                        mvDicts[k].eEnc = RTL_TEXTENCODING_DONTKNOW;
+                        mvDicts[k].mpInstance = pInstance;
                         mvDicts[k].aLoc = aLanguageTag.getLocale();
                         mvDicts[k].apCC.reset( new CharClass( std::move(aLanguageTag) ) );
-                        // also both files have to be in the same directory and the
-                        // file names must only differ in the extension (.aff/.dic).
-                        // Thus we use the first location only and strip the extension part.
-                        OUString aLocation = dict.aLocations[0];
-                        sal_Int32 nPos = aLocation.lastIndexOf( '.' );
-                        aLocation = aLocation.copy( 0, nPos );
-                        mvDicts[k].aName = aLocation;
 
                         ++k;
                     }
@@ -218,10 +213,9 @@ bool Hyphenator::hasLocale(const Locale& rLocale)
     return comphelper::findValue(aSuppLocales, rLocale) != -1;
 }
 
-namespace {
-bool LoadDictionary(HDInfo& rDict)
+bool HyphenInstance::Load()
 {
-    OUString DictFN = rDict.aName + ".dic";
+    OUString DictFN = maName + ".dic";
     OUString dictpath;
 
     osl::FileBase::getSystemPathFromFileURL(DictFN, dictpath);
@@ -240,11 +234,12 @@ bool LoadDictionary(HDInfo& rDict)
             "Couldn't find file " << dictpath);
         return false;
     }
-    rDict.aPtr = dict;
-    rDict.eEnc = getTextEncodingFromCharset(dict->cset);
+    mpDict.reset(dict);
+    meEnc = getTextEncodingFromCharset(dict->cset);
     return true;
 }
 
+namespace {
 OUString makeLowerCase(const OUString& aTerm, CharClass const* pCC)
 {
     if (pCC)
@@ -318,7 +313,7 @@ hyphenation_result getHyphens(std::u16string_view word, const HDInfo& hdInfo, sa
     OUString nTerm(makeLowerCase(OUString::unacquired(aBuf), hdInfo.apCC.get()));
 
     // now convert word to needed encoding
-    OString encWord(OU2ENC(nTerm, hdInfo.eEnc));
+    OString encWord(OU2ENC(nTerm, hdInfo.mpInstance->meEnc));
 
     // now strip off any ending periods
     auto lastValidPos = std::string_view(encWord).find_last_not_of('.');
@@ -331,7 +326,7 @@ hyphenation_result getHyphens(std::u16string_view word, const HDInfo& hdInfo, sa
     int* pos = nullptr; // array of [hyphenation point] minus [deletion position]
     int* cut = nullptr; // length of deletions in original word
 
-    HyphenDict* dict = hdInfo.aPtr;
+    HyphenDict* dict = hdInfo.mpInstance->mpDict.get();
     const bool failed = 0 != hnj_hyphen_hyphenate3( dict, encWord.getStr(), n, hyphens.get(), nullptr,
                 &rep, &pos, &cut, minLead, minTrail,
                 std::max<sal_Int16>(dict->clhmin, 2) + std::max(0, minLead  - std::max<sal_Int16>(dict->lhmin, 2)),
@@ -350,9 +345,10 @@ const HDInfo* Hyphenator::getMatchingDict(const css::lang::Locale& aLocale)
         return nullptr;
 
     // if this dictionary has not been loaded yet do that
-    if (!it->aPtr)
+    HyphenInstance& rInstance = *it->mpInstance;
+    if (!rInstance.mpDict)
     {
-        if (!LoadDictionary(*it))
+        if (!rInstance.Load())
             return nullptr;
     }
 
@@ -360,9 +356,9 @@ const HDInfo* Hyphenator::getMatchingDict(const css::lang::Locale& aLocale)
     // results may occur only for specific text and thus may be hard to notice.
     // Thus better always make a clean exit here if the text encoding is in question.
     // Hopefully something not working at all will raise proper attention quickly. ;-)
-    DBG_ASSERT(it->eEnc != RTL_TEXTENCODING_DONTKNOW,
+    DBG_ASSERT(rInstance.meEnc != RTL_TEXTENCODING_DONTKNOW,
                "failed to get text encoding! (maybe incorrect encoding string in file)");
-    if (it->eEnc == RTL_TEXTENCODING_DONTKNOW)
+    if (rInstance.meEnc == RTL_TEXTENCODING_DONTKNOW)
         return nullptr;
 
     return &*it;
@@ -389,7 +385,7 @@ Reference< XHyphenatedWord > Hyphenator::hyphenate( const OUString& aWord,
         int nHyphenationPosAltHyph = -1;
 
         // hyphenate the word with that dictionary
-        rtl_TextEncoding eEnc = pHDInfo->eEnc;
+        rtl_TextEncoding eEnc = pHDInfo->mpInstance->meEnc;
         CharClass* pCC = pHDInfo->apCC.get();
 
         // Don't hyphenate uppercase words if requested

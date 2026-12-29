@@ -88,7 +88,7 @@ void SpellChecker::DictInstance::Load()
     // workaround for Windows specific problem that the
     // path length in calls to 'fopen' is limited to somewhat
     // about 120+ characters which will usually be exceed when
-    // using dictionaries as extensions. (Hunspell waits UTF-8 encoded
+    // using dictionaries as extensions. (Hunspell wants UTF-8 encoded
     // path with \\?\ long path prefix.)
     OString aTmpaff = Win_AddLongPathPrefix(OUStringToOString(aff, RTL_TEXTENCODING_UTF8));
     OString aTmpdict = Win_AddLongPathPrefix(OUStringToOString(dict, RTL_TEXTENCODING_UTF8));

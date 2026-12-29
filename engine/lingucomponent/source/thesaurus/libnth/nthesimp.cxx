@@ -154,22 +154,24 @@ Sequence< Locale > Thesaurus::getLocales()
                 if (dict.aLocaleNames.hasElements() &&
                     dict.aLocations.hasElements())
                 {
+                    // also both files have to be in the same directory and the
+                    // file names must only differ in the extension (.aff/.dic).
+                    // Thus we use the first location only and strip the extension part.
+                    OUString aLocation = dict.aLocations[0];
+                    sal_Int32 nPos = aLocation.lastIndexOf( '.' );
+                    aLocation = aLocation.copy( 0, nPos );
+
                     // currently only one language per dictionary is supported in the actual implementation...
                     // Thus here we work-around this by adding the same dictionary several times.
-                    // Once for each of its supported locales.
+                    // Once for each of its supported locales. The entries share one instance, so
+                    // the index behind them is loaded only once.
+                    std::shared_ptr<ThesInstance> pInstance = std::make_shared<ThesInstance>(aLocation);
                     for (const auto& rLocaleName : dict.aLocaleNames)
                     {
                         LanguageTag aLanguageTag(rLocaleName);
-                        mvThesInfo[k].aEncoding = RTL_TEXTENCODING_DONTKNOW;
+                        mvThesInfo[k].mpInstance = pInstance;
                         mvThesInfo[k].aLocale  = aLanguageTag.getLocale();
                         mvThesInfo[k].aCharSetInfo.reset( new CharClass( std::move(aLanguageTag) ) );
-                        // also both files have to be in the same directory and the
-                        // file names must only differ in the extension (.aff/.dic).
-                        // Thus we use the first location only and strip the extension part.
-                        OUString aLocation = dict.aLocations[0];
-                        sal_Int32 nPos = aLocation.lastIndexOf( '.' );
-                        aLocation = aLocation.copy( 0, nPos );
-                        mvThesInfo[k].aName = aLocation;
 
                         ++k;
                     }
@@ -196,6 +198,28 @@ bool Thesaurus::hasLocale(const Locale& rLocale)
         getLocales();
 
     return comphelper::findValue(aSuppLocales, rLocale) != -1;
+}
+
+void Thesaurus::ThesInstance::Load()
+{
+    OUString datpath = maName + ".dat";
+    OUString idxpath = maName + ".idx";
+    OUString ndat;
+    OUString nidx;
+    osl::FileBase::getSystemPathFromFileURL(datpath,ndat);
+    osl::FileBase::getSystemPathFromFileURL(idxpath,nidx);
+
+#if defined(_WIN32)
+    // MyThes wants UTF-8 encoded paths with \\?\ long path prefix.
+    OString aTmpidx = Win_AddLongPathPrefix(OUStringToOString(nidx, RTL_TEXTENCODING_UTF8));
+    OString aTmpdat = Win_AddLongPathPrefix(OUStringToOString(ndat, RTL_TEXTENCODING_UTF8));
+#else
+    OString aTmpidx(OU2ENC(nidx,osl_getThreadTextEncoding()));
+    OString aTmpdat(OU2ENC(ndat,osl_getThreadTextEncoding()));
+#endif
+
+    mpThes = std::make_unique<MyThes>(aTmpidx.getStr(), aTmpdat.getStr());
+    meEnc = getTextEncodingFromCharset(mpThes->get_th_encoding());
 }
 
 Sequence < Reference < css::linguistic2::XMeaning > > Thesaurus::queryMeanings(
@@ -246,29 +270,11 @@ Sequence < Reference < css::linguistic2::XMeaning > > Thesaurus::queryMeanings(
         if (rLocale == mvThesInfo[i].aLocale)
         {
             // open up and initialize this thesaurus if need be
-            if (!mvThesInfo[i].aThes)
-            {
-                OUString datpath = mvThesInfo[i].aName + ".dat";
-                OUString idxpath = mvThesInfo[i].aName + ".idx";
-                OUString ndat;
-                OUString nidx;
-                osl::FileBase::getSystemPathFromFileURL(datpath,ndat);
-                osl::FileBase::getSystemPathFromFileURL(idxpath,nidx);
-
-#if defined(_WIN32)
-                // MyThes waits UTF-8 encoded paths with \\?\ long path prefix.
-                OString aTmpidx = Win_AddLongPathPrefix(OUStringToOString(nidx, RTL_TEXTENCODING_UTF8));
-                OString aTmpdat = Win_AddLongPathPrefix(OUStringToOString(ndat, RTL_TEXTENCODING_UTF8));
-#else
-                OString aTmpidx(OU2ENC(nidx,osl_getThreadTextEncoding()));
-                OString aTmpdat(OU2ENC(ndat,osl_getThreadTextEncoding()));
-#endif
-
-                mvThesInfo[i].aThes.reset( new MyThes(aTmpidx.getStr(),aTmpdat.getStr()) );
-                mvThesInfo[i].aEncoding = getTextEncodingFromCharset(mvThesInfo[i].aThes->get_th_encoding());
-            }
-            pTH = mvThesInfo[i].aThes.get();
-            eEnc = mvThesInfo[i].aEncoding;
+            ThesInstance& rInstance = *mvThesInfo[i].mpInstance;
+            if (!rInstance.mpThes)
+                rInstance.Load();
+            pTH = rInstance.mpThes.get();
+            eEnc = rInstance.meEnc;
             pCC = mvThesInfo[i].aCharSetInfo.get();
 
             if (pTH)
