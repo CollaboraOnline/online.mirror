@@ -466,6 +466,7 @@
 /// <reference path="../src/control/Control.Sidebar.ts" />
 /// <reference path="../src/control/Notebookbar.CalcTableTab.ts" />
 /// <reference path="../src/control/Notebookbar.ImpressAnimationTab.ts" />
+/// <reference path="../src/control/Notebookbar.ImpressFormTab.ts" />
 /// <reference path="../src/control/Notebookbar.ImpressTableDesignTab.ts" />
 /// <reference path="../src/control/Notebookbar.ImpressTransitionTab.ts" />
 /// <reference path="../src/control/Control.NotebookbarWriter.js" />

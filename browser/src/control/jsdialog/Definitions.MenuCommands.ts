@@ -95,7 +95,7 @@ const MenuCommands: MenuCommandsInterface = {
 				  'ObjectAlign', 'ObjectAlignLeft', 'AlignCenter', 'ObjectAlignRight',
 				  'AlignUp', 'AlignMiddle', 'AlignDown', 'AlignOnSlide',
 				  'TextAutoFitToSize', 'MeasureAttributes', 'ConnectorAttributes',
-				  'ControlProperties', 'FormProperties', 'Break', 'Window3D',
+				  'ControlProperties', 'FormProperties', 'Break',
 				  'MirrorMenu', 'MirrorVert', 'MirrorHorz', 'DistributeSelection', 'ReverseOrder',
 				  'PolyFormen', 'Combine', 'Dismantle', 'Connect', 'Merge', 'Substract', 'Intersect',
 				  'EqualizeWidth', 'EqualizeHeight', 'ConvertToEditableShape', 'ChangePolygon',

@@ -156,10 +156,6 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 				'context': 'Table',
 				'accessibility': { focusBack: false, combination: 'TB', de: null }
 			},
-			// Of the tabs that share a context, the last one becomes the active tab. The 3D tab
-			// stands before the Shape tab, so a selected 3D object opens the Shape tab.
-			cool.VectorRenderingConfig.isEnabled()
-				? JSDialog.ImpressObject3DTab.getEntry() : null,
 			{
 				'id': 'Shape-tab-label',
 				'text': _('Shape'),
@@ -167,6 +163,10 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 				'context': 'Draw|DrawLine|3DObject|MultiObject|DrawFontwork',
 				'accessibility': { focusBack: false, combination: 'D', de: null }
 			},
+			// Of the tabs that share a context, the last one becomes the active tab. The 3D tab
+			// stands after the Shape tab, so a selected 3D object opens the 3D tab.
+			cool.VectorRenderingConfig.isEnabled()
+				? JSDialog.ImpressObject3DTab.getEntry() : null,
 			{
 				'id': 'Picture-tab-label',
 				'text': _('Picture'),
@@ -233,8 +233,8 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 			this.getFormTab(),
 			this.getTableDesignTab(),
 			this.getTableTab(),
-			this.getObject3DTab(),
 			this.getShapeTab(),
+			this.getObject3DTab(),
 			this.getPictureTab(),
 			this.getChartTab(),
 			this.getMasterTab(),
@@ -245,6 +245,35 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
 		], this._getContributedNotebookbarTabs(), function(tab) {
 			return self.getTabPage(tab.name, tab.items);
 		}, true));
+	},
+
+	loadTab: function() {
+		window.L.Control.NotebookbarWriter.prototype.loadTab.call(this);
+		this._showShapeAreaAndLine(this._lastContexts);
+	},
+
+	updateTabsVisibilityForContext: function(requestedContexts) {
+		this._showShapeAreaAndLine(requestedContexts);
+		window.L.Control.NotebookbarWriter.prototype.updateTabsVisibilityForContext.call(
+			this, requestedContexts);
+	},
+
+	// Shows the Area and the Line group of the Shape tab, each with the separator after it. They
+	// are hidden while only 3D objects are selected and the 3D tab, which has the same settings,
+	// is there. The first of the contexts is the one of the selection itself.
+	_showShapeAreaAndLine: function(contexts) {
+		const context = Array.isArray(contexts) ? contexts[0] : contexts;
+		const uiManager = this.map.uiManager;
+		const on3DTab = context === '3DObject' && uiManager.isTabVisible('Object3D') &&
+			this.getTabs().some((tab) => tab && tab.name === 'Object3D');
+		['shape-area-panel', 'shape-fillcolor-break', 'shape-line-panel', 'shape-line-break']
+			.forEach((id) => {
+				if (on3DTab)
+					this.hideItem(id);
+				// An item the integrator hid stays hidden.
+				else if (uiManager.isButtonVisible(id))
+					this.showItem(id);
+			});
 	},
 
 	getFullJSON: function (selectedId) {

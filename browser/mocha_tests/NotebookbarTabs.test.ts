@@ -125,6 +125,88 @@ describe('Notebookbar tabs', function () {
 		}
 	});
 
+	describe('a selected 3D object', function () {
+		const shapeLook = [
+			'shape-area-panel',
+			'shape-fillcolor-break',
+			'shape-line-panel',
+			'shape-line-break',
+		];
+		let savedIsEnabled: any;
+		let labels: HTMLElement;
+		let clicked: string[];
+		let hidden: Set<string>;
+
+		beforeEach(function () {
+			savedIsEnabled = cool.VectorRenderingConfig.isEnabled;
+			(cool.VectorRenderingConfig as any).isEnabled = () => true;
+			clicked = [];
+			hidden = new Set();
+			labels = document.createElement('div');
+			document.body.appendChild(labels);
+		});
+
+		afterEach(function () {
+			(cool.VectorRenderingConfig as any).isEnabled = savedIsEnabled;
+			labels.remove();
+		});
+
+		// The notebookbar of a presentation with the labels of its tabs in the page. It notes the
+		// tabs it opens in clicked, and the items it hides in hidden.
+		function impressWithLabels(): any {
+			const nb = impress();
+			nb.getTabs().forEach((tab: any) => {
+				if (!tab) return;
+				const label = document.createElement('button');
+				label.id = tab.id;
+				label.addEventListener('click', () => clicked.push(tab.id));
+				labels.appendChild(label);
+			});
+			nb.updateButtonVisibilityForContext = () => undefined;
+			nb.hideItem = (id: string) => hidden.add(id);
+			nb.showItem = (id: string) => hidden.delete(id);
+			return nb;
+		}
+
+		it('opens the 3D tab, which stands after the Shape tab', function () {
+			const nb = impressWithLabels();
+			const names = nb
+				.getTabs()
+				.filter((tab: any) => tab)
+				.map((tab: any) => tab.name);
+			nodeassert.strictEqual(
+				names.indexOf('Object3D'),
+				names.indexOf('Shape') + 1,
+			);
+
+			nb.updateTabsVisibilityForContext(['3DObject']);
+			nodeassert.deepStrictEqual(clicked, ['Object3D-tab-label']);
+		});
+
+		it('hides the area and line settings of the Shape tab until something else is selected', function () {
+			const nb = impressWithLabels();
+			for (const other of ['Draw', 'MultiObject', 'DrawPage']) {
+				nb.updateTabsVisibilityForContext(['3DObject']);
+				nodeassert.deepStrictEqual(Array.from(hidden), shapeLook);
+				nb.updateTabsVisibilityForContext([other]);
+				nodeassert.deepStrictEqual(Array.from(hidden), [], other);
+			}
+		});
+
+		it('keeps the area and line settings of the Shape tab where there is no 3D tab', function () {
+			const nb = impressWithLabels();
+			map.uiManager.isTabVisible = (name: string) => name !== 'Object3D';
+			nb.updateTabsVisibilityForContext(['3DObject']);
+			nodeassert.deepStrictEqual(Array.from(hidden), []);
+			nodeassert.deepStrictEqual(clicked, ['Shape-tab-label']);
+
+			map.uiManager.isTabVisible = () => true;
+			(cool.VectorRenderingConfig as any).isEnabled = () => false;
+			nb.updateTabsVisibilityForContext(['3DObject']);
+			nodeassert.deepStrictEqual(Array.from(hidden), []);
+		});
+	});
+
 	// The node with the given id in the Slide Show tab of the Impress notebookbar.
 	function slideshowNode(nb: any, id: string): any {
 		const page = allNodes(nb.getFullJSON()).find(
