@@ -216,7 +216,7 @@ class A11yTextInput extends window.L.TextInput {
 		// activating a link around the caret takes the caret to its paragraph
 		const paragraph = link.closest('.a11y-context > span');
 		if (ev.type === 'click' && paragraph && paragraph.dataset.twips && !this._contextJump)
-			this._jumpToContextParagraph(paragraph.dataset.twips);
+			this._jumpToContextParagraph(paragraph);
 	}
 
 	_onContextEvent(ev) {
@@ -1649,9 +1649,7 @@ class A11yTextInput extends window.L.TextInput {
 					span.setAttribute('aria-level', level);
 				else if (level === 0 && span.hasAttribute('aria-level'))
 					span.removeAttribute('aria-level');
-				// only Writer sends document coordinates, where a jump clicks
-				if (this._map.getDocType() === 'text'
-					&& Array.isArray(rects) && typeof rects[index] === 'string')
+				if (Array.isArray(rects) && typeof rects[index] === 'string')
 					span.dataset.twips = rects[index];
 				else
 					delete span.dataset.twips;
@@ -1917,15 +1915,10 @@ class A11yTextInput extends window.L.TextInput {
 		let paragraph = element && element.closest ? element.closest('.a11y-context > span, .a11y-context li, .a11y-context td') : null;
 		if (!paragraph && inContext) // the link NVDA left the focus on
 			paragraph = active.closest('.a11y-context > span, .a11y-context li, .a11y-context td');
-		if (!paragraph)
+		if (!paragraph || (!paragraph.dataset.twips && paragraph.tagName !== 'TD'))
 			return;
 
 		window.L.DomEvent.stop(ev);
-		// outside Writer, no rectangle to jump to
-		if (!paragraph.dataset.twips && paragraph.tagName !== 'TD') {
-			this._textArea.focus({ preventScroll: true });
-			return;
-		}
 		let target = paragraph;
 		if (paragraph.tagName === 'TD' && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
 			const down = ev.key === 'ArrowDown';
@@ -2007,7 +2000,7 @@ class A11yTextInput extends window.L.TextInput {
 		if (element.tagName === 'TD')
 			this._jumpToCell(element, false);
 		else if (element.dataset.twips)
-			this._jumpToContextParagraph(element.dataset.twips);
+			this._jumpToContextParagraph(element);
 	}
 
 	// A click near a cell's edge would select its row or column instead.
@@ -2021,7 +2014,7 @@ class A11yTextInput extends window.L.TextInput {
 		app.socket.sendMessage('seta11ycaretincell row=' + row + ' col=' + col + ' end=' + (end ? 1 : 0));
 	}
 
-	_jumpToContextParagraph(twips) {
+	_jumpToContextParagraph(paragraph) {
 		if (!this._map._docLayer)
 			return;
 
@@ -2029,7 +2022,15 @@ class A11yTextInput extends window.L.TextInput {
 		this._caretLeapt = true;
 		this._lineNavigation = false;
 		this._contextJump = setTimeout(this._endContextJump.bind(this), 1000);
-		const rect = twips.split(',').map(Number);
+		// outside Writer a click can miss the text, e.g. of a turned shape
+		if (this._map.getDocType() !== 'text') {
+			const region = paragraph.parentNode;
+			const index = Array.prototype.indexOf.call(region.children, paragraph);
+			app.socket.sendMessage('seta11ycaretincontext index=' + index
+				+ ' after=' + (region === this._contextAfter ? 1 : 0));
+			return;
+		}
+		const rect = paragraph.dataset.twips.split(',').map(Number);
 		const x = rect[0] + 1;
 		const y = rect[1] + Math.min(rect[3] / 2, 120);
 		this._map._docLayer._postMouseEvent('buttondown', x, y, 1, app.LOButtons.left, 0);

@@ -18,7 +18,7 @@
   <office:body>
     <office:presentation>
       <draw:page draw:name="slide1" draw:style-name="dp1" draw:master-page-name="Default">
-        <draw:frame draw:style-name="gr1" draw:layer="layout" svg:x="8cm" svg:y="6cm" svg:width="12cm" svg:height="4cm">
+        <draw:frame draw:style-name="gr1" draw:layer="layout" svg:width="12cm" svg:height="4cm" draw:transform="rotate (1.5708) translate (12cm 14cm)">
           <draw:text-box>
             <text:p text:style-name="P1">Apples.</text:p>
             <text:p text:style-name="P1">Pears.</text:p>

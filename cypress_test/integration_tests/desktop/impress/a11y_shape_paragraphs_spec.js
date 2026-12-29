@@ -1,10 +1,9 @@
 /* global describe expect it cy before require */
 
 const helper = require('../../common/helper');
-const impressHelper = require('../../common/impress_helper');
 const a11yHelper = require('../../common/a11y_helper');
 
-// The rectangles of the copies of the paragraphs around the caret are measured from the shape.
+// A jump to a copy of a paragraph around the caret puts the caret there, even in a turned shape.
 describe(['tagdesktop'], 'Shape text given to the reader', { testIsolation: false }, function () {
 	let win;
 
@@ -14,14 +13,23 @@ describe(['tagdesktop'], 'Shape text given to the reader', { testIsolation: fals
 		});
 	}
 
-	function expectEditing() {
+	function expectEditing(paragraph, caret) {
 		cy.then(function () {
 			const textInput = win.app.map._textInput;
 			expect(textInput._isEditingInSelection, 'the text editing').to.equal(true);
 			expect(win.app.file.textCursor.visible, 'the text cursor').to.equal(true);
 			expect(textInput.getPlainTextContent(), 'the paragraph being edited')
-				.to.contain('Plums.');
+				.to.contain(paragraph);
+			if (caret !== undefined)
+				expect(textInput._getSelectionEnd(), 'the caret').to.equal(caret);
 		});
+	}
+
+	function editLastParagraph() {
+		helper.typeIntoDocument('{ctrl}{end}');
+		waitForIdle();
+		cy.cGet('#a11y-context-before').should('contain.text', 'Apples.');
+		expectEditing('Plums.');
 	}
 
 	// the selection is where a reader in browse mode reads
@@ -44,40 +52,64 @@ describe(['tagdesktop'], 'Shape text given to the reader', { testIsolation: fals
 			win.app.map.setAccessibilityState(true);
 			return a11yHelper.processToIdleWithA11yContext(win);
 		});
-		// the lines end over 2 cm before the middle: a click nearer to text starts the editing
-		impressHelper.selectTextShapeInTheCenter();
-		impressHelper.dblclickOnSelectedShape();
+		// the editing started from the keyboard, as a reader does
 		cy.then(function () {
-			helper.waitForTimers(win, 'clicktimer');
-			helper.processToIdle(win);
+			win.app.map.sendUnoCommand('.uno:SelectAll');
 		});
-		helper.typeIntoDocument('{ctrl}{end}');
 		waitForIdle();
-		cy.cGet('#a11y-context-before').should('contain.text', 'Pears.');
-		expectEditing();
+		helper.typeIntoDocument('{enter}');
+		waitForIdle();
 	});
 
-	it('activating a copy keeps the text editing', function () {
+	it('activating a copy puts the caret at the start of its paragraph', function () {
+		editLastParagraph();
+		let cursorTop;
 		cy.then(function () {
+			cursorTop = win.app.file.textCursor.rectangle.toArray()[1];
 			const first = readFirstCopy(0);
 			const options = { bubbles: true, cancelable: true };
 			first.dispatchEvent(new win.MouseEvent('mousedown', options));
 			first.dispatchEvent(new win.MouseEvent('click', options));
 		});
 		waitForIdle();
-		expectEditing();
+		expectEditing('Apples.', 0);
+		cy.then(function () {
+			expect(win.app.file.textCursor.rectangle.toArray()[1], 'the cursor shown')
+				.to.be.below(cursorTop);
+		});
 	});
 
-	it('a key reaching the page from a copy gives the focus back to the text editing', function () {
+	it('Down reaching the page from a copy puts the caret on the next paragraph', function () {
+		editLastParagraph();
 		cy.then(function () {
 			readFirstCopy(1);
 			win.document.body.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowDown',
 				code: 'ArrowDown', keyCode: 40, bubbles: true, cancelable: true }));
 		});
 		waitForIdle();
-		expectEditing();
+		expectEditing('Pears.', 0);
 		cy.then(function () {
 			expect(win.document.activeElement.id, 'the focus').to.equal('clipboard-area');
 		});
+	});
+
+	it('activating a copy after the caret puts the caret at its start', function () {
+		helper.typeIntoDocument('{ctrl}{home}');
+		waitForIdle();
+		cy.cGet('#a11y-context-before').should('not.contain.text', 'Apples.');
+		cy.cGet('#a11y-context-after').should('contain.text', 'Plums.');
+		expectEditing('Apples.');
+		cy.then(function () {
+			const last = Array.from(win.document.querySelectorAll('#a11y-context-after > span'))
+				.find(function (span) { return span.textContent === 'Plums.'; });
+			expect(last, 'the copy of the last paragraph').to.not.equal(undefined);
+			win.document.activeElement.blur();
+			win.getSelection().collapse(last.firstChild, 0);
+			const options = { bubbles: true, cancelable: true };
+			last.dispatchEvent(new win.MouseEvent('mousedown', options));
+			last.dispatchEvent(new win.MouseEvent('click', options));
+		});
+		waitForIdle();
+		expectEditing('Plums.', 0);
 	});
 });
