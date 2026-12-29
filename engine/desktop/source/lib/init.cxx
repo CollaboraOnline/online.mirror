@@ -6706,14 +6706,14 @@ void COKitDocumentImpl::setObjectAmbientLight(const char* pObjectIds, int nColor
     Sets the fill color of the 3D objects in pObjectIds and how their surface answers to light. The
     colors are 0xRRGGBB: nEmission is what the surface shows without any light, nSpecular the
     highlight on it. nSpecularIntensity, from 0 to 128, says how small and sharp the highlight is.
-    Works like setObjects3DItems.
+    Each object keeps its fill color if oColor has no value. Works like setObjects3DItems.
 */
-void COKitDocumentImpl::setObjectMaterial(const char* pObjectIds, int nColor, int nEmission,
-                                          int nSpecular, int nSpecularIntensity)
+void COKitDocumentImpl::setObjectMaterial(const char* pObjectIds, std::optional<int> oColor,
+                                          int nEmission, int nSpecular, int nSpecularIntensity)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::setObjectMaterial");
     SolarMutexGuard aGuard;
-    if (!lcl_isColor(nColor) || !lcl_isColor(nEmission) || !lcl_isColor(nSpecular))
+    if ((oColor && !lcl_isColor(*oColor)) || !lcl_isColor(nEmission) || !lcl_isColor(nSpecular))
         return;
     if (nSpecularIntensity < 0 || nSpecularIntensity > 128)
     {
@@ -6721,15 +6721,17 @@ void COKitDocumentImpl::setObjectMaterial(const char* pObjectIds, int nColor, in
         return;
     }
 
-    const XFillColorItem aColor(OUString(), Color(ColorTransparency, nColor));
+    const XFillColorItem aColor(OUString(), Color(ColorTransparency, oColor.value_or(0)));
     const SvxColorItem aEmission(
         makeSvx3DMaterialEmissionItem(Color(ColorTransparency, nEmission)));
     const SvxColorItem aSpecular(
         makeSvx3DMaterialSpecularItem(Color(ColorTransparency, nSpecular)));
     const SfxUInt16Item aIntensity(
         makeSvx3DMaterialSpecularIntensityItem(static_cast<sal_uInt16>(nSpecularIntensity)));
-    setObjects3DItems(pObjectIds, { &aColor, &aEmission, &aSpecular, &aIntensity },
-                      Target3D::Objects);
+    std::vector<const SfxPoolItem*> aItems{ &aEmission, &aSpecular, &aIntensity };
+    if (oColor)
+        aItems.push_back(&aColor);
+    setObjects3DItems(pObjectIds, aItems, Target3D::Objects);
 }
 
 /*

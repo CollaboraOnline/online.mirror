@@ -2796,20 +2796,25 @@ bool ChildSession::setObjects3DValue(const StringVector& tokens)
 }
 
 /// Sets the color of 3D objects and how their surface answers to light. Each color is its red,
-/// green and blue in one number.
+/// green and blue in one number. The objects keep their own color if the message has none.
 bool ChildSession::setObjectMaterial(const StringVector& tokens)
 {
     std::string objectIds;
-    int color = 0;
+    int colorValue = 0;
     int emission = 0;
     int specular = 0;
     int intensity = 0;
 
-    if (tokens.size() != 6 || !getTokenString(tokens[1], "ids", objectIds)
-        || !getTokenInteger(tokens[2], "color", color)
-        || !getTokenInteger(tokens[3], "emission", emission)
-        || !getTokenInteger(tokens[4], "specular", specular)
-        || !getTokenInteger(tokens[5], "intensity", intensity))
+    std::optional<int> color;
+    if (tokens.size() == 6 && getTokenInteger(tokens[2], "color", colorValue))
+        color = colorValue;
+    // the values after the ids and the color
+    const std::size_t next = color ? 3 : 2;
+
+    if (tokens.size() != next + 3 || !getTokenString(tokens[1], "ids", objectIds)
+        || !getTokenInteger(tokens[next], "emission", emission)
+        || !getTokenInteger(tokens[next + 1], "specular", specular)
+        || !getTokenInteger(tokens[next + 2], "intensity", intensity))
     {
         sendTextFrameAndLogError("error: cmd=setobjectmaterial kind=syntax");
         return false;

@@ -1702,7 +1702,8 @@ struct COKitDocument
      * shows, as one undo step. A gradient, a hatch or a picture that fills an object stays.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
-     * @param nColor the color of the fill as 0xRRGGBB.
+     * @param oColor the color of the fill as 0xRRGGBB. Each object keeps its own color if it is not
+     *               given.
      * @param nEmission the color the surface has without any light, as 0xRRGGBB.
      * @param nSpecular the color of the highlight on the surface, as 0xRRGGBB.
      * @param nSpecularIntensity how small and sharp the highlight is, from 0 to 128.
@@ -1710,8 +1711,8 @@ struct COKitDocument
      * Nothing changes for a value outside its range, and in the other cases where
      * setObjectEdgeRounding changes nothing.
      */
-    virtual void setObjectMaterial(const char* pObjectIds, int nColor, int nEmission, int nSpecular,
-                                   int nSpecularIntensity) = 0;
+    virtual void setObjectMaterial(const char* pObjectIds, std::optional<int> oColor, int nEmission,
+                                   int nSpecular, int nSpecularIntensity) = 0;
 
     /**
      * Sets how a gradient, a hatch or a picture is laid on 3D objects, on the page the view shows,

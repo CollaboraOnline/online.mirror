@@ -10271,6 +10271,22 @@ void DesktopKitTest::testSetObjectMaterial()
     CPPUNIT_ASSERT_EQUAL(aSpecular, specularOf(pSphere));
     CPPUNIT_ASSERT_EQUAL(nIntensity, intensityOf(pSphere));
 
+    // Without a color the object takes the rest of the material and keeps the color it has.
+    pDocument->setObjectMaterial(aSphereId.getStr(), 0x102030, 0x040506, 0x708090, 60);
+    pDocument->setObjectMaterial(aSphereId.getStr(), std::nullopt, 0, 0xffffff, 15);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30), colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(COL_BLACK, emissionOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(COL_WHITE, specularOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(15), intensityOf(pSphere));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(Color(0x10, 0x20, 0x30), colorOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(Color(0x04, 0x05, 0x06), emissionOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(Color(0x70, 0x80, 0x90), specularOf(pSphere));
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(60), intensityOf(pSphere));
+    undo();
+    CPPUNIT_ASSERT_EQUAL(aColor, colorOf(pSphere));
+
     // The scene passes the material on to all its objects.
     pDocument->setObjectMaterial(aSceneId.getStr(), 0x102030, 0x040506, 0x708090, 60);
     Scheduler::ProcessEventsToIdle();

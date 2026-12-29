@@ -91,8 +91,8 @@ interface Object3DList extends Object3DSetting {
 /// How a 3D object looks under light. The colors are red, green and blue in one number.
 interface Object3DMaterial {
 	name: () => string;
-	/// the fill
-	color: number;
+	/// the fill, or not set for a material that leaves each object its own color
+	color?: number;
 	/// what the surface shows without any light
 	emission: number;
 	/// the highlight on the surface, and how small and sharp it is, from 0 to 128
@@ -389,8 +389,14 @@ class ImpressObject3DTab implements NotebookbarTab {
 		],
 	]);
 
-	/// The materials to choose from.
+	/// The materials to choose from. The first one is what a 3D object has when it is made.
 	private static readonly materials: Object3DMaterial[] = [
+		{
+			name: () => _('Default'),
+			emission: 0x000000,
+			specular: 0xffffff,
+			intensity: 15,
+		},
 		{
 			name: () => _('Metal'),
 			color: 0xe6e6ff,
@@ -428,8 +434,9 @@ class ImpressObject3DTab implements NotebookbarTab {
 		},
 	];
 
-	/// The settings the tab shows in dropdown lists, by the id of the list. A material sets the
-	/// color of the object too, and an object keeps its material when it gets another color later.
+	/// The settings the tab shows in dropdown lists, by the id of the list. Every material but the
+	/// default one sets the color of the object too, and an object keeps its material when it gets
+	/// another color later.
 	/// The shading says which way the points of the surface face when the light falls on them: the
 	/// way of the shape itself, the way of each face alone, or away from the middle as on a sphere.
 	/// A cube and a sphere look the same with the first and the last one. A scene that shades all its
@@ -458,9 +465,10 @@ class ImpressObject3DTab implements NotebookbarTab {
 				sentAs: (choice: number) => {
 					const material = ImpressObject3DTab.materials[choice];
 					return (
-						'color=' +
-						material.color +
-						' emission=' +
+						(material.color !== undefined ?
+							'color=' + material.color + ' '
+						:	'') +
+						'emission=' +
 						material.emission +
 						' specular=' +
 						material.specular +

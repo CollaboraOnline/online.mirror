@@ -299,8 +299,8 @@ namespace desktop {
         void setObjectLightPlace(const char* pObjectIds, int nLight, std::optional<int> oDirection,
                                  std::optional<int> oElevation) override;
         void setObjectAmbientLight(const char* pObjectIds, int nColor) override;
-        void setObjectMaterial(const char* pObjectIds, int nColor, int nEmission, int nSpecular,
-                               int nSpecularIntensity) override;
+        void setObjectMaterial(const char* pObjectIds, std::optional<int> oColor, int nEmission,
+                               int nSpecular, int nSpecularIntensity) override;
         void setObjectTextureWrap(const char* pObjectIds, int nKind) override;
         void setObjectShadowVisibility(const char* pObjectIds, bool bShown) override;
         void setObjectPoints(unsigned long long nObjectId, const char* pChanges,
