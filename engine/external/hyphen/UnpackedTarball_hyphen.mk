@@ -11,6 +11,10 @@ $(eval $(call gb_UnpackedTarball_UnpackedTarball,hyphen))
 
 $(eval $(call gb_UnpackedTarball_set_tarball,hyphen,$(HYPHEN_TARBALL)))
 
+$(eval $(call gb_UnpackedTarball_add_patches,hyphen,\
+	external/hyphen/growing-hash-table.patch \
+))
+
 $(eval $(call gb_UnpackedTarball_update_autoconf_configs,hyphen))
 
 # vim: set noet sw=4 ts=4:

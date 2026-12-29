@@ -1,0 +1,125 @@
+--- a/hyphen.c
++++ b/hyphen.c
+@@ -94,11 +94,13 @@
+ typedef struct _HashTab HashTab;
+ typedef struct _HashEntry HashEntry;
+ 
+-/* A cheap, but effective, hack. */
++/* The number of slots of a new hash table */
+ #define HASH_SIZE 31627
+ 
+ struct _HashTab {
+-  HashEntry *entries[HASH_SIZE];
++  HashEntry **entries;
++  int size;  /* number of slots in entries */
++  int count; /* number of keys in the table */
+ };
+ 
+ struct _HashEntry {
+@@ -130,6 +132,9 @@
+   int i;
+ 
+   hashtab = (HashTab *) hnj_malloc (sizeof(HashTab));
++  hashtab->entries = (HashEntry **) hnj_malloc (HASH_SIZE * sizeof(HashEntry *));
++  hashtab->size = HASH_SIZE;
++  hashtab->count = 0;
+   for (i = 0; i < HASH_SIZE; i++)
+     hashtab->entries[i] = NULL;
+ 
+@@ -142,7 +147,7 @@
+   int i;
+   HashEntry *e, *next;
+ 
+-  for (i = 0; i < HASH_SIZE; i++)
++  for (i = 0; i < hashtab->size; i++)
+     for (e = hashtab->entries[i]; e; e = next)
+       {
+ 	next = e->next;
+@@ -150,9 +155,38 @@
+ 	hnj_free (e);
+       }
+ 
++  hnj_free (hashtab->entries);
+   hnj_free (hashtab);
+ }
+ 
++/* Doubles the number of slots, so that a slot holds one key on average however many patterns the
++   dictionary has. */
++static void
++hnj_hash_grow (HashTab *hashtab)
++{
++  HashEntry **entries;
++  HashEntry *e, *next;
++  int size = 2 * hashtab->size + 1;
++  int i, slot;
++
++  entries = (HashEntry **) hnj_malloc (size * sizeof(HashEntry *));
++  for (i = 0; i < size; i++)
++    entries[i] = NULL;
++
++  for (i = 0; i < hashtab->size; i++)
++    for (e = hashtab->entries[i]; e; e = next)
++      {
++	next = e->next;
++	slot = hnj_string_hash (e->key) % size;
++	e->next = entries[slot];
++	entries[slot] = e;
++      }
++
++  hnj_free (hashtab->entries);
++  hashtab->entries = entries;
++  hashtab->size = size;
++}
++
+ /* assumes that key is not already present! */
+ static void
+ hnj_hash_insert (HashTab *hashtab, const char *key, int val)
+@@ -160,7 +194,11 @@
+   int i;
+   HashEntry *e;
+ 
+-  i = hnj_string_hash (key) % HASH_SIZE;
++  if (hashtab->count == hashtab->size)
++    hnj_hash_grow (hashtab);
++  hashtab->count++;
++
++  i = hnj_string_hash (key) % hashtab->size;
+   e = (HashEntry *) hnj_malloc (sizeof(HashEntry));
+   e->next = hashtab->entries[i];
+   e->key = hnj_strdup (key);
+@@ -174,7 +212,7 @@
+ {
+   int i;
+   HashEntry *e;
+-  i = hnj_string_hash (key) % HASH_SIZE;
++  i = hnj_string_hash (key) % hashtab->size;
+   for (e = hashtab->entries[i]; e; e = e->next)
+     if (!strcmp (key, e->key))
+       return e->val;
+@@ -240,7 +278,7 @@
+   int i;
+   HashEntry *e;
+ 
+-  for (i = 0; i < HASH_SIZE; i++)
++  for (i = 0; i < global[level]->size; i++)
+     for (e = global[level]->entries[i]; e; e = e->next)
+       if (e->val == state)
+ 	return e->key;
+@@ -561,7 +599,7 @@
+ */
+ 
+   /* put in the fallback states */
+-  for (i = 0; i < HASH_SIZE; i++)
++  for (i = 0; i < hashtab->size; i++)
+     for (e = hashtab->entries[i]; e; e = e->next)
+       {
+ 	if (*(e->key)) for (j = 1; 1; j++)
+@@ -575,7 +613,7 @@
+ 	  dict[k]->states[e->val].fallback_state = state_num;
+       }
+ #ifdef VERBOSE
+-  for (i = 0; i < HASH_SIZE; i++)
++  for (i = 0; i < hashtab->size; i++)
+     for (e = hashtab->entries[i]; e; e = e->next)
+       {
+ 	printf ("%d string %s state %d, fallback=%d\n", i, e->key, e->val,
