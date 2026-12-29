@@ -6534,35 +6534,14 @@ void COKitDocumentImpl::setObjectPerspective(const char* pObjectIds, bool bPersp
     const std::vector<SdrObject*> aScenes(
         objects3DToChange(pObjectIds, Target3D::OutermostScenes));
 
-    // The angle, in degrees, that the content takes up in the eye of the camera. It is large enough
-    // for the perspective to be seen well.
-    constexpr double fViewAngle = 60.0;
-    // In hundredths of a millimetre. The focal length moves the eye away as well, so a short one
-    // lets the eye come as near as that angle needs.
-    constexpr sal_uInt32 nFocalLength = 1000;
-
     const ProjectionType eProjection
         = bPerspective ? ProjectionType::Perspective : ProjectionType::Parallel;
     const Svx3DPerspectiveItem aProjection(eProjection);
-    const SfxUInt32Item aFocalLength(makeSvx3DFocalLengthItem(nFocalLength));
-    // aItems points into aDistances, so aDistances gets its full size first.
-    std::vector<SfxUInt32Item> aDistances;
-    aDistances.reserve(aScenes.size());
     std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>> aItems;
     for (SdrObject* pObject : aScenes)
     {
-        const E3dScene* pScene = DynCastE3dScene(pObject);
-        if (pScene->GetPerspective() == eProjection)
-            continue;
-
-        std::vector<const SfxPoolItem*> aNew{ &aProjection };
-        if (bPerspective)
-        {
-            aNew.push_back(&aDistances.emplace_back(makeSvx3DDistanceItem(
-                pScene->GetDistanceForViewAngle(fViewAngle, nFocalLength))));
-            aNew.push_back(&aFocalLength);
-        }
-        aItems.emplace_back(pObject, std::move(aNew));
+        if (DynCastE3dScene(pObject)->GetPerspective() != eProjection)
+            aItems.push_back({ pObject, { &aProjection } });
     }
     if (!aItems.empty())
         SfxViewShell::Current()->GetDrawView()->SetObjectItems(aItems);
@@ -7718,7 +7697,8 @@ static basegfx::B2DHomMatrix lcl_turnTheShearOver(const basegfx::B2DHomMatrix& r
 /*
     A turn in 3D: per object its id and its new 3D transform, sixteen numbers row by row as the
     records write it. As when the office's own 3D turn ends, all of them change in one step to
-    undo, and the root scene takes its 2D size again from what it holds after each change.
+    undo. After the last change a root scene with a perspective places its camera again, and every
+    root scene takes its 2D size from what it holds.
     That size moves every 3D object of the scene on the slide, so all of them are answered for.
 */
 /// The 3D object that stands at the same place in the copy a drag of the client runs on, where
@@ -7753,7 +7733,8 @@ static void lcl_turnIn3D(const SdrPage& rPage, const SdrPageView& rPageView, con
                          std::string_view aMappings, AnswerForTheObjects& rAnswer)
 {
     SdrModel* pModel = nullptr;
-    std::vector<const E3dScene*> aScenes;
+    // the outermost scenes that change, each with what fits its camera and its frame at the end
+    std::map<E3dScene*, std::unique_ptr<E3dSceneFitter>> aScenes;
 
     for (sal_Int32 nAt = 0; nAt >= 0;)
     {
@@ -7802,24 +7783,25 @@ static void lcl_turnIn3D(const SdrPage& rPage, const SdrPageView& rPageView, con
             pModel->BegUndo(SvxResId(RID_SVX_3D_UNDO_ROTATE));
         }
 
+        if (E3dScene* pScene = pObject->getRootE3dSceneFromE3dObject();
+            pScene && !aScenes.contains(pScene))
+            aScenes.emplace(pScene, std::make_unique<E3dSceneFitter>(*pScene));
+
         const basegfx::B3DHomMatrix aWas(pObject->GetTransform());
-        {
-            E3DModifySceneSnapRectUpdater aUpdater(pObject);
-            pObject->SetTransform(aTransform);
-        }
+        pObject->SetTransform(aTransform);
         if (pModel->IsUndoEnabled())
             pModel->AddUndo(std::make_unique<E3dRotateUndoAction>(*pObject, aWas, aTransform));
-
-        if (const E3dScene* pScene = pObject->getRootE3dSceneFromE3dObject();
-            pScene && std::find(aScenes.begin(), aScenes.end(), pScene) == aScenes.end())
-            aScenes.push_back(pScene);
     }
+
+    for (auto& rScene : aScenes)
+        rScene.second.reset();
 
     if (pModel)
         pModel->EndUndo();
 
-    for (const E3dScene* pScene : aScenes)
+    for (const auto& rScene : aScenes)
     {
+        const E3dScene* pScene = rScene.first;
         rAnswer.add(pScene->GetUniqueID());
         if (const SdrObjList* pList = pScene->GetSubList())
             for (SdrObjListIter aIter(pList, SdrIterMode::DeepWithGroups); aIter.IsMore();)

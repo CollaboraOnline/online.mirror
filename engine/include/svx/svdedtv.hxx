@@ -357,9 +357,9 @@ public:
     void SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll);
 
     // Sets attributes on each object, marked or not, as one undo step. Every entry holds an object
-    // and its new attributes, so the objects can get different values. If a 3D object changes, the
-    // frame of its scene is fitted once to the 3D content and to the camera, after all of the new
-    // attributes of that object are set.
+    // and its new attributes, so the objects can get different values. If 3D objects change, the
+    // camera and the frame of each of their scenes are fitted once to the 3D content, after all of
+    // the new attributes are set. See E3dSceneFitter.
     void SetObjectItems(
         const std::vector<std::pair<SdrObject*, std::vector<const SfxPoolItem*>>>& rItems);
 

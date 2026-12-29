@@ -21,6 +21,8 @@
 #include <basegfx/matrix/b2dhommatrixtools.hxx>
 #include <editeng/eeitem.hxx>
 #include <math.h>
+#include <map>
+#include <memory>
 #include <svl/itemiter.hxx>
 #include <sal/log.hxx>
 #include <svl/whiter.hxx>
@@ -36,6 +38,7 @@
 
 #include <AffineMatrixItem.hxx>
 #include <svx/e3dsceneupdater.hxx>
+#include <svx/scene3d.hxx>
 #include <svx/rectenum.hxx>
 #include <svx/sdr/contact/viewcontact.hxx>
 #include <svx/sdooitm.hxx>
@@ -1478,6 +1481,16 @@ void SdrEditView::SetObjectItems(
                                                            : rFirst.TakeObjNamePlural()));
     }
 
+    // one for each outermost 3D scene that contains some of the objects
+    std::map<E3dScene*, std::unique_ptr<E3dSceneFitter>> aFitters;
+    for (const auto& rEntry : rItems)
+    {
+        const E3dObject* p3DObject = DynCastE3dObject(rEntry.first);
+        E3dScene* pScene = p3DObject ? p3DObject->getRootE3dSceneFromE3dObject() : nullptr;
+        if (pScene && !aFitters.contains(pScene))
+            aFitters.emplace(pScene, std::make_unique<E3dSceneFitter>(*pScene));
+    }
+
     for (const auto& [pObject, rNewItems] : rItems)
     {
         if (bUndo)
@@ -1488,14 +1501,17 @@ void SdrEditView::SetObjectItems(
             AddUndo(GetModel().GetSdrUndoFactory().CreateUndoAttrObject(*pObject));
         }
 
-        {
-            // fits the frame of the 3D scene when it goes out of scope
-            const E3DModifySceneSnapRectUpdater aUpdater(pObject, true);
-            for (const SfxPoolItem* pItem : rNewItems)
-                pObject->SetMergedItem(*pItem);
-        }
-        pObject->SetChanged();
-        pObject->BroadcastObjectChange();
+        for (const SfxPoolItem* pItem : rNewItems)
+            pObject->SetMergedItem(*pItem);
+    }
+
+    // places the cameras and fits the frames of the 3D scenes
+    aFitters.clear();
+
+    for (const auto& rEntry : rItems)
+    {
+        rEntry.first->SetChanged();
+        rEntry.first->BroadcastObjectChange();
     }
 
     if (bUndo)

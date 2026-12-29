@@ -24,7 +24,10 @@
 #include <drawinglayer/geometry/viewinformation3d.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
+#include <svx/svdmodel.hxx>
+#include <svx/svdundo.hxx>
 #include <svx/sdr/contact/viewcontactofe3dscene.hxx>
+#include <algorithm>
 
 namespace
 {
@@ -40,8 +43,8 @@ bool isSameCamera(const drawinglayer::geometry::ViewInformation3D& rOne,
            && isPerspective(rOne) == isPerspective(rOther);
 }
 
-/// How the part of the content nearest to the camera lies in the view, whose sides go from 0 to 1.
-struct NearestPart
+/// How a part of the content lies in the view, whose sides go from 0 to 1.
+struct PartInTheView
 {
     /// where its middle lies
     basegfx::B2DPoint maMiddle;
@@ -50,25 +53,35 @@ struct NearestPart
     double mfUnitY;
 };
 
-/// Nothing where a camera with perspective stands inside the content or behind it.
-std::optional<NearestPart> nearestPartOf(const drawinglayer::geometry::ViewInformation3D& rView,
-                                         const basegfx::B3DRange& rContent)
+/// The range as the camera sees it. The camera looks along the negative Z axis.
+basegfx::B3DRange seenByTheCamera(const drawinglayer::geometry::ViewInformation3D& rView,
+                                  const basegfx::B3DHomMatrix& rTransform,
+                                  const basegfx::B3DRange& rContent)
 {
-    basegfx::B3DRange aContent(rContent);
-    aContent.transform(rView.getOrientation() * rView.getObjectTransformation());
-    // the camera looks along the negative Z axis
-    if (isPerspective(rView) && !basegfx::fTools::less(aContent.getMaxZ(), 0.0))
-        return {};
+    basegfx::B3DRange aSeen(rContent);
+    aSeen.transform(rView.getOrientation() * rTransform);
+    return aSeen;
+}
 
+/// Whether everything up to that Z lies in front of the camera.
+bool isInFront(const drawinglayer::geometry::ViewInformation3D& rView, double fZ)
+{
+    return !isPerspective(rView) || basegfx::fTools::less(fZ, 0.0);
+}
+
+/// How the part of the content rSeen at that Z lies in the view. Both are as the camera sees them,
+/// and that Z is in front of the camera.
+PartInTheView partAt(const drawinglayer::geometry::ViewInformation3D& rView,
+                     const basegfx::B3DRange& rSeen, double fZ)
+{
     const basegfx::B3DHomMatrix aCameraToView(rView.getDeviceToView() * rView.getProjection());
-    const basegfx::B3DPoint aMiddle(aContent.getCenter().getX(), aContent.getCenter().getY(),
-                                    aContent.getMaxZ());
+    const basegfx::B3DPoint aMiddle(rSeen.getCenter().getX(), rSeen.getCenter().getY(), fZ);
     const basegfx::B3DPoint aSeen(aCameraToView * aMiddle);
     const basegfx::B3DPoint aSeenAside(
         aCameraToView
         * basegfx::B3DPoint(aMiddle.getX() + 1.0, aMiddle.getY() + 1.0, aMiddle.getZ()));
-    return NearestPart{ basegfx::B2DPoint(aSeen.getX(), aSeen.getY()),
-                        aSeenAside.getX() - aSeen.getX(), aSeenAside.getY() - aSeen.getY() };
+    return { basegfx::B2DPoint(aSeen.getX(), aSeen.getY()), aSeenAside.getX() - aSeen.getX(),
+             aSeenAside.getY() - aSeen.getY() };
 }
 }
 
@@ -100,6 +113,7 @@ E3DModifySceneSnapRectUpdater::E3DModifySceneSnapRectUpdater(const SdrObject* pO
     {
         // secure current 3D transformation stack
         mpViewInformation3D = rVCScene.getViewInformation3D(aAllContentRange);
+        maContentRange = aAllContentRange;
     }
 }
 
@@ -117,6 +131,10 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
     // only change when there is still content; else let scene stay at old SnapRect
     if(aAllContentRange.isEmpty())
         return;
+
+    const basegfx::B3DHomMatrix aOldTransform(mpViewInformation3D->getObjectTransformation());
+    const double fOldFront(
+        seenByTheCamera(*mpViewInformation3D, aOldTransform, maContentRange).getMaxZ());
 
     // check if object transform of scene has changed
     if(mpViewInformation3D->getObjectTransformation() != mpScene->GetTransform())
@@ -138,22 +156,32 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
             = rVCScene.getViewInformation3D(aAllContentRange);
         if (!isSameCamera(*mpViewInformation3D, rNewView))
         {
-            const std::optional<NearestPart> oOld
-                = nearestPartOf(*mpViewInformation3D, aAllContentRange);
-            const std::optional<NearestPart> oNew = nearestPartOf(rNewView, aAllContentRange);
-            if (!oOld || !oNew)
+            const basegfx::B3DRange aSeenBefore(
+                seenByTheCamera(*mpViewInformation3D, mpScene->GetTransform(), aAllContentRange));
+            const basegfx::B3DRange aSeenNow(
+                seenByTheCamera(rNewView, mpScene->GetTransform(), aAllContentRange));
+            const double fOldFrontNow(
+                seenByTheCamera(rNewView, aOldTransform, maContentRange).getMaxZ());
+            // the farther one of the old and the new front, as each of the two cameras sees it
+            const double fPlaceBefore(std::min(fOldFront, aSeenBefore.getMaxZ()));
+            const double fPlaceNow(std::min(fOldFrontNow, aSeenNow.getMaxZ()));
+            if (!isInFront(*mpViewInformation3D, fPlaceBefore)
+                || !isInFront(rNewView, aSeenNow.getMaxZ()))
                 return;
 
-            // The content fills the new view, so the size of its nearest part in the view gives the
-            // size of the whole view on the page. Rounding to the nearest number keeps the
-            // rectangle from growing with each change.
+            const PartInTheView aOld(partAt(*mpViewInformation3D, aSeenBefore, fPlaceBefore));
+            const PartInTheView aNew(partAt(rNewView, aSeenNow, fPlaceNow));
+
+            // The content fills the new view, so the size of that part in the view gives the size
+            // of the whole view on the page. Rounding to the nearest number keeps the rectangle
+            // from growing with each change.
             const tools::Rectangle aOldRect(mpScene->GetSnapRect());
-            const double fWidth(aOldRect.getOpenWidth() * oOld->mfUnitX / oNew->mfUnitX);
-            const double fHeight(aOldRect.getOpenHeight() * oOld->mfUnitY / oNew->mfUnitY);
-            const double fLeft(aOldRect.Left() + aOldRect.getOpenWidth() * oOld->maMiddle.getX()
-                               - fWidth * oNew->maMiddle.getX());
-            const double fTop(aOldRect.Top() + aOldRect.getOpenHeight() * oOld->maMiddle.getY()
-                              - fHeight * oNew->maMiddle.getY());
+            const double fWidth(aOldRect.getOpenWidth() * aOld.mfUnitX / aNew.mfUnitX);
+            const double fHeight(aOldRect.getOpenHeight() * aOld.mfUnitY / aNew.mfUnitY);
+            const double fLeft(aOldRect.Left() + aOldRect.getOpenWidth() * aOld.maMiddle.getX()
+                               - fWidth * aNew.maMiddle.getX());
+            const double fTop(aOldRect.Top() + aOldRect.getOpenHeight() * aOld.maMiddle.getY()
+                              - fHeight * aNew.maMiddle.getY());
             const tools::Rectangle aRect(
                 basegfx::fround(fLeft), basegfx::fround(fTop), basegfx::fround(fLeft + fWidth),
                 basegfx::fround(fTop + fHeight));
@@ -165,6 +193,13 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
             return;
         }
     }
+
+    if (!isInFront(*mpViewInformation3D, fOldFront)
+        || !isInFront(*mpViewInformation3D,
+                      seenByTheCamera(*mpViewInformation3D, mpScene->GetTransform(),
+                                      aAllContentRange)
+                          .getMaxZ()))
+        return;
 
     // transform content range to scene-relative coordinates using old 3d transformation stack
     aAllContentRange.transform(mpViewInformation3D->getObjectToView());
@@ -190,6 +225,52 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
     {
         mpScene->SetSnapRect(aNewSnapRect);
         mpScene->InvalidateBoundVolume();
+    }
+}
+
+E3dSceneFitter::E3dSceneFitter(E3dScene& rScene)
+    : mrScene(rScene)
+    , maOldContent(static_cast<const sdr::contact::ViewContactOfE3dScene&>(rScene.GetViewContact())
+                       .getAllContentRange3D())
+    , maOldTransform(rScene.GetTransform())
+    , mbHadPerspective(rScene.GetPerspective() == ProjectionType::Perspective)
+{
+    // Undo runs this action last, so the scene gets its old frame and camera back at the end.
+    SdrModel& rModel(mrScene.getSdrModelFromSdrObject());
+    if (rModel.IsUndoEnabled())
+        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoGeoObject(mrScene));
+    moFrameUpdater.emplace(&mrScene, true);
+}
+
+E3dSceneFitter::~E3dSceneFitter()
+{
+    SdrModel& rModel(mrScene.getSdrModelFromSdrObject());
+    const bool bUndo(rModel.IsUndoEnabled());
+    const bool bPlaceCamera(
+        mrScene.GetPerspective() == ProjectionType::Perspective
+        && (!mbHadPerspective || maOldTransform != mrScene.GetTransform()
+            || maOldContent
+                   != static_cast<const sdr::contact::ViewContactOfE3dScene&>(
+                          mrScene.GetViewContact())
+                          .getAllContentRange3D()));
+    if (bPlaceCamera)
+    {
+        // The camera is held by attributes, which the scene shares with the objects inside it.
+        if (bUndo)
+            rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(mrScene));
+        mrScene.PlaceCameraForContent();
+    }
+
+    moFrameUpdater.reset();
+
+    // Redo runs this action last, so the scene gets its new frame and camera back at the end.
+    if (bUndo)
+        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoGeoObject(mrScene));
+
+    if (bPlaceCamera)
+    {
+        mrScene.SetChanged();
+        mrScene.BroadcastObjectChange();
     }
 }
 

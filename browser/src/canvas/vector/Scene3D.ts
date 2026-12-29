@@ -544,10 +544,10 @@ namespace cool {
 
 		/*
 			The view of a scene that sits in no other once the 3D transforms in turned took the
-			place of those the scene and its 3D objects have, as the engine works it out after
-			each change: what the scene holds then, seen through its view as it was, gives its
-			new size on the page, and the projection is fitted again to what it holds. Nothing
-			where the scene holds nothing made here.
+			place of those the scene and its 3D objects have, while the camera stays where it
+			is: what the scene holds then, seen through its view as it was, gives its new size
+			on the page, and the projection is fitted again to what it holds. Nothing where the
+			scene holds nothing made here.
 		*/
 		static viewAfter(
 			data: VectorPrimitivesData,

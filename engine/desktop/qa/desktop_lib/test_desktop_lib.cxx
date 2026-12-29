@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cassert>
 #include <chrono>
+#include <cmath>
 #include <cstdlib>
 #include <memory>
 #include <optional>
@@ -149,6 +150,7 @@
 #include <svx/svdglue.hxx>
 #include <svx/obj3d.hxx>
 #include <svx/scene3d.hxx>
+#include <svx/view3d.hxx>
 #include <svx/svx3ditems.hxx>
 #include <svx/sdooitm.hxx>
 #include <svx/xdef.hxx>
@@ -512,6 +514,8 @@ public:
     void testSetObjectShadowVisibility();
     void testFrameFitsWhatTheCameraSees();
     void testBoxKeepsItsProportionsInTheFrame();
+    void testCameraFollowsTheDepth();
+    void testCameraFollowsATurnIn3D();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -732,6 +736,8 @@ public:
     CPPUNIT_TEST(testSetObjectShadowVisibility);
     CPPUNIT_TEST(testFrameFitsWhatTheCameraSees);
     CPPUNIT_TEST(testBoxKeepsItsProportionsInTheFrame);
+    CPPUNIT_TEST(testCameraFollowsTheDepth);
+    CPPUNIT_TEST(testCameraFollowsATurnIn3D);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -10114,6 +10120,126 @@ void DesktopKitTest::testBoxKeepsItsProportionsInTheFrame()
     pDocument->setObjectPerspective(aSceneId.getStr(), true);
     checkFrame(2000, 1293);
     checkCamera(2828);
+}
+
+namespace
+{
+/// Checks that a ball around the content of the scene takes up 60 degrees in the eye of the camera:
+/// the eye is as far from the middle of the ball as the ball is wide.
+void checkCameraFitsTheContent(const E3dScene& rScene)
+{
+    const basegfx::B3DRange aContent(rScene.GetBoundVolume());
+    const double fWidth(
+        std::hypot(aContent.getWidth(), aContent.getHeight(), aContent.getDepth()));
+    const basegfx::B3DPoint aMiddle(rScene.GetTransform() * aContent.getCenter());
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(aMiddle.getZ() + fWidth, rScene.GetCameraSet().GetVRP().getZ(),
+                                 fWidth / 100.0);
+}
+}
+
+void DesktopKitTest::testCameraFollowsTheDepth()
+{
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    SdrObject* pFirst = firstObjectOfThePage(pPageView);
+
+    // a square of 20 mm that is converted to 3D
+    rtl::Reference<SdrObject> pSquare = new SdrRectObj(
+        pFirst->getSdrModelFromSdrObject(), tools::Rectangle(Point(15000, 5000), Size(2000, 2000)));
+    pPageView->GetPage()->InsertObject(pSquare.get());
+    E3dView* pView = static_cast<E3dView*>(SfxViewShell::Current()->GetDrawView());
+    pView->UnmarkAll();
+    pView->MarkObj(pSquare.get(), pPageView);
+    pView->ConvertMarkedObjTo3D();
+    CPPUNIT_ASSERT_EQUAL(size_t(1), pView->GetMarkedObjectList().GetMarkCount());
+    const E3dScene* pScene
+        = DynCastE3dScene(pView->GetMarkedObjectList().GetMark(0)->GetMarkedSdrObj());
+    CPPUNIT_ASSERT(pScene);
+
+    auto post = [pDocument](const char* pCommand)
+    {
+        pDocument->postUnoCommand(pCommand, "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto seenFrom = [pScene]() { return pScene->GetCameraSet().GetVRP().getZ(); };
+
+    // A new 3D object has the same perspective as one whose perspective is switched on.
+    CPPUNIT_ASSERT_EQUAL(ProjectionType::Perspective, pScene->GetPerspective());
+    checkCameraFitsTheContent(*pScene);
+    const double fPlace = seenFrom();
+    const tools::Rectangle aFrame(pScene->GetSnapRect());
+
+    // The object becomes deeper than the camera was far away, so the camera moves back.
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+    pDocument->setObjectDepth(aSceneId.getStr(), 20000);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    checkCameraFitsTheContent(*pScene);
+    const double fDeepPlace = seenFrom();
+    const tools::Rectangle aDeepFrame(pScene->GetSnapRect());
+
+    // One undo step puts the depth, the camera and the frame back, and redo sets them again.
+    post(".uno:Undo");
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
+    checkCameraFitsTheContent(*pScene);
+    post(".uno:Redo");
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fDeepPlace, seenFrom(), 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aDeepFrame, pScene->GetSnapRect());
+    checkCameraFitsTheContent(*pScene);
+
+    // A parallel projection has no use for the place of the camera, so the depth leaves it alone.
+    pDocument->setObjectPerspective(aSceneId.getStr(), false);
+    Scheduler::ProcessEventsToIdle();
+    pDocument->setObjectDepth(aSceneId.getStr(), 500);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fDeepPlace, seenFrom(), 1e-6);
+}
+
+void DesktopKitTest::testCameraFollowsATurnIn3D()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+
+    auto post = [pDocument](const char* pCommand)
+    {
+        pDocument->postUnoCommand(pCommand, "", false);
+        Scheduler::ProcessEventsToIdle();
+    };
+    auto seenFrom = [pScene]() { return pScene->GetCameraSet().GetVRP().getZ(); };
+    const double fPlace = seenFrom();
+    const tools::Rectangle aFrame(pScene->GetSnapRect());
+
+    // Another material does not change the size of the content, so the camera of the file stays.
+    const OString aSceneId(OString::number(pScene->GetUniqueID()));
+    pDocument->setObjectMaterial(aSceneId.getStr(), 0x102030, 0x040506, 0x708090, 60);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
+
+    // A turn places the camera again.
+    basegfx::B3DHomMatrix aTurned(pScene->GetTransform());
+    aTurned.rotate(0.3, 0.5, 0.0);
+    pDocument->setObjectTransform(turn3DOf(*pScene, aTurned).getStr(), "turn3d");
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(std::abs(fPlace - seenFrom()) > 100.0);
+    checkCameraFitsTheContent(*pScene);
+    const double fTurnedPlace = seenFrom();
+    const tools::Rectangle aTurnedFrame(pScene->GetSnapRect());
+
+    // One undo step puts the camera and the frame back, and redo sets them again.
+    post(".uno:Undo");
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
+    post(".uno:Redo");
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fTurnedPlace, seenFrom(), 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aTurnedFrame, pScene->GetSnapRect());
+    CPPUNIT_ASSERT_EQUAL(turn3DOf(*pScene, aTurned), turn3DOf(*pScene, pScene->GetTransform()));
 }
 
 void DesktopKitTest::testSetObjectLight()

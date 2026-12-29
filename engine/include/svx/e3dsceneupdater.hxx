@@ -22,6 +22,8 @@
 
 #include <config_options.h>
 #include <svx/svxdllapi.h>
+#include <basegfx/matrix/b3dhommatrix.hxx>
+#include <basegfx/range/b3drange.hxx>
 #include <drawinglayer/geometry/viewinformation3d.hxx>
 #include <optional>
 
@@ -45,7 +47,12 @@ class E3dScene;
    A change of the camera or of the projection changes the proportions of
    what the scene shows. With bFollowCamera the 2D geometry follows such a
    change too: the part of the content nearest to the camera keeps its size
-   and its place in 2D, and the rest is fitted around it
+   and its place in 2D, and the rest is fitted around it. If the content
+   changes as well, the front of the old or of the new content is kept,
+   whichever lies farther from the camera
+
+   The 2D geometry stays as it is when a camera with perspective stands
+   inside the content or behind it
 */
 class SVXCORE_DLLPUBLIC E3DModifySceneSnapRectUpdater
 {
@@ -59,6 +66,10 @@ class SVXCORE_DLLPUBLIC E3DModifySceneSnapRectUpdater
     // mpScene is not zero
     std::optional<drawinglayer::geometry::ViewInformation3D> mpViewInformation3D;
 
+    // the range of the content at the time of construction, without the
+    // transformation of mpScene
+    basegfx::B3DRange maContentRange;
+
     // whether the 2D geometry follows a change of the camera or of the projection
     bool mbFollowCamera;
 
@@ -69,6 +80,36 @@ public:
     // the destructor will take action if mpScene is not zero and modify the
     // 2D geometry of the target scene
     ~E3DModifySceneSnapRectUpdater();
+};
+
+/** Keeps the camera and the frame of a 3D scene right while its content changes
+
+   The content, the projection or the transformation of the scene changes
+   while an instance lives. Its destructor then
+
+   - places the camera again, if the scene has a perspective and its content
+     or its transformation changed, or if it had no perspective before. Any
+     other change, such as another color, leaves the camera where it is.
+   - fits the 2D geometry of the scene to the content and to the camera.
+
+   If the model records undo, both become part of the undo group that is open
+   during the whole life of the instance.
+*/
+class SVXCORE_DLLPUBLIC E3dSceneFitter
+{
+    E3dScene& mrScene;
+    basegfx::B3DRange maOldContent;
+    basegfx::B3DHomMatrix maOldTransform;
+    bool mbHadPerspective;
+    std::optional<E3DModifySceneSnapRectUpdater> moFrameUpdater;
+
+public:
+    /// rScene is the outermost scene
+    explicit E3dSceneFitter(E3dScene& rScene);
+    ~E3dSceneFitter();
+
+    E3dSceneFitter(const E3dSceneFitter&) = delete;
+    E3dSceneFitter& operator=(const E3dSceneFitter&) = delete;
 };
 
 #endif // INCLUDED_SVX_E3DSCENEUPDATER_HXX

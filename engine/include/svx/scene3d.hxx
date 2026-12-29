@@ -123,10 +123,11 @@ public:
     void SetCamera(const Camera3D& rNewCamera);
     const Camera3D& GetCamera() const { return m_aCamera; }
 
-    // The distance attribute that lets a ball around the whole content take up this angle in the
-    // eye of the camera, together with this focal length attribute. The angle is above 0 and below
-    // 180 degrees.
-    sal_uInt32 GetDistanceForViewAngle(double fDegrees, sal_uInt32 nFocalLength) const;
+    // Places the camera of a scene with a perspective, so that a ball around the whole content
+    // takes up 60 degrees in its eye. The place depends on the size of the content in 3D and not on
+    // the frame of the scene on the page. A scene without content or in a parallel projection keeps
+    // its camera.
+    void PlaceCameraForContent();
 
     void removeAllNonSelectedObjects();
 

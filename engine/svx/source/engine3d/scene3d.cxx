@@ -362,15 +362,24 @@ void E3dScene::SetCamera(const Camera3D& rNewCamera)
     ImpCleanup3DDepthMapper();
 }
 
-sal_uInt32 E3dScene::GetDistanceForViewAngle(double fDegrees, sal_uInt32 nFocalLength) const
+void E3dScene::PlaceCameraForContent()
 {
+    // The angle, in degrees, is large enough for the perspective to be seen well.
+    constexpr double fViewAngle = 60.0;
+    // In hundredths of a millimetre. The focal length moves the eye away as well, so a short one
+    // lets the eye come as near as that angle needs.
+    constexpr sal_uInt32 nFocalLength = 1000;
     // The camera looks at the origin, so it needs some distance to have a direction.
-    constexpr double fLeast = 100.0;
+    constexpr double fLeastDistance = 100.0;
+
+    if (GetPerspective() != ProjectionType::Perspective)
+        return;
+
     const auto& rContact
         = static_cast<const sdr::contact::ViewContactOfE3dScene&>(GetViewContact());
     const basegfx::B3DRange aRange(rContact.getAllContentRange3D());
     if (aRange.isEmpty())
-        return static_cast<sal_uInt32>(fLeast);
+        return;
 
     // The range is in the space of the scene. Its edges keep their right angles when the scene is
     // turned, so their lengths give the diagonal, which is the width of the ball.
@@ -381,9 +390,11 @@ sal_uInt32 E3dScene::GetDistanceForViewAngle(double fDegrees, sal_uInt32 nFocalL
     const double fRadius(std::hypot(aX.getLength(), aY.getLength(), aZ.getLength()) / 2.0);
     const basegfx::B3DPoint aCenter(rTransform * aRange.getCenter());
 
-    const double fEye(aCenter.getZ() + fRadius / std::sin(basegfx::deg2rad(fDegrees) / 2.0));
-    const double fDistance(fEye - m_aCamera.GetEyeOffset(nFocalLength / 100.0));
-    return static_cast<sal_uInt32>(std::max(fDistance, fLeast) + 0.5);
+    const double fEye(aCenter.getZ() + fRadius / std::sin(basegfx::deg2rad(fViewAngle) / 2.0));
+    const double fDistance(
+        std::max(fEye - m_aCamera.GetEyeOffset(nFocalLength / 100.0), fLeastDistance));
+    SetMergedItem(makeSvx3DDistanceItem(static_cast<sal_uInt32>(fDistance + 0.5)));
+    SetMergedItem(makeSvx3DFocalLengthItem(nFocalLength));
 }
 
 // Inform parent of changes of a child

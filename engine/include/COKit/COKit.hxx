@@ -1621,7 +1621,9 @@ struct COKitDocument
      * Sets whether 3D objects are seen in perspective, as one undo step. The front of the scene
      * keeps its size on the page, and the frame of the scene fits what is seen then. A scene that
      * changes to a perspective gets a camera at a distance that fits its own size. A scene that has
-     * a perspective already keeps its camera.
+     * a perspective already keeps its camera. In a perspective the distance is worked out again
+     * when a setting changes the size of the 3D content, and when setObjectTransform gives a 3D
+     * object a new 3D transform.
      *
      * @param pObjectIds the objects, as for setObjectEdgeRounding.
      * @param bPerspective true for a perspective, false for a parallel projection.

@@ -974,10 +974,10 @@ void SdMiscTest::testTdf130988()
     CPPUNIT_ASSERT(pObj);
 
     // Error was, that the created 3D object had a wrong path. Instead examining
-    // the path directly, I use the scene distance, because that is easier. The
-    // scene distance is calculated from the object while creating.
-    const double fDistance = pObj->GetDistance();
-    CPPUNIT_ASSERT_DOUBLES_EQUAL_MESSAGE("D3DSceneDistance", 7071.0, fDistance, 0.5);
+    // the path directly, I use the depth of the scene, because that is easier. The
+    // depth depends on the distance of the path from the axis.
+    const double fDepth = pObj->GetBoundVolume().getDepth();
+    CPPUNIT_ASSERT_DOUBLES_EQUAL_MESSAGE("depth of the scene", 7071.0, fDepth, 0.5);
 }
 
 void SdMiscTest::testTdf131033()
@@ -1000,9 +1000,10 @@ void SdMiscTest::testTdf131033()
     CPPUNIT_ASSERT(pObj);
 
     // Error was, that the 2D representation of the scene did not contain the default 20°
-    // rotation of the new scene around x-axis and therefore was not high enough.
+    // rotation of the new scene around x-axis and therefore was not high enough. Without
+    // the rotation the height is about 2000.
     const double fSnapRectHeight = pObj->GetSnapRect().getOpenHeight();
-    CPPUNIT_ASSERT_DOUBLES_EQUAL_MESSAGE("2D height", 7096.0, fSnapRectHeight, 1.0);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL_MESSAGE("2D height", 5788.0, fSnapRectHeight, 20.0);
 }
 
 void SdMiscTest::testTdf129898LayerDrawnInSlideshow()

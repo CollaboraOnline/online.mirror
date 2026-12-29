@@ -253,11 +253,13 @@ void E3dObject::RecalcSnapRect()
 // process the object in which the change has occurred is returned.
 void E3dObject::StructureChanged()
 {
+    // a changed attribute, such as the depth, can change the size of the object
+    InvalidateBoundVolume();
+
     E3dScene* pParent(getParentE3dSceneFromE3dObject());
 
     if(nullptr != pParent)
     {
-        pParent->InvalidateBoundVolume();
         pParent->StructureChanged();
     }
 }
