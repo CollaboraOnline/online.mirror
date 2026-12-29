@@ -40,6 +40,7 @@
 #include <fcntl.h>
 #include <io.h>
 #include <ole2.h>
+#include <roapi.h>
 #include <shellapi.h>
 #include <shlobj.h>
 #include <shlwapi.h>
@@ -49,13 +50,17 @@
 #include <wincodec.h>
 #include <wincred.h>
 #include <wincrypt.h>
+#include <windows.foundation.collections.h>
+#include <windows.system.userprofile.h>
 #include <winhttp.h>
 
 #include <WebView2.h>
 #include <WebView2EnvironmentOptions.h>
 
 #include <wrl.h>
+#include <wrl/client.h>
 #include <wrl/ftm.h>
+#include <wrl/wrappers/corewrappers.h>
 #include <wil/com.h>
 
 #include <Poco/AutoPtr.h>
@@ -66,6 +71,8 @@
 #include <Poco/File.h>
 #include <Poco/FileStream.h>
 #include <Poco/JSON/Array.h>
+#include <Poco/JSON/Object.h>
+#include <Poco/JSON/Parser.h>
 #include <Poco/MemoryStream.h>
 #include <Poco/Path.h>
 #include <Poco/SAX/InputSource.h>
@@ -604,6 +611,124 @@ static void readCatalog(const std::string& path)
     {
         LOG_ERR("Could not read the translations in '" << path << "': " << exception.displayText());
     }
+}
+
+// The user's languages as BCP 47 tags like fi-FI, in the order to try them: the "Preferred
+// languages" of the Windows settings, in the order that the user gave them, and then the Windows
+// display language. That is a separate setting, and it is the only one that
+// GetUserDefaultUILanguage() and GetUserPreferredUILanguages() tell about.
+static std::vector<std::string> userLanguages()
+{
+    using namespace ABI::Windows::System::UserProfile;
+    using ABI::Windows::Foundation::Collections::IVectorView;
+
+    std::vector<std::string> languages;
+
+    Microsoft::WRL::ComPtr<IGlobalizationPreferencesStatics> preferences;
+    Microsoft::WRL::ComPtr<IVectorView<HSTRING>> list;
+    unsigned count = 0;
+    HRESULT hr = RoGetActivationFactory(
+        Microsoft::WRL::Wrappers::HStringReference(
+            RuntimeClass_Windows_System_UserProfile_GlobalizationPreferences)
+            .Get(),
+        IID_PPV_ARGS(&preferences));
+    if (SUCCEEDED(hr))
+        hr = preferences->get_Languages(&list);
+    if (SUCCEEDED(hr) && !list)
+        hr = E_POINTER;
+    if (SUCCEEDED(hr))
+        hr = list->get_Size(&count);
+    for (unsigned i = 0; SUCCEEDED(hr) && i < count; ++i)
+    {
+        Microsoft::WRL::Wrappers::HString tag;
+        hr = list->GetAt(i, tag.GetAddressOf());
+        if (SUCCEEDED(hr))
+            languages.push_back(Util::wide_string_to_string(tag.GetRawBuffer(nullptr)));
+    }
+    if (FAILED(hr))
+        LOG_WRN("Could not get the preferred languages: " << Util::hresultName(hr));
+
+    wchar_t displayLanguage[LOCALE_NAME_MAX_LENGTH];
+    if (LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT), displayLanguage,
+                         LOCALE_NAME_MAX_LENGTH, 0))
+    {
+        const std::string tag = Util::wide_string_to_string(displayLanguage);
+        if (std::find(languages.begin(), languages.end(), tag) == languages.end())
+            languages.push_back(tag);
+    }
+    else
+        LOG_WRN("Could not get the display language: " << Util::win32ErrorName(GetLastError()));
+
+    return languages;
+}
+
+// The name that the catalogs, the browser part, and the engine have for the language of a tag from
+// Windows. Windows names Valencian ca-ES-valencia, and here it is ca-valencia, so
+// coda_ca_valencia.ts is found and coda_ca.ts is the fallback. Windows names Chinese with the
+// script, as zh-Hans-CN or zh-Hant-HK, and here it has the two translations zh-CN, in the
+// simplified script, and zh-TW, in the traditional one. Other tags stay as they are.
+static std::string uiLanguageName(const std::string& tag)
+{
+    if (LangUtil::matchesLanguageRange(tag, "ca-ES-valencia"))
+        return "ca-valencia";
+    for (const char* simplified : { "zh-Hans", "zh-SG" })
+    {
+        if (LangUtil::matchesLanguageRange(tag, simplified))
+            return "zh-CN";
+    }
+    for (const char* traditional : { "zh-Hant", "zh-HK", "zh-MO" })
+    {
+        if (LangUtil::matchesLanguageRange(tag, traditional))
+            return "zh-TW";
+    }
+    return tag;
+}
+
+// The language ranges of the translations that this installation has, English included. They are
+// the names in localizations.json of the browser part, which the build writes from Langs.conf, the
+// list of languages that release builds of the engine use. The list is empty when the file cannot
+// be read.
+static std::vector<std::string> availableLanguages()
+{
+    std::vector<std::string> result;
+    const std::string path = app_installation_path + "..\\cool\\l10n\\localizations.json";
+    try
+    {
+        Poco::FileInputStream stream(path);
+        Poco::JSON::Parser().parse(stream).extract<Poco::JSON::Object::Ptr>()->getNames(result);
+    }
+    catch (const Poco::Exception& exception)
+    {
+        LOG_ERR("Could not read the languages in '" << path << "': " << exception.displayText());
+    }
+    return result;
+}
+
+// The language for the user interface, as a BCP 47 tag. A LANG environment variable decides it when
+// there is one. Otherwise it is the first of the user's languages that this installation has a
+// translation for. When it has none of them, it is the user's first language: the strings are in
+// English then, and the engine still gets the locale of that language.
+static std::string chooseUILanguage()
+{
+    // A "LANG" environment variable is not a thing on Windows, but check
+    // for a such anyway, for easier testing.
+    if (const char* langEnv = std::getenv("LANG"))
+        return uiLanguageName(langEnv);
+
+    std::vector<std::string> languages;
+    std::string list;
+    for (const std::string& tag : userLanguages())
+    {
+        languages.push_back(uiLanguageName(tag));
+        list += (list.empty() ? "" : ", ") + tag;
+    }
+    LOG_INF("The user's languages: " << list);
+
+    if (languages.empty())
+        return "en-US";
+
+    std::string language = LangUtil::firstAvailableLanguage(languages, availableLanguages());
+    return language.empty() ? languages.front() : language;
 }
 
 // Read the catalog for the user interface language. The catalogs are named with an underscore, as
@@ -11493,23 +11618,6 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int showWindowMode)
     // silo-escape mechanism. Idempotent on every launch.
     registerOdfShellExtensions();
 
-    // A "LANG" environment variable is not a thing on Windows, but check
-    // for a such anyway, for easier testing.
-    auto langEnv = std::getenv("LANG");
-
-    wchar_t bcp47[LOCALE_NAME_MAX_LENGTH];
-
-    if (langEnv)
-        uiLanguage = langEnv;
-    else if (LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT),
-                              bcp47, LOCALE_NAME_MAX_LENGTH, 0))
-        uiLanguage = Util::wide_string_to_string(bcp47);
-
-    // Windows names Valencian ca-ES-valencia, and the UI language and the catalogs name it
-    // ca-valencia, so coda_ca_valencia.ts is found and coda_ca.ts is the fallback.
-    if (uiLanguage == "ca-ES-valencia")
-        uiLanguage = "ca-valencia";
-
     // Allow overriding log level in the debugger. Note that logging *always* goes just to
     // OutputDebugString() if running under a debugger. Never to stderr or stdout.
     const char* loglevel = std::getenv("CODA_LOGLEVEL");
@@ -11517,6 +11625,9 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int showWindowMode)
     if (!loglevel)
         loglevel = COOLWSD_LOGLEVEL;
     Log::initialize("CODA", loglevel);
+
+    uiLanguage = chooseUILanguage();
+    LOG_INF("User interface language: " << uiLanguage);
 
     const INITCOMMONCONTROLSEX controls = { sizeof(controls), ICC_PROGRESS_CLASS };
     InitCommonControlsEx(&controls);

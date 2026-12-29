@@ -24,6 +24,9 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 #include <sstream>
+#include <string>
+#include <string_view>
+#include <vector>
 
 /// Util unit-tests.
 class UtilTests : public CPPUNIT_NS::TestFixture
@@ -39,6 +42,7 @@ class UtilTests : public CPPUNIT_NS::TestFixture
     CPPUNIT_TEST(testBase64Encode);
     CPPUNIT_TEST(testBase64Decode);
     CPPUNIT_TEST(testIsRtlLanguage);
+    CPPUNIT_TEST(testFirstAvailableLanguage);
 
     CPPUNIT_TEST(testCoreVersionMismatch);
     CPPUNIT_TEST(testCoreCommitMismatch);
@@ -52,6 +56,7 @@ class UtilTests : public CPPUNIT_NS::TestFixture
     void testBase64Encode();
     void testBase64Decode();
     void testIsRtlLanguage();
+    void testFirstAvailableLanguage();
     void testCoreVersionMismatch();
     void testCoreCommitMismatch();
     void testCleanupFilename();
@@ -221,6 +226,54 @@ void UtilTests::testIsRtlLanguage()
     LOK_ASSERT(!LangUtil::isRtlLanguage("arn-CL"));
     LOK_ASSERT(!LangUtil::isRtlLanguage("haw"));
     LOK_ASSERT(!LangUtil::isRtlLanguage("urj"));
+}
+
+void UtilTests::testFirstAvailableLanguage()
+{
+    constexpr std::string_view testname = __func__;
+
+    // A range matches its own tag and the tags that add subtags to it.
+    LOK_ASSERT(LangUtil::matchesLanguageRange("fi", "fi"));
+    LOK_ASSERT(LangUtil::matchesLanguageRange("fi-FI", "fi"));
+    LOK_ASSERT(LangUtil::matchesLanguageRange("zh-Hans-CN", "zh-Hans"));
+    LOK_ASSERT(LangUtil::matchesLanguageRange("ca-ES-valencia", "ca"));
+    LOK_ASSERT(LangUtil::matchesLanguageRange("pt-BR", "pt-br"));
+    LOK_ASSERT(LangUtil::matchesLanguageRange("PT-br", "pt-BR"));
+
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("pt", "pt-BR"));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("zh-CN", "zh-Hans"));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("fil", "fi"));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("fil-PH", "fi"));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("fi", ""));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("", ""));
+    LOK_ASSERT(!LangUtil::matchesLanguageRange("", "fi"));
+
+    const std::vector<std::string> available = { "en", "de", "fi", "pt-BR", "zh-CN", "zh-TW" };
+
+    // The first preferred language that has a translation wins, spelled as it was given.
+    LOK_ASSERT_EQUAL(std::string("fi-FI"),
+                     LangUtil::firstAvailableLanguage({ "et-EE", "fi-FI", "de-DE" }, available));
+    LOK_ASSERT_EQUAL(std::string("de-AT"),
+                     LangUtil::firstAvailableLanguage({ "de-AT", "fi-FI" }, available));
+    LOK_ASSERT_EQUAL(std::string("pt-BR"),
+                     LangUtil::firstAvailableLanguage({ "pt-BR", "fi" }, available));
+    LOK_ASSERT_EQUAL(std::string("zh-TW"),
+                     LangUtil::firstAvailableLanguage({ "zh-TW", "zh-CN" }, available));
+
+    // English is the source language and counts as a translation.
+    LOK_ASSERT_EQUAL(std::string("en-GB"),
+                     LangUtil::firstAvailableLanguage({ "en-GB", "fi-FI" }, available));
+
+    // The translation for one region is not the one for another region or for the language alone.
+    LOK_ASSERT_EQUAL(std::string("fi"),
+                     LangUtil::firstAvailableLanguage({ "pt-PT", "pt", "fi" }, available));
+    LOK_ASSERT_EQUAL(std::string("de"),
+                     LangUtil::firstAvailableLanguage({ "zh-Hant-HK", "zh", "de" }, available));
+
+    // No preferred language has a translation.
+    LOK_ASSERT_EQUAL(std::string(), LangUtil::firstAvailableLanguage({ "et-EE", "lv" }, available));
+    LOK_ASSERT_EQUAL(std::string(), LangUtil::firstAvailableLanguage({}, available));
+    LOK_ASSERT_EQUAL(std::string(), LangUtil::firstAvailableLanguage({ "fi-FI" }, {}));
 }
 
 void UtilTests::testCoreVersionMismatch()
