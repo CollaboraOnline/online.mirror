@@ -701,6 +701,7 @@ window.L.Control.JSDialog = window.L.Control.extend({
 		instance.container.addEventListener('focusin', (ev) => {
 			if (ev.target && ev.target.id)
 				instance.lastFocusedInDialogId = ev.target.id;
+			this._updateTabWithTitle(instance, ev.target);
 		});
 
 		var clickToCloseId = instance.clickToClose ? window.L.Util.sanitizeElementId(instance.clickToClose) : null;
@@ -838,6 +839,48 @@ window.L.Control.JSDialog = window.L.Control.extend({
 		}
 		else if (instance.canHaveFocus !== false && instance.init_focus_id)
 			app.console.error('JSDialog: Cannot get focus for dialog: "' + instance.id + '" with initial id: "' + instance.init_focus_id + '"');
+
+		this._addTitleToTab(instance, this.getOwnerDocument(instance).activeElement);
+	},
+
+	// Orca reads the title of a dialog when the focus enters it, except when the focus lands on a
+	// tab. Of a tab it reads only the name, the role, and the position. So the tab that gets the
+	// initial focus carries the title in its name until the focus moves to another widget of the
+	// dialog. This is for Linux, where Orca runs. The screen readers of other platforms read the
+	// title themselves.
+	_addTitleToTab: function(instance, tab) {
+		const browser = window.L.Browser;
+		if (browser.win || browser.mac || browser.android || browser.mobile)
+			return;
+
+		if (!instance.haveTitlebar || !instance.title || !tab
+			|| tab.getAttribute('role') !== 'tab' || !instance.container.contains(tab))
+			return;
+
+		const label = tab.getAttribute('aria-label');
+		const hasTitle = instance.tabWithTitle && instance.tabWithTitle.element === tab;
+		if (!label || hasTitle)
+			return;
+
+		tab.setAttribute('aria-label', instance.title + ', ' + label);
+		instance.tabWithTitle = { id: tab.id, element: tab, label: label };
+	},
+
+	// The engine can send a dialog or its tabs again while the dialog opens. The new tab then gets
+	// the focus and interrupts what Orca was reading, so it carries the title as well.
+	_updateTabWithTitle: function(instance, focused) {
+		const tabWithTitle = instance.tabWithTitle;
+		if (!tabWithTitle || focused === tabWithTitle.element)
+			return;
+
+		if (focused.id === tabWithTitle.id) {
+			this._addTitleToTab(instance, focused);
+			return;
+		}
+
+		if (tabWithTitle.element)
+			tabWithTitle.element.setAttribute('aria-label', tabWithTitle.label);
+		instance.tabWithTitle = null;
 	},
 
 	 findTabControl: function(obj) {
@@ -1452,6 +1495,10 @@ window.L.Control.JSDialog = window.L.Control.extend({
 				} else if (existingNode.preservedFocusId) {
 					instance.preservedFocusId = existingNode.preservedFocusId;
 				}
+
+				// The element belongs to the previous container, so only the id is kept.
+				if (existingNode.tabWithTitle)
+					instance.tabWithTitle = { id: existingNode.tabWithTitle.id };
 			}
 
 			// We show some dialogs such as Macro Security Warning Dialog and Text Import Dialog (csv)

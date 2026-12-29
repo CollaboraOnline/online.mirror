@@ -180,6 +180,7 @@
 /// <reference path="./CompactHiddenMenubar.test.ts" />
 /// <reference path="./DarkThemeUrlParameter.test.ts" />
 /// <reference path="./MacBackspace.test.ts" />
+/// <reference path="./DialogTitleOnTab.test.ts" />
 /// <reference path="./SnackbarAvatar.test.ts" />
 /// <reference path="./AppDarkThemeOrder.test.ts" />
 /// <reference path="./CommentInsertion.test.ts" />
