@@ -1545,6 +1545,14 @@ seta11ycaretincell row=<row> col=<column> end=<0|1>
     is 1. A cell not listed in that member is ignored. A request without
     row, col and end is answered error: cmd=seta11ycaretincell kind=syntax.
 
+seta11ycaretincontext index=<index> after=<0|1>
+
+    Puts the caret at the start of the paragraph at index in the before
+    member of the paragraph object last sent, or in its after member when
+    after is 1. An index not in that member is ignored. A request without
+    index and after is answered
+    error: cmd=seta11ycaretincontext kind=syntax.
+
 notasync:
 
     Warns when a non-asynchronous (blocking) dialog is used.

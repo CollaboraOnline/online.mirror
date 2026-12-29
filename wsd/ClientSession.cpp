@@ -3178,6 +3178,7 @@ bool ClientSession::_handleInput(const char *buffer, std::size_t length)
              tokens.equals(0, "geta11yfocusedparagraph") ||
              tokens.equals(0, "geta11ycaretposition") ||
              tokens.equals(0, "seta11ycaretincell") ||
+             tokens.equals(0, "seta11ycaretincontext") ||
              tokens.equals(0, "getpresentationinfo") ||
              tokens.equals(0, "getslidesections") ||
              tokens.equals(0, "getslidecontenthashes") ||

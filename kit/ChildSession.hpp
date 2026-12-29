@@ -483,6 +483,7 @@ private:
     bool getA11yFocusedParagraph();
     bool getA11yCaretPosition();
     bool setA11yCaretInCell(const StringVector& tokens);
+    bool setA11yCaretInContext(const StringVector& tokens);
     bool getPresentationInfo();
     bool executeScript(char const * buffer, std::size_t length, StringVector const & tokens);
     bool proxyReturn(char const * buffer, std::size_t length);

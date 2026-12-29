@@ -812,6 +812,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
                tokens.equals(0, "geta11yfocusedparagraph") ||
                tokens.equals(0, "geta11ycaretposition") ||
                tokens.equals(0, "seta11ycaretincell") ||
+               tokens.equals(0, "seta11ycaretincontext") ||
                tokens.equals(0, "toggletiledumping") ||
                tokens.equals(0, "getpresentationinfo") ||
                tokens.equals(0, "exportslides") ||
@@ -1374,6 +1375,10 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
         else if (tokens.equals(0, "seta11ycaretincell"))
         {
             return setA11yCaretInCell(tokens);
+        }
+        else if (tokens.equals(0, "seta11ycaretincontext"))
+        {
+            return setA11yCaretInContext(tokens);
         }
         else if (tokens.equals(0, "toggletiledumping"))
         {
@@ -7592,6 +7597,22 @@ bool ChildSession::setA11yCaretInCell(const StringVector& tokens)
 
     getLOKitDocument()->setView(_viewId);
     getLOKitDocument()->setA11yCaretInTableCell(row, col, end != 0);
+    return true;
+}
+
+bool ChildSession::setA11yCaretInContext(const StringVector& tokens)
+{
+    int index = -1;
+    int after = 0;
+    if (tokens.size() != 3 || !getTokenInteger(tokens[1], "index", index) ||
+        !getTokenInteger(tokens[2], "after", after))
+    {
+        sendTextFrameAndLogError("error: cmd=seta11ycaretincontext kind=syntax");
+        return false;
+    }
+
+    getLOKitDocument()->setView(_viewId);
+    getLOKitDocument()->setA11yCaretInContextParagraph(index, after != 0);
     return true;
 }
 
