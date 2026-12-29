@@ -861,6 +861,19 @@ class GraphicSelection {
 		if (!this.hasActiveSelection()) {
 			// With nothing selected, on a sheet the arrow keys and Tab belong to the cells.
 			if (!RenderManager.drawsSlidesFromVectors()) return false;
+			// F2 edits the text of what is selected. With nothing selected it starts a new text
+			// box, which is dragged out or clicked where it goes.
+			if (
+				event.key === 'F2' &&
+				!event.shiftKey &&
+				!event.ctrlKey &&
+				!event.altKey &&
+				!event.metaKey &&
+				ClassicCreateContext.canCreate(ClassicCreateContext.text)
+			) {
+				ClassicCreateContext.start(ClassicCreateContext.text);
+				return true;
+			}
 			const way = GraphicSelection.theWayOf[event.key];
 			if (way) {
 				return Interaction.context().arrowKey(

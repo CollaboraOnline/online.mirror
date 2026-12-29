@@ -63,14 +63,26 @@ abstract class ClassicContext implements InteractionContext {
 		return by;
 	}
 
+	/// True while the engine is in a mode that a press on an empty place ends: Clone Formatting,
+	/// or the edit of a slide in its preview on the overview page.
+	private static anEmptyPressEndsAMode(): boolean {
+		return (
+			app.impress.previewEditMode.active ||
+			app.map.stateChangeHandler?.getItemValue('.uno:FormatPaintbrush') ===
+				'true'
+		);
+	}
+
 	/*
 		Answers a press from the geometry the client holds, by naming the objects to the engine
 		instead of sending the press for it to hit test. A press that meets no object asks for no
-		selection at all, which is how the engine is told to drop the one it holds.
+		selection at all, which is how the engine is told to drop the one it holds. With nothing
+		selected and no group stood in, such a press changes nothing, and the engine is not told.
 
-		Not taken here: a modifier other than Shift or Ctrl, or a press that meets nothing while
-		nothing is selected or on a sheet. On a sheet the cells take that press, and moving the
-		cell cursor drops the selection of objects.
+		Not taken here: a modifier other than Shift or Ctrl, a press on a sheet that meets nothing,
+		a press that meets nothing in a group stood in with nothing selected, and one that meets
+		nothing while it ends a mode of the engine. On a sheet the cells take that press, and
+		moving the cell cursor drops the selection of objects.
 	*/
 	public press(hit: number | undefined, modifier: number): boolean {
 		const extending =
@@ -85,12 +97,12 @@ abstract class ClassicContext implements InteractionContext {
 			hit === undefined ? undefined : (
 				RenderGeometrySection.outermostOf(hit, this.groupStoodIn)
 			);
-		if (
-			objectId === undefined &&
-			(!GraphicSelection.selectedObjectIDs.length ||
-				app.map.getDocType() === 'spreadsheet')
-		)
-			return false;
+		if (objectId === undefined) {
+			if (app.map.getDocType() === 'spreadsheet') return false;
+			if (ClassicContext.anEmptyPressEndsAMode()) return false;
+			if (!GraphicSelection.selectedObjectIDs.length)
+				return this.groupStoodIn === undefined;
+		}
 
 		GraphicSelection.selectObjects(
 			this.enteredBy(

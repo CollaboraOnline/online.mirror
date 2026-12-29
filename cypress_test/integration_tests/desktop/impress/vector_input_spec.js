@@ -61,6 +61,15 @@ describe(['tagdesktop'], 'Input on a vector slide that the client answers itself
 		});
 	}
 
+	// Presses Escape and waits until the engine has handled it. The engine handles a key after the
+	// commands that arrive along with it, and Escape ends the tool that such a command starts.
+	function escapeAndSettle() {
+		helper.typeIntoDocument('{esc}');
+		cy.then(function() {
+			return helper.processToIdle(win);
+		});
+	}
+
 	// Checks that no mouse or key message went to the server since sent was emptied.
 	function expectNoMouseOrKeySent() {
 		cy.then(function() {
@@ -112,5 +121,92 @@ describe(['tagdesktop'], 'Input on a vector slide that the client answers itself
 			expect(geometry().boxOf(shape).minX, 'the rectangle moved').to.be.above(before.minX);
 		});
 		expectNoMouseOrKeySent();
+	});
+
+	it('A click on the empty slide with nothing selected sends the engine no mouse message.', function() {
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the selection').to.deep.equal([]);
+		});
+
+		// at 18 cm across and 11 cm down, away from the rectangle
+		cy.then(function() {
+			sent.length = 0;
+			var at = onCanvas(10205, 6236);
+			cy.cGet('#document-canvas').click(at.x, at.y);
+		});
+		cy.then(function() {
+			return helper.waitForTimers(win, 'clicktimer');
+		});
+		cy.then(function() {
+			return helper.processToIdle(win);
+		});
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the selection').to.deep.equal([]);
+		});
+		expectNoMouseOrKeySent();
+	});
+
+	it('A click on the empty slide ends Clone Formatting.', function() {
+		function cloneFormatting() {
+			return win.app.map.stateChangeHandler.getItemValue('.uno:FormatPaintbrush');
+		}
+
+		escapeAndSettle();
+		cy.realPress('Tab');
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the rectangle selected').to.have.length(1);
+		});
+		cy.then(function() {
+			win.app.map.sendUnoCommand('.uno:FormatPaintbrush');
+		});
+		cy.wrap(null).should(function() {
+			expect(cloneFormatting(), 'Clone Formatting').to.equal('true');
+		});
+
+		cy.then(function() {
+			var at = onCanvas(10205, 6236);
+			cy.cGet('#document-canvas').click(at.x, at.y);
+		});
+		cy.wrap(null).should(function() {
+			expect(cloneFormatting(), 'Clone Formatting').to.not.equal('true');
+			expect(selected(), 'the selection').to.deep.equal([]);
+		});
+	});
+
+	it('F2 with nothing selected makes a text box where the next click lands.', function() {
+		escapeAndSettle();
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the selection').to.deep.equal([]);
+		});
+		cy.realPress('F2');
+		cy.wrap(null).should(function() {
+			expect(!!win.eval('Interaction.modeOn()'), 'the mode for a text box').to.equal(true);
+		});
+
+		cy.then(function() {
+			var at = onCanvas(10205, 6236);
+			cy.cGet('#document-canvas').click(at.x, at.y);
+		});
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the text made').to.have.length(1);
+			var box = geometry().boxOf(selected()[0]);
+			expect(box.minX, 'the left edge of the text').to.be.closeTo(10205, 200);
+			expect(box.minY, 'the top edge of the text').to.be.closeTo(6236, 200);
+			expect(win.app.file.textCursor.visible, 'the caret').to.equal(true);
+		});
+	});
+
+	it('Vertical Text makes a text box at once, without a click.', function() {
+		escapeAndSettle();
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the selection').to.deep.equal([]);
+		});
+		cy.then(function() {
+			win.app.map.sendUnoCommand('.uno:VerticalText');
+		});
+		cy.wrap(null).should(function() {
+			expect(selected(), 'the text made').to.have.length(1);
+			expect(win.app.file.textCursor.visible, 'the caret').to.equal(true);
+		});
 	});
 });

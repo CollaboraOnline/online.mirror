@@ -13,7 +13,7 @@
  * Toolbar handler
  */
 
-/* global app $ window DocUtil GraphicSelection _ Interaction ClassicCreateContext ClassicLineCreateContext ClassicConnectorCreateContext ClassicPathCreateContext ClassicFormControlCreateContext PageGridSettings */
+/* global app $ window DocUtil GraphicSelection _ Interaction ClassicCreateContext ClassicLineCreateContext ClassicConnectorCreateContext ClassicPathCreateContext ClassicFormControlCreateContext PageGridSettings RenderManager */
 
 window.L.Map.include({
 
@@ -363,6 +363,12 @@ window.L.Map.include({
 			ClassicCreateContext.start(line);
 			return;
 		}
+
+		// On a slide drawn from objects, Ctrl makes the engine create a vertical text at once in
+		// the middle of the slide, since a click on the empty slide is answered here.
+		if (command === '.uno:VerticalText' && (!json || Object.keys(json).length === 0) &&
+			RenderManager.drawsSlidesFromVectors())
+			json = { KeyModifier: { type: 'short', value: app.UNOModifier.CTRL } };
 
 		// A localized Save shortcut sends the command without passing save().
 		if (command === '.uno:Save' && this._isDraft) {
