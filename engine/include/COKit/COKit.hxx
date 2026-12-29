@@ -1128,6 +1128,16 @@ struct COKitDocument
      */
     virtual bool setA11yCaretInTableCell(int nRow, int nCol, bool bEnd) = 0;
 
+    /**
+     * Puts the caret at the start of a paragraph in the list last given before or after the
+     * focused paragraph.
+     *
+     * @param nIndex the index of the paragraph, as given in that list
+     * @param bAfter true for the paragraphs after the focused one, false for those before it
+     * @returns false if that list has no such paragraph, or the caret could not be put there
+     */
+    virtual bool setA11yCaretInContextParagraph(int nIndex, bool bAfter) = 0;
+
     /** Set if the view should be treated as readonly or not.
      *
      * @param nId view ID

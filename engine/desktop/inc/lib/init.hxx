@@ -244,6 +244,7 @@ namespace desktop {
         std::string getA11yFocusedParagraph() override;
         int getA11yCaretPosition() override;
         bool setA11yCaretInTableCell(int nRow, int nCol, bool bEnd) override;
+        bool setA11yCaretInContextParagraph(int nIndex, bool bAfter) override;
         void setViewReadOnly(int nId, const bool readOnly) override;
         void setAllowChangeComments(int nId, const bool allow) override;
         std::string getPresentationInfo() override;

@@ -103,6 +103,7 @@
 #include <comphelper/propertyvalue.hxx>
 #include <comphelper/sequenceashashmap.hxx>
 #include <i18nutil/scriptclass.hxx>
+#include <o3tl/safeint.hxx>
 #include <o3tl/string_view.hxx>
 #include <toolkit/helper/vclunohelper.hxx>
 #include <vcl/settings.hxx>
@@ -2656,6 +2657,7 @@ public:
     void layoutFinished();
     int getCaretPosition() const;
     bool setCaretInTableCell(sal_Int32 nRow, sal_Int32 nCol, bool bEnd);
+    bool setCaretInContextParagraph(sal_Int32 nIndex, bool bAfter);
 
 private:
     void paragraphPropertiesToTree(boost::property_tree::ptree& aPayloadTree, bool force = false) const;
@@ -2989,6 +2991,27 @@ bool KitDocumentFocusListener::setCaretInTableCell(sal_Int32 nRow, sal_Int32 nCo
         }
     }
     return false;
+}
+
+bool KitDocumentFocusListener::setCaretInContextParagraph(sal_Int32 nIndex, bool bAfter)
+{
+    aboutView("KitDocumentFocusListener::setCaretInContextParagraph", this, m_pViewShell);
+    const std::vector<ContextParagraph>& rParagraphs
+        = bAfter ? m_aParagraphsAfter : m_aParagraphsBefore;
+    if (nIndex < 0 || o3tl::make_unsigned(nIndex) >= rParagraphs.size())
+        return false;
+    const auto xText = rParagraphs[nIndex].xContext.query<accessibility::XAccessibleText>();
+    if (isDefunct(xText))
+        return false;
+    try
+    {
+        return xText->setCaretPosition(0);
+    }
+    // a RuntimeException too, see AccessibleEditableTextPara::setSelection
+    catch (const uno::Exception&)
+    {
+        return false;
+    }
 }
 
 // notifyEditingInSelectionState
@@ -5198,6 +5221,11 @@ int SfxViewShell::getA11yCaretPosition() const
 bool SfxViewShell::setA11yCaretInTableCell(sal_Int32 nRow, sal_Int32 nCol, bool bEnd)
 {
     return GetKitDocumentFocusListener().setCaretInTableCell(nRow, nCol, bEnd);
+}
+
+bool SfxViewShell::setA11yCaretInContextParagraph(sal_Int32 nIndex, bool bAfter)
+{
+    return GetKitDocumentFocusListener().setCaretInContextParagraph(nIndex, bAfter);
 }
 
 void SfxViewShell::SetSigningCertificate(const svl::crypto::CertificateOrName& rCertificate)

@@ -388,6 +388,8 @@ bool ScEditViewForwarder::SetSelection( const ESelection& rSelection )
     if (IsValid())
     {
         mpEditView->SetSelection(rSelection);
+        // SetSelection shows no caret without a selection
+        mpEditView->ShowCursor();
         bResult = true;
     }
     else

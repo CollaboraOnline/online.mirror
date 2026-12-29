@@ -836,6 +836,40 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testA11yScrolledCellParagraphs)
     CPPUNIT_ASSERT(aVisibleArea.Contains(Point(nX, nY)));
 }
 
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testA11yCaretInContextParagraph)
+{
+    // Given C80, whose paragraphs are "Figs.", "Limes." and "Kiwis.", edited with the caret at the
+    // end, with screen reader support on:
+    comphelper::COKit::setCompatFlag(comphelper::COKit::Compat::scPrintTwipsMsgs);
+    ScModelObj* pModelObj = createDoc("a11y-cell-paragraphs.fods");
+    ScTestViewCallback aView;
+    ScTabViewShell* pView = dynamic_cast<ScTabViewShell*>(SfxViewShell::Current());
+    CPPUNIT_ASSERT(pView);
+    pView->SetKitAccessibilityState(true);
+    pView->SetCursor(2, 79);
+    Scheduler::ProcessEventsToIdle();
+    aView.m_aInvalidateCursorResult.clear();
+    pModelObj->postKeyEvent(COKitKeyEventType::DOWN, 0, awt::Key::F2);
+    pModelObj->postKeyEvent(COKitKeyEventType::UP, 0, awt::Key::F2);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(!aView.m_aInvalidateCursorResult.empty());
+    const tools::Long nCursorTop = aView.m_aInvalidateCursorResult.getBounds().Top();
+
+    // When the caret is put in the first paragraph given before the focused one:
+    aView.m_aInvalidateCursorResult.clear();
+    CPPUNIT_ASSERT(pView->setA11yCaretInContextParagraph(0, /*bAfter=*/false));
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the caret is at the start of that paragraph, shown there:
+    const EditView* pEditView
+        = pView->GetViewData().GetEditView(pView->GetViewData().GetActivePart());
+    CPPUNIT_ASSERT(pEditView);
+    CPPUNIT_ASSERT_EQUAL(ESelection(0, 0, 0, 0), pEditView->GetSelection());
+    // Without the fix, no cursor was sent.
+    CPPUNIT_ASSERT(!aView.m_aInvalidateCursorResult.empty());
+    CPPUNIT_ASSERT_LESS(nCursorTop, aView.m_aInvalidateCursorResult.getBounds().Top());
+}
+
 CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testTextSelectionBounds)
 {
     comphelper::COKit::setCompatFlag(comphelper::COKit::Compat::scPrintTwipsMsgs);

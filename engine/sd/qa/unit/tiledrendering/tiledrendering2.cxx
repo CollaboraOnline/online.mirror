@@ -4316,6 +4316,49 @@ static std::vector<boost::property_tree::ptree> callbackPayloads(const SdTestVie
     return aPayloads;
 }
 
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testA11yCaretInContextParagraph)
+{
+    // Given a text box whose paragraphs are "Apples.", "Pears." and "Plums.", with screen reader
+    // support on and the last paragraph edited:
+    SdXImpressDocument* pXImpressDocument = createDoc("a11y-shape-paragraphs.fodp");
+    SdTestViewCallback aView;
+    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+    SfxViewShell* pSfxViewShell = pViewShell->GetViewShell();
+    pSfxViewShell->SetKitAccessibilityState(true);
+    SdrView* pView = pViewShell->GetView();
+    pView->MarkObj(pViewShell->GetActualPage()->GetObj(0), pView->GetSdrPageView());
+    auto pressKey = [pXImpressDocument](int nKey) {
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, nKey);
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::UP, 0, nKey);
+        Scheduler::ProcessEventsToIdle();
+    };
+    pressKey(KEY_RETURN);
+    pressKey(KEY_MOD1 | KEY_END);
+
+    // When the caret is put in the first paragraph given before the edited one:
+    aView.m_aCallbacks.clear();
+    CPPUNIT_ASSERT(pSfxViewShell->setA11yCaretInContextParagraph(0, /*bAfter=*/false));
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the text is still edited, with the caret at the start of that paragraph, shown there:
+    CPPUNIT_ASSERT(pView->IsTextEdit());
+    CPPUNIT_ASSERT_EQUAL(ESelection(0, 0, 0, 0), pView->GetTextEditOutlinerView()->GetSelection());
+    CPPUNIT_ASSERT_EQUAL(std::string("Apples."),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    const std::vector<boost::property_tree::ptree> aCursors
+        = callbackPayloads(aView, COKitCallbackType::INVALIDATE_VISIBLE_CURSOR);
+    // Without the fix, no cursor was sent.
+    CPPUNIT_ASSERT(!aCursors.empty());
+    CPPUNIT_ASSERT_EQUAL(std::string("0"), aCursors.back().get<std::string>("paragraph"));
+    CPPUNIT_ASSERT_EQUAL(std::string("0"), aCursors.back().get<std::string>("index"));
+
+    // Only "Pears." and "Plums." are given after it:
+    CPPUNIT_ASSERT(!pSfxViewShell->setA11yCaretInContextParagraph(2, /*bAfter=*/true));
+    CPPUNIT_ASSERT(pSfxViewShell->setA11yCaretInContextParagraph(1, /*bAfter=*/true));
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(ESelection(2, 0, 2, 0), pView->GetTextEditOutlinerView()->GetSelection());
+}
+
 /// Clicks into the cell in column nColumn and row nRow of the first table on the first slide.
 static void clickIntoCell(SdXImpressDocument* pXImpressDocument, sal_Int32 nColumn, sal_Int32 nRow)
 {

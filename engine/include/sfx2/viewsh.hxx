@@ -688,6 +688,7 @@ public:
     std::string getA11yFocusedParagraph();
     int getA11yCaretPosition() const;
     bool setA11yCaretInTableCell(sal_Int32 nRow, sal_Int32 nCol, bool bEnd);
+    bool setA11yCaretInContextParagraph(sal_Int32 nIndex, bool bAfter);
     void SetSigningCertificate(const svl::crypto::CertificateOrName& rCertificateOrName);
     const svl::crypto::CertificateOrName & GetSigningCertificate() const;
 

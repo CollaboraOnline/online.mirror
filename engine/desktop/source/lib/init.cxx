@@ -3239,6 +3239,17 @@ bool COKitDocumentImpl::setA11yCaretInTableCell(int nRow, int nCol, bool bEnd)
     return false;
 }
 
+bool COKitDocumentImpl::setA11yCaretInContextParagraph(int nIndex, bool bAfter)
+{
+    SolarMutexGuard aGuard;
+    const auto scope = createRemoteDocumentScope();
+    SetLastExceptionMsg();
+
+    if (SfxViewShell* pViewShell = SfxViewShell::Current())
+        return pViewShell->setA11yCaretInContextParagraph(nIndex, bAfter);
+    return false;
+}
+
 std::string COKitDocumentImpl::getPartName(int nPart)
 {
     comphelper::ProfileZone aZone("COKitDocumentImpl::getPartName");

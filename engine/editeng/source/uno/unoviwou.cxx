@@ -104,6 +104,8 @@ bool SvxDrawOutlinerViewForwarder::GetSelection( ESelection& rSelection ) const
 bool SvxDrawOutlinerViewForwarder::SetSelection( const ESelection& rSelection )
 {
     mrOutlinerView.SetSelection( rSelection );
+    // SetSelection shows no caret without a selection
+    mrOutlinerView.ShowCursor();
     return true;
 }
 
