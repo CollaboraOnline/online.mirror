@@ -2426,6 +2426,27 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testXLSXTableReferenceFormulasStayPlain)
     }
 }
 
+CPPUNIT_TEST_FIXTURE(ScExportTest2, testDocumentLanguageXLSX)
+{
+    // A document without a language is saved without one
+    createScDoc();
+    save(TestFilter::XLSX);
+    xmlDocUniquePtr pCore = parseExport(u"docProps/core.xml"_ustr);
+    CPPUNIT_ASSERT(pCore);
+    // Without the fix in place, this test would have failed with
+    // - Expected: 0
+    // - Actual  : 1
+    // i.e. the language of the user who saved was written.
+    assertXPath(pCore, "/cp:coreProperties/dc:language", 0);
+
+    // The language of a document survives the round trip
+    createScDoc("xlsx/cell-note.xlsx");
+    save(TestFilter::XLSX);
+    pCore = parseExport(u"docProps/core.xml"_ustr);
+    CPPUNIT_ASSERT(pCore);
+    assertXPathContent(pCore, "/cp:coreProperties/dc:language", u"de-DE");
+}
+
 CPPUNIT_PLUGIN_IMPLEMENT();
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

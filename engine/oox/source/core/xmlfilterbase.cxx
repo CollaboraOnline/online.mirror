@@ -759,7 +759,9 @@ writeCoreProperties( XmlFilterBase& rSelf, const Reference< XDocumentProperties 
             writeElement( pCoreProps, FSNS( XML_dc, XML_identifier ), aValue );
     }
     writeElement( pCoreProps, FSNS( XML_cp, XML_keywords ),         xProperties->getKeywords() );
-    writeElement( pCoreProps, FSNS( XML_dc, XML_language ),         LanguageTag( xProperties->getLanguage()) );
+    const lang::Locale aLanguage = xProperties->getLanguage();
+    if (!aLanguage.Language.isEmpty())
+        writeElement( pCoreProps, FSNS( XML_dc, XML_language ),     LanguageTag( aLanguage) );
 
     if (!bRemoveUserInfo)
     {
