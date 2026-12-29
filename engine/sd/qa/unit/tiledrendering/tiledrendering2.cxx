@@ -4256,6 +4256,51 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testA11yNumberedParagraphPrefix)
     CPPUNIT_ASSERT_EQUAL(0, aView.m_aA11yFocusedParagraph.get<int>("listPrefixLength", 0));
 }
 
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testA11yShapeParagraphRects)
+{
+    auto checkFirstParagraph = [this](const char* pName) {
+        // Given a text box whose paragraphs are "Apples.", "Pears." and "Plums.", with screen
+        // reader support on:
+        SdXImpressDocument* pXImpressDocument = createDoc(pName);
+        SdTestViewCallback aView;
+        sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+        pViewShell->GetViewShell()->SetKitAccessibilityState(true);
+
+        // When the last paragraph is edited:
+        SdrView* pView = pViewShell->GetView();
+        SdrObject* pShape = pViewShell->GetActualPage()->GetObj(0);
+        pView->MarkObj(pShape, pView->GetSdrPageView());
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, KEY_RETURN);
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::UP, 0, KEY_RETURN);
+        Scheduler::ProcessEventsToIdle();
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, KEY_MOD1 | KEY_END);
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::UP, 0, KEY_MOD1 | KEY_END);
+        Scheduler::ProcessEventsToIdle();
+        CPPUNIT_ASSERT(pView->IsTextEdit());
+
+        // Then the first paragraph is given at the top left of the text area, in document
+        // coordinates, measured in whole pixels of 15 twips:
+        const boost::property_tree::ptree& rBefore
+            = aView.m_aA11yFocusedParagraph.get_child("before");
+        CPPUNIT_ASSERT_EQUAL(std::string("Apples."),
+                             rBefore.front().second.get_value<std::string>());
+        std::istringstream aRect(aView.m_aA11yFocusedParagraph.get_child("beforeRects")
+                                     .front()
+                                     .second.get_value<std::string>());
+        sal_Int32 nX = 0;
+        sal_Int32 nY = 0;
+        char cComma = 0;
+        aRect >> nX >> cComma >> nY;
+        tools::Rectangle aTextArea;
+        DynCastSdrTextObj(pShape)->TakeTextAnchorRect(aTextArea);
+        // Without the fix, the rectangle was measured from the shape: 135 for 4677.
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(o3tl::toTwips(aTextArea.Left(), o3tl::Length::mm100), nX, 15);
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(o3tl::toTwips(aTextArea.Top(), o3tl::Length::mm100), nY, 15);
+    };
+    checkFirstParagraph("a11y-shape-paragraphs.fodp");
+    checkFirstParagraph("a11y-shape-paragraphs.fodg");
+}
+
 /// The payloads of the callbacks of type eType that rView was sent, in the order they arrived.
 static std::vector<boost::property_tree::ptree> callbackPayloads(const SdTestViewCallback& rView,
                                                                  COKitCallbackType eType)

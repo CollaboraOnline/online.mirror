@@ -1575,8 +1575,8 @@ bool walkParagraphFlow(const SfxViewShell* pViewShell,
 }
 
 // rectangles in document coordinates
-css::awt::Point getTextDocumentOnScreen(const uno::Reference<accessibility::XAccessible>& xParent,
-                                        const css::awt::Point& rFallback)
+css::awt::Point getDocumentOnScreen(const uno::Reference<accessibility::XAccessible>& xParent,
+                                    const css::awt::Point& rFallback)
 {
     uno::Reference<accessibility::XAccessible> xAncestor = xParent;
     while (xAncestor.is())
@@ -1585,7 +1585,11 @@ css::awt::Point getTextDocumentOnScreen(const uno::Reference<accessibility::XAcc
             = xAncestor->getAccessibleContext();
         if (!xContext.is())
             break;
-        if (xContext->getAccessibleRole() == accessibility::AccessibleRole::DOCUMENT_TEXT)
+        const sal_Int16 nRole = xContext->getAccessibleRole();
+        if (nRole == accessibility::AccessibleRole::DOCUMENT_TEXT
+            || nRole == accessibility::AccessibleRole::DOCUMENT
+            || nRole == accessibility::AccessibleRole::DOCUMENT_PRESENTATION
+            || nRole == accessibility::AccessibleRole::DOCUMENT_SPREADSHEET)
         {
             const auto xComponent = xContext.query<accessibility::XAccessibleComponent>();
             return xComponent.is() ? xComponent->getLocationOnScreen() : rFallback;
@@ -1658,7 +1662,7 @@ bool getWindowArea(const uno::Reference<accessibility::XAccessibleContext>& xCon
 
     rArea.aParentOnScreen
         = xParentComponent.is() ? xParentComponent->getLocationOnScreen() : css::awt::Point();
-    rArea.aOriginOnScreen = getTextDocumentOnScreen(rArea.xParent, rArea.aParentOnScreen);
+    rArea.aOriginOnScreen = getDocumentOnScreen(rArea.xParent, rArea.aParentOnScreen);
     rArea.bByArea = !rVisibleTwips.IsEmpty() && xParentComponent.is() && xComponent.is();
     if (!rArea.bByArea)
         return true;
@@ -1873,7 +1877,7 @@ void collectListWindow(const SfxViewShell* pViewShell,
 
     uno::Reference<accessibility::XAccessibleComponent> xParentComponent(
         xParent->getAccessibleContext(), uno::UNO_QUERY);
-    const css::awt::Point aOriginOnScreen = getTextDocumentOnScreen(
+    const css::awt::Point aOriginOnScreen = getDocumentOnScreen(
         xParent,
         xParentComponent.is() ? xParentComponent->getLocationOnScreen() : css::awt::Point());
 
@@ -2209,7 +2213,7 @@ void collectTableWindow(const SfxViewShell* pViewShell,
     uno::Reference<accessibility::XAccessible> xParent = textRoot(xContext);
     uno::Reference<accessibility::XAccessibleComponent> xParentComponent(
         xParent.is() ? xParent->getAccessibleContext() : nullptr, uno::UNO_QUERY);
-    const css::awt::Point aOriginOnScreen = getTextDocumentOnScreen(
+    const css::awt::Point aOriginOnScreen = getDocumentOnScreen(
         xParent,
         xParentComponent.is() ? xParentComponent->getLocationOnScreen() : css::awt::Point());
 
@@ -2298,7 +2302,7 @@ bool refreshCaretCell(const SfxViewShell* pViewShell,
             uno::Reference<accessibility::XAccessible> xParent = textRoot(xContext);
             uno::Reference<accessibility::XAccessibleComponent> xParentComponent(
                 xParent.is() ? xParent->getAccessibleContext() : nullptr, uno::UNO_QUERY);
-            const css::awt::Point aOriginOnScreen = getTextDocumentOnScreen(
+            const css::awt::Point aOriginOnScreen = getDocumentOnScreen(
                 xParent, xParentComponent.is() ? xParentComponent->getLocationOnScreen()
                                                : css::awt::Point());
             if (cellTwips(rCell.xCell, aOriginOnScreen) != rCell.aTwips

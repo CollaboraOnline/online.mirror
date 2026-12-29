@@ -62,7 +62,10 @@ AccessibleViewForwarder::~AccessibleViewForwarder()
     if (static_cast<sal_uInt32>(mnWindowId) < mpView->PaintWindowCount())
     {
         SdrPaintWindow* pPaintWindow = mpView->GetPaintWindow(static_cast<sal_uInt32>(mnWindowId));
-        aVisibleArea = pPaintWindow->GetVisibleArea();
+        OutputDevice& rOutDev = pPaintWindow->GetOutputDevice();
+        // the map mode is off under Kit
+        aVisibleArea = rOutDev.PixelToLogic(tools::Rectangle(Point(), rOutDev.GetOutputSizePixel()),
+                                            rOutDev.GetMapMode());
     }
 
     return aVisibleArea;
@@ -80,7 +83,8 @@ Point AccessibleViewForwarder::LogicToPixel(const Point& rPoint) const
         SdrPaintWindow* pPaintWindow = mpView->GetPaintWindow(static_cast<sal_uInt32>(mnWindowId));
         OutputDevice& rOutDev = pPaintWindow->GetOutputDevice();
         ::tools::Rectangle aBBox(rOutDev.GetOwnerWindow()->GetWindowExtentsAbsolute());
-        return rOutDev.LogicToPixel(rPoint) + aBBox.TopLeft();
+        // the map mode is off under Kit
+        return rOutDev.LogicToPixel(rPoint, rOutDev.GetMapMode()) + aBBox.TopLeft();
     }
     else
         return Point();
@@ -93,7 +97,7 @@ Size AccessibleViewForwarder::LogicToPixel(const Size& rSize) const
     {
         SdrPaintWindow* pPaintWindow = mpView->GetPaintWindow(static_cast<sal_uInt32>(mnWindowId));
         OutputDevice& rOutDev = pPaintWindow->GetOutputDevice();
-        return rOutDev.LogicToPixel(rSize);
+        return rOutDev.LogicToPixel(rSize, rOutDev.GetMapMode());
     }
     else
         return Size();

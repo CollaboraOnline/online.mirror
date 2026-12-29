@@ -95,6 +95,8 @@ public:
     /// The last cell cursor state payload the view received.
     boost::property_tree::ptree m_aCellCursorState;
     boost::property_tree::ptree m_aCellViewSelection;
+    /// The last focused paragraph payload the view received.
+    boost::property_tree::ptree m_aA11yFocusedParagraph;
     OString m_aHyperlinkClicked;
     /// Every mouse pointer name the view sent, oldest first.
     std::vector<OString> m_aMousePointers;

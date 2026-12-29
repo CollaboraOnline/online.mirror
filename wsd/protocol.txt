@@ -2466,8 +2466,7 @@ a11yfocuschanged: <payload>
         The two come together, with their rectangles: where only one side
         has paragraphs, the other is "".
     beforeRects, afterRects: their rectangles in twips, as "<x>, <y>,
-        <width>, <height>": in document coordinates in Writer, and from the
-        top left of the shape or cell being edited elsewhere.
+        <width>, <height>", in document coordinates.
     beforeLevels, afterLevels: their heading levels, 0 for a paragraph
         that is no heading, both present where a paragraph of either side
         is a heading.

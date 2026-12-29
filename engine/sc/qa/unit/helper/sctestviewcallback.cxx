@@ -321,6 +321,13 @@ void ScTestViewCallback::callbackImpl(COKitCallbackType eType, const char* pPayl
             boost::property_tree::read_json(aStream, m_aCellViewSelection);
         }
         break;
+        case COKitCallbackType::A11Y_FOCUS_CHANGED:
+        {
+            m_aA11yFocusedParagraph.clear();
+            std::stringstream aStream(pPayload);
+            boost::property_tree::read_json(aStream, m_aA11yFocusedParagraph);
+        }
+        break;
         case COKitCallbackType::INVALIDATE_VISIBLE_CURSOR:
         {
             m_aInvalidateCursorResult.parseMessage(pPayload);

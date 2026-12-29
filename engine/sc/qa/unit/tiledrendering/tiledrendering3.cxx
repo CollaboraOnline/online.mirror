@@ -798,6 +798,44 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testEditCursorBounds)
     SfxViewShell::Current()->setCOKitViewCallback(nullptr);
 }
 
+CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testA11yScrolledCellParagraphs)
+{
+    // Given C80, whose paragraphs are "Figs.", "Limes." and "Kiwis.", in view on a sheet scrolled
+    // down by more than the view's height, with screen reader support on:
+    ScModelObj* pModelObj = createDoc("a11y-cell-paragraphs.fods");
+    ScTestViewCallback aView;
+    ScTabViewShell* pView = dynamic_cast<ScTabViewShell*>(SfxViewShell::Current());
+    CPPUNIT_ASSERT(pView);
+    pView->SetKitAccessibilityState(true);
+    const tools::Rectangle aVisibleArea(Point(0, 19000), Size(16000, 8000));
+    pModelObj->setClientVisibleArea(aVisibleArea);
+    pView->SetCursor(2, 79);
+    Scheduler::ProcessEventsToIdle();
+
+    // When the cell is edited, with the caret at the end of its last paragraph:
+    pModelObj->postKeyEvent(COKitKeyEventType::DOWN, 0, awt::Key::F2);
+    pModelObj->postKeyEvent(COKitKeyEventType::UP, 0, awt::Key::F2);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the paragraphs before it are given, in document coordinates:
+    CPPUNIT_ASSERT_EQUAL(std::string("Kiwis."),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    const boost::property_tree::ptree aNone;
+    const boost::property_tree::ptree& rBefore
+        = aView.m_aA11yFocusedParagraph.get_child("before", aNone);
+    // Without the fix, no paragraph was given.
+    CPPUNIT_ASSERT_EQUAL(size_t(2), rBefore.size());
+    CPPUNIT_ASSERT_EQUAL(std::string("Figs."), rBefore.front().second.get_value<std::string>());
+    std::istringstream aRect(aView.m_aA11yFocusedParagraph.get_child("beforeRects")
+                                 .front()
+                                 .second.get_value<std::string>());
+    sal_Int32 nX = 0;
+    sal_Int32 nY = 0;
+    char cComma = 0;
+    aRect >> nX >> cComma >> nY;
+    CPPUNIT_ASSERT(aVisibleArea.Contains(Point(nX, nY)));
+}
+
 CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testTextSelectionBounds)
 {
     comphelper::COKit::setCompatFlag(comphelper::COKit::Compat::scPrintTwipsMsgs);
