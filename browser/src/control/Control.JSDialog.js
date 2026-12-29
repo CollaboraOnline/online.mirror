@@ -727,7 +727,10 @@ window.L.Control.JSDialog = window.L.Control.extend({
 		// string id apart from an element.
 		instance.clickToCloseElement = clickToCloseElement;
 
-		app.layoutingService.appendLayoutingTask(() => { this.setupInitialFocus(instance); });
+		app.layoutingService.appendLayoutingTask(() => {
+			this._describeByText(instance);
+			this.setupInitialFocus(instance);
+		});
 
 		if (instance.isDropdown && instance.isSubmenu) {
 			instance.container.addEventListener('mouseleave', (event) => {
@@ -745,6 +748,29 @@ window.L.Control.JSDialog = window.L.Control.extend({
 				instance.builder.callback('combobox', 'hidedropdown', {id: instance.id}, null, instance.builder);
 			});
 		}
+	},
+
+	// Makes the text of a message the description of its dialog. A screen reader reads the
+	// description together with the title when the focus enters the dialog.
+	_describeByText: function(instance) {
+		if (!instance.isMessageBox && !instance.describedByText)
+			return;
+
+		const texts = Array.from(instance.content.querySelectorAll('.static-label'))
+			.filter((text) => text.textContent.trim() && text.checkVisibility());
+		texts.forEach((text) => {
+			// The engine sends texts without an id, and two open message boxes can have the same ids.
+			if (text.id && text.ownerDocument.getElementById(text.id) === text)
+				return;
+			// Keep the first id in modelId, because an update of the text looks for it there.
+			if (text.id)
+				text.setAttribute('modelId', text.id);
+			text.id = JSDialog.MakeIdUnique(text.id || 'text');
+		});
+		if (texts.length)
+			instance.form.setAttribute('aria-describedby', texts.map((text) => text.id).join(' '));
+		else
+			instance.form.removeAttribute('aria-describedby');
 	},
 
 	// Focusables with the titlebar close (X) button demoted to the lowest
@@ -1668,6 +1694,7 @@ window.L.Control.JSDialog = window.L.Control.extend({
 				if (dialog) app.console.debug('JSDialog: old data was: ' + JSON.stringify(dialog));
 				return;
 			}
+			this._describeByText(dialogInfo);
 			if (dialogInfo.popoutWindow) {
 				JSDialog.FitPopoutToContent(data.id, dialogInfo.form);
 				return;

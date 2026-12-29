@@ -224,6 +224,7 @@ interface JSDialogJSON extends WidgetJSON {
 	control?: WidgetJSON;
 	data?: ActionData;
 	init_focus_id?: string; // id of initially focused widget
+	describedByText?: boolean; // the static text is the description of the dialog for a screen reader
 }
 
 // JSDialog message for popup

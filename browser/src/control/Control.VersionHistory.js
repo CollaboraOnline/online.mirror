@@ -29,6 +29,7 @@ window.L.Control.VersionHistory = window.L.Control.extend({
 			text: _('Version History'),
 			title: _('Version History'),
 			jsontype: 'dialog',
+			describedByText: true,
 			responses: [
 				{
 					id: 'version-open-copy',

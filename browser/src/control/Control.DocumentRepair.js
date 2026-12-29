@@ -27,6 +27,7 @@ window.L.Control.DocumentRepair = window.L.Control.extend({
 			text: _('Repair Document'),
 			title: _('Repair Document'),
 			jsontype: 'dialog',
+			describedByText: true,
 			responses: [
 				{
 					id: 'ok',

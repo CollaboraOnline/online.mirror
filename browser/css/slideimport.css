@@ -1223,8 +1223,8 @@
 /* The warning before an update that replaces slides changed here says one
  * thing per line: the slides of each source, then what else is lost. The
  * report of the applied decisions has one line for each source. */
-#modal-dialog-slidelink-conflict #info-modal-label1,
-#modal-dialog-slidelink-applied #info-modal-label1 {
+#modal-dialog-slidelink-conflict [id^='info-modal-label1'],
+#modal-dialog-slidelink-applied [id^='info-modal-label1'] {
 	white-space: pre-line;
 }
 
