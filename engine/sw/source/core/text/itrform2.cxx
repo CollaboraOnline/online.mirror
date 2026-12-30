@@ -62,9 +62,12 @@
 #include <vcl/pdfextoutdevdata.hxx>
 #include <comphelper/string.hxx>
 #include <docsh.hxx>
+#include <breakit.hxx>
 #include <unocrsrhelper.hxx>
 #include <textcontentcontrol.hxx>
 #include <EnhancedPDFExportHelper.hxx>
+#include <com/sun/star/i18n/CharacterIteratorMode.hpp>
+#include <i18npool/breakiterator.hxx>
 #include <com/sun/star/rdf/Statement.hpp>
 #include <com/sun/star/rdf/URI.hpp>
 #include <com/sun/star/rdf/URIs.hpp>
@@ -1482,6 +1485,15 @@ SwTextPortion *SwTextFormatter::NewTextPortion( SwTextFormatInfo &rInf )
     auto nExpect = rInf.GetIdx() + TextFrameIndex(rInf.GetLineWidth() / nCharWidthGuess);
     if (nExpect > rInf.GetIdx())
     {
+        if (nExpect < nNextContext)
+        {
+            // the first cell boundary at or after nExpect
+            sal_Int32 nDone = 0;
+            nExpect = TextFrameIndex(g_pBreakIt->GetBreakIter()->nextCharacters(
+                rInf.GetText(), sal_Int32(nExpect) - 1,
+                g_pBreakIt->GetLocale(pTmpFnt->GetLanguage()),
+                i18n::CharacterIteratorMode::SKIPCELL, 1, nDone));
+        }
         nNextChg = std::min(nNextChg, nExpect);
         nNextContext = std::min(nNextContext, nExpect);
     }
