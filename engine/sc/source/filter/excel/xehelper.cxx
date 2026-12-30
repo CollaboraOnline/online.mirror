@@ -310,19 +310,13 @@ OUString XclExpHyperlinkHelper::ProcessUrlField( const SvxURLField& rUrlField )
 {
     OUString aUrlRepr;
 
-    if( GetBiff() == EXC_BIFF8 )    // no HLINK records in BIFF2-BIFF7
-    {
-        // there was/is already a HLINK record
-        mbMultipleUrls = static_cast< bool >(mxLinkRec);
+    // there was/is already a HLINK record
+    mbMultipleUrls = static_cast< bool >(mxLinkRec);
 
-        mxLinkRec = new XclExpHyperlink( GetRoot(), rUrlField, maScPos );
+    mxLinkRec = new XclExpHyperlink( GetRoot(), rUrlField, maScPos );
 
-        if( const OUString* pRepr = mxLinkRec->GetRepr() )
-            aUrlRepr = *pRepr;
-
-        // add URL to note text
-        maUrlList = ScGlobal::addToken( maUrlList, rUrlField.GetURL(), '\n' );
-    }
+    if( const OUString* pRepr = mxLinkRec->GetRepr() )
+        aUrlRepr = *pRepr;
 
     // no hyperlink representation from Excel HLINK record -> use it from text field
     return aUrlRepr.isEmpty() ? lclGetUrlRepresentation(rUrlField) : aUrlRepr;
@@ -344,9 +338,8 @@ namespace {
 
 /** Creates a new formatted string from the passed unformatted string.
 
-    Creates a Unicode string or a byte string, depending on the current BIFF
-    version contained in the passed XclExpRoot object. May create a formatted
-    string object, if the text contains different script types.
+    Creates a BIFF8 Unicode string. May create a formatted string object,
+    if the text contains different script types.
 
     @param pCellAttr
         Cell attributes used for font formatting.
@@ -361,8 +354,8 @@ XclExpStringRef lclCreateFormattedString(
         const XclExpRoot& rRoot, const OUString& rText, const ScPatternAttr* pCellAttr,
         XclStrFlags nFlags, sal_uInt16 nMaxLen )
 {
-    /*  Create an empty Excel string object with correctly initialized BIFF mode,
-        because this function only uses Append() functions that require this. */
+    /*  Create an empty Excel string object, because this function only uses
+        Append() functions that require this. */
     XclExpStringRef xString = XclExpStringHelper::CreateString( rRoot, OUString(), nFlags, nMaxLen );
 
     // script type handling
@@ -417,8 +410,7 @@ XclExpStringRef lclCreateFormattedString(
 
 /** Creates a new formatted string from an edit engine text object.
 
-    Creates a Unicode string or a byte string, depending on the current BIFF
-    version contained in the passed XclExpRoot object.
+    Creates a BIFF8 Unicode string.
 
     @param rEE
         The edit engine in use. The text object must already be set.
@@ -433,8 +425,8 @@ XclExpStringRef lclCreateFormattedString(
         const XclExpRoot& rRoot, EditEngine& rEE, XclExpHyperlinkHelper* pLinkHelper,
         XclStrFlags nFlags, sal_uInt16 nMaxLen )
 {
-    /*  Create an empty Excel string object with correctly initialized BIFF mode,
-        because this function only uses Append() functions that require this. */
+    /*  Create an empty Excel string object, because this function only uses
+        Append() functions that require this. */
     XclExpStringRef xString = XclExpStringHelper::CreateString( rRoot, OUString(), nFlags, nMaxLen );
 
     // font buffer and helper item set for edit engine -> Calc item conversion
@@ -576,13 +568,10 @@ XclExpStringRef lclCreateFormattedString(
 } // namespace
 
 XclExpStringRef XclExpStringHelper::CreateString(
-        const XclExpRoot& rRoot, const OUString& rString, XclStrFlags nFlags, sal_uInt16 nMaxLen )
+        const XclExpRoot& /*rRoot*/, const OUString& rString, XclStrFlags nFlags, sal_uInt16 nMaxLen )
 {
     XclExpStringRef xString = std::make_shared<XclExpString>();
-    if( rRoot.GetBiff() == EXC_BIFF8 )
-        xString->Assign( rString, nFlags, nMaxLen );
-    else
-        xString->AssignByte( rString, rRoot.GetTextEncoding(), nFlags, nMaxLen );
+    xString->Assign( rString, nFlags, nMaxLen );
     return xString;
 }
 
@@ -594,20 +583,14 @@ XclExpStringRef XclExpStringHelper::CreateString(
     return xString;
 }
 
-void XclExpStringHelper::AppendString( XclExpString& rXclString, const XclExpRoot& rRoot, std::u16string_view rString )
+void XclExpStringHelper::AppendString( XclExpString& rXclString, const XclExpRoot& /*rRoot*/, std::u16string_view rString )
 {
-    if( rRoot.GetBiff() == EXC_BIFF8 )
-        rXclString.Append( rString );
-    else
-        rXclString.AppendByte( rString, rRoot.GetTextEncoding() );
+    rXclString.Append( rString );
 }
 
-void XclExpStringHelper::AppendChar( XclExpString& rXclString, const XclExpRoot& rRoot, sal_Unicode cChar )
+void XclExpStringHelper::AppendChar( XclExpString& rXclString, const XclExpRoot& /*rRoot*/, sal_Unicode cChar )
 {
-    if( rRoot.GetBiff() == EXC_BIFF8 )
-        rXclString.Append( rtl::OUStringChar(cChar) );
-    else
-        rXclString.AppendByte( cChar, rRoot.GetTextEncoding() );
+    rXclString.Append( rtl::OUStringChar(cChar) );
 }
 
 XclExpStringRef XclExpStringHelper::CreateCellString(
@@ -656,7 +639,7 @@ XclExpStringRef XclExpStringHelper::CreateString(
         rEE.SetText( pParaObj->GetTextObject() );
         xString = lclCreateFormattedString( rRoot, rEE, nullptr, nFlags, EXC_STR_MAXLEN );
         rEE.SetUpdateLayout( bOldUpdateMode );
-        // limit formats - TODO: BIFF dependent
+        // limit formats
         if( !xString->IsEmpty() )
         {
             xString->LimitFormatCount( EXC_MAXRECSIZE_BIFF8 / 8 - 1 );
@@ -666,7 +649,7 @@ XclExpStringRef XclExpStringHelper::CreateString(
     else
     {
         OSL_FAIL( "XclExpStringHelper::CreateString - textbox without para object" );
-        // create BIFF dependent empty Excel string
+        // create an empty Excel string
         xString = CreateString( rRoot, OUString(), nFlags );
     }
     return xString;
@@ -697,7 +680,7 @@ XclExpStringRef XclExpStringHelper::CreateString(
     }
     xString = lclCreateFormattedString( rRoot, rEE, nullptr, nFlags, EXC_STR_MAXLEN );
     rEE.SetUpdateLayout( bOldUpdateMode );
-    // limit formats - TODO: BIFF dependent
+    // limit formats
     if( !xString->IsEmpty() )
     {
         xString->LimitFormatCount( EXC_MAXRECSIZE_BIFF8 / 8 - 1 );
@@ -959,7 +942,7 @@ namespace {
 /** Encodes special parts of the path, i.e. directory separators and volume names.
     @param pTableName  Pointer to a table name to be encoded in this path, or 0. */
 OUString lclEncodeDosPath(
-    XclBiff eBiff, std::u16string_view path, bool bIsRel, const OUString* pTableName)
+    std::u16string_view path, bool bIsRel, const OUString* pTableName)
 {
     OUStringBuffer aBuf;
 
@@ -1006,18 +989,8 @@ OUString lclEncodeDosPath(
     }
     else    // empty URL -> self reference
     {
-        switch( eBiff )
-        {
-            case EXC_BIFF5:
-                aBuf.append(pTableName ? EXC_URLSTART_SELFENCODED : EXC_URLSTART_SELF);
-            break;
-            case EXC_BIFF8:
-                DBG_ASSERT( pTableName, "lclEncodeDosUrl - sheet name required for BIFF8" );
-                aBuf.append(EXC_URLSTART_SELF);
-            break;
-            default:
-                DBG_ERROR_BIFF();
-        }
+        DBG_ASSERT( pTableName, "lclEncodeDosUrl - sheet name required for BIFF8" );
+        aBuf.append(EXC_URLSTART_SELF);
     }
 
     // table name
@@ -1069,7 +1042,7 @@ OUString XclExpUrlHelper::EncodeUrl( const XclExpRoot& rRoot, std::u16string_vie
     if (!bIsRel)
         aDosPath = INetURLObject(rAbsUrl).getFSysPath(FSysStyle::Dos);
 
-    return lclEncodeDosPath(rRoot.GetBiff(), aDosPath, bIsRel, pTableName);
+    return lclEncodeDosPath(aDosPath, bIsRel, pTableName);
 }
 
 OUString XclExpUrlHelper::EncodeDde( std::u16string_view rApplic, std::u16string_view rTopic )
@@ -1115,12 +1088,8 @@ void XclExpCachedMatrix::Save( XclExpStream& rStrm ) const
 
     GetDimensions( nCols, nRows );
 
-    if( rStrm.GetRoot().GetBiff() <= EXC_BIFF5 )
-        // in BIFF2-BIFF7: 256 columns represented by 0 columns
-        rStrm << static_cast< sal_uInt8 >( nCols ) << static_cast< sal_uInt16 >( nRows );
-    else
-        // in BIFF8: columns and rows decreased by 1
-        rStrm << static_cast< sal_uInt8 >( nCols - 1 ) << static_cast< sal_uInt16 >( nRows - 1 );
+    // columns and rows are decreased by 1
+    rStrm << static_cast< sal_uInt8 >( nCols - 1 ) << static_cast< sal_uInt16 >( nRows - 1 );
 
     for( SCSIZE nRow = 0; nRow < nRows; ++nRow )
     {

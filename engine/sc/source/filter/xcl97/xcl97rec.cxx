@@ -2096,10 +2096,7 @@ XclExpFileSharing::XclExpFileSharing( const XclExpRoot& rRoot, sal_uInt16 nPassw
     mnPasswordHash( nPasswordHash ),
     mbRecommendReadOnly( bRecommendReadOnly )
 {
-    if( rRoot.GetBiff() <= EXC_BIFF5 )
-        maUserName.AssignByte( rRoot.GetUserName(), rRoot.GetTextEncoding(), XclStrFlags::EightBitLength );
-    else
-        maUserName.Assign( rRoot.GetUserName() );
+    maUserName.Assign( rRoot.GetUserName() );
 }
 
 void XclExpFileSharing::Save( XclExpStream& rStrm )

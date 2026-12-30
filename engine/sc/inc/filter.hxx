@@ -38,9 +38,6 @@ class ScOrcusFilters;
 // for import
 enum EXCIMPFORMAT { EIF_AUTO, EIF_BIFF5, EIF_BIFF8, EIF_BIFF_LE4 };
 
-// for export
-enum ExportFormatExcel { ExpBiff5, ExpBiff8 };
-
 // These are implemented inside the scfilt library and lazy loaded
 
 class ScEEAbsImport {
@@ -77,7 +74,7 @@ class SAL_DLLPUBLIC_RTTI ScFormatFilterPlugin {
     virtual OUString       GetHTMLRangeNameList( ScDocument& rDoc, const OUString& rOrigName ) = 0;
 
     // various export filters
-    virtual ErrCode ScExportExcel5( SfxMedium&, ScDocument*, ExportFormatExcel eFormat, rtl_TextEncoding eDest ) = 0;
+    virtual ErrCode ScExportExcel( SfxMedium&, ScDocument*, rtl_TextEncoding eDest ) = 0;
     virtual void ScExportDif( SvStream&, ScDocument&, const ScAddress& rOutPos, const rtl_TextEncoding eDest ) = 0;
     virtual void ScExportDif( SvStream&, ScDocument&, const ScRange& rRange, const rtl_TextEncoding eDest ) = 0;
     virtual void ScExportHTML( SvStream&, const OUString& rBaseURL, ScDocument*, const ScRange& rRange, const rtl_TextEncoding eDest, bool bAll,

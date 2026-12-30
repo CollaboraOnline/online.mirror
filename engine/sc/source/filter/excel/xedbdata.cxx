@@ -22,16 +22,6 @@ using namespace oox;
 
 namespace {
 
-/** (So far) dummy implementation of table export for BIFF5/BIFF7. */
-class XclExpTablesImpl5 : public XclExpTables
-{
-public:
-    explicit            XclExpTablesImpl5( const XclExpRoot& rRoot );
-
-    virtual void        Save( XclExpStream& rStrm ) override;
-    virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
-};
-
 /** Implementation of table export for OOXML, so far dummy for BIFF8. */
 class XclExpTablesImpl8 : public XclExpTables
 {
@@ -43,22 +33,6 @@ public:
 };
 
 }
-
-XclExpTablesImpl5::XclExpTablesImpl5( const XclExpRoot& rRoot ) :
-    XclExpTables( rRoot )
-{
-}
-
-void XclExpTablesImpl5::Save( XclExpStream& /*rStrm*/ )
-{
-    // not implemented
-}
-
-void XclExpTablesImpl5::SaveXml( XclExpXmlStream& /*rStrm*/ )
-{
-    // not applicable
-}
-
 
 XclExpTablesImpl8::XclExpTablesImpl8( const XclExpRoot& rRoot ) :
     XclExpTables( rRoot )
@@ -137,19 +111,7 @@ void XclExpTablesManager::Initialize()
         TablesMapType::iterator it = maTablesMap.find( nTab);
         if (it == maTablesMap.end())
         {
-            rtl::Reference< XclExpTables > pNew;
-            switch( GetBiff() )
-            {
-                case EXC_BIFF5:
-                    pNew = new XclExpTablesImpl5( GetRoot());
-                    break;
-                case EXC_BIFF8:
-                    pNew = new XclExpTablesImpl8( GetRoot());
-                    break;
-                default:
-                    assert(!"Unknown BIFF type!");
-                    continue;   // for
-            }
+            rtl::Reference< XclExpTables > pNew = new XclExpTablesImpl8( GetRoot());
             ::std::pair< TablesMapType::iterator, bool > ins( maTablesMap.insert( ::std::make_pair( nTab, pNew)));
             if (!ins.second)
             {

@@ -214,11 +214,11 @@ void XclExpExtCF::SaveXml( XclExpXmlStream& rStrm )
         pColor.reset();
 
     std::unique_ptr<XclExpCellBorder> pBorder(new XclExpCellBorder);
-    if (!pBorder->FillFromItemSet( rSet, GetPalette(), GetBiff()) )
+    if (!pBorder->FillFromItemSet( rSet, GetPalette()) )
         pBorder.reset();
 
     std::unique_ptr<XclExpCellAlign> pAlign(new XclExpCellAlign);
-    if (!pAlign->FillFromItemSet(*this, rSet, false, GetBiff()))
+    if (!pAlign->FillFromItemSet(*this, rSet, false))
         pAlign.reset();
 
     std::unique_ptr<XclExpCellProt> pCellProt(new XclExpCellProt);

@@ -170,10 +170,7 @@ public:
     /** Returns the NAME record at the specified position or 0 on error. */
     const XclExpName*   GetName( sal_uInt16 nNameIdx ) const;
 
-    /** Writes the entire list of NAME records.
-        @descr  In BIFF7 and lower, writes the entire global link table, which
-            consists of an EXTERNCOUNT record, several EXTERNSHEET records, and
-            the list of NAME records. */
+    /** Writes the entire list of NAME records. */
     void                Save( XclExpStream& rStrm );
 
     void                SaveXml( XclExpXmlStream& rStrm );
@@ -262,19 +259,9 @@ XclExpName::XclExpName( const XclExpRoot& rRoot, sal_Unicode cBuiltIn ) :
     if( cBuiltIn == EXC_BUILTIN_FILTERDATABASE )
         SetHidden();
 
-    // special case for BIFF5/7 filter source range - name appears as plain text without built-in flag
-    if( (GetBiff() <= EXC_BIFF5) && (cBuiltIn == EXC_BUILTIN_FILTERDATABASE) )
-    {
-        OUString aName( XclTools::GetXclBuiltInDefName( EXC_BUILTIN_FILTERDATABASE ) );
-        mxName = XclExpStringHelper::CreateString( rRoot, aName, XclStrFlags::EightBitLength );
-        maOrigName = XclTools::GetXclBuiltInDefName( cBuiltIn );
-    }
-    else
-    {
-        maOrigName =  XclTools::GetBuiltInDefNameXml( cBuiltIn ) ;
-        mxName = XclExpStringHelper::CreateString( rRoot, cBuiltIn, XclStrFlags::EightBitLength );
-        ::set_flag( mnFlags, EXC_NAME_BUILTIN );
-    }
+    maOrigName =  XclTools::GetBuiltInDefNameXml( cBuiltIn ) ;
+    mxName = XclExpStringHelper::CreateString( rRoot, cBuiltIn, XclStrFlags::EightBitLength );
+    ::set_flag( mnFlags, EXC_NAME_BUILTIN );
 }
 
 void XclExpName::SetTokenArray( const XclTokenArrayRef& xTokArr )
@@ -297,17 +284,9 @@ void XclExpName::SetLocalTab( SCTAB nScTab )
     mnScTab = nScTab;
     GetGlobalLinkManager().FindExtSheet( mnExtSheet, mnXclTab, nScTab );
 
-    // special handling for NAME record
-    switch( GetBiff() )
-    {
-        case EXC_BIFF5: // EXTERNSHEET index is positive in NAME record
-            mnExtSheet = ~mnExtSheet + 1;
-        break;
-        case EXC_BIFF8: // EXTERNSHEET index not used, but must be created in link table
-            mnExtSheet = 0;
-        break;
-        default:    DBG_ERROR_BIFF();
-    }
+    // EXTERNSHEET index is not used in BIFF8 NAME records, but must be
+    // created in the link table.
+    mnExtSheet = 0;
 
     // Excel sheet index is 1-based
     ++mnXclTab;
@@ -481,10 +460,10 @@ void XclExpName::WriteBody( XclExpStream& rStrm )
             << sal_uInt8( 0 );          // keyboard shortcut
     mxName->WriteLenField( rStrm );     // length of name
     rStrm   << nFmlaSize                // size of token array
-            << mnExtSheet               // BIFF5/7: EXTSHEET index, BIFF8: not used
+            << mnExtSheet               // not used in BIFF8, kept as 0
             << mnXclTab                 // 1-based sheet index for local names
             << sal_uInt32( 0 );         // length of menu/descr/help/status text
-    mxName->WriteFlagField( rStrm );    // BIFF8 flag field (no-op in <=BIFF7)
+    mxName->WriteFlagField( rStrm );    // BIFF8 flag field
     mxName->WriteBuffer( rStrm );       // character array of the name
     if( mxTokArr )
         mxTokArr->WriteArray( rStrm );  // token array without size
@@ -903,8 +882,7 @@ void XclExpNameManagerImpl::CreateBuiltInNames()
 
             // *** 3) filter ranges *** ---------------------------------------
 
-            if( GetBiff() == EXC_BIFF8 )
-                GetFilterManager().InitTabFilter( nScTab );
+            GetFilterManager().InitTabFilter( nScTab );
         }
     }
 }

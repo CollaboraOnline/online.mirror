@@ -167,11 +167,11 @@ public:
     XclExpTablesManager& GetTablesManager();
     XclExpQueryTablesManager& GetQueryTablesManager();
 
-    /** Is called when export filter starts to create the Excel document (all BIFF versions). */
+    /** Is called when export filter starts to create the Excel document. */
     void                InitializeConvert();
-    /** Is called when export filter starts to create the workbook global data (>=BIFF5). */
+    /** Is called when export filter starts to create the workbook global data. */
     void                InitializeGlobals();
-    /** Is called when export filter starts to create data for a single sheet (all BIFF versions). */
+    /** Is called when export filter starts to create data for a single sheet. */
     void                InitializeTable( SCTAB nScTab );
     /** Is called before export filter starts to write the records to the stream. */
     void                InitializeSave();

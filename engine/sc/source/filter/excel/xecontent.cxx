@@ -269,11 +269,8 @@ XclExpMergedcells::XclExpMergedcells( const XclExpRoot& rRoot ) :
 
 void XclExpMergedcells::AppendRange( const ScRange& rRange, sal_uInt32 nBaseXFId )
 {
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        maMergedRanges.push_back( rRange );
-        maBaseXFIds.push_back( nBaseXFId );
-    }
+    maMergedRanges.push_back( rRange );
+    maBaseXFIds.push_back( nBaseXFId );
 }
 
 sal_uInt32 XclExpMergedcells::GetBaseXFId( const ScAddress& rPos ) const
@@ -303,9 +300,6 @@ const ScRange* XclExpMergedcells::GetMergedRange( const ScAddress& rPos ) const
 
 void XclExpMergedcells::Save( XclExpStream& rStrm )
 {
-    if( GetBiff() != EXC_BIFF8 )
-        return;
-
     XclRangeList aXclRanges;
     GetAddressConverter().ConvertRangeList( aXclRanges, maMergedRanges, true );
     size_t nFirstRange = 0;
@@ -696,7 +690,7 @@ XclExpCFImpl::XclExpCFImpl( const XclExpRoot& rRoot, const ScCondFormatEntry& rF
         // border
         mbBorderUsed = ScfTools::CheckItem( rItemSet, ATTR_BORDER, true );
         if( mbBorderUsed )
-            maBorder.FillFromItemSet( rItemSet, GetPalette(), GetBiff() );
+            maBorder.FillFromItemSet( rItemSet, GetPalette() );
 
         // pattern
         mbPattUsed = ScfTools::CheckItem( rItemSet, ATTR_BACKGROUND, true );
@@ -1994,11 +1988,8 @@ XclExpDval::~XclExpDval()
 
 void XclExpDval::InsertCellRange( const ScRange& rRange, sal_uInt32 nScHandle )
 {
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        XclExpDV& rDVRec = SearchOrCreateDv( nScHandle );
-        rDVRec.InsertCellRange( rRange );
-    }
+    XclExpDV& rDVRec = SearchOrCreateDv( nScHandle );
+    rDVRec.InsertCellRange( rRange );
 }
 
 void XclExpDval::Save( XclExpStream& rStrm )

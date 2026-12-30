@@ -54,7 +54,7 @@ typedef std::shared_ptr< XclExpBiff8Encrypter > XclExpEncrypterRef;
 
 /** This class is used to export Excel record streams.
     @descr  An instance is constructed with an SvStream and the maximum size of Excel
-    record contents (in BIFF5: 2080 bytes, in BIFF8: 8224 bytes).
+    record contents (8224 bytes in BIFF8).
 
     To start writing a record call StartRecord(). Parameters are the record identifier
     and any calculated record size. This is for optimizing the write process: if the real

@@ -2561,9 +2561,7 @@ bool ScDocShell::ConvertTo( SfxMedium &rMed )
         OSL_FAIL("XML filter in ConvertFrom?!");
         bRet = SaveXML( &rMed, nullptr );
     }
-    else if (aFltName == SC_XL5_FILTER_NAME || aFltName == SC_XL95_FILTER_NAME ||
-             aFltName == SC_XL97_FILTER_NAME || aFltName == SC_XL5TMPL_FILTER_NAME ||
-             aFltName == SC_XL95TMPL_FILTER_NAME || aFltName == SC_XL97TMPL_FILTER_NAME)
+    else if (aFltName == SC_XL97_FILTER_NAME || aFltName == SC_XL97TMPL_FILTER_NAME)
     {
         weld::WaitObject aWait( GetActiveDialogParent() );
 
@@ -2602,10 +2600,8 @@ bool ScDocShell::ConvertTo( SfxMedium &rMed )
 
         if( bDoSave )
         {
-            ExportFormatExcel eFormat = ExpBiff5;
-            if (aFltName == SC_XL97_FILTER_NAME || aFltName == SC_XL97TMPL_FILTER_NAME)
-                eFormat = ExpBiff8;
-            ErrCode eError = ScFormatFilter::Get().ScExportExcel5( rMed, m_pDocument.get(), eFormat, RTL_TEXTENCODING_MS_1252 );
+            ErrCode eError = ScFormatFilter::Get().ScExportExcel(
+                rMed, m_pDocument.get(), RTL_TEXTENCODING_MS_1252 );
 
             if( eError && !GetErrorIgnoreWarning() )
                 SetError(eError);
@@ -3115,9 +3111,7 @@ bool ScDocShell::WillAskToRetypePasswords( const OUString& rFilter )
     if (!GetBestViewShell())
         return false;
 
-    if (rFilter == SC_XL5_FILTER_NAME || rFilter == SC_XL95_FILTER_NAME
-        || rFilter == SC_XL97_FILTER_NAME || rFilter == SC_XL5TMPL_FILTER_NAME
-        || rFilter == SC_XL95TMPL_FILTER_NAME || rFilter == SC_XL97TMPL_FILTER_NAME)
+    if (rFilter == SC_XL97_FILTER_NAME || rFilter == SC_XL97TMPL_FILTER_NAME)
         return ScPassHashHelper::needsPassHashRegen(*m_pDocument, PASSHASH_XL);
 
     // Own filters with the STARONEFILTER flag, such as flat ODS, are written by an export filter

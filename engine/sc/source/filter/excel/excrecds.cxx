@@ -55,40 +55,6 @@ using namespace ::oox;
 
 using ::cpo::uno::Sequence;
 
-//--------------------------------------------------------- class ExcDummy_00 -
-const sal_uInt8     ExcDummy_00::pMyData[] = {
-    0x5c, 0x00, 0x20, 0x00, 0x04, 'C',  'a',  'l',  'c',    // WRITEACCESS
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20
-};
-const std::size_t ExcDummy_00::nMyLen = sizeof( ExcDummy_00::pMyData );
-
-//-------------------------------------------------------- class ExcDummy_04x -
-const sal_uInt8     ExcDummy_040::pMyData[] = {
-    0x40, 0x00, 0x02, 0x00, 0x00, 0x00,                     // BACKUP
-    0x8d, 0x00, 0x02, 0x00, 0x00, 0x00,                     // HIDEOBJ
-};
-const std::size_t ExcDummy_040::nMyLen = sizeof( ExcDummy_040::pMyData );
-
-const sal_uInt8     ExcDummy_041::pMyData[] = {
-    0x0e, 0x00, 0x02, 0x00, 0x01, 0x00,                     // PRECISION
-    0xda, 0x00, 0x02, 0x00, 0x00, 0x00                      // BOOKBOOL
-};
-const std::size_t ExcDummy_041::nMyLen = sizeof( ExcDummy_041::pMyData );
-
-//-------------------------------------------------------- class ExcDummy_02a -
-const sal_uInt8      ExcDummy_02a::pMyData[] = {
-    0x0d, 0x00, 0x02, 0x00, 0x01, 0x00,                     // CALCMODE
-    0x0c, 0x00, 0x02, 0x00, 0x64, 0x00,                     // CALCCOUNT
-    0x0f, 0x00, 0x02, 0x00, 0x01, 0x00,                     // REFMODE
-    0x11, 0x00, 0x02, 0x00, 0x00, 0x00,                     // ITERATION
-    0x10, 0x00, 0x08, 0x00, 0xfc, 0xa9, 0xf1, 0xd2, 0x4d,   // DELTA
-    0x62, 0x50, 0x3f,
-    0x5f, 0x00, 0x02, 0x00, 0x01, 0x00                      // SAVERECALC
-};
-const std::size_t ExcDummy_02a::nMyLen = sizeof( ExcDummy_02a::pMyData );
-
 //----------------------------------------------------------- class ExcRecord -
 
 void ExcRecord::Save( XclExpStream& rStrm )
@@ -126,18 +92,6 @@ std::size_t ExcEmptyRec::GetLen() const
     return 0;
 }
 
-//--------------------------------------------------------- class ExcDummyRec -
-
-void ExcDummyRec::Save( XclExpStream& rStrm )
-{
-    rStrm.Write( GetData(), GetLen() );        // raw write mode
-}
-
-sal_uInt16 ExcDummyRec::GetNum() const
-{
-    return 0x0000;
-}
-
 //------------------------------------------------------- class ExcBoolRecord -
 
 void ExcBoolRecord::SaveCont( XclExpStream& rStrm )
@@ -160,52 +114,6 @@ ExcBof_Base::ExcBof_Base()
 {
 }
 
-//-------------------------------------------------------------- class ExcBof -
-
-ExcBof::ExcBof()
-{
-    nDocType = 0x0010;
-    nVers = 0x0500;
-}
-
-void ExcBof::SaveCont( XclExpStream& rStrm )
-{
-    rStrm << nVers << nDocType << nRupBuild << nRupYear;
-}
-
-sal_uInt16 ExcBof::GetNum() const
-{
-    return 0x0809;
-}
-
-std::size_t ExcBof::GetLen() const
-{
-    return 8;
-}
-
-//------------------------------------------------------------- class ExcBofW -
-
-ExcBofW::ExcBofW()
-{
-    nDocType = 0x0005;
-    nVers = 0x0500;
-}
-
-void ExcBofW::SaveCont( XclExpStream& rStrm )
-{
-    rStrm << nVers << nDocType << nRupBuild << nRupYear;
-}
-
-sal_uInt16 ExcBofW::GetNum() const
-{
-    return 0x0809;
-}
-
-std::size_t ExcBofW::GetLen() const
-{
-    return 8;
-}
-
 //-------------------------------------------------------------- class ExcEof -
 
 sal_uInt16 ExcEof::GetNum() const
@@ -216,40 +124,6 @@ sal_uInt16 ExcEof::GetNum() const
 std::size_t ExcEof::GetLen() const
 {
     return 0;
-}
-
-//--------------------------------------------------------- class ExcDummy_00 -
-
-std::size_t ExcDummy_00::GetLen() const
-{
-    return nMyLen;
-}
-
-const sal_uInt8* ExcDummy_00::GetData() const
-{
-    return pMyData;
-}
-
-//-------------------------------------------------------- class ExcDummy_04x -
-
-std::size_t ExcDummy_040::GetLen() const
-{
-    return nMyLen;
-}
-
-const sal_uInt8* ExcDummy_040::GetData() const
-{
-    return pMyData;
-}
-
-std::size_t ExcDummy_041::GetLen() const
-{
-    return nMyLen;
-}
-
-const sal_uInt8* ExcDummy_041::GetData() const
-{
-    return pMyData;
 }
 
 //------------------------------------------------------------- class Exc1904 -
@@ -304,39 +178,7 @@ sal_uInt16 ExcBundlesheetBase::GetNum() const
     return 0x0085;
 }
 
-ExcBundlesheet::ExcBundlesheet( const RootData& rRootData, SCTAB _nTab ) :
-    ExcBundlesheetBase( rRootData, _nTab )
-{
-    OUString sTabName = rRootData.pER->GetTabInfo().GetScTabName( _nTab );
-    OSL_ENSURE( sTabName.getLength() < 256, "ExcBundlesheet::ExcBundlesheet - table name too long" );
-    aName = OUStringToOString(sTabName, rRootData.pER->GetTextEncoding());
-}
-
-void ExcBundlesheet::SaveCont( XclExpStream& rStrm )
-{
-    m_nOwnPos = rStrm.GetSvStreamPos();
-    rStrm   << sal_uInt32(0x00000000)              // dummy (stream position of the sheet)
-            << nGrbit;
-    rStrm.WriteByteString(aName);             // 8 bit length, max 255 chars
-}
-
-std::size_t ExcBundlesheet::GetLen() const
-{
-    return 7 + std::min( aName.getLength(), sal_Int32(255) );
-}
-
-//--------------------------------------------------------- class ExcDummy_02 -
-
-std::size_t ExcDummy_02a::GetLen() const
-{
-    return nMyLen;
-}
-
-const sal_uInt8* ExcDummy_02a::GetData() const
-{
-    return pMyData;
-}
-//--------------------------------------------------------- class ExcDummy_02 -
+//--------------------------------------------------------- class XclExpCountry -
 
 XclExpCountry::XclExpCountry( const XclExpRoot& rRoot ) :
     XclExpRecord( EXC_ID_COUNTRY, 4 )

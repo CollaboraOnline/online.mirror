@@ -170,8 +170,7 @@ class XclExpHyperlink;
 /** Helper to create HLINK records during creation of formatted cell strings.
 
     In Excel it is not possible to have more than one hyperlink in a cell. This
-    helper detects multiple occurrences of hyperlinks and fills a string which
-    is used to create a cell note containing all URLs. Only cells containing
+    helper detects multiple occurrences of hyperlinks. Only cells containing
     one hyperlink are exported as hyperlink cells.
  */
 class XclExpHyperlinkHelper : protected XclExpRoot
@@ -191,15 +190,9 @@ public:
     /** Returns the created single HLINk record, or an empty reference. */
     XclExpHyperlinkRef  GetLinkRecord() const;
 
-    /** Returns true, if multiple URLs have been processed. */
-    bool         HasMultipleUrls() const { return mbMultipleUrls; }
-    /** Returns a string containing all processed URLs. */
-    const OUString& GetUrlList() const { return maUrlList; }
-
 private:
     XclExpHyperlinkRef  mxLinkRec;          /// Created HLINK record.
     ScAddress           maScPos;            /// Cell position to set at the HLINK record.
-    OUString            maUrlList;          /// List with all processed URLs.
     bool                mbMultipleUrls;     /// true = Multiple URL fields processed.
 };
 

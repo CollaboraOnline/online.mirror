@@ -203,26 +203,20 @@ void XclExpRoot::InitializeGlobals()
 {
     SetCurrScTab( SCTAB_GLOBAL );
 
-    if( GetBiff() >= EXC_BIFF5 )
-    {
-        mrExpData.mxPalette = new XclExpPalette( GetRoot() );
-        mrExpData.mxFontBfr = new XclExpFontBuffer( GetRoot() );
-        mrExpData.mxNumFmtBfr = new XclExpNumFmtBuffer( GetRoot() );
-        mrExpData.mxXFBfr = new XclExpXFBuffer( GetRoot() );
-        mrExpData.mxGlobLinkMgr = new XclExpLinkManager( GetRoot() );
-        mrExpData.mxNameMgr = new XclExpNameManager( GetRoot() );
-    }
+    mrExpData.mxPalette = new XclExpPalette( GetRoot() );
+    mrExpData.mxFontBfr = new XclExpFontBuffer( GetRoot() );
+    mrExpData.mxNumFmtBfr = new XclExpNumFmtBuffer( GetRoot() );
+    mrExpData.mxXFBfr = new XclExpXFBuffer( GetRoot() );
+    mrExpData.mxGlobLinkMgr = new XclExpLinkManager( GetRoot() );
+    mrExpData.mxNameMgr = new XclExpNameManager( GetRoot() );
 
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        mrExpData.mxSst = new XclExpSst();
-        mrExpData.mxObjMgr = std::make_shared<XclExpObjectManager>( GetRoot() );
-        mrExpData.mxFilterMgr = std::make_shared<XclExpFilterManager>( GetRoot() );
-        mrExpData.mxPTableMgr = std::make_shared<XclExpPivotTableManager>( GetRoot() );
-        // BIFF8: only one link manager for all sheets
-        mrExpData.mxLocLinkMgr = mrExpData.mxGlobLinkMgr;
-        mrExpData.mxDxfs = new XclExpDxfs( GetRoot() );
-    }
+    mrExpData.mxSst = new XclExpSst();
+    mrExpData.mxObjMgr = std::make_shared<XclExpObjectManager>( GetRoot() );
+    mrExpData.mxFilterMgr = std::make_shared<XclExpFilterManager>( GetRoot() );
+    mrExpData.mxPTableMgr = std::make_shared<XclExpPivotTableManager>( GetRoot() );
+    // only one link manager for all sheets
+    mrExpData.mxLocLinkMgr = mrExpData.mxGlobLinkMgr;
+    mrExpData.mxDxfs = new XclExpDxfs( GetRoot() );
 
     if( GetOutput() == EXC_OUTPUT_XML_2007 )
     {
@@ -274,11 +268,6 @@ void XclExpRoot::InitializeGlobals()
 void XclExpRoot::InitializeTable( SCTAB nScTab )
 {
     SetCurrScTab( nScTab );
-    if( GetBiff() == EXC_BIFF5 )
-    {
-        // local link manager per sheet
-        mrExpData.mxLocLinkMgr = new XclExpLinkManager( GetRoot() );
-    }
 }
 
 void XclExpRoot::InitializeSave()

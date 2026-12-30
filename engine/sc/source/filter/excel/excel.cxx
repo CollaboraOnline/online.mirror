@@ -263,7 +263,7 @@ ErrCode ScFormatFilterPluginImpl::ScImportExcel( SfxMedium& rMedium, ScDocument*
 }
 
 static ErrCode lcl_ExportExcelBiff( SfxMedium& rMedium, ScDocument *pDocument,
-        SvStream* pMedStrm, bool bBiff8, rtl_TextEncoding eNach )
+        SvStream* pMedStrm, rtl_TextEncoding eNach )
 {
     uno::Reference< packages::XPackageEncryption > xPackageEncryption;
     cpo::uno::Sequence< beans::NamedValue > aEncryptionData;
@@ -300,39 +300,19 @@ static ErrCode lcl_ExportExcelBiff( SfxMedium& rMedium, ScDocument *pDocument,
     rtl::Reference<SotStorage> xRootStrg = new SotStorage(pMedStrm, false);
     if( xRootStrg->GetError() ) return SCERR_IMPORT_OPEN;
 
-    // create BIFF dependent strings
-    OUString aStrmName, aClipName, aClassName;
-    if( bBiff8 )
-    {
-        aStrmName = EXC_STREAM_WORKBOOK;
-        aClipName = u"Biff8"_ustr;
-        aClassName = u"Microsoft Excel 97-Tabelle"_ustr;
-    }
-    else
-    {
-        aStrmName = EXC_STREAM_BOOK;
-        aClipName = u"Biff5"_ustr;
-        aClassName = u"Microsoft Excel 5.0-Tabelle"_ustr;
-    }
+    const OUString aStrmName = EXC_STREAM_WORKBOOK;
+    const OUString aClipName = u"Biff8"_ustr;
+    const OUString aClassName = u"Microsoft Excel 97-Tabelle"_ustr;
 
-    // open the "Book"/"Workbook" stream
+    // open the "Workbook" stream
     rtl::Reference<SotStorageStream> xStrgStrm = ScfTools::OpenStorageStreamWrite( xRootStrg, aStrmName );
     if( !xStrgStrm.is() || xStrgStrm->GetError() ) return SCERR_IMPORT_OPEN;
 
     xStrgStrm->SetBufferSize( 0x8000 );     // still needed?
 
-    ErrCode eRet = SCERR_IMPORT_UNKNOWN_BIFF;
-    XclExpRootData aExpData( bBiff8 ? EXC_BIFF8 : EXC_BIFF5, rMedium, xRootStrg, *pDocument, eNach );
-    if ( bBiff8 )
-    {
-        ExportBiff8 aFilter( aExpData, *xStrgStrm );
-        eRet = aFilter.Write();
-    }
-    else
-    {
-        ExportBiff5 aFilter( aExpData, *xStrgStrm );
-        eRet = aFilter.Write();
-    }
+    XclExpRootData aExpData( EXC_BIFF8, rMedium, xRootStrg, *pDocument, eNach );
+    ExportBiff8 aFilter( aExpData, *xStrgStrm );
+    ErrCode eRet = aFilter.Write();
 
     if( eRet == SCWARN_IMPORT_RANGE_OVERFLOW )
         eRet = SCWARN_EXPORT_MAXROW;
@@ -408,23 +388,19 @@ static ErrCode lcl_ExportExcelBiff( SfxMedium& rMedium, ScDocument *pDocument,
     return eRet;
 }
 
-ErrCode ScFormatFilterPluginImpl::ScExportExcel5( SfxMedium& rMedium, ScDocument *pDocument,
-    ExportFormatExcel eFormat, rtl_TextEncoding eNach )
+ErrCode ScFormatFilterPluginImpl::ScExportExcel( SfxMedium& rMedium, ScDocument *pDocument,
+    rtl_TextEncoding eNach )
 {
-    if( eFormat != ExpBiff5 && eFormat != ExpBiff8 )
-        return SCERR_IMPORT_NI;
-
     // check the passed Calc document
-    OSL_ENSURE( pDocument, "::ScExportExcel5 - no document" );
+    OSL_ENSURE( pDocument, "::ScExportExcel - no document" );
     if( !pDocument ) return SCERR_IMPORT_INTERNAL;        // should not happen
 
     // check the output stream from medium
     SvStream* pMedStrm = rMedium.GetOutStream();
-    OSL_ENSURE( pMedStrm, "::ScExportExcel5 - medium without output stream" );
+    OSL_ENSURE( pMedStrm, "::ScExportExcel - medium without output stream" );
     if( !pMedStrm ) return SCERR_IMPORT_OPEN;           // should not happen
 
-    ErrCode eRet = lcl_ExportExcelBiff(rMedium, pDocument, pMedStrm, eFormat == ExpBiff8, eNach);
-    return eRet;
+    return lcl_ExportExcelBiff(rMedium, pDocument, pMedStrm, eNach);
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT bool TestImportCalcRTF(SvStream &rStream)

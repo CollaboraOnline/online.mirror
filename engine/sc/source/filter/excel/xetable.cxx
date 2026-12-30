@@ -64,7 +64,7 @@ XclExpStringRec::XclExpStringRec( const XclExpRoot& rRoot, const OUString& rResu
     XclExpRecord( EXC_ID3_STRING ),
     mxResult( XclExpStringHelper::CreateString( rRoot, rResult ) )
 {
-    OSL_ENSURE( (rRoot.GetBiff() <= EXC_BIFF5) || (mxResult->Len() > 0),
+    OSL_ENSURE( mxResult->Len() > 0,
         "XclExpStringRec::XclExpStringRec - empty result not allowed in BIFF8+" );
     SetRecSize( mxResult->GetSize() );
 }
@@ -623,7 +623,6 @@ void XclExpSingleCellBase::ConvertXFIndexes( const XclExpRoot& rRoot )
 
 void XclExpSingleCellBase::Save( XclExpStream& rStrm )
 {
-    OSL_ENSURE_BIFF( rStrm.GetRoot().GetBiff() >= EXC_BIFF3 );
     AddRecSize( mnContSize );
     XclExpCellBase::Save( rStrm );
 }
@@ -740,9 +739,8 @@ XclExpLabelCell::XclExpLabelCell(
         const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId, const OUString& rStr ) :
     XclExpSingleCellBase( EXC_ID3_LABEL, 0, rXclPos, nForcedXFId )
 {
-    sal_uInt16 nMaxLen = (rRoot.GetBiff() == EXC_BIFF8) ? EXC_STR_MAXLEN : EXC_LABEL_MAXLEN;
     XclExpStringRef xText = XclExpStringHelper::CreateCellString(
-        rRoot, rStr, pPattern, XclStrFlags::NONE, nMaxLen);
+        rRoot, rStr, pPattern, XclStrFlags::NONE, EXC_STR_MAXLEN);
     Init( rRoot, pPattern, xText );
 }
 
@@ -752,15 +750,13 @@ XclExpLabelCell::XclExpLabelCell(
         const EditTextObject* pEditText, XclExpHyperlinkHelper& rLinkHelper ) :
     XclExpSingleCellBase( EXC_ID3_LABEL, 0, rXclPos, nForcedXFId )
 {
-    sal_uInt16 nMaxLen = (rRoot.GetBiff() == EXC_BIFF8) ? EXC_STR_MAXLEN : EXC_LABEL_MAXLEN;
-
     XclExpStringRef xText;
     if (pEditText)
         xText = XclExpStringHelper::CreateCellString(
-            rRoot, *pEditText, pPattern, rLinkHelper, XclStrFlags::NONE, nMaxLen);
+            rRoot, *pEditText, pPattern, rLinkHelper, XclStrFlags::NONE, EXC_STR_MAXLEN);
     else
         xText = XclExpStringHelper::CreateCellString(
-            rRoot, OUString(), pPattern, XclStrFlags::NONE, nMaxLen);
+            rRoot, OUString(), pPattern, XclStrFlags::NONE, EXC_STR_MAXLEN);
 
     Init( rRoot, pPattern, xText );
 }
@@ -774,17 +770,15 @@ void XclExpLabelCell::Init( const XclExpRoot& rRoot,
         const ScPatternAttr* pPattern, XclExpStringRef const & xText )
 {
     OSL_ENSURE( xText && xText->Len(), "XclExpLabelCell::XclExpLabelCell - empty string passed" );
-    mxText = xText;
-    mnSstIndex = 0;
 
-    const XclFormatRunVec& rFormats = mxText->GetFormats();
+    const XclFormatRunVec& rFormats = xText->GetFormats();
     // remove formatting of the leading run if the entire string
     // is equally formatted
     sal_uInt16 nXclFont = EXC_FONT_NOTFOUND;
     if( rFormats.size() == 1 )
-        nXclFont = mxText->RemoveLeadingFont();
+        nXclFont = xText->RemoveLeadingFont();
     else
-        nXclFont = mxText->GetLeadingFont();
+        nXclFont = xText->GetLeadingFont();
 
     // create cell format
     if( GetXFId() == EXC_XFID_NOTFOUND )
@@ -793,7 +787,7 @@ void XclExpLabelCell::Init( const XclExpRoot& rRoot,
 
         // Buggy Excel behaviour - newlines are ignored unless wrap-text is enabled,
         // so always force text-wrapping (unless it was imported that way and not modified).
-        bool bForceLineBreak = mxText->HasNewline() && !mxText->IsSingleLineForMultipleParagraphs();
+        bool bForceLineBreak = xText->HasNewline() && !xText->IsSingleLineForMultipleParagraphs();
         SetXFId(rRoot.GetXFBuffer().InsertWithFont(
             pPattern, ApiScriptType::WEAK, nXclFont, bForceLineBreak));
     }
@@ -801,37 +795,13 @@ void XclExpLabelCell::Init( const XclExpRoot& rRoot,
     // get auto-wrap attribute from cell format
     const XclExpXF* pXF = rRoot.GetXFBuffer().GetXFById( GetXFId() );
     const bool bLineBreak = pXF && pXF->GetAlignmentData().mbLineBreak;
-    // cache this before the cell string may be released below
     mbMultiLine = bLineBreak || xText->HasNewline();
 
-    // initialize the record contents
-    switch( rRoot.GetBiff() )
-    {
-        case EXC_BIFF5:
-            // BIFF5-BIFF7: create a LABEL or RSTRING record
-            OSL_ENSURE( mxText->Len() <= EXC_LABEL_MAXLEN, "XclExpLabelCell::XclExpLabelCell - string too long" );
-            SetContSize( mxText->GetSize() );
-            // formatted string is exported in an RSTRING record
-            if( mxText->IsRich() )
-            {
-                OSL_ENSURE( mxText->GetFormatsCount() <= EXC_LABEL_MAXLEN, "XclExpLabelCell::WriteContents - too many formats" );
-                mxText->LimitFormatCount( EXC_LABEL_MAXLEN );
-                SetRecId( EXC_ID_RSTRING );
-                SetContSize( GetContSize() + 1 + 2 * mxText->GetFormatsCount() );
-            }
-        break;
-        case EXC_BIFF8:
-            // BIFF8+: create a LABELSST record
-            mnSstIndex = rRoot.GetSst().Insert( xText );
-            // The SST owns the string if it is unique. Duplicates are discarded
-            // by the SST, so release our reference to avoid keeping a copy of
-            // every cell text alive. Only the SST index is needed from now on.
-            mxText.reset();
-            SetRecId( EXC_ID_LABELSST );
-            SetContSize( 4 );
-        break;
-        default:    DBG_ERROR_BIFF();
-    }
+    // create a LABELSST record. The SST owns the string if it is unique;
+    // duplicates are discarded there, so only the index is kept.
+    mnSstIndex = rRoot.GetSst().Insert( xText );
+    SetRecId( EXC_ID_LABELSST );
+    SetContSize( 4 );
 }
 
 void XclExpLabelCell::SaveXml( XclExpXmlStream& rStrm )
@@ -851,21 +821,7 @@ void XclExpLabelCell::SaveXml( XclExpXmlStream& rStrm )
 
 void XclExpLabelCell::WriteContents( XclExpStream& rStrm )
 {
-    switch( rStrm.GetRoot().GetBiff() )
-    {
-        case EXC_BIFF5:
-            rStrm << *mxText;
-            if( mxText->IsRich() )
-            {
-                rStrm << static_cast< sal_uInt8 >( mxText->GetFormatsCount() );
-                mxText->WriteFormats( rStrm );
-            }
-        break;
-        case EXC_BIFF8:
-            rStrm << mnSstIndex;
-        break;
-        default:    DBG_ERROR_BIFF();
-    }
+    rStrm << mnSstIndex;
 }
 
 XclExpFormulaCell::XclExpFormulaCell(
@@ -1268,13 +1224,13 @@ void XclExpFormulaCell::WriteContents( XclExpStream& rStrm )
             case SvNumFormatType::TEXT:
                 {
                     OUString aResult = mrScFmlaCell.GetString().getString();
-                    if( !aResult.isEmpty() || (rStrm.GetRoot().GetBiff() <= EXC_BIFF5) )
+                    if( !aResult.isEmpty() )
                     {
                         rStrm << EXC_FORMULA_RES_STRING;
                         mxStringRec = new XclExpStringRec( rStrm.GetRoot(), aResult );
                     }
                     else
-                        rStrm << EXC_FORMULA_RES_EMPTY;     // BIFF8 only
+                        rStrm << EXC_FORMULA_RES_EMPTY;
                     rStrm << sal_uInt8( 0 ) << sal_uInt32( 0 ) << sal_uInt16( 0xFFFF );
                 }
                 break;
@@ -1333,7 +1289,6 @@ void XclExpMultiCellBase::ConvertXFIndexes( const XclExpRoot& rRoot )
 
 void XclExpMultiCellBase::Save( XclExpStream& rStrm )
 {
-    OSL_ENSURE_BIFF( rStrm.GetRoot().GetBiff() >= EXC_BIFF3 );
 
     XclExpMultiXFIdDeq::const_iterator aEnd = maXFIds.end();
     XclExpMultiXFIdDeq::const_iterator aRangeBeg = maXFIds.begin();
@@ -1722,15 +1677,7 @@ XclExpDimensions::XclExpDimensions( const XclExpRoot& rRoot ) :
     mnFirstUsedXclCol( 0 ),
     mnFirstFreeXclCol( 0 )
 {
-    switch( rRoot.GetBiff() )
-    {
-        case EXC_BIFF2: SetRecHeader( EXC_ID2_DIMENSIONS, 8 );  break;
-        case EXC_BIFF3:
-        case EXC_BIFF4:
-        case EXC_BIFF5: SetRecHeader( EXC_ID3_DIMENSIONS, 10 ); break;
-        case EXC_BIFF8: SetRecHeader( EXC_ID3_DIMENSIONS, 14 ); break;
-        default:        DBG_ERROR_BIFF();
-    }
+    SetRecHeader( EXC_ID3_DIMENSIONS, 14 );
 }
 
 void XclExpDimensions::SetDimensions(
@@ -1765,14 +1712,9 @@ void XclExpDimensions::SaveXml( XclExpXmlStream& rStrm )
 
 void XclExpDimensions::WriteBody( XclExpStream& rStrm )
 {
-    XclBiff eBiff = rStrm.GetRoot().GetBiff();
-    if( eBiff == EXC_BIFF8 )
-        rStrm << mnFirstUsedXclRow << mnFirstFreeXclRow;
-    else
-        rStrm << static_cast< sal_uInt16 >( mnFirstUsedXclRow ) << static_cast< sal_uInt16 >( mnFirstFreeXclRow );
-    rStrm << mnFirstUsedXclCol << mnFirstFreeXclCol;
-    if( eBiff >= EXC_BIFF3 )
-        rStrm << sal_uInt16( 0 );
+    rStrm << mnFirstUsedXclRow << mnFirstFreeXclRow
+          << mnFirstUsedXclCol << mnFirstFreeXclCol
+          << sal_uInt16( 0 );
 }
 
 namespace {
@@ -2148,7 +2090,6 @@ void XclExpDefrowheight::SetDefaultData( const XclExpDefaultRowData& rDefData )
 
 void XclExpDefrowheight::WriteBody( XclExpStream& rStrm )
 {
-    OSL_ENSURE_BIFF( rStrm.GetRoot().GetBiff() >= EXC_BIFF3 );
     rStrm << maDefData.mnFlags << maDefData.mnHeight;
 }
 
@@ -3160,8 +3101,6 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
                 }
             }
 
-            OUString aAddNoteText;    // additional text to be appended to a note
-
             switch (rScCell.getType())
             {
                 case CELLTYPE_VALUE:
@@ -3231,9 +3170,6 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
                     // add a single created HLINK record to the record list
                     if( aLinkHelper.HasLinkRecord() )
                         mxHyperlinkList->AppendRecord( aLinkHelper.GetLinkRecord() );
-                    // add list of multiple URLs to the additional cell note text
-                    if( aLinkHelper.HasMultipleUrls() )
-                        aAddNoteText = ScGlobal::addToken( aAddNoteText, aLinkHelper.GetUrlList(), '\n', 2 );
                 }
                 break;
 
@@ -3312,9 +3248,6 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
                     maRowBfr.AppendCell( aSplitCells[ nSplit ], bIsMergedBase && nSplit == 0 );
                 xCell = aSplitCells.front();
             }
-
-            if ( !aAddNoteText.isEmpty()  )
-                mxNoteList->AppendNewRecord( new XclExpNote( GetRoot(), aScPos, nullptr, aAddNoteText ) );
 
             // other sheet contents
             if( pPattern )

@@ -11,6 +11,8 @@
 
 #include "helper/debughelper.hxx"
 #include <com/sun/star/beans/XPropertySet.hpp>
+#include <com/sun/star/frame/XStorable.hpp>
+#include <com/sun/star/io/IOException.hpp>
 #include <com/sun/star/sheet/XSpreadsheetDocument.hpp>
 
 #include "helper/qahelper.hxx"
@@ -73,6 +75,17 @@ CPPUNIT_TEST_FIXTURE(ScExportTest, testExport)
     pDoc = getScDoc();
     double aVal = pDoc->GetValue(0, 0, 0);
     ASSERT_DOUBLES_EQUAL(1.0, aVal);
+}
+
+CPPUNIT_TEST_FIXTURE(ScExportTest, testStoreBiff5Fails)
+{
+    // Saving a document loaded from an Excel 5.0/95 file must fail cleanly; it used
+    // to crash when the BIFF5 export filter tried to write a BIFF8-only record.
+    createTempCopy(u"xls/shared-formula/biff5.xls");
+    loadFromURL(maTempFile.GetURL());
+
+    uno::Reference<frame::XStorable> xStorable(mxComponent, uno::UNO_QUERY_THROW);
+    CPPUNIT_ASSERT_THROW(xStorable->store(), io::IOException);
 }
 
 CPPUNIT_TEST_FIXTURE(ScExportTest, testDefaultFontHeight)

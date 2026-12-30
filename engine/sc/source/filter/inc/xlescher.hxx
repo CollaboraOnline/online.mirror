@@ -37,7 +37,6 @@ namespace com::sun::star {
 
 const sal_uInt16 EXC_ID_NOTE                = 0x001C;
 const sal_uInt16 EXC_NOTE_VISIBLE           = 0x0002;
-const sal_uInt16 EXC_NOTE5_MAXLEN           = 2048;
 
 // (0x005D) OBJ ---------------------------------------------------------------
 

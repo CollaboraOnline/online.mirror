@@ -461,7 +461,6 @@ private:
     XclExpCompDataRef   mxData;         /// Working data for current formula.
     std::vector< XclExpCompDataRef >
                         maDataStack;   /// Stack for working data, when compiler is called recursively.
-    const XclBiff       meBiff;         /// Cached BIFF version to save GetBiff() calls.
     const SCCOL         mnMaxAbsCol;    /// Maximum column index.
     const SCROW         mnMaxAbsRow;    /// Maximum row index.
     const SCCOL         mnMaxScCol;     /// Maximum column index in Calc itself.
@@ -473,7 +472,6 @@ private:
 XclExpFmlaCompImpl::XclExpFmlaCompImpl( const XclExpRoot& rRoot ) :
     XclExpRoot( rRoot ),
     maFuncProv( rRoot ),
-    meBiff( rRoot.GetBiff() ),
     mnMaxAbsCol( rRoot.GetXclMaxPos().Col() ),
     mnMaxAbsRow( rRoot.GetXclMaxPos().Row() ),
     mnMaxScCol( rRoot.GetScMaxPos().Col() ),
@@ -1337,13 +1335,13 @@ void XclExpFmlaCompImpl::ProcessMatrix( const XclExpScToken& rTokData )
 
         // create the tArray token
         AppendOperandTokenId( GetTokenId( EXC_TOKID_ARRAY, EXC_TOKCLASS_ARR ), rTokData.mnSpaces );
-        Append( static_cast< sal_uInt8 >( (meBiff == EXC_BIFF8) ? (nCols - 1) : nCols ) );
-        Append( static_cast< sal_uInt16 >( (meBiff == EXC_BIFF8) ? (nRows - 1) : nRows ) );
+        Append( static_cast< sal_uInt8 >( nCols - 1 ) );
+        Append( static_cast< sal_uInt16 >( nRows - 1 ) );
         Append( static_cast< sal_uInt32 >( 0 ) );
 
         // create the extended data containing the array values
-        AppendExt( static_cast< sal_uInt8 >( (meBiff == EXC_BIFF8) ? (nCols - 1) : nCols ) );
-        AppendExt( static_cast< sal_uInt16 >( (meBiff == EXC_BIFF8) ? (nRows - 1) : nRows ) );
+        AppendExt( static_cast< sal_uInt8 >( nCols - 1 ) );
+        AppendExt( static_cast< sal_uInt16 >( nRows - 1 ) );
         for( SCSIZE nScRow = 0; nScRow < nScRows; ++nScRow )
         {
             for( SCSIZE nScCol = 0; nScCol < nScCols; ++nScCol )
@@ -1946,16 +1944,13 @@ void XclExpFmlaCompImpl::ConvertRefData(
     // flags for relative column and row
     if( bNatLangRef )
     {
-        OSL_ENSURE( meBiff == EXC_BIFF8, "XclExpFmlaCompImpl::ConvertRefData - NLRs only for BIFF8" );
         // Calc does not support absolute reference mode in natural language references
         ::set_flag( rXclPos.mnCol, EXC_TOK_NLR_REL );
     }
     else
     {
-        sal_uInt16 rnRelRow = rXclPos.mnRow;
-        sal_uInt16& rnRelField = (meBiff <= EXC_BIFF5) ? rnRelRow : rXclPos.mnCol;
-        ::set_flag( rnRelField, EXC_TOK_REF_COLREL, rRefData.IsColRel() );
-        ::set_flag( rnRelField, EXC_TOK_REF_ROWREL, rRefData.IsRowRel() );
+        ::set_flag( rXclPos.mnCol, EXC_TOK_REF_COLREL, rRefData.IsColRel() );
+        ::set_flag( rXclPos.mnCol, EXC_TOK_REF_ROWREL, rRefData.IsRowRel() );
     }
 }
 
@@ -1982,7 +1977,7 @@ XclExpRefLogEntry* XclExpFmlaCompImpl::GetNewRefLogEntry()
 void XclExpFmlaCompImpl::ProcessCellRef( const XclExpScToken& rTokData )
 {
     // get the Excel address components, adjust internal data in aRefData
-    bool bNatLangRef = (meBiff == EXC_BIFF8) && mxData->mpScBasePos && (rTokData.GetOpCode() == ocColRowName);
+    bool bNatLangRef = mxData->mpScBasePos && (rTokData.GetOpCode() == ocColRowName);
     ScSingleRefData aRefData = static_cast<const ScSingleRefToken*>(rTokData.mpScToken)->GetSingleRef();
     XclAddress aXclPos( ScAddress::UNINITIALIZED );
     ConvertRefData( aRefData, aXclPos, bNatLangRef, false, false );
@@ -2021,12 +2016,6 @@ void XclExpFmlaCompImpl::ProcessCellRef( const XclExpScToken& rTokData )
             sal_uInt8 nBaseId = lclIsRefDel2D( aRefData ) ? EXC_TOKID_REFERR3D : EXC_TOKID_REF3D;
             AppendOperandTokenId( GetTokenId( nBaseId, EXC_TOKCLASS_REF ), rTokData.mnSpaces );
             Append( nExtSheet );
-            if( meBiff <= EXC_BIFF5 )
-            {
-                Append( 0, 8 );
-                Append( nXclTab );
-                Append( nXclTab );
-            }
             AppendAddress( aXclPos );
         }
         else
@@ -2067,12 +2056,6 @@ void XclExpFmlaCompImpl::ProcessRangeRef( const XclExpScToken& rTokData )
         sal_uInt8 nBaseId = lclIsRefDel2D( aRefData ) ? EXC_TOKID_AREAERR3D : EXC_TOKID_AREA3D;
         AppendOperandTokenId( GetTokenId( nBaseId, EXC_TOKCLASS_REF ), rTokData.mnSpaces );
         Append( nExtSheet );
-        if( meBiff <= EXC_BIFF5 )
-        {
-            Append( 0, 8 );
-            Append( nFirstXclTab );
-            Append( nLastXclTab );
-        }
         AppendRange( aXclRange );
     }
     else
@@ -2113,12 +2096,6 @@ void XclExpFmlaCompImpl::ProcessExternalCellRef( const XclExpScToken& rTokData )
         sal_uInt8 nBaseId = lclIsRefDel2D( aRefData ) ? EXC_TOKID_REFERR3D : EXC_TOKID_REF3D;
         AppendOperandTokenId( GetTokenId( nBaseId, EXC_TOKCLASS_REF ), rTokData.mnSpaces );
         Append( nExtSheet );
-        if( meBiff <= EXC_BIFF5 )
-        {
-            Append( 0, 8 );
-            Append( nFirstSBTab );
-            Append( nLastSBTab );
-        }
         AppendAddress( aXclPos );
     }
     else
@@ -2153,12 +2130,6 @@ void XclExpFmlaCompImpl::ProcessExternalRangeRef( const XclExpScToken& rTokData 
         sal_uInt8 nBaseId = lclIsRefDel2D( aRefData ) ? EXC_TOKID_AREAERR3D : EXC_TOKID_AREA3D;
         AppendOperandTokenId( GetTokenId( nBaseId, EXC_TOKCLASS_REF ), rTokData.mnSpaces );
         Append( nExtSheet );
-        if( meBiff <= EXC_BIFF5 )
-        {
-            Append( 0, 8 );
-            Append( nFirstSBTab );
-            Append( nLastSBTab );
-        }
         AppendRange( aXclRange );
     }
     else
@@ -2350,26 +2321,15 @@ void XclExpFmlaCompImpl::Append( const OUString& rString )
 void XclExpFmlaCompImpl::AppendAddress( const XclAddress& rXclPos )
 {
     Append( static_cast<sal_uInt16>(rXclPos.mnRow) );
-    if( meBiff <= EXC_BIFF5 )
-        Append( static_cast< sal_uInt8 >( rXclPos.mnCol ) );
-    else
-        Append( rXclPos.mnCol );
+    Append( rXclPos.mnCol );
 }
 
 void XclExpFmlaCompImpl::AppendRange( const XclRange& rXclRange )
 {
     Append( static_cast<sal_uInt16>(rXclRange.maFirst.mnRow) );
     Append( static_cast<sal_uInt16>(rXclRange.maLast.mnRow) );
-    if( meBiff <= EXC_BIFF5 )
-    {
-        Append( static_cast< sal_uInt8 >( rXclRange.maFirst.mnCol ) );
-        Append( static_cast< sal_uInt8 >( rXclRange.maLast.mnCol ) );
-    }
-    else
-    {
-        Append( rXclRange.maFirst.mnCol );
-        Append( rXclRange.maLast.mnCol );
-    }
+    Append( rXclRange.maFirst.mnCol );
+    Append( rXclRange.maLast.mnCol );
 }
 
 void XclExpFmlaCompImpl::AppendSpaceToken( sal_uInt8 nType, sal_uInt8 nCount )
@@ -2425,7 +2385,7 @@ void XclExpFmlaCompImpl::AppendNameToken( sal_uInt16 nNameIdx, sal_uInt8 nSpaces
     {
         AppendOperandTokenId( GetTokenId( EXC_TOKID_NAME, EXC_TOKCLASS_REF ), nSpaces );
         Append( nNameIdx );
-        Append( 0, (meBiff <= EXC_BIFF5) ? 12 : 2 );
+        Append( 0, 2 );
     }
     else
         AppendErrorToken( EXC_ERR_NAME );
@@ -2441,10 +2401,8 @@ void XclExpFmlaCompImpl::AppendNameXToken( sal_uInt16 nExtSheet, sal_uInt16 nExt
 {
     AppendOperandTokenId( GetTokenId( EXC_TOKID_NAMEX, EXC_TOKCLASS_REF ), nSpaces );
     Append( nExtSheet );
-    if( meBiff <= EXC_BIFF5 )
-        Append( 0, 8 );
     Append( nExtName );
-    Append( 0, (meBiff <= EXC_BIFF5) ? 12 : 2 );
+    Append( 0, 2 );
 }
 
 void XclExpFmlaCompImpl::AppendMacroCallToken( const XclExpExtFuncData& rExtFuncData )
@@ -2634,7 +2592,7 @@ void XclExpFmlaCompImpl::AppendExt( double fData )
 
 void XclExpFmlaCompImpl::AppendExt( const OUString& rString )
 {
-    lclAppend( mxData->maExtDataVec, GetRoot(), rString, (meBiff == EXC_BIFF8) ? XclStrFlags::NONE : XclStrFlags::EightBitLength );
+    lclAppend( mxData->maExtDataVec, GetRoot(), rString, XclStrFlags::NONE );
 }
 
 namespace {

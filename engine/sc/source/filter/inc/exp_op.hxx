@@ -37,7 +37,7 @@ public:
     virtual ErrCode     Write() = 0;
 };
 
-class ExportBiff5 : public ExportTyp, protected XclExpRoot
+class ExportBiff8 final : public ExportTyp, protected XclExpRoot
 {
 private:
     std::unique_ptr<ExcDocument>
@@ -47,16 +47,9 @@ protected:
     RootData*           pExcRoot;
 
 public:
-                        ExportBiff5( XclExpRootData& rExpData, SvStream& rStrm );
-    virtual             ~ExportBiff5() override;
-    ErrCode             Write() override;
-};
-
-class ExportBiff8 final : public ExportBiff5
-{
-public:
                         ExportBiff8( XclExpRootData& rExpData, SvStream& rStrm );
     virtual             ~ExportBiff8() override;
+    ErrCode             Write() override;
 };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

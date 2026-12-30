@@ -63,17 +63,6 @@ public:
     virtual std::size_t     GetLen() const override;
 };
 
-//--------------------------------------------------------- class ExcDummyRec -
-
-class ExcDummyRec : public ExcRecord
-{
-protected:
-public:
-    virtual void            Save( XclExpStream& rStrm ) override;
-    virtual sal_uInt16          GetNum() const override;
-    virtual const sal_uInt8*        GetData() const = 0;    // byte data must contain header and body
-};
-
 //------------------------------------------------------- class ExcBoolRecord -
 // stores bool as 16bit val ( 0x0000 | 0x0001 )
 
@@ -105,34 +94,6 @@ public:
                             ExcBof_Base();
 };
 
-//-------------------------------------------------------------- class ExcBof -
-// Header Record for WORKSHEETS
-
-class ExcBof final : public ExcBof_Base
-{
-private:
-    virtual void            SaveCont( XclExpStream& rStrm ) override;
-public:
-                            ExcBof();
-
-    virtual sal_uInt16          GetNum() const override;
-    virtual std::size_t     GetLen() const override;
-};
-
-//------------------------------------------------------------- class ExcBofW -
-// Header Record for WORKBOOKS
-
-class ExcBofW final : public ExcBof_Base
-{
-private:
-    virtual void            SaveCont( XclExpStream& rStrm ) override;
-public:
-                            ExcBofW();
-
-    virtual sal_uInt16          GetNum() const override;
-    virtual std::size_t     GetLen() const override;
-};
-
 //-------------------------------------------------------------- class ExcEof -
 
 class ExcEof final : public ExcRecord
@@ -141,19 +102,6 @@ private:
 public:
     virtual sal_uInt16          GetNum() const override;
     virtual std::size_t     GetLen() const override;
-};
-
-//--------------------------------------------------------- class ExcDummy_00 -
-// INTERFACEHDR to FNGROUPCOUNT (see excrecds.cxx)
-
-class ExcDummy_00 final : public ExcDummyRec
-{
-private:
-    static const sal_uInt8      pMyData[];
-    static const std::size_t   nMyLen;
-public:
-    virtual std::size_t        GetLen() const override;
-    virtual const sal_uInt8*        GetData() const override;
 };
 
 // EXC_ID_WINDOWPROTECTION
@@ -193,29 +141,6 @@ private:
     sal_uInt16  mnHash;
 };
 
-//-------------------------------------------------------- class ExcDummy_04x -
-// PASSWORD to BOOKBOOL (see excrecds.cxx), no 1904
-
-class ExcDummy_040 final : public ExcDummyRec
-{
-private:
-    static const sal_uInt8      pMyData[];
-    static const std::size_t   nMyLen;
-public:
-    virtual std::size_t        GetLen() const override;
-    virtual const sal_uInt8*        GetData() const override;
-};
-
-class ExcDummy_041 final : public ExcDummyRec
-{
-private:
-    static const sal_uInt8     pMyData[];
-    static const std::size_t   nMyLen;
-public:
-    virtual std::size_t        GetLen() const override;
-    virtual const sal_uInt8*   GetData() const override;
-};
-
 //------------------------------------------------------------- class Exc1904 -
 
 class Exc1904 final : public ExcBoolRecord
@@ -246,31 +171,6 @@ public:
     void                    UpdateStreamPos( XclExpStream& rStrm );
 
     virtual sal_uInt16          GetNum() const override;
-};
-
-class ExcBundlesheet final : public ExcBundlesheetBase
-{
-private:
-    OString            aName;
-
-    virtual void            SaveCont( XclExpStream& rStrm ) override;
-
-public:
-                            ExcBundlesheet( const RootData& rRootData, SCTAB nTab );
-    virtual std::size_t     GetLen() const override;
-};
-
-//--------------------------------------------------------- class ExcDummy_02 -
-// sheet dummies: CALCMODE to SETUP
-
-class ExcDummy_02a final : public ExcDummyRec
-{
-private:
-    static const sal_uInt8      pMyData[];
-    static const std::size_t   nMyLen;
-public:
-    virtual std::size_t        GetLen() const override;
-    virtual const sal_uInt8*        GetData() const override;
 };
 
 /** This record contains the Windows country IDs for the UI and document language. */

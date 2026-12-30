@@ -389,10 +389,7 @@ void ExcTable::FillAsHeaderBinary( ExcBoundsheetList& rBoundsheetList )
     ScDocument& rDoc = GetDoc();
     XclExpTabInfo& rTabInfo = GetTabInfo();
 
-    if ( GetBiff() <= EXC_BIFF5 )
-        Add( new ExcBofW );
-    else
-        Add( new ExcBofW8 );
+    Add( new ExcBofW8 );
 
     sal_uInt16  nExcTabCount    = rTabInfo.GetXclTabCount();
     sal_uInt16  nCodenames      = static_cast< sal_uInt16 >( GetExtDocOptions().GetCodeNameCount() );
@@ -404,93 +401,54 @@ void ExcTable::FillAsHeaderBinary( ExcBoundsheetList& rBoundsheetList )
     if( (nWriteProtHash > 0) || bRecommendReadOnly )
         Add( new XclExpEmptyRecord( EXC_ID_WRITEPROT ) );
 
-    // TODO: correct codepage for BIFF5?
-    sal_uInt16 nCodePage = XclTools::GetXclCodePage( (GetBiff() <= EXC_BIFF5) ? RTL_TEXTENCODING_MS_1252 : RTL_TEXTENCODING_UNICODE );
+    sal_uInt16 nCodePage = XclTools::GetXclCodePage( RTL_TEXTENCODING_UNICODE );
 
-    if( GetBiff() <= EXC_BIFF5 )
-    {
-        Add( new XclExpEmptyRecord( EXC_ID_INTERFACEHDR ) );
-        Add( new XclExpUInt16Record( EXC_ID_MMS, 0 ) );
-        Add( new XclExpEmptyRecord( EXC_ID_TOOLBARHDR ) );
-        Add( new XclExpEmptyRecord( EXC_ID_TOOLBAREND ) );
-        Add( new XclExpEmptyRecord( EXC_ID_INTERFACEEND ) );
-        Add( new ExcDummy_00 );
-    }
-    else
-    {
-        if( IsDocumentEncrypted() )
-            Add( new XclExpFileEncryption( GetRoot() ) );
-        Add( new XclExpInterfaceHdr( nCodePage ) );
-        Add( new XclExpUInt16Record( EXC_ID_MMS, 0 ) );
-        Add( new XclExpInterfaceEnd );
-        Add( new XclExpWriteAccess );
-    }
+    if( IsDocumentEncrypted() )
+        Add( new XclExpFileEncryption( GetRoot() ) );
+    Add( new XclExpInterfaceHdr( nCodePage ) );
+    Add( new XclExpUInt16Record( EXC_ID_MMS, 0 ) );
+    Add( new XclExpInterfaceEnd );
+    Add( new XclExpWriteAccess );
 
     Add( new XclExpFileSharing( GetRoot(), nWriteProtHash, bRecommendReadOnly ) );
     Add( new XclExpUInt16Record( EXC_ID_CODEPAGE, nCodePage ) );
 
-    if( GetBiff() == EXC_BIFF8 )
+    Add( new XclExpBoolRecord( EXC_ID_DSF, false ) );
+    Add( new XclExpEmptyRecord( EXC_ID_XL9FILE ) );
+    rR.pTabId = new XclExpChTrTabId( std::max( nExcTabCount, nCodenames ) );
+    Add( rR.pTabId );
+    if( HasVbaStorage() )
     {
-        Add( new XclExpBoolRecord( EXC_ID_DSF, false ) );
-        Add( new XclExpEmptyRecord( EXC_ID_XL9FILE ) );
-        rR.pTabId = new XclExpChTrTabId( std::max( nExcTabCount, nCodenames ) );
-        Add( rR.pTabId );
-        if( HasVbaStorage() )
-        {
-            Add( new XclObproj );
-            const OUString& rCodeName = GetExtDocOptions().GetDocSettings().maGlobCodeName;
-            if( !rCodeName.isEmpty() )
-                Add( new XclCodename( rCodeName ) );
-        }
+        Add( new XclObproj );
+        const OUString& rCodeName = GetExtDocOptions().GetDocSettings().maGlobCodeName;
+        if( !rCodeName.isEmpty() )
+            Add( new XclCodename( rCodeName ) );
     }
 
     Add( new XclExpUInt16Record( EXC_ID_FNGROUPCOUNT, 14 ) );
 
-    if ( GetBiff() <= EXC_BIFF5 )
-    {
-        // global link table: EXTERNCOUNT, EXTERNSHEET, NAME
-        aRecList.AppendRecord( CreateRecord( EXC_ID_EXTERNSHEET ) );
-        aRecList.AppendRecord( CreateRecord( EXC_ID_NAME ) );
-    }
-
     // document protection options
     lcl_AddWorkbookProtection( aRecList, *this );
 
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        Add( new XclExpProt4Rev );
-        Add( new XclExpProt4RevPass );
-    }
+    Add( new XclExpProt4Rev );
+    Add( new XclExpProt4RevPass );
 
     lcl_AddBookviews( aRecList, *this );
 
     Add( new XclExpXmlStartSingleElementRecord( XML_workbookPr ) );
-    if ( GetBiff() == EXC_BIFF8 && GetOutput() != EXC_OUTPUT_BINARY )
+    if ( GetOutput() != EXC_OUTPUT_BINARY )
     {
         Add( new XclExpBoolRecord(0x0040, false, XML_backupFile ) );    // BACKUP
         Add( new XclExpBoolRecord(0x008D, false, XML_showObjects ) );   // HIDEOBJ
     }
 
-    if ( GetBiff() == EXC_BIFF8 )
-    {
-        Add( new XclExpBoolRecord(0x0040, false) ); // BACKUP
-        Add( new XclExpBoolRecord(0x008D, false) ); // HIDEOBJ
-    }
+    Add( new XclExpBoolRecord(0x0040, false) ); // BACKUP
+    Add( new XclExpBoolRecord(0x008D, false) ); // HIDEOBJ
 
-    if( GetBiff() <= EXC_BIFF5 )
-    {
-        Add( new ExcDummy_040 );
-        Add( new Exc1904( rDoc ) );
-        Add( new ExcDummy_041 );
-    }
-    else
-    {
-        // BIFF8
-        Add( new Exc1904( rDoc ) );
-        Add( new XclExpBoolRecord( 0x000E, !rDoc.GetDocOptions().IsCalcAsShown() ) );
-        Add( new XclExpBoolRecord(0x01B7, false) ); // REFRESHALL
-        Add( new XclExpBoolRecord(0x00DA, false) ); // BOOKBOOL
-    }
+    Add( new Exc1904( rDoc ) );
+    Add( new XclExpBoolRecord( 0x000E, !rDoc.GetDocOptions().IsCalcAsShown() ) );
+    Add( new XclExpBoolRecord(0x01B7, false) ); // REFRESHALL
+    Add( new XclExpBoolRecord(0x00DA, false) ); // BOOKBOOL
 
     // Formatting: FONT, FORMAT, XF, STYLE, PALETTE
     aRecList.AppendRecord( CreateRecord( EXC_ID_FONTLIST ) );
@@ -500,67 +458,54 @@ void ExcTable::FillAsHeaderBinary( ExcBoundsheetList& rBoundsheetList )
 
     SCTAB   nC;
     SCTAB  nScTabCount     = rTabInfo.GetScTabCount();
-    if( GetBiff() <= EXC_BIFF5 )
+
+    // Pivot Cache
+    GetPivotTableManager().CreatePivotTables();
+    aRecList.AppendRecord( GetPivotTableManager().CreatePivotCachesRecord() );
+
+    // Change tracking
+    if( rDoc.GetChangeTrack() )
     {
-        // Bundlesheet
-        for( nC = 0 ; nC < nScTabCount ; nC++ )
-            if( rTabInfo.IsExportTab( nC ) )
-            {
-                ExcBoundsheetList::RecordRefType xBoundsheet = new ExcBundlesheet( rR, nC );
-                aRecList.AppendRecord( xBoundsheet );
-                rBoundsheetList.AppendRecord( xBoundsheet );
-            }
+        rR.pUserBViewList = new XclExpUserBViewList( *rDoc.GetChangeTrack() );
+        Add( rR.pUserBViewList );
     }
-    else
-    {
-        // Pivot Cache
-        GetPivotTableManager().CreatePivotTables();
-        aRecList.AppendRecord( GetPivotTableManager().CreatePivotCachesRecord() );
 
-        // Change tracking
-        if( rDoc.GetChangeTrack() )
+    // Natural Language Formulas Flag
+    aRecList.AppendNewRecord( new XclExpBoolRecord( EXC_ID_USESELFS, GetDoc().GetDocOptions().IsLookUpColRowNames() ) );
+
+    // Bundlesheet
+    for( nC = 0 ; nC < nScTabCount ; nC++ )
+        if( rTabInfo.IsExportTab( nC ) )
         {
-            rR.pUserBViewList = new XclExpUserBViewList( *rDoc.GetChangeTrack() );
-            Add( rR.pUserBViewList );
-        }
-
-        // Natural Language Formulas Flag
-        aRecList.AppendNewRecord( new XclExpBoolRecord( EXC_ID_USESELFS, GetDoc().GetDocOptions().IsLookUpColRowNames() ) );
-
-        // Bundlesheet
-        for( nC = 0 ; nC < nScTabCount ; nC++ )
-            if( rTabInfo.IsExportTab( nC ) )
-            {
-                ExcBoundsheetList::RecordRefType xBoundsheet = new ExcBundlesheet8( rR, nC );
-                aRecList.AppendRecord( xBoundsheet );
-                rBoundsheetList.AppendRecord( xBoundsheet );
-            }
-
-        OUString aTmpString;
-        for( SCTAB nAdd = 0; nC < static_cast<SCTAB>(nCodenames) ; nC++, nAdd++ )
-        {
-            aTmpString = lcl_GetVbaTabName( nAdd );
-            ExcBoundsheetList::RecordRefType xBoundsheet = new ExcBundlesheet8( aTmpString );
+            ExcBoundsheetList::RecordRefType xBoundsheet = new ExcBundlesheet8( rR, nC );
             aRecList.AppendRecord( xBoundsheet );
             rBoundsheetList.AppendRecord( xBoundsheet );
         }
 
-        // COUNTRY - in BIFF8 in workbook globals
-        Add( new XclExpCountry( GetRoot() ) );
-
-        // link table: SUPBOOK, XCT, CRN, EXTERNNAME, EXTERNSHEET, NAME
-        aRecList.AppendRecord( CreateRecord( EXC_ID_EXTERNSHEET ) );
-        aRecList.AppendRecord( CreateRecord( EXC_ID_NAME ) );
-
-        Add( new XclExpRecalcId );
-
-        // MSODRAWINGGROUP per-document data
-        aRecList.AppendRecord( GetObjectManager().CreateDrawingGroup() );
-        // Shared string table: SST, EXTSST
-        aRecList.AppendRecord( CreateRecord( EXC_ID_SST ) );
-
-        Add( new XclExpBookExt );
+    OUString aTmpString;
+    for( SCTAB nAdd = 0; nC < static_cast<SCTAB>(nCodenames) ; nC++, nAdd++ )
+    {
+        aTmpString = lcl_GetVbaTabName( nAdd );
+        ExcBoundsheetList::RecordRefType xBoundsheet = new ExcBundlesheet8( aTmpString );
+        aRecList.AppendRecord( xBoundsheet );
+        rBoundsheetList.AppendRecord( xBoundsheet );
     }
+
+    // COUNTRY - in BIFF8 in workbook globals
+    Add( new XclExpCountry( GetRoot() ) );
+
+    // link table: SUPBOOK, XCT, CRN, EXTERNNAME, EXTERNSHEET, NAME
+    aRecList.AppendRecord( CreateRecord( EXC_ID_EXTERNSHEET ) );
+    aRecList.AppendRecord( CreateRecord( EXC_ID_NAME ) );
+
+    Add( new XclExpRecalcId );
+
+    // MSODRAWINGGROUP per-document data
+    aRecList.AppendRecord( GetObjectManager().CreateDrawingGroup() );
+    // Shared string table: SST, EXTSST
+    aRecList.AppendRecord( CreateRecord( EXC_ID_SST ) );
+
+    Add( new XclExpBookExt );
 
     Add( new ExcEof );
 }
@@ -656,15 +601,13 @@ void ExcTable::FillAsTableBinary( SCTAB nCodeNameIdx )
     InitializeTable( mnScTab );
 
     RootData& rR = GetOldRoot();
-    XclBiff eBiff = GetBiff();
     ScDocument& rDoc = GetDoc();
 
     OSL_ENSURE( (mnScTab >= 0) && (mnScTab <= MAXTAB), "-ExcTable::Table(): mnScTab - no ordinary table!" );
     OSL_ENSURE( nExcTab <= o3tl::make_unsigned(MAXTAB), "-ExcTable::Table(): nExcTab - no ordinary table!" );
 
     // create a new OBJ list for this sheet (may be used by notes, autofilter, data validation)
-    if( eBiff == EXC_BIFF8 )
-        GetObjectManager().StartSheet();
+    GetObjectManager().StartSheet();
 
     // cell table: DEFROWHEIGHT, DEFCOLWIDTH, COLINFO, DIMENSIONS, ROW, cell records
     mxCellTable = new XclExpCellTable( GetRoot() );
@@ -677,32 +620,20 @@ void ExcTable::FillAsTableBinary( SCTAB nCodeNameIdx )
         if (rNote.maPos.Tab() != mnScTab)
             continue;
 
-        mxNoteList->AppendNewRecord(new XclExpNote(GetRoot(), rNote.maPos, rNote.mpNote, u""));
+        mxNoteList->AppendNewRecord(new XclExpNote(GetRoot(), rNote.maPos, rNote.mpNote));
     }
 
     // WSBOOL needs data from page settings, create it here, add it later
     rtl::Reference<XclExpPageSettings> xPageSett = new XclExpPageSettings( GetRoot() );
     bool bFitToPages = xPageSett->GetPageData().mbFitToPages;
 
-    if( eBiff <= EXC_BIFF5 )
-    {
-        Add( new ExcBof );
-        Add( new ExcDummy_02a );
-    }
-    else
-    {
-        Add( new ExcBof8 );
-        lcl_AddCalcPr( aRecList, *this );
-    }
+    Add( new ExcBof8 );
+    lcl_AddCalcPr( aRecList, *this );
 
     // GUTS (count & size of outline icons)
     aRecList.AppendRecord( mxCellTable->CreateRecord( EXC_ID_GUTS ) );
     // DEFROWHEIGHT, created by the cell table
     aRecList.AppendRecord( mxCellTable->CreateRecord( EXC_ID2_DEFROWHEIGHT ) );
-
-    // COUNTRY - in BIFF5/7 in every worksheet
-    if( eBiff <= EXC_BIFF5 )
-        Add( new XclExpCountry( GetRoot() ) );
 
     Add( new XclExpWsbool( bFitToPages ) );
 
@@ -719,12 +650,7 @@ void ExcTable::FillAsTableBinary( SCTAB nCodeNameIdx )
         Add( new XclExpPassHash(pTabProtect->getPasswordHash(PASSHASH_XL)) );
     }
 
-    // local link table: EXTERNCOUNT, EXTERNSHEET
-    if( eBiff <= EXC_BIFF5 )
-        aRecList.AppendRecord( CreateRecord( EXC_ID_EXTERNSHEET ) );
-
-    if ( eBiff == EXC_BIFF8 )
-        lcl_AddScenariosAndFilters( aRecList, GetRoot(), mnScTab );
+    lcl_AddScenariosAndFilters( aRecList, GetRoot(), mnScTab );
 
     // cell table: DEFCOLWIDTH, COLINFO, DIMENSIONS, ROW, cell records
     aRecList.AppendRecord( mxCellTable );
@@ -732,18 +658,14 @@ void ExcTable::FillAsTableBinary( SCTAB nCodeNameIdx )
     // MERGEDCELLS record, generated by the cell table
     aRecList.AppendRecord( mxCellTable->CreateRecord( EXC_ID_MERGEDCELLS ) );
     // label ranges
-    if( eBiff == EXC_BIFF8 )
-        Add( new XclExpLabelranges( GetRoot() ) );
+    Add( new XclExpLabelranges( GetRoot() ) );
     // data validation (DVAL and list of DV records), generated by the cell table
     aRecList.AppendRecord( mxCellTable->CreateRecord( EXC_ID_DVAL ) );
 
-    if( eBiff == EXC_BIFF8 )
-    {
-        // all MSODRAWING and OBJ stuff of this sheet goes here
-        aRecList.AppendRecord( GetObjectManager().ProcessDrawing( GetSdrPage( mnScTab ) ) );
-        // pivot tables
-        aRecList.AppendRecord( GetPivotTableManager().CreatePivotTablesRecord( mnScTab ) );
-    }
+    // all MSODRAWING and OBJ stuff of this sheet goes here
+    aRecList.AppendRecord( GetObjectManager().ProcessDrawing( GetSdrPage( mnScTab ) ) );
+    // pivot tables
+    aRecList.AppendRecord( GetPivotTableManager().CreatePivotTablesRecord( mnScTab ) );
 
     // list of NOTE records, generated by the cell table
     aRecList.AppendRecord( mxNoteList );
@@ -751,31 +673,28 @@ void ExcTable::FillAsTableBinary( SCTAB nCodeNameIdx )
     // sheet view settings: WINDOW2, SCL, PANE, SELECTION
     aRecList.AppendNewRecord( new XclExpTabViewSettings( GetRoot(), mnScTab ) );
 
-    if( eBiff == EXC_BIFF8 )
+    // sheet protection options
+    Add( new XclExpSheetProtectOptions( GetRoot(), mnScTab ) );
+
+    // enhanced protections if there are
+    if (pTabProtect)
     {
-        // sheet protection options
-        Add( new XclExpSheetProtectOptions( GetRoot(), mnScTab ) );
-
-        // enhanced protections if there are
-        if (pTabProtect)
+        const ::std::vector<ScEnhancedProtection>& rProts( pTabProtect->getEnhancedProtection());
+        for (const auto& rProt : rProts)
         {
-            const ::std::vector<ScEnhancedProtection>& rProts( pTabProtect->getEnhancedProtection());
-            for (const auto& rProt : rProts)
-            {
-                Add( new XclExpSheetEnhancedProtection( GetRoot(), rProt));
-            }
+            Add( new XclExpSheetEnhancedProtection( GetRoot(), rProt));
         }
-
-        // web queries
-        Add( new XclExpWebQueryBuffer( GetRoot() ) );
-
-        // conditional formats
-        Add( new XclExpCondFormatBuffer( GetRoot(), XclExtLstRef() ) );
-
-        if( HasVbaStorage() )
-            if( nCodeNameIdx < GetExtDocOptions().GetCodeNameCount() )
-                Add( new XclCodename( GetExtDocOptions().GetCodeName( nCodeNameIdx ) ) );
     }
+
+    // web queries
+    Add( new XclExpWebQueryBuffer( GetRoot() ) );
+
+    // conditional formats
+    Add( new XclExpCondFormatBuffer( GetRoot(), XclExtLstRef() ) );
+
+    if( HasVbaStorage() )
+        if( nCodeNameIdx < GetExtDocOptions().GetCodeNameCount() )
+            Add( new XclCodename( GetExtDocOptions().GetCodeName( nCodeNameIdx ) ) );
 
     // list of HLINK records, generated by the cell table
     aRecList.AppendRecord( mxCellTable->CreateRecord( EXC_ID_HLINK ) );
@@ -818,7 +737,7 @@ void ExcTable::FillAsTableXml()
         if (rNote.maPos.Tab() != mnScTab)
             continue;
 
-        mxNoteList->AppendNewRecord(new XclExpNote(GetRoot(), rNote.maPos, rNote.mpNote, u""));
+        mxNoteList->AppendNewRecord(new XclExpNote(GetRoot(), rNote.maPos, rNote.mpNote));
     }
 
     // WSBOOL needs data from page settings, create it here, add it later
@@ -903,15 +822,8 @@ void ExcTable::FillAsEmptyTable( SCTAB nCodeNameIdx )
     if( !(HasVbaStorage() && (nCodeNameIdx < GetExtDocOptions().GetCodeNameCount())) )
         return;
 
-    if( GetBiff() <= EXC_BIFF5 )
-    {
-        Add( new ExcBof );
-    }
-    else
-    {
-        Add( new ExcBof8 );
-        Add( new XclCodename( GetExtDocOptions().GetCodeName( nCodeNameIdx ) ) );
-    }
+    Add( new ExcBof8 );
+    Add( new XclCodename( GetExtDocOptions().GetCodeName( nCodeNameIdx ) ) );
     // sheet view settings: WINDOW2, SCL, PANE, SELECTION
     aRecList.AppendNewRecord( new XclExpTabViewSettings( GetRoot(), mnScTab ) );
     Add( new ExcEof );
@@ -1016,15 +928,12 @@ void ExcDocument::ReadDoc()
         xTab->FillAsEmptyTable( nCodeNameIdx );
     }
 
-    if ( GetBiff() == EXC_BIFF8 )
-    {
-        // complete temporary Escher stream
-        GetObjectManager().EndDocument();
+    // complete temporary Escher stream
+    GetObjectManager().EndDocument();
 
-        // change tracking
-        if ( GetDoc().GetChangeTrack() )
-            m_xExpChangeTrack.reset(new XclExpChangeTrack( GetRoot() ));
-    }
+    // change tracking
+    if ( GetDoc().GetChangeTrack() )
+        m_xExpChangeTrack.reset(new XclExpChangeTrack( GetRoot() ));
 }
 
 void ExcDocument::Write( SvStream& rSvStrm )

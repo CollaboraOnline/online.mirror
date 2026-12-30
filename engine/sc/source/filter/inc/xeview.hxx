@@ -48,16 +48,14 @@ private:
 class XclExpWindow2 : public XclExpRecord
 {
 public:
-    explicit            XclExpWindow2( const XclExpRoot& rRoot,
-                            const XclTabViewData& rData, sal_uInt32 nGridColorId );
+    explicit            XclExpWindow2( const XclTabViewData& rData, sal_uInt32 nGridColorId );
 
 private:
     /** Writes the contents of the WINDOW2 record. */
     virtual void        WriteBody( XclExpStream& rStrm ) override;
 
 private:
-    Color               maGridColor;        /// Grid color (<=BIFF5).
-    sal_uInt32          mnGridColorId;      /// Color ID of grid color (>=BIFF8).
+    sal_uInt32          mnGridColorId;      /// Color ID of grid color.
     sal_uInt16          mnFlags;            /// Option flags.
     XclAddress          maFirstXclPos;      /// First visible cell.
     sal_uInt16          mnNormalZoom;       /// Zoom factor for normal view.

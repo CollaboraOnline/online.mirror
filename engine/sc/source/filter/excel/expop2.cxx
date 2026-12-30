@@ -53,40 +53,34 @@ enum class VBAExportMode
 
 }
 
-ExportBiff5::ExportBiff5( XclExpRootData& rExpData, SvStream& rStrm ):
+ExportBiff8::ExportBiff8( XclExpRootData& rExpData, SvStream& rStrm ):
     ExportTyp( rStrm ),
     XclExpRoot( rExpData )
 {
     // only need part of the Root data
     pExcRoot = &GetOldRoot();
     pExcRoot->pER = this;   // ExcRoot -> XclExpRoot
-    pExcRoot->eDateiTyp = Biff5;
+    pExcRoot->eDateiTyp = Biff8;
     pExcDoc.reset( new ExcDocument( *this ) );
 }
 
-ExportBiff5::~ExportBiff5()
+ExportBiff8::~ExportBiff8()
 {
 }
 
-ErrCode ExportBiff5::Write()
+ErrCode ExportBiff8::Write()
 {
     ScDocShell* pDocShell = GetDocShell();
-    OSL_ENSURE( pDocShell, "ExportBiff5::Write - no document shell" );
+    OSL_ENSURE( pDocShell, "ExportBiff8::Write - no document shell" );
 
     rtl::Reference<SotStorage> xRootStrg = GetRootStorage();
-    OSL_ENSURE( xRootStrg.is(), "ExportBiff5::Write - no root storage" );
+    OSL_ENSURE( xRootStrg.is(), "ExportBiff8::Write - no root storage" );
 
     VBAExportMode eVbaExportMode = VBAExportMode::NONE;
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        if (officecfg::Office::Calc::Filter::Import::VBA::UseExport::get())
-            eVbaExportMode = VBAExportMode::FULL_EXPORT;
-        else
-        {
-            if ( officecfg::Office::Calc::Filter::Import::VBA::Save::get() )
-                eVbaExportMode = VBAExportMode::REEXPORT_STREAM;
-        }
-    }
+    if (officecfg::Office::Calc::Filter::Import::VBA::UseExport::get())
+        eVbaExportMode = VBAExportMode::FULL_EXPORT;
+    else if ( officecfg::Office::Calc::Filter::Import::VBA::Save::get() )
+        eVbaExportMode = VBAExportMode::REEXPORT_STREAM;
 
     if ( pDocShell && xRootStrg.is() && eVbaExportMode == VBAExportMode::FULL_EXPORT)
     {
@@ -136,15 +130,5 @@ ErrCode ExportBiff5::Write()
         return SCWARN_EXPORT_MAXTAB;
 
     return ERRCODE_NONE;
-}
-
-ExportBiff8::ExportBiff8( XclExpRootData& rExpData, SvStream& rStrm ) :
-    ExportBiff5( rExpData, rStrm )
-{
-    pExcRoot->eDateiTyp = Biff8;
-}
-
-ExportBiff8::~ExportBiff8()
-{
 }
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

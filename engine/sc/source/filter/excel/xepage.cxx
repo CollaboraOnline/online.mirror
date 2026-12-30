@@ -75,10 +75,7 @@ void XclExpHeaderFooter::WriteBody( XclExpStream& rStrm )
     if( !maHdrString.isEmpty() )
     {
         XclExpString aExString;
-        if( rStrm.GetRoot().GetBiff() <= EXC_BIFF5 )
-            aExString.AssignByte( maHdrString, rStrm.GetRoot().GetTextEncoding(), XclStrFlags::EightBitLength );
-        else
-            aExString.Assign( maHdrString, XclStrFlags::NONE, 255 );  // 16-bit length, but max 255 chars
+        aExString.Assign( maHdrString, XclStrFlags::NONE, 255 );  // 16-bit length, but max 255 chars
         rStrm << aExString;
     }
 }
@@ -134,31 +131,23 @@ void XclExpSetup::SaveXml( XclExpXmlStream& rStrm )
 
 void XclExpSetup::WriteBody( XclExpStream& rStrm )
 {
-    XclBiff eBiff = rStrm.GetRoot().GetBiff();
-
     sal_uInt16 nFlags = 0;
     ::set_flag( nFlags, EXC_SETUP_INROWS,       mrData.mbPrintInRows );
     ::set_flag( nFlags, EXC_SETUP_PORTRAIT,     mrData.mbPortrait );
     ::set_flag( nFlags, EXC_SETUP_INVALID,      !mrData.mbValid );
     ::set_flag( nFlags, EXC_SETUP_BLACKWHITE,   mrData.mbBlackWhite );
-    if( eBiff >= EXC_BIFF5 )
-    {
-        ::set_flag( nFlags, EXC_SETUP_DRAFT,        mrData.mbDraftQuality );
-        /*  Set the Comments/Notes to "At end of sheet" if Print Notes is true.
-            We don't currently support "as displayed on sheet". Thus this value
-            will be re-interpreted to "At end of sheet". */
-        const sal_uInt16 nNotes = EXC_SETUP_PRINTNOTES | EXC_SETUP_NOTES_END;
-        ::set_flag( nFlags, nNotes,                 mrData.mbPrintNotes );
-        ::set_flag( nFlags, EXC_SETUP_STARTPAGE,    mrData.mbManualStart );
-    }
+    ::set_flag( nFlags, EXC_SETUP_DRAFT,        mrData.mbDraftQuality );
+    /*  Set the Comments/Notes to "At end of sheet" if Print Notes is true.
+        We don't currently support "as displayed on sheet". Thus this value
+        will be re-interpreted to "At end of sheet". */
+    const sal_uInt16 nNotes = EXC_SETUP_PRINTNOTES | EXC_SETUP_NOTES_END;
+    ::set_flag( nFlags, nNotes,                 mrData.mbPrintNotes );
+    ::set_flag( nFlags, EXC_SETUP_STARTPAGE,    mrData.mbManualStart );
 
     rStrm   << mrData.mnPaperSize << mrData.mnScaling << mrData.mnStartPage
-            << mrData.mnFitToWidth << mrData.mnFitToHeight << nFlags;
-    if( eBiff >= EXC_BIFF5 )
-    {
-        rStrm   << mrData.mnHorPrintRes << mrData.mnVerPrintRes
-                << mrData.mfHeaderMargin << mrData.mfFooterMargin << mrData.mnCopies;
-    }
+            << mrData.mnFitToWidth << mrData.mnFitToHeight << nFlags
+            << mrData.mnHorPrintRes << mrData.mnVerPrintRes
+            << mrData.mfHeaderMargin << mrData.mfFooterMargin << mrData.mnCopies;
 }
 
 // Manual page breaks ---------------------------------------------------------
@@ -174,21 +163,18 @@ void XclExpPageBreaks::Save( XclExpStream& rStrm )
 {
     if( !mrPageBreaks.empty() )
     {
-        SetRecSize( 2 + ((rStrm.GetRoot().GetBiff() <= EXC_BIFF5) ? 2 : 6) * mrPageBreaks.size() );
+        SetRecSize( 2 + 6 * mrPageBreaks.size() );
         XclExpRecord::Save( rStrm );
     }
 }
 
 void XclExpPageBreaks::WriteBody( XclExpStream& rStrm )
 {
-    bool bWriteRange = (rStrm.GetRoot().GetBiff() == EXC_BIFF8);
-
     rStrm << static_cast< sal_uInt16 >( mrPageBreaks.size() );
     for( const auto& rPageBreak : mrPageBreaks )
     {
         rStrm << static_cast< sal_uInt16 >( rPageBreak );
-        if( bWriteRange )
-            rStrm << sal_uInt16( 0 ) << static_cast< sal_uInt16 >( mnMaxPos );
+        rStrm << sal_uInt16( 0 ) << static_cast< sal_uInt16 >( mnMaxPos );
     }
 }
 
@@ -444,7 +430,7 @@ void XclExpPageSettings::Save( XclExpStream& rStrm )
     XclExpDoubleRecord( EXC_ID_BOTTOMMARGIN, maData.mfBottomMargin ).Save( rStrm );
     XclExpSetup( maData ).Save( rStrm );
 
-    if( (GetBiff() == EXC_BIFF8) && maData.mxBrushItem )
+    if( maData.mxBrushItem )
         if( const Graphic* pGraphic = maData.mxBrushItem->GetGraphic() )
             XclExpImgData( *pGraphic, EXC_ID8_IMGDATA ).Save( rStrm );
 }

@@ -2249,7 +2249,7 @@ OUString lcl_GetThreadedCommentText(const ScThreadedCommentData& rData)
 }
 
 XclExpNote::XclExpNote(const XclExpRoot& rRoot, const ScAddress& rScPos,
-        const ScPostIt* pScNote, std::u16string_view rAddText)
+        const ScPostIt* pScNote)
     : XclExpRecord(EXC_ID_NOTE)
     , mrRoot(rRoot)
     , maScPos(rScPos)
@@ -2264,140 +2264,73 @@ XclExpNote::XclExpNote(const XclExpRoot& rRoot, const ScAddress& rScPos,
     , mbRowHidden(false)
     , mpAuthorIDs(new SvtSecurityMapPersonalInfo)
 {
-    // get the main note text
-    OUString aNoteText;
     if( pScNote )
-        aNoteText = pScNote->GetText();
-
-    // append additional text
-    aNoteText = ScGlobal::addToken( aNoteText, rAddText, '\n', 2 );
-
-    // initialize record dependent on BIFF type
-    switch( rRoot.GetBiff() )
     {
-        case EXC_BIFF5:
-            maNoteText = OUStringToOString(aNoteText, rRoot.GetTextEncoding());
-        break;
-
-        case EXC_BIFF8:
+        SdrCaptionObj* pCaption = pScNote->GetOrCreateCaption( maScPos );
+        if( pCaption )
         {
-            // TODO: additional text
-            if( pScNote )
-            {
-                SdrCaptionObj* pCaption = pScNote->GetOrCreateCaption( maScPos );
-                if( pCaption )
-                {
-                    lcl_GetFromTo( rRoot, pCaption->GetLogicRect(), maScPos.Tab(), maCommentFrom, maCommentTo );
-                    const OutlinerParaObject* pOPO = pCaption->GetOutlinerParaObject();
-                    const EditTextObject* pEditObj = pOPO ? &pOPO->GetTextObject() : nullptr;
-                    mnObjId = rRoot.GetObjectManager().AddObj(std::make_unique<XclObjComment>(
-                        rRoot.GetObjectManager(), pCaption->GetLogicRect(), pEditObj, pCaption,
-                        mbVisible, maScPos, maCommentFrom, maCommentTo));
+            lcl_GetFromTo( rRoot, pCaption->GetLogicRect(), maScPos.Tab(), maCommentFrom, maCommentTo );
+            const OutlinerParaObject* pOPO = pCaption->GetOutlinerParaObject();
+            const EditTextObject* pEditObj = pOPO ? &pOPO->GetTextObject() : nullptr;
+            mnObjId = rRoot.GetObjectManager().AddObj(std::make_unique<XclObjComment>(
+                rRoot.GetObjectManager(), pCaption->GetLogicRect(), pEditObj, pCaption,
+                mbVisible, maScPos, maCommentFrom, maCommentTo));
 
-                    SfxItemSet aItemSet = pCaption->GetMergedItemSet();
-                    meTVA       = pCaption->GetTextVerticalAdjust();
-                    meTHA       = pCaption->GetTextHorizontalAdjust();
-                    mbAutoScale = pCaption->GetFitToSize() != drawing::TextFitToSizeType_NONE;
-                    mbLocked    = pCaption->IsMoveProtect() || pCaption->IsResizeProtect();
+            SfxItemSet aItemSet = pCaption->GetMergedItemSet();
+            meTVA       = pCaption->GetTextVerticalAdjust();
+            meTHA       = pCaption->GetTextHorizontalAdjust();
+            mbAutoScale = pCaption->GetFitToSize() != drawing::TextFitToSizeType_NONE;
+            mbLocked    = pCaption->IsMoveProtect() || pCaption->IsResizeProtect();
 
-                    // AutoFill style would change if Postit.cxx object creation values are changed
-                    OUString aCol(aItemSet.Get(XATTR_FILLCOLOR).GetValue());
-                    mbAutoFill  = aCol.isEmpty() && (aItemSet.Get(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_SOLID);
-                    mbRowHidden = (rRoot.GetDoc().RowHidden(maScPos.Row(),maScPos.Tab()));
-                    mbColHidden = (rRoot.GetDoc().ColHidden(maScPos.Col(),maScPos.Tab()));
-                }
-                // stAuthor (variable): An XLUnicodeString that specifies the name of the comment
-                // author. String length MUST be greater than or equal to 1 and less than or equal
-                // to 54.
-                bool bRemovePersonalInfo
-                    = SvtSecurityOptions::IsOptionSet(
-                          SvtSecurityOptions::EOption::DocWarnRemovePersonalInfo)
-                      && !SvtSecurityOptions::IsOptionSet(
-                             SvtSecurityOptions::EOption::DocWarnKeepNoteAuthorDateInfo);
-                if( pScNote->GetAuthor().isEmpty() )
-                    maAuthor = XclExpString( u" "_ustr );
-                else if (bRemovePersonalInfo)
-                    maAuthor = XclExpString(
-                        "Author"
-                            + OUString::number(mpAuthorIDs->GetInfoID(pScNote->GetAuthor())),
-                        XclStrFlags::NONE, 54);
-                else
-                    maAuthor = XclExpString( pScNote->GetAuthor(), XclStrFlags::NONE, 54 );
-
-                if (const ScThreadedCommentData* pThreadedData = pScNote->GetThreadedCommentData())
-                {
-                    mpNoteContents = XclExpStringHelper::CreateString(
-                        rRoot, lcl_GetThreadedCommentText(*pThreadedData));
-                    // ST_Guid allows only uppercase hex
-                    maThreadedCommentGuid = pThreadedData->maRoot.maGuid.toAsciiUpperCase();
-                    // Legacy comment author must be tc={guid} for Excel to link it
-                    maAuthor = XclExpString(u"tc=" + maThreadedCommentGuid, XclStrFlags::NONE, 54);
-                }
-                else if (const EditTextObject *pEditObj = pScNote->GetEditTextObject())
-                    mpNoteContents = XclExpStringHelper::CreateString(
-                        rRoot, *pEditObj, pCaption ? &pCaption->GetMergedItemSet() : nullptr );
-            }
-
-            SetRecSize( 9 + maAuthor.GetSize() );
+            // AutoFill style would change if Postit.cxx object creation values are changed
+            OUString aCol(aItemSet.Get(XATTR_FILLCOLOR).GetValue());
+            mbAutoFill  = aCol.isEmpty() && (aItemSet.Get(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_SOLID);
+            mbRowHidden = (rRoot.GetDoc().RowHidden(maScPos.Row(),maScPos.Tab()));
+            mbColHidden = (rRoot.GetDoc().ColHidden(maScPos.Col(),maScPos.Tab()));
         }
-        break;
+        // stAuthor (variable): An XLUnicodeString that specifies the name of the comment
+        // author. String length MUST be greater than or equal to 1 and less than or equal
+        // to 54.
+        bool bRemovePersonalInfo
+            = SvtSecurityOptions::IsOptionSet(
+                  SvtSecurityOptions::EOption::DocWarnRemovePersonalInfo)
+              && !SvtSecurityOptions::IsOptionSet(
+                     SvtSecurityOptions::EOption::DocWarnKeepNoteAuthorDateInfo);
+        if( pScNote->GetAuthor().isEmpty() )
+            maAuthor = XclExpString( u" "_ustr );
+        else if (bRemovePersonalInfo)
+            maAuthor = XclExpString(
+                "Author"
+                    + OUString::number(mpAuthorIDs->GetInfoID(pScNote->GetAuthor())),
+                XclStrFlags::NONE, 54);
+        else
+            maAuthor = XclExpString( pScNote->GetAuthor(), XclStrFlags::NONE, 54 );
 
-        default:    DBG_ERROR_BIFF();
+        if (const ScThreadedCommentData* pThreadedData = pScNote->GetThreadedCommentData())
+        {
+            mpNoteContents = XclExpStringHelper::CreateString(
+                rRoot, lcl_GetThreadedCommentText(*pThreadedData));
+            // ST_Guid allows only uppercase hex
+            maThreadedCommentGuid = pThreadedData->maRoot.maGuid.toAsciiUpperCase();
+            // Legacy comment author must be tc={guid} for Excel to link it
+            maAuthor = XclExpString(u"tc=" + maThreadedCommentGuid, XclStrFlags::NONE, 54);
+        }
+        else if (const EditTextObject *pEditObj = pScNote->GetEditTextObject())
+            mpNoteContents = XclExpStringHelper::CreateString(
+                rRoot, *pEditObj, pCaption ? &pCaption->GetMergedItemSet() : nullptr );
     }
+
+    SetRecSize( 9 + maAuthor.GetSize() );
 }
 
 void XclExpNote::Save( XclExpStream& rStrm )
 {
-    switch( rStrm.GetRoot().GetBiff() )
-    {
-        case EXC_BIFF5:
-        {
-            // write the NOTE record directly, there may be the need to create more than one
-            const char* pcBuffer = maNoteText.getStr();
-            sal_uInt16 nCharsLeft = static_cast< sal_uInt16 >( maNoteText.getLength() );
-
-            while( nCharsLeft )
-            {
-                sal_uInt16 nWriteChars = ::std::min( nCharsLeft, EXC_NOTE5_MAXLEN );
-
-                rStrm.StartRecord( EXC_ID_NOTE, 6 + nWriteChars );
-                if( pcBuffer == maNoteText.getStr() )
-                {
-                    // first record: row, col, length of complete text
-                    rStrm   << static_cast< sal_uInt16 >( maScPos.Row() )
-                            << static_cast< sal_uInt16 >( maScPos.Col() )
-                            << nCharsLeft;  // still contains full length
-                }
-                else
-                {
-                    // next records: -1, 0, length of current text segment
-                    rStrm   << sal_uInt16( 0xFFFF )
-                            << sal_uInt16( 0 )
-                            << nWriteChars;
-                }
-                rStrm.Write( pcBuffer, nWriteChars );
-                rStrm.EndRecord();
-
-                pcBuffer += nWriteChars;
-                nCharsLeft = nCharsLeft - nWriteChars;
-            }
-        }
-        break;
-
-        case EXC_BIFF8:
-            if( mnObjId != EXC_OBJ_INVALID_ID )
-                XclExpRecord::Save( rStrm );
-        break;
-
-        default:    DBG_ERROR_BIFF();
-    }
+    if( mnObjId != EXC_OBJ_INVALID_ID )
+        XclExpRecord::Save( rStrm );
 }
 
 void XclExpNote::WriteBody( XclExpStream& rStrm )
 {
-    // BIFF5/BIFF7 is written separately
-    OSL_ENSURE_BIFF( rStrm.GetRoot().GetBiff() == EXC_BIFF8 );
-
     sal_uInt16 nFlags = 0;
     ::set_flag( nFlags, EXC_NOTE_VISIBLE, mbVisible );
 

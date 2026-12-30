@@ -110,7 +110,7 @@ XclExpStream::XclExpStream( SvStream& rOutStrm, const XclExpRoot& rRoot, sal_uIn
     mbInRec( false )
 {
     if( mnMaxRecSize == 0 )
-        mnMaxRecSize = (mrRoot.GetBiff() <= EXC_BIFF5) ? EXC_MAXRECSIZE_BIFF5 : EXC_MAXRECSIZE_BIFF8;
+        mnMaxRecSize = EXC_MAXRECSIZE_BIFF8;
     mnMaxContSize = mnMaxRecSize;
 }
 

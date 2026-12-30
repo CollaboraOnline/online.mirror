@@ -240,37 +240,10 @@ XclExpSubStream::XclExpSubStream( sal_uInt16 nSubStrmType ) :
 void XclExpSubStream::Save( XclExpStream& rStrm )
 {
     // BOF record
-    switch( rStrm.GetRoot().GetBiff() )
-    {
-        case EXC_BIFF2:
-            rStrm.StartRecord( EXC_ID2_BOF, 4 );
-            rStrm << sal_uInt16( 7 ) << mnSubStrmType;
-            rStrm.EndRecord();
-        break;
-        case EXC_BIFF3:
-            rStrm.StartRecord( EXC_ID3_BOF, 6 );
-            rStrm << sal_uInt16( 0 ) << mnSubStrmType << sal_uInt16( 2104 );
-            rStrm.EndRecord();
-        break;
-        case EXC_BIFF4:
-            rStrm.StartRecord( EXC_ID4_BOF, 6 );
-            rStrm << sal_uInt16( 0 ) << mnSubStrmType << sal_uInt16( 1705 );
-            rStrm.EndRecord();
-        break;
-        case EXC_BIFF5:
-            rStrm.StartRecord( EXC_ID5_BOF, 8 );
-            rStrm << EXC_BOF_BIFF5 << mnSubStrmType << sal_uInt16( 4915 ) << sal_uInt16( 1994 );
-            rStrm.EndRecord();
-        break;
-        case EXC_BIFF8:
-            rStrm.StartRecord( EXC_ID5_BOF, 16 );
-            rStrm << EXC_BOF_BIFF8 << mnSubStrmType << sal_uInt16( 3612 ) << sal_uInt16( 1996 );
-            rStrm << sal_uInt32( 1 ) << sal_uInt32( 6 );
-            rStrm.EndRecord();
-        break;
-        default:
-            DBG_ERROR_BIFF();
-    }
+    rStrm.StartRecord( EXC_ID5_BOF, 16 );
+    rStrm << EXC_BOF_BIFF8 << mnSubStrmType << sal_uInt16( 3612 ) << sal_uInt16( 1996 );
+    rStrm << sal_uInt32( 1 ) << sal_uInt32( 6 );
+    rStrm.EndRecord();
 
     // substream records
     XclExpRecordList<>::Save( rStrm );

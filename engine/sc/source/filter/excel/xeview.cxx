@@ -85,10 +85,8 @@ void XclExpWindow1::WriteBody( XclExpStream& rStrm )
 
 // Sheet view settings records ================================================
 
-XclExpWindow2::XclExpWindow2( const XclExpRoot& rRoot,
-        const XclTabViewData& rData, sal_uInt32 nGridColorId ) :
-    XclExpRecord( EXC_ID_WINDOW2, (rRoot.GetBiff() == EXC_BIFF8) ? 18 : 10 ),
-    maGridColor( rData.maGridColor ),
+XclExpWindow2::XclExpWindow2( const XclTabViewData& rData, sal_uInt32 nGridColorId ) :
+    XclExpRecord( EXC_ID_WINDOW2, 18 ),
     mnGridColorId( nGridColorId ),
     mnFlags( 0 ),
     maFirstXclPos( rData.maFirstXclPos ),
@@ -116,22 +114,11 @@ void XclExpWindow2::WriteBody( XclExpStream& rStrm )
     rStrm   << mnFlags
             << maFirstXclPos;
 
-    switch( rRoot.GetBiff() )
-    {
-        case EXC_BIFF3:
-        case EXC_BIFF4:
-        case EXC_BIFF5:
-            rStrm   << maGridColor;
-        break;
-        case EXC_BIFF8:
-            rStrm   << rRoot.GetPalette().GetColorIndex( mnGridColorId )
-                    << sal_uInt16( 0 )
-                    << mnPageZoom
-                    << mnNormalZoom
-                    << sal_uInt32( 0 );
-        break;
-        default:    DBG_ERROR_BIFF();
-    }
+    rStrm   << rRoot.GetPalette().GetColorIndex( mnGridColorId )
+            << sal_uInt16( 0 )
+            << mnPageZoom
+            << mnNormalZoom
+            << sal_uInt32( 0 );
 }
 
 XclExpScl::XclExpScl( sal_uInt16 nZoom ) :
@@ -154,7 +141,6 @@ void XclExpScl::Shorten( sal_uInt16 nFactor )
 
 void XclExpScl::WriteBody( XclExpStream& rStrm )
 {
-    OSL_ENSURE_BIFF( rStrm.GetRoot().GetBiff() >= EXC_BIFF4 );
     rStrm << mnNum << mnDenom;
 }
 
@@ -196,9 +182,8 @@ void XclExpPane::WriteBody( XclExpStream& rStrm )
     rStrm   << mnSplitX
             << static_cast<sal_uInt16>( mnSplitY )
             << maSecondXclPos
-            << mnActivePane;
-    if( rStrm.GetRoot().GetBiff() >= EXC_BIFF5 )
-        rStrm << sal_uInt8( 0 );
+            << mnActivePane
+            << sal_uInt8( 0 );
 }
 
 XclExpSelection::XclExpSelection( const XclTabViewData& rData, sal_uInt8 nPane ) :
@@ -373,16 +358,11 @@ XclExpTabViewSettings::XclExpTabViewSettings( const XclExpRoot& rRoot, SCTAB nSc
         const Color& rGridColor = rTabSett.maGridColor;
         maData.mbDefGridColor = rGridColor == COL_AUTO;
         if( !maData.mbDefGridColor )
-        {
-            if( GetBiff() == EXC_BIFF8 )
-                mnGridColorId = GetPalette().InsertColor( rGridColor, EXC_COLOR_GRID );
-            else
-                maData.maGridColor = rGridColor;
-        }
+            mnGridColorId = GetPalette().InsertColor( rGridColor, EXC_COLOR_GRID );
         maData.mbShowGrid       = rTabSett.mbShowGrid;
 
         // view mode and zoom
-        maData.mbPageMode       = (GetBiff() == EXC_BIFF8) && rTabSett.mbPageMode;
+        maData.mbPageMode       = rTabSett.mbPageMode;
         const tools::Long nNormalZoom
             = rTabSett.moExportZoom ? *rTabSett.moExportZoom : rTabSett.mnNormalZoom;
         maData.mnNormalZoom = lclGetXclZoom(nNormalZoom, EXC_WIN2_NORMALZOOM_DEF);
@@ -391,7 +371,7 @@ XclExpTabViewSettings::XclExpTabViewSettings( const XclExpRoot& rRoot, SCTAB nSc
     }
 
     // Tab Bg Color
-    if ( GetBiff() == EXC_BIFF8 && !GetDoc().IsDefaultTabBgColor(nScTab) )
+    if ( !GetDoc().IsDefaultTabBgColor(nScTab) )
     {
         XclExpPalette& rPal = GetPalette();
         maData.maTabBgColor = GetDoc().GetTabBgColor(nScTab);
@@ -510,7 +490,7 @@ void XclExpTabViewSettings::WriteWindow2( XclExpStream& rStrm ) const
 {
 //  #i43553# GCC 3.3 parse error
 //    XclExpWindow2( GetRoot(), maData, mnGridColorId ).Save( rStrm );
-    XclExpWindow2 aWindow2( GetRoot(), maData, mnGridColorId );
+    XclExpWindow2 aWindow2( maData, mnGridColorId );
     aWindow2.Save( rStrm );
 }
 

@@ -418,11 +418,10 @@ private:
 class XclExpHyperlinkHelper;
 class EditTextObject;
 
-/** Represents a text cell record.
+/** Represents a BIFF8+ text cell record (LABELSST).
 
-    May contain a BIFF2-BIFF7 LABEL record for a simple string, or a BIFF2-BIFF7
-    RSTRING record for a formatted string, or a BIFF8 LABELSST string for any
-    string (simply stores a reference to the Shared String Table).
+    The text is stored in the shared string table, so the cell only keeps its
+    index there.
  */
 class XclExpLabelCell : public XclExpSingleCellBase
 {
@@ -449,8 +448,7 @@ private:
     virtual void        WriteContents( XclExpStream& rStrm ) override;
 
 private:
-    XclExpStringRef     mxText;         /// The cell text (not needed for BIFF8 after SST insert).
-    sal_uInt32          mnSstIndex;     /// Index into Shared String Table (only used for BIFF8).
+    sal_uInt32          mnSstIndex;     /// Index into Shared String Table.
     bool                mbMultiLine;    /// True = cell text contains line breaks or wrap is enabled.
 };
 

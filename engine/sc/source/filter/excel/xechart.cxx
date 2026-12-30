@@ -493,8 +493,8 @@ void XclExpChFramePos::WriteBody( XclExpStream& rStrm )
     rStrm << maData.mnTLMode << maData.mnBRMode << maData.maRect;
 }
 
-XclExpChLineFormat::XclExpChLineFormat( const XclExpChRoot& rRoot ) :
-    XclExpRecord( EXC_ID_CHLINEFORMAT, (rRoot.GetBiff() == EXC_BIFF8) ? 12 : 10 ),
+XclExpChLineFormat::XclExpChLineFormat( const XclExpChRoot& /*rRoot*/ ) :
+    XclExpRecord( EXC_ID_CHLINEFORMAT, 12 ),
     mnColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWTEXT ) )
 {
 }
@@ -554,8 +554,7 @@ bool XclExpChLineFormat::IsDefault( XclChFrameType eDefFrameType ) const
 void XclExpChLineFormat::WriteBody( XclExpStream& rStrm )
 {
     rStrm << maData.maColor << maData.mnPattern << maData.mnWeight << maData.mnFlags;
-    if( rStrm.GetRoot().GetBiff() == EXC_BIFF8 )
-        rStrm << rStrm.GetRoot().GetPalette().GetColorIndex( mnColorId );
+    rStrm << rStrm.GetRoot().GetPalette().GetColorIndex( mnColorId );
 }
 
 namespace {
@@ -574,8 +573,8 @@ XclExpChLineFormatRef lclCreateLineFormat( const XclExpChRoot& rRoot,
 
 } // namespace
 
-XclExpChAreaFormat::XclExpChAreaFormat( const XclExpChRoot& rRoot ) :
-    XclExpRecord( EXC_ID_CHAREAFORMAT, (rRoot.GetBiff() == EXC_BIFF8) ? 16 : 12 ),
+XclExpChAreaFormat::XclExpChAreaFormat( const XclExpChRoot& /*rRoot*/ ) :
+    XclExpRecord( EXC_ID_CHAREAFORMAT, 16 ),
     mnPattColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWBACK ) ),
     mnBackColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWTEXT ) )
 {
@@ -643,11 +642,8 @@ bool XclExpChAreaFormat::IsDefault( XclChFrameType eDefFrameType ) const
 void XclExpChAreaFormat::WriteBody( XclExpStream& rStrm )
 {
     rStrm << maData.maPattColor << maData.maBackColor << maData.mnPattern << maData.mnFlags;
-    if( rStrm.GetRoot().GetBiff() == EXC_BIFF8 )
-    {
-        const XclExpPalette& rPal = rStrm.GetRoot().GetPalette();
-        rStrm << rPal.GetColorIndex( mnPattColorId ) << rPal.GetColorIndex( mnBackColorId );
-    }
+    const XclExpPalette& rPal = rStrm.GetRoot().GetPalette();
+    rStrm << rPal.GetColorIndex( mnPattColorId ) << rPal.GetColorIndex( mnBackColorId );
 }
 
 XclExpChEscherFormat::XclExpChEscherFormat( const XclExpChRoot& rRoot ) :
@@ -655,7 +651,6 @@ XclExpChEscherFormat::XclExpChEscherFormat( const XclExpChRoot& rRoot ) :
     mnColor1Id( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWBACK ) ),
     mnColor2Id( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWBACK ) )
 {
-    OSL_ENSURE_BIFF( GetBiff() == EXC_BIFF8 );
 }
 
 void XclExpChEscherFormat::Convert( const ScfPropertySet& rPropSet, XclChObjectType eObjType )
@@ -742,7 +737,7 @@ void XclExpChFrameBase::ConvertFrameBase( const XclExpChRoot& rRoot,
 
     mxAreaFmt = new XclExpChAreaFormat( rRoot );
     bool bComplexFill = mxAreaFmt->Convert( rRoot, rPropSet, eObjType );
-    if( (rRoot.GetBiff() == EXC_BIFF8) && bComplexFill )
+    if( bComplexFill )
     {
         mxEscherFmt = new XclExpChEscherFormat( rRoot );
         mxEscherFmt->Convert( rPropSet, eObjType );
@@ -1062,7 +1057,7 @@ void XclExpChSourceLink::Save( XclExpStream& rStrm )
     // CHFORMATRUNS record
     if( mxString && mxString->IsRich() )
     {
-        std::size_t nRecSize = (1 + mxString->GetFormatsCount()) * ((GetBiff() == EXC_BIFF8) ? 2 : 1);
+        std::size_t nRecSize = (1 + mxString->GetFormatsCount()) * 2;
         rStrm.StartRecord( EXC_ID_CHFORMATRUNS, nRecSize );
         mxString->WriteFormats( rStrm, true );
         rStrm.EndRecord();
@@ -1158,7 +1153,7 @@ void XclExpChFontBase::ConvertRotationBase(const ScfPropertySet& rPropSet, bool 
 }
 
 XclExpChText::XclExpChText( const XclExpChRoot& rRoot ) :
-    XclExpChGroupBase( rRoot, EXC_CHFRBLOCK_TYPE_TEXT, EXC_ID_CHTEXT, (rRoot.GetBiff() == EXC_BIFF8) ? 32 : 26 ),
+    XclExpChGroupBase( rRoot, EXC_CHFRBLOCK_TYPE_TEXT, EXC_ID_CHTEXT, 32 ),
     mnTextColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWTEXT ) )
 {
 }
@@ -1267,8 +1262,6 @@ bool XclExpChText::ConvertDataLabel( const ScfPropertySet& rPropSet,
     bool bIsPie = rTypeInfo.meTypeCateg == EXC_CHTYPECATEG_PIE;
     // bubble sizes only allowed in bubble charts
     bool bIsBubble = rTypeInfo.meTypeId == EXC_CHTYPEID_BUBBLES;
-    OSL_ENSURE( (GetBiff() == EXC_BIFF8) || !bIsBubble, "XclExpChText::ConvertDataLabel - bubble charts only in BIFF8" );
-
     // raw show flags
     bool bShowValue   = !bIsBubble && aPointLabel.ShowNumber;       // Chart2 uses 'ShowNumber' for bubble size
     bool bShowPercent = bIsPie && aPointLabel.ShowNumberInPercent;  // percentage only in pie/donut charts
@@ -1276,8 +1269,8 @@ bool XclExpChText::ConvertDataLabel( const ScfPropertySet& rPropSet,
     bool bShowBubble  = bIsBubble && aPointLabel.ShowNumber;        // Chart2 uses 'ShowNumber' for bubble size
     bool bShowAny     = bShowValue || bShowPercent || bShowCateg || bShowBubble;
 
-    // create the CHFRLABELPROPS record for extended settings in BIFF8
-    if( bShowAny && (GetBiff() == EXC_BIFF8) )
+    // create the CHFRLABELPROPS record for extended settings
+    if( bShowAny )
     {
         mxLabelProps = new XclExpChFrLabelProps( GetChRoot() );
         mxLabelProps->Convert( rPropSet, bShowCateg, bShowValue, bShowPercent, bShowBubble );
@@ -1351,8 +1344,7 @@ void XclExpChText::ConvertTrendLineEquation( const ScfPropertySet& rPropSet, con
 {
     // required flags
     ::set_flag( maData.mnFlags, EXC_CHTEXT_AUTOTEXT );
-    if( GetBiff() == EXC_BIFF8 )
-        ::set_flag( maData.mnFlags, EXC_CHTEXT_SHOWCATEG ); // must set this to make equation visible in Excel
+    ::set_flag( maData.mnFlags, EXC_CHTEXT_SHOWCATEG ); // must set this to make equation visible in Excel
     // frame formatting
     mxFrame = lclCreateFrame( GetChRoot(), rPropSet, EXC_CHOBJTYPE_TEXT );
     // font settings
@@ -1401,12 +1393,9 @@ void XclExpChText::WriteBody( XclExpStream& rStrm )
             << maData.maRect
             << maData.mnFlags;
 
-    if( GetBiff() == EXC_BIFF8 )
-    {
-        rStrm   << GetPalette().GetColorIndex( mnTextColorId )
-                << maData.mnFlags2
-                << maData.mnRotation;
-    }
+    rStrm   << GetPalette().GetColorIndex( mnTextColorId )
+            << maData.mnFlags2
+            << maData.mnRotation;
 }
 
 namespace {
@@ -1434,8 +1423,8 @@ XclExpChTextRef lclCreateTitle( const XclExpChRoot& rRoot, Reference< XTitled > 
 
 // Data series ================================================================
 
-XclExpChMarkerFormat::XclExpChMarkerFormat( const XclExpChRoot& rRoot ) :
-    XclExpRecord( EXC_ID_CHMARKERFORMAT, (rRoot.GetBiff() == EXC_BIFF8) ? 20 : 12 ),
+XclExpChMarkerFormat::XclExpChMarkerFormat( const XclExpChRoot& /*rRoot*/ ) :
+    XclExpRecord( EXC_ID_CHMARKERFORMAT, 20 ),
     mnLineColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWTEXT ) ),
     mnFillColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWBACK ) )
 {
@@ -1494,11 +1483,8 @@ void XclExpChMarkerFormat::RegisterColors( const XclExpChRoot& rRoot )
 void XclExpChMarkerFormat::WriteBody( XclExpStream& rStrm )
 {
     rStrm << maData.maLineColor << maData.maFillColor << maData.mnMarkerType << maData.mnFlags;
-    if( rStrm.GetRoot().GetBiff() == EXC_BIFF8 )
-    {
-        const XclExpPalette& rPal = rStrm.GetRoot().GetPalette();
-        rStrm << rPal.GetColorIndex( mnLineColorId ) << rPal.GetColorIndex( mnFillColorId ) << maData.mnMarkerSize;
-    }
+    const XclExpPalette& rPal = rStrm.GetRoot().GetPalette();
+    rStrm << rPal.GetColorIndex( mnLineColorId ) << rPal.GetColorIndex( mnFillColorId ) << maData.mnMarkerSize;
 }
 
 XclExpChPieFormat::XclExpChPieFormat() :
@@ -1586,8 +1572,8 @@ void XclExpChDataFormat::ConvertDataSeries( const ScfPropertySet& rPropSet, cons
         mxPieFmt->Convert( rPropSet );
     }
 
-    // 3D bars (only allowed for entire series in BIFF8)
-    if( IsSeriesFormat() && (GetBiff() == EXC_BIFF8) && rTypeInfo.mb3dChart && (rTypeInfo.meTypeCateg == EXC_CHTYPECATEG_BAR) )
+    // 3D bars (only allowed for entire series)
+    if( IsSeriesFormat() && rTypeInfo.mb3dChart && (rTypeInfo.meTypeCateg == EXC_CHTYPECATEG_BAR) )
     {
         mx3dDataFmt = new XclExpCh3dDataFormat();
         mx3dDataFmt->Convert( rPropSet );
@@ -1830,7 +1816,7 @@ ScfPropertySet lclGetPointPropSet( Reference< XDataSeries > const & xDataSeries,
 } // namespace
 
 XclExpChSeries::XclExpChSeries( const XclExpChRoot& rRoot, sal_uInt16 nSeriesIdx ) :
-    XclExpChGroupBase( rRoot, EXC_CHFRBLOCK_TYPE_SERIES, EXC_ID_CHSERIES, (rRoot.GetBiff() == EXC_BIFF8) ? 12 : 8 ),
+    XclExpChGroupBase( rRoot, EXC_CHFRBLOCK_TYPE_SERIES, EXC_ID_CHSERIES, 12 ),
     mnGroupIdx( EXC_CHSERGROUP_NONE ),
     mnSeriesIdx( nSeriesIdx ),
     mnParentIdx( EXC_CHSERIES_INVALID )
@@ -1839,8 +1825,7 @@ XclExpChSeries::XclExpChSeries( const XclExpChRoot& rRoot, sal_uInt16 nSeriesIdx
     mxTitleLink = new XclExpChSourceLink( GetChRoot(), EXC_CHSRCLINK_TITLE );
     mxValueLink = new XclExpChSourceLink( GetChRoot(), EXC_CHSRCLINK_VALUES );
     mxCategLink = new XclExpChSourceLink( GetChRoot(), EXC_CHSRCLINK_CATEGORY );
-    if( GetBiff() == EXC_BIFF8 )
-        mxBubbleLink = new XclExpChSourceLink( GetChRoot(), EXC_CHSRCLINK_BUBBLES );
+    mxBubbleLink = new XclExpChSourceLink( GetChRoot(), EXC_CHSRCLINK_BUBBLES );
 }
 
 bool XclExpChSeries::ConvertDataSeries(
@@ -2109,8 +2094,7 @@ void XclExpChSeries::CreateErrorBar( const ScfPropertySet& rPropSet,
 void XclExpChSeries::WriteBody( XclExpStream& rStrm )
 {
     rStrm << maData.mnCategType << maData.mnValueType << maData.mnCategCount << maData.mnValueCount;
-    if( GetBiff() == EXC_BIFF8 )
-        rStrm << maData.mnBubbleType << maData.mnBubbleCount;
+    rStrm << maData.mnBubbleType << maData.mnBubbleCount;
 }
 
 // Chart type groups ==========================================================
@@ -2161,8 +2145,7 @@ void XclExpChType::Convert( Reference< XDiagram > const & xDiagram, Reference< X
         }
         break;
         case EXC_CHTYPECATEG_SCATTER:
-            if( GetBiff() == EXC_BIFF8 )
-                ::set_flag( maData.mnFlags, EXC_CHSCATTER_BUBBLES, maTypeInfo.meTypeId == EXC_CHTYPEID_BUBBLES );
+            ::set_flag( maData.mnFlags, EXC_CHSCATTER_BUBBLES, maTypeInfo.meTypeId == EXC_CHTYPEID_BUBBLES );
         break;
         default:;
     }
@@ -2202,14 +2185,11 @@ void XclExpChType::WriteBody( XclExpStream& rStrm )
         break;
 
         case EXC_ID_CHPIE:
-            rStrm << maData.mnRotation << maData.mnPieHole;
-            if( GetBiff() == EXC_BIFF8 )
-                rStrm << maData.mnFlags;
+            rStrm << maData.mnRotation << maData.mnPieHole << maData.mnFlags;
         break;
 
         case EXC_ID_CHSCATTER:
-            if( GetBiff() == EXC_BIFF8 )
-                rStrm << maData.mnBubbleSize << maData.mnBubbleType << maData.mnFlags;
+            rStrm << maData.mnBubbleSize << maData.mnBubbleType << maData.mnFlags;
         break;
 
         default:
@@ -2696,10 +2676,7 @@ void XclExpChLabelRange::Save( XclExpStream& rStrm )
     // the CHLABELRANGE record
     XclExpRecord::Save( rStrm );
 
-    // the CHDATERANGE record with date axis settings (BIFF8 only)
-    if( GetBiff() != EXC_BIFF8 )
-        return;
-
+    // the CHDATERANGE record with date axis settings
     rStrm.StartRecord( EXC_ID_CHDATERANGE, 18 );
     rStrm   << maDateData.mnMinDate
             << maDateData.mnMaxDate
@@ -2811,7 +2788,7 @@ sal_uInt8 lclGetXclTickPos( sal_Int32 nApiTickmarks )
 } // namespace
 
 XclExpChTick::XclExpChTick( const XclExpChRoot& rRoot ) :
-    XclExpRecord( EXC_ID_CHTICK, (rRoot.GetBiff() == EXC_BIFF8) ? 30 : 26 ),
+    XclExpRecord( EXC_ID_CHTICK, 30 ),
     XclExpChRoot( rRoot ),
     mnTextColorId( XclExpPalette::GetColorIdFromIndex( EXC_COLOR_CHWINDOWTEXT ) )
 {
@@ -2881,8 +2858,7 @@ void XclExpChTick::WriteBody( XclExpStream& rStrm )
     rStrm.WriteZeroBytes( 16 );
     rStrm   << maData.maTextComplexColor.getFinalColor()
             << maData.mnFlags;
-    if( GetBiff() == EXC_BIFF8 )
-        rStrm << GetPalette().GetColorIndex( mnTextColorId ) << maData.mnRotation;
+    rStrm << GetPalette().GetColorIndex( mnTextColorId ) << maData.mnRotation;
 }
 
 namespace {
@@ -3403,9 +3379,7 @@ void XclExpChChart::SetDataLabel( XclExpChTextRef const & xText )
 
 void XclExpChChart::SetManualPlotArea()
 {
-    // this flag does not exist in BIFF5
-    if( GetBiff() == EXC_BIFF8 )
-        ::set_flag( maProps.mnFlags, EXC_CHPROPS_USEMANPLOTAREA );
+    ::set_flag( maProps.mnFlags, EXC_CHPROPS_USEMANPLOTAREA );
 }
 
 void XclExpChChart::WriteSubRecords( XclExpStream& rStrm )

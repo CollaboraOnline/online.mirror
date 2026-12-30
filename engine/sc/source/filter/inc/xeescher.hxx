@@ -368,27 +368,19 @@ private:
 
 /** Represents a NOTE record containing the relevant data of a cell note.
 
-    NOTE records differ significantly in various BIFF versions. This class
-    encapsulates all needed actions for each supported BIFF version.
-    BIFF5/BIFF7: Stores the note text and generates a single or multiple NOTE
-    records on saving.
-    BIFF8: Creates the Escher object containing the drawing information and the
-    note text.
+    Creates the Escher object containing the drawing information and the note
+    text, and writes the BIFF8 NOTE record for it.
  */
 class XclExpNote : public XclExpRecord
 {
 public:
-    /** Constructs a NOTE record from the passed note object and/or the text.
-        @descr  The additional text will be separated from the note text with
-            an empty line.
+    /** Constructs a NOTE record from the passed note object.
         @param rScPos  The Calc cell address of the note.
-        @param pScNote  The Calc note object. May be 0 to create a note from rAddText only.
-        @param rAddText  Additional text appended to the note text. */
+        @param pScNote  The Calc note object. */
     explicit            XclExpNote(
                             const XclExpRoot& rRoot,
                             const ScAddress& rScPos,
-                            const ScPostIt* pScNote,
-                            std::u16string_view rAddText );
+                            const ScPostIt* pScNote );
 
     /** Writes the NOTE record, if the respective Escher object is present. */
     virtual void        Save( XclExpStream& rStrm ) override;
@@ -403,7 +395,6 @@ private:
 private:
     const XclExpRoot&   mrRoot;
     XclExpString        maAuthor;       /// Name of the author.
-    OString             maNoteText;     /// Main text of the note (<=BIFF7).
     XclExpStringRef     mpNoteContents; /// Text and formatting data (OOXML)
     ScAddress           maScPos;        /// Calc cell address of the note.
     sal_uInt16          mnObjId;        /// Escher object ID (BIFF8).

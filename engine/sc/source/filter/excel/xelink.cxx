@@ -234,10 +234,8 @@ private:
 
 /** Base class for records representing external sheets/documents.
 
-    In BIFF5/BIFF7, this record is the EXTERNSHEET record containing one sheet
-    of the own or an external document. In BIFF8, this record is the SUPBOOK
-    record representing the entire own or external document with all referenced
-    sheets.
+    In BIFF8, this record is the SUPBOOK record representing the entire own or
+    external document with all referenced sheets.
  */
 class XclExpExternSheetBase : public XclExpRecord, protected XclExpRoot
 {
@@ -256,36 +254,6 @@ protected:
 protected:
     typedef std::shared_ptr< XclExpExtNameBuffer >   XclExpExtNameBfrRef;
     XclExpExtNameBfrRef mxExtNameBfr;   /// List of EXTERNNAME records.
-};
-
-// External documents (EXTERNSHEET, BIFF5/BIFF7) ==============================
-
-/** Represents an EXTERNSHEET record containing the URL and sheet name of a sheet.
-    @descr  This class is used up to BIFF7 only, writing a BIFF8 EXTERNSHEET
-        record is implemented directly in the link manager. */
-class XclExpExternSheet : public XclExpExternSheetBase
-{
-public:
-    /** Creates an EXTERNSHEET record containing a special code (i.e. own document or sheet). */
-    explicit            XclExpExternSheet( const XclExpRoot& rRoot, sal_Unicode cCode );
-    /** Creates an EXTERNSHEET record referring to an internal sheet. */
-    explicit            XclExpExternSheet( const XclExpRoot& rRoot, std::u16string_view rTabName );
-
-    /** Finds or inserts an EXTERNNAME record for add-ins.
-        @return  The 1-based EXTERNNAME record index; or 0, if the record list is full. */
-    sal_uInt16          InsertAddIn( const OUString& rName );
-
-    /** Writes the EXTERNSHEET and all EXTERNNAME, XCT and CRN records. */
-    virtual void        Save( XclExpStream& rStrm ) override;
-
-private:
-    /** Initializes the record data with the passed encoded URL. */
-    void                Init( std::u16string_view rEncUrl );
-    /** Writes the contents of the EXTERNSHEET  record. */
-    virtual void        WriteBody( XclExpStream& rStrm ) override;
-
-private:
-    XclExpString        maTabName;      /// The name of the sheet.
 };
 
 // External documents (SUPBOOK, BIFF8) ========================================
@@ -533,69 +501,6 @@ private:
 };
 
 namespace {
-
-/** Implementation of the link manager for BIFF5/BIFF7. */
-class XclExpLinkManagerImpl5 : public XclExpLinkManagerImpl
-{
-public:
-    explicit            XclExpLinkManagerImpl5( const XclExpRoot& rRoot );
-
-    virtual void        FindExtSheet( sal_uInt16& rnExtSheet,
-                            sal_uInt16& rnFirstXclTab, sal_uInt16& rnLastXclTab,
-                            SCTAB nFirstScTab, SCTAB nLastScTab,
-                            XclExpRefLogEntry* pRefLogEntry ) override;
-    virtual sal_uInt16  FindExtSheet( sal_Unicode cCode ) override;
-
-    virtual void FindExtSheet( sal_uInt16 nFileId, const OUString& rTabName, sal_uInt16 nXclTabSpan,
-                               sal_uInt16& rnExtSheet, sal_uInt16& rnFirstSBTab, sal_uInt16& rnLastSBTab,
-                               XclExpRefLogEntry* pRefLogEntry ) override;
-
-    virtual void StoreCellRange( const ScSingleRefData& rRef1, const ScSingleRefData& rRef2, const ScAddress& rPos ) override;
-
-    virtual void StoreCell( sal_uInt16 nFileId, const OUString& rTabName, const ScAddress& rPos ) override;
-    virtual void StoreCellRange( sal_uInt16 nFileId, const OUString& rTabName, const ScRange& rRange ) override;
-
-    virtual std::optional<XclExpSBIndex> InsertAddIn(const OUString& rName) override;
-
-    /** InsertEuroTool */
-    virtual std::optional<XclExpSBIndex> InsertEuroTool(const OUString& rName) override;
-
-    virtual std::optional<XclExpSBIndex> InsertDde(const OUString& rApplic, const OUString& rTopic, const OUString& rItem) override;
-
-    virtual std::optional<XclExpSBIndex> InsertExtName(const OUString& rUrl, const OUString& rName,
-                      const ScExternalRefCache::TokenArrayRef& rArray) override;
-
-    virtual void        Save( XclExpStream& rStrm ) override;
-
-    virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
-
-private:
-    typedef XclExpRecordList< XclExpExternSheet >   XclExpExtSheetList;
-    typedef XclExpExtSheetList::RecordRefType       XclExpExtSheetRef;
-    typedef ::std::map< SCTAB, sal_uInt16 >         XclExpIntTabMap;
-    typedef ::std::map< sal_Unicode, sal_uInt16 >   XclExpCodeMap;
-
-private:
-    /** Returns the number of EXTERNSHEET records. */
-    sal_uInt16          GetExtSheetCount() const;
-
-    /** Appends an internal EXTERNSHEET record and returns the one-based index. */
-    sal_uInt16          AppendInternal( XclExpExtSheetRef const & xExtSheet );
-    /** Creates all EXTERNSHEET records for internal sheets on first call. */
-    void                CreateInternal();
-
-    /** Returns the specified internal EXTERNSHEET record. */
-    XclExpExtSheetRef   GetInternal( sal_uInt16 nExtSheet );
-    /** Returns the EXTERNSHEET index of an internal Calc sheet, or a deleted reference. */
-    XclExpExtSheetRef   FindInternal( sal_uInt16& rnExtSheet, sal_uInt16& rnXclTab, SCTAB nScTab );
-    /** Finds or creates the EXTERNSHEET index of an internal special EXTERNSHEET. */
-    XclExpExtSheetRef   FindInternal( sal_uInt16& rnExtSheet, sal_Unicode cCode );
-
-private:
-    XclExpExtSheetList  maExtSheetList;     /// List with EXTERNSHEET records.
-    XclExpIntTabMap     maIntTabMap;        /// Maps internal Calc sheets to EXTERNSHEET records.
-    XclExpCodeMap       maCodeMap;          /// Maps special external codes to EXTERNSHEET records.
-};
 
 /** Implementation of the link manager for BIFF8 and OOXML. */
 class XclExpLinkManagerImpl8 : public XclExpLinkManagerImpl
@@ -1456,51 +1361,6 @@ void XclExpExternSheetBase::WriteExtNameBufferXml( XclExpXmlStream& rStrm )
         mxExtNameBfr->SaveXml( rStrm );
 }
 
-// External documents (EXTERNSHEET, BIFF5/BIFF7) ==============================
-
-XclExpExternSheet::XclExpExternSheet( const XclExpRoot& rRoot, sal_Unicode cCode ) :
-    XclExpExternSheetBase( rRoot, EXC_ID_EXTERNSHEET )
-{
-    Init( OUStringChar(cCode) );
-}
-
-XclExpExternSheet::XclExpExternSheet( const XclExpRoot& rRoot, std::u16string_view rTabName ) :
-    XclExpExternSheetBase( rRoot, EXC_ID_EXTERNSHEET )
-{
-    // reference to own sheet: \03<sheetname>
-    Init(Concat2View(OUStringChar(EXC_EXTSH_TABNAME) + rTabName));
-}
-
-void XclExpExternSheet::Save( XclExpStream& rStrm )
-{
-    // EXTERNSHEET record
-    XclExpRecord::Save( rStrm );
-    // EXTERNNAME records
-    WriteExtNameBuffer( rStrm );
-}
-
-void XclExpExternSheet::Init( std::u16string_view rEncUrl )
-{
-    OSL_ENSURE_BIFF( GetBiff() <= EXC_BIFF5 );
-    maTabName.AssignByte( rEncUrl, GetTextEncoding(), XclStrFlags::EightBitLength );
-    SetRecSize( maTabName.GetSize() );
-}
-
-sal_uInt16 XclExpExternSheet::InsertAddIn( const OUString& rName )
-{
-    return GetExtNameBuffer().InsertAddIn( rName );
-}
-
-void XclExpExternSheet::WriteBody( XclExpStream& rStrm )
-{
-    sal_uInt8 nNameSize = static_cast< sal_uInt8 >( maTabName.Len() );
-    // special case: reference to own sheet (starting with '\03') needs wrong string length
-    if( maTabName.GetChar( 0 ) == EXC_EXTSH_TABNAME )
-        --nNameSize;
-    rStrm << nNameSize;
-    maTabName.WriteBuffer( rStrm );
-}
-
 // External document (SUPBOOK, BIFF8) =========================================
 
 XclExpSupbook::XclExpSupbook( const XclExpRoot& rRoot, sal_uInt16 nXclTabCount ) :
@@ -2311,192 +2171,6 @@ XclExpLinkManagerImpl::XclExpLinkManagerImpl( const XclExpRoot& rRoot ) :
 {
 }
 
-XclExpLinkManagerImpl5::XclExpLinkManagerImpl5( const XclExpRoot& rRoot ) :
-    XclExpLinkManagerImpl( rRoot )
-{
-}
-
-void XclExpLinkManagerImpl5::FindExtSheet(
-        sal_uInt16& rnExtSheet, sal_uInt16& rnFirstXclTab, sal_uInt16& rnLastXclTab,
-        SCTAB nFirstScTab, SCTAB nLastScTab, XclExpRefLogEntry* pRefLogEntry )
-{
-    FindInternal( rnExtSheet, rnFirstXclTab, nFirstScTab );
-    if( (rnFirstXclTab == EXC_TAB_DELETED) || (nFirstScTab == nLastScTab) )
-    {
-        rnLastXclTab = rnFirstXclTab;
-    }
-    else
-    {
-        sal_uInt16 nDummyExtSheet;
-        FindInternal( nDummyExtSheet, rnLastXclTab, nLastScTab );
-    }
-
-    OSL_ENSURE( !pRefLogEntry, "XclExpLinkManagerImpl5::FindExtSheet - fill reflog entry not implemented" );
-}
-
-sal_uInt16 XclExpLinkManagerImpl5::FindExtSheet( sal_Unicode cCode )
-{
-    sal_uInt16 nExtSheet;
-    FindInternal( nExtSheet, cCode );
-    return nExtSheet;
-}
-
-void XclExpLinkManagerImpl5::FindExtSheet(
-    sal_uInt16 /*nFileId*/, const OUString& /*rTabName*/, sal_uInt16 /*nXclTabSpan*/,
-    sal_uInt16& /*rnExtSheet*/, sal_uInt16& /*rnFirstSBTab*/, sal_uInt16& /*rnLastSBTab*/,
-    XclExpRefLogEntry* /*pRefLogEntry*/ )
-{
-    // not implemented
-}
-
-void XclExpLinkManagerImpl5::StoreCellRange( const ScSingleRefData& /*rRef1*/, const ScSingleRefData& /*rRef2*/, const ScAddress& /*rPos*/ )
-{
-    // not implemented
-}
-
-void XclExpLinkManagerImpl5::StoreCell( sal_uInt16 /*nFileId*/, const OUString& /*rTabName*/, const ScAddress& /*rPos*/ )
-{
-    // not implemented
-}
-
-void XclExpLinkManagerImpl5::StoreCellRange( sal_uInt16 /*nFileId*/, const OUString& /*rTabName*/, const ScRange& /*rRange*/ )
-{
-    // not implemented
-}
-
-std::optional<XclExpSBIndex> XclExpLinkManagerImpl5::InsertAddIn( const OUString& rName )
-{
-    sal_uInt16 nExtSheet, nExtName;
-    XclExpExtSheetRef xExtSheet = FindInternal( nExtSheet, EXC_EXTSH_ADDIN );
-    if( xExtSheet )
-    {
-        nExtName = xExtSheet->InsertAddIn( rName );
-        if(nExtName > 0)
-        {
-            return XclExpSBIndex( nExtSheet, nExtName );
-        }
-    }
-    return {};
-}
-
-std::optional<XclExpSBIndex> XclExpLinkManagerImpl5::InsertEuroTool( const OUString& /*rName*/ )
-{
-     return {};
-}
-
-std::optional<XclExpSBIndex> XclExpLinkManagerImpl5::InsertDde(
-        const OUString& /*rApplic*/, const OUString& /*rTopic*/, const OUString& /*rItem*/ )
-{
-    // not implemented
-    return {};
-}
-
-std::optional<XclExpSBIndex> XclExpLinkManagerImpl5::InsertExtName( const OUString& /*rUrl*/,
-        const OUString& /*rName*/, const ScExternalRefCache::TokenArrayRef& /*rArray*/ )
-{
-    // not implemented
-    return {};
-}
-
-void XclExpLinkManagerImpl5::Save( XclExpStream& rStrm )
-{
-    if( sal_uInt16 nExtSheetCount = GetExtSheetCount() )
-    {
-        // EXTERNCOUNT record
-        XclExpUInt16Record( EXC_ID_EXTERNCOUNT, nExtSheetCount ).Save( rStrm );
-        // list of EXTERNSHEET records with EXTERNNAME, XCT, CRN records
-        maExtSheetList.Save( rStrm );
-    }
-}
-
-void XclExpLinkManagerImpl5::SaveXml( XclExpXmlStream& /*rStrm*/ )
-{
-    // not applicable
-}
-
-sal_uInt16 XclExpLinkManagerImpl5::GetExtSheetCount() const
-{
-    return static_cast< sal_uInt16 >( maExtSheetList.GetSize() );
-}
-
-sal_uInt16 XclExpLinkManagerImpl5::AppendInternal( XclExpExtSheetRef const & xExtSheet )
-{
-    if( GetExtSheetCount() < 0x7FFF )
-    {
-        maExtSheetList.AppendRecord( xExtSheet );
-        // return negated one-based EXTERNSHEET index (i.e. 0xFFFD for 3rd record)
-        return static_cast< sal_uInt16 >( -GetExtSheetCount() );
-    }
-    return 0;
-}
-
-void XclExpLinkManagerImpl5::CreateInternal()
-{
-    if( !maIntTabMap.empty() )
-        return;
-
-    // create EXTERNSHEET records for all internal exported sheets
-    XclExpTabInfo& rTabInfo = GetTabInfo();
-    for( SCTAB nScTab = 0, nScCnt = rTabInfo.GetScTabCount(); nScTab < nScCnt; ++nScTab )
-    {
-        if( rTabInfo.IsExportTab( nScTab ) )
-        {
-            XclExpExtSheetRef xRec;
-            if( nScTab == GetCurrScTab() )
-                xRec = new XclExpExternSheet( GetRoot(), EXC_EXTSH_OWNTAB );
-            else
-                xRec = new XclExpExternSheet( GetRoot(), rTabInfo.GetScTabName( nScTab ) );
-            maIntTabMap[ nScTab ] = AppendInternal( xRec );
-        }
-    }
-}
-
-XclExpLinkManagerImpl5::XclExpExtSheetRef XclExpLinkManagerImpl5::GetInternal( sal_uInt16 nExtSheet )
-{
-    return maExtSheetList.GetRecord( static_cast< sal_uInt16 >( -nExtSheet - 1 ) );
-}
-
-XclExpLinkManagerImpl5::XclExpExtSheetRef XclExpLinkManagerImpl5::FindInternal(
-        sal_uInt16& rnExtSheet, sal_uInt16& rnXclTab, SCTAB nScTab )
-{
-    // create internal EXTERNSHEET records on demand
-    CreateInternal();
-
-    // try to find an EXTERNSHEET record - if not, return a "deleted sheet" reference
-    XclExpExtSheetRef xExtSheet;
-    XclExpIntTabMap::const_iterator aIt = maIntTabMap.find( nScTab );
-    if( aIt == maIntTabMap.end() )
-    {
-        xExtSheet = FindInternal( rnExtSheet, EXC_EXTSH_OWNDOC );
-        rnXclTab = EXC_TAB_DELETED;
-    }
-    else
-    {
-        rnExtSheet = aIt->second;
-        xExtSheet = GetInternal( rnExtSheet );
-        rnXclTab = GetTabInfo().GetXclTab( nScTab );
-    }
-    return xExtSheet;
-}
-
-XclExpLinkManagerImpl5::XclExpExtSheetRef XclExpLinkManagerImpl5::FindInternal(
-    sal_uInt16& rnExtSheet, sal_Unicode cCode )
-{
-    XclExpExtSheetRef xExtSheet;
-    XclExpCodeMap::const_iterator aIt = maCodeMap.find( cCode );
-    if( aIt == maCodeMap.end() )
-    {
-        xExtSheet = new XclExpExternSheet( GetRoot(), cCode );
-        rnExtSheet = maCodeMap[ cCode ] = AppendInternal( xExtSheet );
-    }
-    else
-    {
-        rnExtSheet = aIt->second;
-        xExtSheet = GetInternal( rnExtSheet );
-    }
-    return xExtSheet;
-}
-
 XclExpLinkManagerImpl8::XclExpLinkManagerImpl8( const XclExpRoot& rRoot ) :
     XclExpLinkManagerImpl( rRoot ),
     maSBBuffer( rRoot )
@@ -2678,19 +2352,9 @@ sal_uInt16 XclExpLinkManagerImpl8::InsertXti( const XclExpXti& rXti )
 }
 
 XclExpLinkManager::XclExpLinkManager( const XclExpRoot& rRoot ) :
-    XclExpRoot( rRoot )
+    XclExpRoot( rRoot ),
+    mxImpl( std::make_shared<XclExpLinkManagerImpl8>( rRoot ) )
 {
-    switch( GetBiff() )
-    {
-        case EXC_BIFF5:
-            mxImpl = std::make_shared<XclExpLinkManagerImpl5>( rRoot );
-        break;
-        case EXC_BIFF8:
-            mxImpl = std::make_shared<XclExpLinkManagerImpl8>( rRoot );
-        break;
-        default:
-            DBG_ERROR_BIFF();
-    }
 }
 
 XclExpLinkManager::~XclExpLinkManager()

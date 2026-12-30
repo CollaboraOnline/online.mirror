@@ -982,7 +982,7 @@ XclExpFont::XclExpFont( const XclExpRoot& rRoot,
     mnHash = lclCalcHash( maData );
     // record size
     sal_Int32 nStrLen = maData.maName.getLength();
-    SetRecSize( ((GetBiff() == EXC_BIFF8) ? (nStrLen * 2 + 1) : nStrLen) + 15 );
+    SetRecSize( (nStrLen * 2 + 1) + 15 );
 }
 
 bool XclExpFont::Equals( const XclFontData& rFontData, sal_uInt32 nHash ) const
@@ -1013,10 +1013,7 @@ void XclExpFont::WriteBody( XclExpStream& rStrm )
 
     OSL_ENSURE( maData.maName.getLength() < 256, "XclExpFont::WriteBody - font name too long" );
     XclExpString aFontName;
-    if( GetBiff() <= EXC_BIFF5 )
-        aFontName.AssignByte( maData.maName, GetTextEncoding(), XclStrFlags::EightBitLength );
-    else
-        aFontName.Assign( maData.maName, XclStrFlags::ForceUnicode | XclStrFlags::EightBitLength );
+    aFontName.Assign( maData.maName, XclStrFlags::ForceUnicode | XclStrFlags::EightBitLength );
 
     rStrm   << maData.mnHeight
             << nAttr
@@ -1181,15 +1178,8 @@ void XclExpBlindFont::Save( XclExpStream& /*rStrm*/ )
 
 XclExpFontBuffer::XclExpFontBuffer( const XclExpRoot& rRoot ) :
     XclExpRoot( rRoot ),
-    mnXclMaxSize( 0 )
+    mnXclMaxSize( EXC_FONT_MAXCOUNT8 )
 {
-    switch( GetBiff() )
-    {
-        case EXC_BIFF4: mnXclMaxSize = EXC_FONT_MAXCOUNT4;  break;
-        case EXC_BIFF5: mnXclMaxSize = EXC_FONT_MAXCOUNT5;  break;
-        case EXC_BIFF8: mnXclMaxSize = EXC_FONT_MAXCOUNT8;  break;
-        default:        DBG_ERROR_BIFF();
-    }
     InitDefaultFonts();
 }
 
@@ -1278,41 +1268,14 @@ void XclExpFontBuffer::InitDefaultFonts()
     aFontData.SetScHeight( 200 );   // 200 twips = 10 pt
     aFontData.SetScWeight( WEIGHT_NORMAL );
 
-    switch( GetBiff() )
-    {
-        case EXC_BIFF5:
-        {
-            maFontList.AppendNewRecord( new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT ) );
-            aFontData.SetScWeight( WEIGHT_BOLD );
-            maFontList.AppendNewRecord( new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT ) );
-            aFontData.SetScWeight( WEIGHT_NORMAL );
-            aFontData.SetScPosture( ITALIC_NORMAL );
-            maFontList.AppendNewRecord( new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT ) );
-            aFontData.SetScWeight( WEIGHT_BOLD );
-            maFontList.AppendNewRecord( new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT ) );
-            // the blind font with index 4
-            maFontList.AppendNewRecord( new XclExpBlindFont( GetRoot() ) );
-            // already add the first user defined font (Excel does it too)
-            aFontData.SetScWeight( WEIGHT_NORMAL );
-            aFontData.SetScPosture( ITALIC_NONE );
-            maFontList.AppendNewRecord( new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT ) );
-        }
-        break;
-        case EXC_BIFF8:
-        {
-            XclExpFontRef xFont = new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT );
-            maFontList.AppendRecord( xFont );
-            maFontList.AppendRecord( xFont );
-            maFontList.AppendRecord( xFont );
-            maFontList.AppendRecord( xFont );
-            if( GetOutput() == EXC_OUTPUT_BINARY )
-                // the blind font with index 4
-                maFontList.AppendNewRecord( new XclExpBlindFont( GetRoot() ) );
-        }
-        break;
-        default:
-            DBG_ERROR_BIFF();
-    }
+    XclExpFontRef xFont = new XclExpFont( GetRoot(), aFontData, EXC_COLOR_CELLTEXT );
+    maFontList.AppendRecord( xFont );
+    maFontList.AppendRecord( xFont );
+    maFontList.AppendRecord( xFont );
+    maFontList.AppendRecord( xFont );
+    if( GetOutput() == EXC_OUTPUT_BINARY )
+        // the blind font with index 4
+        maFontList.AppendNewRecord( new XclExpBlindFont( GetRoot() ) );
 }
 
 size_t XclExpFontBuffer::Find( const XclFontData& rFontData )
@@ -1353,13 +1316,7 @@ XclExpNumFmtBuffer::XclExpNumFmtBuffer( const XclExpRoot& rRoot ) :
     mpKeywordTable( new NfKeywordTable ),
     mnStdFmt( GetFormatter().GetStandardIndex( ScGlobal::eLnge ) )
 {
-    switch( GetBiff() )
-    {
-        case EXC_BIFF5: mnXclOffset = EXC_FORMAT_OFFSET5;   break;
-        case EXC_BIFF8: mnXclOffset = EXC_FORMAT_OFFSET8;   break;
-        default:        mnXclOffset = 0; DBG_ERROR_BIFF();
-    }
-
+    mnXclOffset = EXC_FORMAT_OFFSET8;
     mxFormatter->FillKeywordTableForExcel( *mpKeywordTable );
 }
 
@@ -1408,10 +1365,7 @@ void XclExpNumFmtBuffer::SaveXml( XclExpXmlStream& rStrm )
 void XclExpNumFmtBuffer::WriteFormatRecord( XclExpStream& rStrm, sal_uInt16 nXclNumFmt, const OUString& rFormatStr )
 {
     XclExpString aExpStr;
-    if( GetBiff() <= EXC_BIFF5 )
-        aExpStr.AssignByte( rFormatStr, GetTextEncoding(), XclStrFlags::EightBitLength );
-    else
-        aExpStr.Assign( rFormatStr );
+    aExpStr.Assign( rFormatStr );
 
     rStrm.StartRecord( EXC_ID4_FORMAT, 2 + aExpStr.GetSize() );
     rStrm << nXclNumFmt << aExpStr;
@@ -1461,109 +1415,73 @@ void XclExpCellProt::SaveXml( XclExpXmlStream& rStrm ) const
 }
 
 bool XclExpCellAlign::FillFromItemSet(const XclRoot& rRoot, const SfxItemSet& rItemSet,
-                                      bool bForceLineBreak, XclBiff eBiff, bool bStyle)
+                                      bool bForceLineBreak, bool bStyle)
 {
     bool bUsed = false;
     SvxCellHorJustify eHorAlign = rItemSet.Get( ATTR_HOR_JUSTIFY ).GetValue();
     SvxCellVerJustify eVerAlign = rItemSet.Get( ATTR_VER_JUSTIFY ).GetValue();
 
-    switch( eBiff )
+    // text indent
+    tools::Long nTmpIndent = rItemSet.Get( ATTR_INDENT ).GetValue();    // already in twips
+    tools::Long nSpaceWidth = rRoot.GetSpaceWidth();
+    sal_Int32 nIndent = static_cast<double>(nTmpIndent) / (3.0 * nSpaceWidth) + 0.5;
+    mnIndent = limit_cast< sal_uInt8 >( nIndent, 0, 15 );
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_INDENT, bStyle );
+
+    // shrink to fit
+    mbShrink = rItemSet.Get( ATTR_SHRINKTOFIT ).GetValue();
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_SHRINKTOFIT, bStyle );
+
+    // CTL text direction
+    SetScFrameDir( rItemSet.Get( ATTR_WRITINGDIR ).GetValue() );
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_WRITINGDIR, bStyle );
+
+    // vertical alignment
+    SetScVerAlign( eVerAlign );
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_VER_JUSTIFY, bStyle );
+
+    // stacked/rotation
+    bool bStacked = rItemSet.Get( ATTR_STACKED ).GetValue();
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_STACKED, bStyle );
+    if( bStacked )
     {
-        case EXC_BIFF8: // attributes new in BIFF8
-        {
-            // text indent
-            tools::Long nTmpIndent = rItemSet.Get( ATTR_INDENT ).GetValue();    // already in twips
-            tools::Long nSpaceWidth = rRoot.GetSpaceWidth();
-            sal_Int32 nIndent = static_cast<double>(nTmpIndent) / (3.0 * nSpaceWidth) + 0.5;
-            mnIndent = limit_cast< sal_uInt8 >( nIndent, 0, 15 );
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_INDENT, bStyle );
+        mnRotation = EXC_ROT_STACKED;
+    }
+    else
+    {
+        // rotation
+        Degree100 nScRot = rItemSet.Get( ATTR_ROTATE_VALUE ).GetValue();
+        mnRotation = XclTools::GetXclRotation( nScRot );
+        bUsed |= ScfTools::CheckItem( rItemSet, ATTR_ROTATE_VALUE, bStyle );
+    }
+    mnOrient = XclTools::GetXclOrientFromRot( mnRotation );
 
-            // shrink to fit
-            mbShrink = rItemSet.Get( ATTR_SHRINKTOFIT ).GetValue();
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_SHRINKTOFIT, bStyle );
+    // text wrap
+    mbLineBreak = bForceLineBreak || rItemSet.Get( ATTR_LINEBREAK ).GetValue();
+    bUsed |= bForceLineBreak || ScfTools::CheckItem( rItemSet, ATTR_LINEBREAK, bStyle );
 
-            // CTL text direction
-            SetScFrameDir( rItemSet.Get( ATTR_WRITINGDIR ).GetValue() );
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_WRITINGDIR, bStyle );
+    // horizontal alignment
+    SetScHorAlign( eHorAlign );
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_HOR_JUSTIFY, bStyle );
 
-            [[fallthrough]];
-        }
-
-        case EXC_BIFF5: // attributes new in BIFF5
-        case EXC_BIFF4: // attributes new in BIFF4
-        {
-            // vertical alignment
-            SetScVerAlign( eVerAlign );
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_VER_JUSTIFY, bStyle );
-
-            // stacked/rotation
-            bool bStacked = rItemSet.Get( ATTR_STACKED ).GetValue();
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_STACKED, bStyle );
-            if( bStacked )
-            {
-                mnRotation = EXC_ROT_STACKED;
-            }
-            else
-            {
-                // rotation
-                Degree100 nScRot = rItemSet.Get( ATTR_ROTATE_VALUE ).GetValue();
-                mnRotation = XclTools::GetXclRotation( nScRot );
-                bUsed |= ScfTools::CheckItem( rItemSet, ATTR_ROTATE_VALUE, bStyle );
-            }
-            mnOrient = XclTools::GetXclOrientFromRot( mnRotation );
-
-            [[fallthrough]];
-        }
-
-        case EXC_BIFF3: // attributes new in BIFF3
-        {
-            // text wrap
-            mbLineBreak = bForceLineBreak || rItemSet.Get( ATTR_LINEBREAK ).GetValue();
-            bUsed |= bForceLineBreak || ScfTools::CheckItem( rItemSet, ATTR_LINEBREAK, bStyle );
-
-            [[fallthrough]];
-        }
-
-        case EXC_BIFF2: // attributes new in BIFF2
-        {
-            // horizontal alignment
-            SetScHorAlign( eHorAlign );
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_HOR_JUSTIFY, bStyle );
-        }
-
-        break;
-        default:    DBG_ERROR_BIFF();
+    // Adjust for distributed alignments.
+    if (eHorAlign == SvxCellHorJustify::Block)
+    {
+        SvxCellJustifyMethod eHorJustMethod =
+            rItemSet.GetItem<SvxJustifyMethodItem>(ATTR_HOR_JUSTIFY_METHOD)->GetValue();
+        if (eHorJustMethod == SvxCellJustifyMethod::Distribute)
+            mnHorAlign = EXC_XF_HOR_DISTRIB;
     }
 
-    if (eBiff == EXC_BIFF8)
+    if (eVerAlign == SvxCellVerJustify::Block)
     {
-        // Adjust for distributed alignments.
-        if (eHorAlign == SvxCellHorJustify::Block)
-        {
-            SvxCellJustifyMethod eHorJustMethod =
-                rItemSet.GetItem<SvxJustifyMethodItem>(ATTR_HOR_JUSTIFY_METHOD)->GetValue();
-            if (eHorJustMethod == SvxCellJustifyMethod::Distribute)
-                mnHorAlign = EXC_XF_HOR_DISTRIB;
-        }
-
-        if (eVerAlign == SvxCellVerJustify::Block)
-        {
-            SvxCellJustifyMethod eVerJustMethod =
-                rItemSet.GetItem<SvxJustifyMethodItem>(ATTR_VER_JUSTIFY_METHOD)->GetValue();
-            if (eVerJustMethod == SvxCellJustifyMethod::Distribute)
-                mnVerAlign = EXC_XF_VER_DISTRIB;
-        }
+        SvxCellJustifyMethod eVerJustMethod =
+            rItemSet.GetItem<SvxJustifyMethodItem>(ATTR_VER_JUSTIFY_METHOD)->GetValue();
+        if (eVerJustMethod == SvxCellJustifyMethod::Distribute)
+            mnVerAlign = EXC_XF_VER_DISTRIB;
     }
 
     return bUsed;
-}
-
-void XclExpCellAlign::FillToXF5( sal_uInt16& rnAlign ) const
-{
-    ::insert_value( rnAlign, mnHorAlign, 0, 3 );
-    ::set_flag( rnAlign, EXC_XF_LINEBREAK, mbLineBreak );
-    ::insert_value( rnAlign, mnVerAlign, 4, 3 );
-    ::insert_value( rnAlign, mnOrient, 8, 2 );
 }
 
 void XclExpCellAlign::FillToXF8( sal_uInt16& rnAlign, sal_uInt16& rnMiscAttrib ) const
@@ -1624,7 +1542,7 @@ namespace {
 
 void lclGetBorderLine(
         sal_uInt8& rnXclLine, sal_uInt32& rnColorId, model::ComplexColor& rComplexColor,
-        const ::editeng::SvxBorderLine* pLine, XclExpPalette& rPalette, XclBiff eBiff )
+        const ::editeng::SvxBorderLine* pLine, XclExpPalette& rPalette )
 {
     // Document: sc/qa/unit/data/README.cellborders
 
@@ -1698,9 +1616,6 @@ void lclGetBorderLine(
         rnXclLine = Map_LineLO_toMS[nStyleIndex][nOuterWidthIndx];
     }
 
-    if( (eBiff == EXC_BIFF2) && (rnXclLine != EXC_LINE_NONE) )
-        rnXclLine = EXC_LINE_THIN;
-
     if (pLine && (rnXclLine != EXC_LINE_NONE))
     {
         rnColorId = rPalette.InsertColor(pLine->GetColor(), EXC_COLOR_CELLBORDER);
@@ -1730,70 +1645,53 @@ XclExpCellBorder::XclExpCellBorder() :
 }
 
 bool XclExpCellBorder::FillFromItemSet(
-        const SfxItemSet& rItemSet, XclExpPalette& rPalette, XclBiff eBiff, bool bStyle )
+        const SfxItemSet& rItemSet, XclExpPalette& rPalette, bool bStyle )
 {
     bool bUsed = false;
 
-    switch( eBiff )
+    const SvxLineItem& rTLBRItem = rItemSet.Get( ATTR_BORDER_TLBR );
+    sal_uInt8 nTLBRLine;
+    sal_uInt32 nTLBRColorId;
+    model::ComplexColor aTLBRComplexColor;
+    lclGetBorderLine( nTLBRLine, nTLBRColorId, aTLBRComplexColor, rTLBRItem.GetLine(), rPalette );
+    mbDiagTLtoBR = (nTLBRLine != EXC_LINE_NONE);
+
+    const SvxLineItem& rBLTRItem = rItemSet.Get( ATTR_BORDER_BLTR );
+    sal_uInt8 nBLTRLine;
+    sal_uInt32 nBLTRColorId;
+    model::ComplexColor aBLTRComplexColor;
+    lclGetBorderLine( nBLTRLine, nBLTRColorId, aBLTRComplexColor, rBLTRItem.GetLine(), rPalette );
+    mbDiagBLtoTR = (nBLTRLine != EXC_LINE_NONE);
+
+    if( ::ScHasPriority( rTLBRItem.GetLine(), rBLTRItem.GetLine() ) )
     {
-        case EXC_BIFF8: // attributes new in BIFF8
-        {
-            const SvxLineItem& rTLBRItem = rItemSet.Get( ATTR_BORDER_TLBR );
-            sal_uInt8 nTLBRLine;
-            sal_uInt32 nTLBRColorId;
-            model::ComplexColor aTLBRComplexColor;
-            lclGetBorderLine( nTLBRLine, nTLBRColorId, aTLBRComplexColor, rTLBRItem.GetLine(), rPalette, eBiff );
-            mbDiagTLtoBR = (nTLBRLine != EXC_LINE_NONE);
-
-            const SvxLineItem& rBLTRItem = rItemSet.Get( ATTR_BORDER_BLTR );
-            sal_uInt8 nBLTRLine;
-            sal_uInt32 nBLTRColorId;
-            model::ComplexColor aBLTRComplexColor;
-            lclGetBorderLine( nBLTRLine, nBLTRColorId, aBLTRComplexColor, rBLTRItem.GetLine(), rPalette, eBiff );
-            mbDiagBLtoTR = (nBLTRLine != EXC_LINE_NONE);
-
-            if( ::ScHasPriority( rTLBRItem.GetLine(), rBLTRItem.GetLine() ) )
-            {
-                mnDiagLine = nTLBRLine;
-                mnDiagColorId = nTLBRColorId;
-            }
-            else
-            {
-                mnDiagLine = nBLTRLine;
-                mnDiagColorId = nBLTRColorId;
-            }
-
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER_TLBR, bStyle ) ||
-                     ScfTools::CheckItem( rItemSet, ATTR_BORDER_BLTR, bStyle );
-
-            // Inner borders (vertical/horizontal)
-            const SvxBoxInfoItem& rBoxInfoItem = rItemSet.Get( ATTR_BORDER_INNER );
-            lclGetBorderLine( mnVertLine, mnVertColorId, maComplexColorVertical, rBoxInfoItem.GetVert(), rPalette, eBiff );
-            lclGetBorderLine( mnHorzLine, mnHorzColorId, maComplexColorHorizontal, rBoxInfoItem.GetHori(), rPalette, eBiff );
-
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER_INNER, bStyle );
-
-            [[fallthrough]];
-        }
-
-        case EXC_BIFF5:
-        case EXC_BIFF4:
-        case EXC_BIFF3:
-        case EXC_BIFF2:
-        {
-            const SvxBoxItem& rBoxItem = rItemSet.Get( ATTR_BORDER );
-
-            lclGetBorderLine(mnLeftLine, mnLeftColorId, maComplexColorLeft, rBoxItem.GetLeft(), rPalette, eBiff);
-            lclGetBorderLine(mnRightLine, mnRightColorId, maComplexColorRight, rBoxItem.GetRight(), rPalette, eBiff);
-            lclGetBorderLine(mnTopLine, mnTopColorId, maComplexColorTop, rBoxItem.GetTop(), rPalette, eBiff);
-            lclGetBorderLine(mnBottomLine, mnBottomColorId, maComplexColorBottom, rBoxItem.GetBottom(), rPalette, eBiff);
-
-            bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER, bStyle );
-        }
-
-        break;
-        default:    DBG_ERROR_BIFF();
+        mnDiagLine = nTLBRLine;
+        mnDiagColorId = nTLBRColorId;
     }
+    else
+    {
+        mnDiagLine = nBLTRLine;
+        mnDiagColorId = nBLTRColorId;
+    }
+
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER_TLBR, bStyle ) ||
+             ScfTools::CheckItem( rItemSet, ATTR_BORDER_BLTR, bStyle );
+
+    // Inner borders (vertical/horizontal)
+    const SvxBoxInfoItem& rBoxInfoItem = rItemSet.Get( ATTR_BORDER_INNER );
+    lclGetBorderLine( mnVertLine, mnVertColorId, maComplexColorVertical, rBoxInfoItem.GetVert(), rPalette );
+    lclGetBorderLine( mnHorzLine, mnHorzColorId, maComplexColorHorizontal, rBoxInfoItem.GetHori(), rPalette );
+
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER_INNER, bStyle );
+
+    const SvxBoxItem& rBoxItem = rItemSet.Get( ATTR_BORDER );
+
+    lclGetBorderLine(mnLeftLine, mnLeftColorId, maComplexColorLeft, rBoxItem.GetLeft(), rPalette);
+    lclGetBorderLine(mnRightLine, mnRightColorId, maComplexColorRight, rBoxItem.GetRight(), rPalette);
+    lclGetBorderLine(mnTopLine, mnTopColorId, maComplexColorTop, rBoxItem.GetTop(), rPalette);
+    lclGetBorderLine(mnBottomLine, mnBottomColorId, maComplexColorBottom, rBoxItem.GetBottom(), rPalette);
+
+    bUsed |= ScfTools::CheckItem( rItemSet, ATTR_BORDER, bStyle );
 
     return bUsed;
 }
@@ -1807,18 +1705,6 @@ void XclExpCellBorder::SetFinalColors( const XclExpPalette& rPalette )
     mnDiagColor   = rPalette.GetColorIndex( mnDiagColorId );
     mnVertColor   = rPalette.GetColorIndex( mnVertColorId );
     mnHorzColor   = rPalette.GetColorIndex( mnHorzColorId );
-}
-
-void XclExpCellBorder::FillToXF5( sal_uInt32& rnBorder, sal_uInt32& rnArea ) const
-{
-    ::insert_value( rnBorder, mnTopLine,      0, 3 );
-    ::insert_value( rnBorder, mnLeftLine,     3, 3 );
-    ::insert_value( rnArea,   mnBottomLine,  22, 3 );
-    ::insert_value( rnBorder, mnRightLine,    6, 3 );
-    ::insert_value( rnBorder, mnTopColor,     9, 7 );
-    ::insert_value( rnBorder, mnLeftColor,   16, 7 );
-    ::insert_value( rnArea,   mnBottomColor, 25, 7 );
-    ::insert_value( rnBorder, mnRightColor,  23, 7 );
 }
 
 void XclExpCellBorder::FillToXF8( sal_uInt32& rnBorder1, sal_uInt32& rnBorder2 ) const
@@ -1967,13 +1853,6 @@ bool XclExpCellArea::FillFromItemSet( const SfxItemSet& rItemSet, XclExpPalette&
 void XclExpCellArea::SetFinalColors( const XclExpPalette& rPalette )
 {
     rPalette.GetMixedColors( mnForeColor, mnBackColor, mnPattern, mnForeColorId, mnBackColorId );
-}
-
-void XclExpCellArea::FillToXF5( sal_uInt32& rnArea ) const
-{
-    ::insert_value( rnArea, mnPattern,   16, 6 );
-    ::insert_value( rnArea, mnForeColor,  0, 7 );
-    ::insert_value( rnArea, mnBackColor,  7, 7 );
 }
 
 void XclExpCellArea::FillToXF8( sal_uInt32& rnBorder2, sal_uInt16& rnArea ) const
@@ -2150,7 +2029,7 @@ bool XclExpXF::Equals( const XclExpXF& rCmpXF ) const
 
 void XclExpXF::InitDefault()
 {
-    SetRecHeader( EXC_ID5_XF, (GetBiff() == EXC_BIFF8) ? 20 : 16 );
+    SetRecHeader( EXC_ID5_XF, 20 );
     mpItemSet = nullptr;
     mnScNumFmt = NUMBERFORMAT_ENTRY_NOT_FOUND;
     mnXclFont = mnXclNumFmt = 0;
@@ -2210,10 +2089,10 @@ void XclExpXF::Init( const SfxItemSet& rItemSet, sal_Int16 nScript,
     mbFmtUsed = ScfTools::CheckItem( rItemSet, ATTR_VALUE_FORMAT, IsStyleXF() );
 
     // alignment
-    mbAlignUsed = maAlignment.FillFromItemSet(*this, rItemSet, bForceLineBreak, GetBiff(), IsStyleXF());
+    mbAlignUsed = maAlignment.FillFromItemSet(*this, rItemSet, bForceLineBreak, IsStyleXF());
 
     // cell border
-    mbBorderUsed = maBorder.FillFromItemSet( rItemSet, GetPalette(), GetBiff(), IsStyleXF() );
+    mbBorderUsed = maBorder.FillFromItemSet( rItemSet, GetPalette(), IsStyleXF() );
 
     // background area
     mbAreaUsed = maArea.FillFromItemSet( rItemSet, GetPalette(), IsStyleXF() );
@@ -2235,23 +2114,6 @@ sal_uInt8 XclExpXF::GetUsedFlags() const
     ::set_flag( nUsedFlags, EXC_XF_DIFF_BORDER, mbCellXF == mbBorderUsed );
     ::set_flag( nUsedFlags, EXC_XF_DIFF_AREA,   mbCellXF == mbAreaUsed );
     return nUsedFlags;
-}
-
-void XclExpXF::WriteBody5( XclExpStream& rStrm )
-{
-    sal_uInt16 nTypeProt = 0, nAlign = 0;
-    sal_uInt32 nArea = 0, nBorder = 0;
-
-    ::set_flag( nTypeProt, EXC_XF_STYLE, IsStyleXF() );
-    ::insert_value( nTypeProt, mnParent, 4, 12 );
-    ::insert_value( nAlign, GetUsedFlags(), 10, 6 );
-
-    maProtection.FillToXF3( nTypeProt );
-    maAlignment.FillToXF5( nAlign );
-    maBorder.FillToXF5( nBorder, nArea );
-    maArea.FillToXF5( nArea );
-
-    rStrm << mnXclFont << mnXclNumFmt << nTypeProt << nAlign << nArea << nBorder;
 }
 
 void XclExpXF::WriteBody8( XclExpStream& rStrm )
@@ -2276,12 +2138,7 @@ void XclExpXF::WriteBody( XclExpStream& rStrm )
     XclExpXFId aParentId( mnParentXFId );
     aParentId.ConvertXFIndex( GetRoot() );
     mnParent = aParentId.mnXFIndex;
-    switch( GetBiff() )
-    {
-        case EXC_BIFF5: WriteBody5( rStrm );    break;
-        case EXC_BIFF8: WriteBody8( rStrm );    break;
-        default:        DBG_ERROR_BIFF();
-    }
+    WriteBody8( rStrm );
 }
 
 void XclExpXF::SetXmlIds( sal_uInt32 nBorderId, sal_uInt32 nFillId )
@@ -2383,10 +2240,7 @@ void XclExpStyle::WriteBody( XclExpStream& rStrm )
     else
     {
         XclExpString aNameEx;
-        if( rStrm.GetRoot().GetBiff() == EXC_BIFF8 )
-            aNameEx.Assign( maName );
-        else
-            aNameEx.AssignByte( maName, rStrm.GetRoot().GetTextEncoding(), XclStrFlags::EightBitLength );
+        aNameEx.Assign( maName );
         rStrm << aNameEx;
     }
 }
@@ -3259,11 +3113,11 @@ sal_Int32 XclExpDxfs::fillFromPattern(const ScPatternAttr* pPattern)
 void XclExpDxfs::fillDxfFrom(const SfxItemSet& rItemSet)
 {
     std::unique_ptr<XclExpCellBorder> pBorder(new XclExpCellBorder);
-    if (!pBorder->FillFromItemSet(rItemSet, GetPalette(), GetBiff()))
+    if (!pBorder->FillFromItemSet(rItemSet, GetPalette()))
         pBorder.reset();
 
     std::unique_ptr<XclExpCellAlign> pAlign(new XclExpCellAlign);
-    if (!pAlign->FillFromItemSet(GetRoot(), rItemSet, false, GetBiff()))
+    if (!pAlign->FillFromItemSet(GetRoot(), rItemSet, false))
         pAlign.reset();
 
     std::unique_ptr<XclExpCellProt> pCellProtection(new XclExpCellProt);

@@ -88,7 +88,6 @@ inline constexpr OUString EXC_STREAM_CTLS = u"Ctls"_ustr;
 const sal_Unicode EXC_URLSTART_ENCODED      = '\x01';   /// Encoded URL.
 const sal_Unicode EXC_URLSTART_SELF         = '\x02';   /// Reference to own workbook.
 const sal_Unicode EXC_URLSTART_SELFENCODED  = '\x03';   /// Encoded self reference.
-const sal_Unicode EXC_URLSTART_OWNDOC       = '\x04';   /// Reference to own workbook (BIFF5/BIFF7).
 
 const sal_Unicode EXC_URL_DOSDRIVE          = '\x01';   /// DOS drive letter or UNC server name.
 const sal_Unicode EXC_URL_DRIVEROOT         = '\x02';   /// Root directory of current drive.

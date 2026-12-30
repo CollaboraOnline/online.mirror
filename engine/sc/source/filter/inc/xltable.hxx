@@ -47,8 +47,6 @@ const sal_uInt16 EXC_ID3_NUMBER             = 0x0203;
 const sal_uInt16 EXC_ID2_LABEL              = 0x0004;
 const sal_uInt16 EXC_ID3_LABEL              = 0x0204;
 
-const sal_uInt8 EXC_LABEL_MAXLEN            = 0xFF;
-
 // (0x0005, 0x0205) BOOLERR ---------------------------------------------------
 const sal_uInt16 EXC_ID2_BOOLERR            = 0x0005;
 const sal_uInt16 EXC_ID3_BOOLERR            = 0x0205;
@@ -151,9 +149,6 @@ const sal_uInt16 EXC_ID_MULRK               = 0x00BD;
 
 // (0x00BE) MULBLANK ----------------------------------------------------------
 const sal_uInt16 EXC_ID_MULBLANK            = 0x00BE;
-
-// (0x00D6) RSTRING -----------------------------------------------------------
-const sal_uInt16 EXC_ID_RSTRING             = 0x00D6;
 
 // (0x00FD) LABELSST ----------------------------------------------------------
 const sal_uInt16 EXC_ID_LABELSST            = 0x00FD;

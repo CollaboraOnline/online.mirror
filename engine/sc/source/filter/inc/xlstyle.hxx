@@ -65,7 +65,6 @@ const sal_uInt8 EXC_PATT_6_25_PERC          = 0x12;
 const sal_uInt16 EXC_ID2_FORMAT             = 0x001E;
 const sal_uInt16 EXC_ID4_FORMAT             = 0x041E;
 
-const sal_uInt16 EXC_FORMAT_OFFSET5         = 164;
 const sal_uInt16 EXC_FORMAT_OFFSET8         = 164;
 const sal_uInt16 EXC_FORMAT_NOTFOUND        = 0xFFFF;
 
@@ -77,8 +76,6 @@ const sal_uInt16 EXC_ID3_FONT               = 0x0231;
 const sal_uInt16 EXC_FONT_APP               = 0;        /// Application font index.
 const sal_uInt16 EXC_FONT_NOTFOUND          = 0xFFFF;
 
-const size_t EXC_FONT_MAXCOUNT4             = 0x00FF;
-const size_t EXC_FONT_MAXCOUNT5             = 0x00FF;
 const size_t EXC_FONT_MAXCOUNT8             = 0xFFFF;
 
 // families

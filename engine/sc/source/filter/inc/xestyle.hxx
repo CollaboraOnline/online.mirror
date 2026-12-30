@@ -290,7 +290,7 @@ public:
 
 private:
     /** Writes the FORMAT record with index nXclIx and format string rFormatStr. */
-    void                WriteFormatRecord( XclExpStream& rStrm, sal_uInt16 nXclNumFmt, const OUString& rFormatStr );
+    static void         WriteFormatRecord( XclExpStream& rStrm, sal_uInt16 nXclNumFmt, const OUString& rFormatStr );
     /** Writes the FORMAT record represented by rFormat. */
     void                WriteFormatRecord( XclExpStream& rStrm, const XclExpNumFmt& rFormat );
 
@@ -314,7 +314,7 @@ struct XclExpCellProt : public XclCellProt
         @return  true = At least one protection item is set. */
     bool                FillFromItemSet( const SfxItemSet& rItemSet, bool bStyle = false );
 
-    /** Fills the data to the passed fields of a BIFF3-BIFF8 XF record. */
+    /** Fills the data to the passed fields of a BIFF8 XF record. */
     void                FillToXF3( sal_uInt16& rnProt ) const;
 
     void                SaveXml( XclExpXmlStream& rStrm ) const;
@@ -325,14 +325,11 @@ struct XclExpCellProt : public XclCellProt
 struct XclExpCellAlign : public XclCellAlign
 {
     /** Fills the alignment attributes from the passed item set.
-        @descr  Fills only the attributes exported in the passed BIFF version.
         @param bForceLineBreak  true = Set line break flag unconditionally.
         @return  true = At least one alignment item is set. */
     bool                FillFromItemSet(const XclRoot& rRoot, const SfxItemSet& rItemSet,
-                            bool bForceLineBreak, XclBiff eBiff, bool bStyle = false );
+                            bool bForceLineBreak, bool bStyle = false );
 
-    /** Fills the data to the passed fields of a BIFF5/BIFF7 XF record. */
-    void                FillToXF5( sal_uInt16& rnAlign ) const;
     /** Fills the data to the passed fields of a BIFF8 XF record. */
     void                FillToXF8( sal_uInt16& rnAlign, sal_uInt16& rnMiscAttrib ) const;
 
@@ -367,15 +364,12 @@ struct XclExpCellBorder : public XclCellBorder
     explicit XclExpCellBorder();
 
     /** Fills the border attributes from the passed item set.
-        @descr  Fills only the attributes exported in the passed BIFF version.
         @return  true = At least one border item is set. */
     bool                FillFromItemSet( const SfxItemSet& rItemSet,
-                            XclExpPalette& rPalette, XclBiff eBiff, bool bStyle = false );
+                            XclExpPalette& rPalette, bool bStyle = false );
     /** Fills the mn***Color base members from the mn***ColorId members. */
     void                SetFinalColors( const XclExpPalette& rPalette );
 
-    /** Fills the data to the passed fields of a BIFF5/BIFF7 XF record. */
-    void                FillToXF5( sal_uInt32& rnBorder, sal_uInt32& rnArea ) const;
     /** Fills the data to the passed fields of a BIFF8 XF record. */
     void                FillToXF8( sal_uInt32& rnBorder1, sal_uInt32& rnBorder2 ) const;
 
@@ -410,8 +404,6 @@ struct XclExpCellArea : public XclCellArea
     /** Fills the mn***Color base members from the mn***ColorId members. */
     void                SetFinalColors( const XclExpPalette& rPalette );
 
-    /** Fills the data to the passed fields of a BIFF5/BIFF7 XF record. */
-    void                FillToXF5( sal_uInt32& rnArea ) const;
     /** Fills the data to the passed fields of a BIFF8 XF record. */
     void                FillToXF8( sal_uInt32& rnBorder2, sal_uInt16& rnArea ) const;
 
@@ -538,7 +530,6 @@ private:
         @return  The mask based on bit 0 (not yet bit-shifted as needed for export). */
     sal_uInt8           GetUsedFlags() const;
 
-    void                WriteBody5( XclExpStream& rStrm );
     void                WriteBody8( XclExpStream& rStrm );
 
     /** Writes the contents of the XF record. */
