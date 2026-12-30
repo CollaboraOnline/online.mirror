@@ -795,6 +795,7 @@ class SlideShowNavigator {
 			this.endBlankScreen();
 			return;
 		}
+		if (this.presenter.handleSlideControlsKey(aEvent)) return;
 		if (!this.isEnabled && aEvent.code !== 'Escape') return;
 		const handler =
 			(aEvent.altKey && this.altKeyHandlerMap[aEvent.code]) ||

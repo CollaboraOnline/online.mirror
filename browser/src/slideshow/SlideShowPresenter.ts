@@ -190,8 +190,8 @@ class SlideShowPresenter {
 	private _isFollower: boolean = false;
 	private _isFollowing: boolean = false;
 	private _followBtn: HTMLElement | null = null;
-	private _prevButton: HTMLImageElement | null = null;
-	private _nextButton: HTMLImageElement | null = null;
+	private _prevButton: HTMLButtonElement | null = null;
+	private _nextButton: HTMLButtonElement | null = null;
 	// The view of another user who presents to all, or null when nobody else does.
 	private _presenterViewId: number | null = null;
 	// True when the user closed the snackbar that says who presents, until that presentation
@@ -941,6 +941,12 @@ class SlideShowPresenter {
 
 	_hideSlideControls() {
 		if (!this._slideNavContainer) return;
+		const navDocument = this._slideNavContainer.ownerDocument;
+		if (
+			navDocument.hasFocus() &&
+			this._slideNavContainer.contains(navDocument.activeElement)
+		)
+			return;
 		this._slideNavContainer.style.visibility = 'hidden';
 		this._slideNavContainer.style.opacity = '0';
 		this._slideNavContainer.style.transition =
@@ -961,8 +967,46 @@ class SlideShowPresenter {
 		);
 	}
 
+	/// Tab walks the slide controls and Space or Enter presses the focused one.
+	/// Returns whether the key was for the controls.
+	handleSlideControlsKey(event: KeyboardEvent): boolean {
+		const nav = this._slideNavContainer;
+		if (!nav || !nav.isConnected) return false;
+
+		const buttons = Array.from(nav.querySelectorAll('button'));
+		const focused = buttons.indexOf(event.target as HTMLButtonElement);
+
+		if (['Space', 'Enter', 'NumpadEnter'].includes(event.code)) {
+			if (focused === -1) return false;
+			// The browser presses the button by itself, the document must not get the key.
+			event.stopPropagation();
+			return true;
+		}
+
+		if (event.code !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey)
+			return false;
+		// The document window stays in use next to a show in its own window.
+		if (
+			this._slideShowInSeparateWindow &&
+			event.view !== nav.ownerDocument.defaultView
+		)
+			return false;
+		// A dialog over the show, like the one for a link, keeps its own Tab.
+		if ((event.target as Element).closest('.jsdialog-window')) return false;
+
+		event.preventDefault();
+		event.stopPropagation();
+		this._showSlideControls();
+		// Past either end the focus leaves the controls, so that they can hide again.
+		let next = focused + (event.shiftKey ? -1 : 1);
+		if (focused === -1 && event.shiftKey) next = buttons.length - 1;
+		if (buttons[next]) buttons[next].focus();
+		else buttons[focused].blur();
+		return true;
+	}
+
 	private _setButtonState(
-		button: HTMLImageElement,
+		button: HTMLButtonElement,
 		disabled: boolean,
 		tooltip: string,
 	) {
@@ -1028,91 +1072,73 @@ class SlideShowPresenter {
 	): void {
 		const tooltipTarget = this._slideTooltip || this._map;
 
-		const closeImg = window.L.DomUtil.create('img', 'left-img', container);
-		const setImgSize = (img: HTMLImageElement) => {
-			img.style.width = '48px';
-			img.style.height = '48px';
-			img.style.flex = '1 1 25%';
-			img.style.maxWidth = '100%';
-			img.style.borderRadius = '100%';
-		};
-		closeImg.id = 'endshow';
-		const slideshowCloseText = _('End Show');
-		app.LOUtil.setImage(closeImg, 'slideshow-exit.svg', this._map);
-		closeImg.setAttribute('aria-label', slideshowCloseText);
-		closeImg.setAttribute('data-cooltip', slideshowCloseText);
-		setImgSize(closeImg);
-		window.L.control.attachTooltipEventListener(closeImg, tooltipTarget);
-		closeImg.addEventListener('click', this._onQuit);
-
-		const leftImg = window.L.DomUtil.create('img', 'left-img', container);
-		leftImg.id = 'previous';
-		const slideshowPrevText = _('Previous');
-		leftImg.setAttribute('aria-label', slideshowPrevText);
-		leftImg.setAttribute('data-cooltip', slideshowPrevText);
-		setImgSize(leftImg);
-		this._prevButton = leftImg;
-		window.L.control.attachTooltipEventListener(leftImg, tooltipTarget);
-		app.LOUtil.setImage(leftImg, 'slideshow-slidePrevious.svg', this._map);
-		leftImg.addEventListener('click', this._onPrevNextSlide);
-
-		const rightImg = window.L.DomUtil.create('img', 'right-img', container);
-		rightImg.id = 'next';
-		const slideshowNextText = _('Next');
-		this._nextButton = rightImg;
-		window.L.control.attachTooltipEventListener(rightImg, tooltipTarget);
-		rightImg.setAttribute('aria-label', slideshowNextText);
-		rightImg.setAttribute('data-cooltip', slideshowNextText);
-		setImgSize(rightImg);
-		app.LOUtil.setImage(rightImg, 'slideshow-slideNext.svg', this._map);
-		rightImg.addEventListener('click', this._onPrevNextSlide);
-
-		const animationsImage = window.L.DomUtil.create(
-			'img',
-			'animations-img skipTransition-false',
-			container,
-		);
-		animationsImage.id = 'disableanimation';
-		const slideshowAnimIniText = _('Disable Animations');
-		animationsImage.setAttribute('aria-label', slideshowAnimIniText);
-		animationsImage.setAttribute('data-cooltip', slideshowAnimIniText);
-		setImgSize(animationsImage);
-		window.L.control.attachTooltipEventListener(animationsImage, tooltipTarget);
-		app.LOUtil.setImage(animationsImage, 'slideshow-transition.svg', this._map);
-		animationsImage.addEventListener(
-			'click',
-			function (this: SlideShowPresenter, e: Event) {
-				this._onA11yString(e.target);
-				this._navigateSkipTransition = !this._navigateSkipTransition;
-				const slideshowAnimToggleText =
-					this._navigateSkipTransition ?
-						_('Enable Animations')
-					:	_('Disable Animations');
-				animationsImage.setAttribute('aria-label', slideshowAnimToggleText);
-				animationsImage.setAttribute('data-cooltip', slideshowAnimToggleText);
-
-				animationsImage.className =
-					'animations-img skipTransition-' + this._navigateSkipTransition;
-			}.bind(this),
-		);
-
-		if (showSwitchMonitors && window.mode.isCODesktop()) {
-			const ExchangeImg = window.L.DomUtil.create(
-				'img',
-				'right-img',
+		const createButton = (id: string, label: string, icon: string) => {
+			const button: HTMLButtonElement = window.L.DomUtil.create(
+				'button',
+				'slideshow-control',
 				container,
 			);
-			ExchangeImg.id = 'exchange';
-			const followText = _('Exchange');
-			window.L.control.attachTooltipEventListener(ExchangeImg, tooltipTarget);
-			ExchangeImg.setAttribute('aria-label', followText);
-			ExchangeImg.setAttribute('data-cooltip', followText);
-			app.LOUtil.setImage(
-				ExchangeImg,
-				'slideshow-switchMonitor.svg',
-				this._map,
+			button.id = id;
+			button.type = 'button';
+			button.setAttribute('aria-label', label);
+			button.setAttribute('data-cooltip', label);
+			window.L.control.attachTooltipEventListener(button, tooltipTarget);
+
+			const img = window.L.DomUtil.create('img', '', button);
+			img.alt = '';
+			app.LOUtil.setImage(img, icon, this._map);
+			return button;
+		};
+
+		const closeButton = createButton(
+			'endshow',
+			_('End Show'),
+			'slideshow-exit.svg',
+		);
+		closeButton.addEventListener('click', this._onQuit);
+
+		this._prevButton = createButton(
+			'previous',
+			_('Previous'),
+			'slideshow-slidePrevious.svg',
+		);
+		this._prevButton.addEventListener('click', this._onPrevNextSlide);
+
+		this._nextButton = createButton(
+			'next',
+			_('Next'),
+			'slideshow-slideNext.svg',
+		);
+		this._nextButton.addEventListener('click', this._onPrevNextSlide);
+
+		const animationsButton = createButton(
+			'disableanimation',
+			_('Disable Animations'),
+			'slideshow-transition.svg',
+		);
+		animationsButton.addEventListener('click', (e: Event) => {
+			this._onA11yString(e.target);
+			this._navigateSkipTransition = !this._navigateSkipTransition;
+			const slideshowAnimToggleText =
+				this._navigateSkipTransition ?
+					_('Enable Animations')
+				:	_('Disable Animations');
+			animationsButton.setAttribute('aria-label', slideshowAnimToggleText);
+			animationsButton.setAttribute('data-cooltip', slideshowAnimToggleText);
+
+			animationsButton.classList.toggle(
+				'skipTransition-true',
+				this._navigateSkipTransition,
 			);
-			ExchangeImg.addEventListener('click', (e: Event) => {
+		});
+
+		if (showSwitchMonitors && window.mode.isCODesktop()) {
+			const exchangeButton = createButton(
+				'exchange',
+				_('Exchange'),
+				'slideshow-switchMonitor.svg',
+			);
+			exchangeButton.addEventListener('click', (e: Event) => {
 				e.stopPropagation();
 				this._onA11yString(e.target);
 				window.postMobileMessage('EXCHANGEMONITORS');
@@ -1120,18 +1146,13 @@ class SlideShowPresenter {
 		}
 
 		if (this.isFollower()) {
-			const followImg = window.L.DomUtil.create('img', 'right-img', container);
-			this._followBtn = followImg;
-			followImg.id = 'follow';
-			window.L.control.attachTooltipEventListener(followImg, tooltipTarget);
-			this.setFollowing(this.isFollowing());
-			setImgSize(followImg);
-			app.LOUtil.setImage(
-				followImg,
+			this._followBtn = createButton(
+				'follow',
+				_('Follow Presenter'),
 				'slideshow-followPresenter.svg',
-				this._map,
 			);
-			followImg.addEventListener('click', (e: Event) => {
+			this.setFollowing(this.isFollowing());
+			this._followBtn.addEventListener('click', (e: Event) => {
 				e.stopPropagation();
 				this._onA11yString(e.target);
 				if (this.isFollowing()) {
@@ -1141,6 +1162,15 @@ class SlideShowPresenter {
 				}
 			});
 		}
+
+		// A mouse click must not leave the focus on a button, where Space would press it
+		// again instead of moving the show on.
+		container.addEventListener('mousedown', (e: Event) => {
+			e.preventDefault();
+			const focused = container.ownerDocument.activeElement as HTMLElement;
+			if (container.contains(focused)) focused.blur();
+		});
+		container.addEventListener('focusout', this._showSlideControls.bind(this));
 
 		// Make sure slide controls don't disappear when mouse is over them
 		container.addEventListener(
