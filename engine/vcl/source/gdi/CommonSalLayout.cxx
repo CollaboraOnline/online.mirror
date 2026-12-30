@@ -521,6 +521,8 @@ bool GenericSalLayout::LayoutText(vcl::text::ImplLayoutArgs& rArgs, const SalLay
                                 aVariationSelector = aNextChar;
                             }
                         }
+                        // the run can end between the halves of a surrogate pair
+                        nIdx = std::min<sal_Int32>(nIdx, nEndRunPos);
 
                         // Characters with U and Tu vertical orientation should
                         // be shaped in vertical direction. But characters
