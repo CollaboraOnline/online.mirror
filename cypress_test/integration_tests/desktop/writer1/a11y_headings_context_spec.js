@@ -209,6 +209,15 @@ describe(['tagdesktop'], 'Writer headings given to the reader', { testIsolation:
 		toldLevel(OUTLINE[1].level);
 	});
 
+	// else Right at its start skips over the text taken for the label
+	it('a heading that shows no number has no list label', function () {
+		move('{ctrl}{home}');
+		editing(OUTLINE[0].text);
+		cy.then(function () {
+			expect(win.app.map._textInput._listPrefixLength, 'the list prefix length').to.equal(0);
+		});
+	});
+
 	it('on Windows the heading left stays to the next key, with no role', function () {
 		let left;
 		move('{ctrl}{home}');

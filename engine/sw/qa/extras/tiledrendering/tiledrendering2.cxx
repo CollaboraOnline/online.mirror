@@ -5152,6 +5152,55 @@ CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yListCaretItem)
     CPPUNIT_ASSERT_EQUAL(2, aView.m_aA11yFocusedParagraph.get<int>("list.caretItem", -1));
 }
 
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yListPrefixOfLabelInText)
+{
+    // Create a level 1 heading whose outline level shows no label, then a bulleted and a numbered
+    // item:
+    createDoc();
+    SwTestViewCallback aView;
+    SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
+    pWrtShell->Insert(u"First title"_ustr);
+    dispatchCommand(mxComponent, u".uno:StyleApply"_ustr,
+                    { comphelper::makePropertyValue(u"Style"_ustr, u"Heading 1"_ustr),
+                      comphelper::makePropertyValue(u"FamilyName"_ustr, u"ParagraphStyles"_ustr) });
+    pWrtShell->SplitNode();
+    pWrtShell->Insert(u"One"_ustr);
+    dispatchCommand(mxComponent, u".uno:DefaultBullet"_ustr, {});
+    pWrtShell->SplitNode();
+    pWrtShell->DelNumRules();
+    pWrtShell->Insert(u"Two"_ustr);
+    dispatchCommand(mxComponent, u".uno:DefaultNumbering"_ustr, {});
+    pWrtShell->GetSfxViewShell()->SetKitAccessibilityState(true);
+
+    // When the cursor is on the heading:
+    pWrtShell->SttEndDoc(/*bStt=*/true);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then no list label is given at its start:
+    CPPUNIT_ASSERT_EQUAL(std::string("First title"),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    // Without the fix, the whole heading was given as its list prefix.
+    CPPUNIT_ASSERT(!aView.m_aA11yFocusedParagraph.get_child_optional("listPrefixLength"));
+
+    // And when the cursor moves down to the bulleted item:
+    pWrtShell->Down(/*bSelect=*/false);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then its bullet and the space after it are the list prefix:
+    CPPUNIT_ASSERT_EQUAL(std::string("• One"), // BULLET
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT_EQUAL(2, aView.m_aA11yFocusedParagraph.get<int>("listPrefixLength", 0));
+
+    // And when the cursor moves down to the numbered item:
+    pWrtShell->Down(/*bSelect=*/false);
+    Scheduler::ProcessEventsToIdle();
+
+    // Then its number and the space after it are the list prefix:
+    CPPUNIT_ASSERT_EQUAL(std::string("1. Two"),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT_EQUAL(3, aView.m_aA11yFocusedParagraph.get<int>("listPrefixLength", 0));
+}
+
 CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testPasteShapeFromPresentationAtCaret)
 {
     // A shape copied in a presentation and pasted into a text document lands at the caret, on

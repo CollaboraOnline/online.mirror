@@ -1673,7 +1673,8 @@ void SwAccessibleParagraph::_getSupplementalAttributesImpl(
                 RES_UL_SPACE, RES_UL_SPACE>
         aSet( const_cast<SwAttrPool&>(pTextNode->GetDoc().GetAttrPool()) );
 
-    if ( pTextNode->HasBullet() || pTextNode->HasNumber() )
+    const bool bListItem = pTextNode->HasBullet() || pTextNode->HasNumber();
+    if (bListItem)
     {
         aSet.Put( pTextNode->GetAttr(RES_PARATR_LIST_LEVEL) );
         aSet.Put( pTextNode->GetAttr(RES_PARATR_LIST_ISCOUNTED) );
@@ -1715,6 +1716,11 @@ void SwAccessibleParagraph::_getSupplementalAttributesImpl(
             }
         }
     }
+    // holds a character bullet too, unlike ListLabelString
+    static constexpr OUString sKitA11yListLabel = u"KitA11y_ListLabel"_ustr;
+    if (bListItem && comphelper::findValue(aRequestedAttributes, sKitA11yListLabel) != -1)
+        aSupplementalAttrSeq[sKitA11yListLabel]
+            = comphelper::makePropertyValue(sKitA11yListLabel, GetPortionData().GetListLabel());
 
     for( const OUString& rSupplementalAttr : aRequestedAttributes )
     {

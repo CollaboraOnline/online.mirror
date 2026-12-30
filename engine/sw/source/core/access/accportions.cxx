@@ -164,6 +164,8 @@ void SwAccessiblePortionData::Special(
         case PortionType::Number:
         case PortionType::Bullet:
             sDisplay = rText + " ";
+            if (m_sListLabel.isEmpty())
+                m_sListLabel = rText;
             break;
         // There should probably be some special treatment to graphical bullets
         case PortionType::GrfNum:

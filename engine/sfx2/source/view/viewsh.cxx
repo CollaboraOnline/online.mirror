@@ -2336,7 +2336,8 @@ sal_Int32 getListPrefixSize(const uno::Reference<css::accessibility::XAccessible
 
     cpo::uno::Sequence< css::beans::PropertyValue > aRunAttributeList;
     cpo::uno::Sequence<OUString> aRequestedAttributes
-        = { UNO_NAME_NUMBERING_LEVEL, UNO_NAME_NUMBERING, u"NumberingPrefix"_ustr };
+        = { UNO_NAME_NUMBERING_LEVEL, UNO_NAME_NUMBERING, u"NumberingPrefix"_ustr,
+            u"KitA11y_ListLabel"_ustr };
     aRunAttributeList = xAccText->getCharacterAttributes(0, aRequestedAttributes);
 
     sal_Int16 nLevel = -1;
@@ -2351,6 +2352,11 @@ sal_Int32 getListPrefixSize(const uno::Reference<css::accessibility::XAccessible
            attribute.Value >>= bIsCounted;
         else if (attribute.Name == "NumberingPrefix")
             return 0; // the label is not in the text
+        else if (attribute.Name == "KitA11y_ListLabel")
+        {
+            if (OUString sLabel; (attribute.Value >>= sLabel) && sLabel.isEmpty())
+                return 0; // no label in the text
+        }
     }
     if (nLevel < 0 || !bIsCounted)
         return 0;

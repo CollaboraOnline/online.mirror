@@ -66,6 +66,8 @@ class SwAccessiblePortionData : public SwPortionHandler
 
     std::vector<sal_uInt8> m_aPortionAttrs;   /// additional portion attributes
 
+    OUString m_sListLabel; /// the text of the first number or bullet portion, if any
+
     AccessiblePositions m_aSentences; /// positions of sentence breaks
 
     size_t m_nBeforePortions;     /// # of portions before first core character
@@ -110,6 +112,10 @@ public:
 
     /// get the text string, as presented by the layout
     const OUString& GetAccessibleString() const;
+
+    /// get the list label at the start of the text string, without the space after it; its first
+    /// portion's text if the layout splits it
+    const OUString& GetListLabel() const { return m_sListLabel; }
 
     const SwViewOption* GetViewOptions() const { return m_pViewOptions; }
 
