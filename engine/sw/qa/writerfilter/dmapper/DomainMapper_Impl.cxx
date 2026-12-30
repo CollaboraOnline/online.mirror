@@ -667,6 +667,27 @@ CPPUNIT_TEST_FIXTURE(Test, testCommentInFootnote)
     if (xComponent.is())
         xComponent->dispose();
 }
+
+CPPUNIT_TEST_FIXTURE(Test, testFieldOverParagraphsInCell)
+{
+    // Given a document with a table, where the first cells have text and then a REF field with a
+    // result of two paragraphs, and the last cell has a REF field without an end:
+    // When importing that document:
+    createSwDoc("field-over-paragraphs-in-cell.docx");
+
+    // Then make sure that the text before the field is in the cell:
+    uno::Reference<text::XTextTablesSupplier> xSupplier(mxComponent, uno::UNO_QUERY);
+    uno::Reference<container::XIndexAccess> xTables(xSupplier->getTextTables(), uno::UNO_QUERY);
+    uno::Reference<text::XTextTable> xTable(xTables->getByIndex(0), uno::UNO_QUERY);
+    uno::Reference<text::XTextRange> xCell(xTable->getCellByName(u"A1"_ustr), uno::UNO_QUERY);
+    // Without the accompanying fix in place, this test would have failed, the text was in a
+    // paragraph before the table, and the second cell failed an assertion in a debug build.
+    CPPUNIT_ASSERT(xCell->getString().startsWith("A1 "));
+    xCell.set(xTable->getCellByName(u"B1"_ustr), uno::UNO_QUERY);
+    CPPUNIT_ASSERT(xCell->getString().startsWith("B1 "));
+    xCell.set(xTable->getCellByName(u"B2"_ustr), uno::UNO_QUERY);
+    CPPUNIT_ASSERT(xCell->getString().startsWith("B2 "));
+}
 }
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

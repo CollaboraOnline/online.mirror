@@ -145,6 +145,7 @@
 #include <unicode/errorcode.h>
 #include <unicode/regex.h>
 #include <unotextcursor.hxx>
+#include <unotextrange.hxx>
 #include <unotxdoc.hxx>
 #include <SwXDocumentSettings.hxx>
 #include <SwXTextDefaults.hxx>
@@ -2345,6 +2346,18 @@ void DomainMapper_Impl::ValidateListLevel(const OUString& sStyleIdentifierD)
     }
 }
 
+/// The range from the start of the paragraph to xEnd. It stays in place when text is inserted.
+static uno::Reference<text::XTextRange>
+lcl_GetParagraphRange(const uno::Reference<text::XTextRange>& xEnd)
+{
+    rtl::Reference<SwXTextCursor> xParagraph = dynamic_cast<SwXTextCursor*>(
+        xEnd->getText()->createTextCursorByRange(xEnd).get());
+    if (!xParagraph.is())
+        return xEnd;
+    xParagraph->gotoStartOfParagraph(true);
+    return new SwXTextRange(*xParagraph->GetPaM(), xEnd->getText());
+}
+
 void DomainMapper_Impl::finishParagraph( const ParagraphPropertyMapPtr& pParaContext, const bool bRemove, const bool bNoNumbering )
 {
     if (m_bDiscardHeaderFooter)
@@ -2368,9 +2381,10 @@ void DomainMapper_Impl::finishParagraph( const ParagraphPropertyMapPtr& pParaCon
         {
             if (pFieldContext->GetFieldId() == FIELD_IF || pFieldContext->GetFieldId() == FIELD_REF)
             {
-                // in case a cell needs to start: make sure it knows the current text position
+                // a cell can start or end here, so give it the range of the current paragraph
                 if (hasTableManager())
-                    getTableManager().handle(m_rDMapper.GetCurrentTextRange()->getEnd());
+                    getTableManager().handle(
+                        lcl_GetParagraphRange(m_rDMapper.GetCurrentTextRange()->getEnd()));
 
                 // Conditional text fields can't contain newlines, finish the paragraph later.
                 FieldParagraph aFinish{pParaContext, bRemove};
