@@ -519,7 +519,7 @@ public:
     virtual cpo::uno::Sequence< OUString > getSupportedServiceNames() override;
 };
 
-class SC_DLLPUBLIC ScTableSheetsObj final : public cppu::WeakImplHelper<
+class UNLESS_MERGELIBS(SC_DLLPUBLIC) ScTableSheetsObj final : public cppu::WeakImplHelper<
                                 css::sheet::XSpreadsheets2,
                                 css::sheet::XCellRangesAccess,
                                 css::container::XEnumerationAccess,

@@ -20,6 +20,7 @@
 #ifndef INCLUDED_CONNECTIVITY_TTABLEHELPER_HXX
 #define INCLUDED_CONNECTIVITY_TTABLEHELPER_HXX
 
+#include <config_options.h>
 #include <memory>
 #include <sal/config.h>
 
@@ -79,7 +80,7 @@ namespace connectivity
 
     struct OTableHelperImpl;
 
-    class OOO_DLLPUBLIC_DBTOOLS OTableHelper : public OTable_TYPEDEF
+    class UNLESS_MERGELIBS(OOO_DLLPUBLIC_DBTOOLS) OTableHelper : public OTable_TYPEDEF
     {
         ::std::unique_ptr<OTableHelperImpl> m_pImpl;
 

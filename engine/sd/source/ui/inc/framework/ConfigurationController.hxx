@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <config_options.h>
 #include <sddllapi.h>
 #include <framework/ConfigurationChangeListener.hxx>
 #include <framework/ConfigurationChangeRequest.hxx>
@@ -61,7 +62,7 @@ enum class ResourceActivationMode
     @see ConfigurationController
         for an extended documentation.
 */
-class SD_DLLPUBLIC ConfigurationController final
+class UNLESS_MERGELIBS(SD_DLLPUBLIC) ConfigurationController final
     : private cppu::BaseMutex,
       public  cppu::WeakComponentImplHelperBase
 {

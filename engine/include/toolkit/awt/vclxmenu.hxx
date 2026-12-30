@@ -47,7 +47,7 @@ typedef ::std::vector<
 
 typedef void (*MenuUserDataReleaseFunction)(void*);
 
-class TOOLKIT_DLLPUBLIC VCLXMenu :  public css::awt::XMenuBar,
+class UNLESS_MERGELIBS(TOOLKIT_DLLPUBLIC) VCLXMenu :  public css::awt::XMenuBar,
                                     public css::awt::XPopupMenu,
                                     public css::lang::XServiceInfo,
                                     public css::lang::XTypeProvider,
@@ -79,6 +79,7 @@ public:
     void* getUserValue(sal_uInt16 nItemId);
 
     // cpo::uno::XInterface
+    IF_MERGELIBS(TOOLKIT_DLLPUBLIC)
     cpo::uno::Any  queryInterface( const cpo::uno::Type & rType ) override;
     void acquire() noexcept override  { OWeakObject::acquire(); }
     void release() noexcept override  { OWeakObject::release(); }
@@ -104,6 +105,7 @@ public:
     virtual void setItemText( sal_Int16 nItemId, const OUString& aText ) override;
     virtual OUString getItemText( sal_Int16 nItemId ) override;
     virtual void setCommand( sal_Int16 nItemId, const OUString& aCommand ) override;
+    IF_MERGELIBS(TOOLKIT_DLLPUBLIC)
     virtual OUString getCommand( sal_Int16 nItemId ) override;
     virtual void setHelpCommand( sal_Int16 nItemId, const OUString& aHelp ) override;
     virtual OUString getHelpCommand( sal_Int16 nItemId ) override;
@@ -122,6 +124,7 @@ public:
     virtual sal_Int16 getDefaultItem(  ) override;
     virtual void checkItem( sal_Int16 nItemId, bool bCheck ) override;
     virtual bool isItemChecked( sal_Int16 nItemId ) override;
+    IF_MERGELIBS(TOOLKIT_DLLPUBLIC)
     virtual ::sal_Int16 execute( const cpo::uno::Reference< css::awt::XWindowPeer >& Parent, const css::awt::Rectangle& Position, ::sal_Int16 Direction ) override;
     virtual bool isInExecute(  ) override;
     virtual void endExecute(  ) override;

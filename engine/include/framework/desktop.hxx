@@ -20,6 +20,7 @@
 #pragma once
 
 #include <sal/config.h>
+#include <config_options.h>
 
 #include <memory>
 #include <vector>
@@ -90,7 +91,7 @@ typedef cppu::WeakComponentImplHelper<
            cpo::task::XInteractionHandler       ,
            css::frame::XUntitledNumbers > Desktop_BASE;
 
-class FWK_DLLPUBLIC Desktop final : private cppu::BaseMutex,
+class UNLESS_MERGELIBS(FWK_DLLPUBLIC) Desktop final : private cppu::BaseMutex,
                 public Desktop_BASE,
                 public cppu::OPropertySetHelper
 {
@@ -154,6 +155,7 @@ class FWK_DLLPUBLIC Desktop final : private cppu::BaseMutex,
             @onerror    False will be returned.
             @threadsafe yes
          */
+        IF_MERGELIBS(FWK_DLLPUBLIC)
         virtual bool terminate() override;
 
         /**
@@ -245,6 +247,7 @@ class FWK_DLLPUBLIC Desktop final : private cppu::BaseMutex,
         virtual void                                                                removeFrameActionListener  ( const cpo::uno::Reference< css::frame::XFrameActionListener >& xListener        ) override;
 
         //   XComponent
+        IF_MERGELIBS(FWK_DLLPUBLIC)
         virtual void disposing() override;
         virtual void                                                                addEventListener           ( const cpo::uno::Reference< css::lang::XEventListener >&        xListener        ) override;
         virtual void                                                                removeEventListener        ( const cpo::uno::Reference< css::lang::XEventListener >&        xListener        ) override;
@@ -275,6 +278,7 @@ class FWK_DLLPUBLIC Desktop final : private cppu::BaseMutex,
         /// @throws cpo::uno::RuntimeException
         bool terminateQuickstarterToo();
 
+        IF_MERGELIBS(FWK_DLLPUBLIC)
         void shutdown();
 
     private:

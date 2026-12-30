@@ -792,7 +792,7 @@ using ScTableSheetObj_BASE = cppu::ImplInheritanceHelper<ScCellRangeObj,
                                                          css::sheet::XScenarioEnhanced,
                                                          css::sheet::XExternalSheetName,
                                                          css::document::XEventsSupplier>;
-class SC_DLLPUBLIC ScTableSheetObj final : public ScTableSheetObj_BASE
+class UNLESS_MERGELIBS(SC_DLLPUBLIC) ScTableSheetObj final : public ScTableSheetObj_BASE
 {
     friend class ScTableSheetsObj;      // for insertByName()
 

@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <config_options.h>
 #include "i18npooldllapi.h"
 #include <cppuhelper/implbase.hxx>
 #include <com/sun/star/util/XTextSearch2.hpp>
@@ -44,7 +45,7 @@ typedef ::std::unordered_map< sal_Unicode, sal_Int32 > TextSearchJumpTable;
 namespace i18npool
 {
 
-class I18NPOOL_DLLPUBLIC TextSearch final : public cppu::WeakImplHelper
+class UNLESS_MERGELIBS(I18NPOOL_DLLPUBLIC) TextSearch final : public cppu::WeakImplHelper
 <
     css::util::XTextSearch2,
     css::lang::XServiceInfo

@@ -37,7 +37,7 @@ enum class SvtScriptType : sal_uInt8;
  * position calculation, or anything else that requires expensive
  * computation which are unnecessary and undesirable during import.
  */
-class SC_DLLPUBLIC ScDocumentImport
+class UNLESS_MERGELIBS(SC_DLLPUBLIC) ScDocumentImport
 {
     std::unique_ptr<ScDocumentImportImpl> mpImpl;
 

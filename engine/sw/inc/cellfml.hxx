@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <config_options.h>
 #include "swdllapi.h"
 
 #include <memory>
@@ -57,7 +58,7 @@ public:
 };
 
 typedef struct _xmlTextWriter* xmlTextWriterPtr;
-class SW_DLLPUBLIC SwTableFormula
+class UNLESS_MERGELIBS(SW_DLLPUBLIC) SwTableFormula
 {
 typedef void (SwTableFormula::*FnScanFormula)( const SwTable&, OUStringBuffer&,
                                                 OUString&, OUString*, void* ) const;

@@ -64,7 +64,7 @@ with subprocess_find.stdout as txt:
 subprocess_find.terminate()
 
 # look for imported symbols in executables
-subprocess_find = subprocess.Popen("find ./instdir -name *.bin", stdout=subprocess.PIPE, shell=True)
+subprocess_find = subprocess.Popen("find ./instdir -name *.bin && find workdir/LinkTarget/Executable/ ! -name \"*.*\"", stdout=subprocess.PIPE, shell=True)
 with subprocess_find.stdout as txt:
     for line in txt:
         executable = line.strip()
@@ -122,6 +122,7 @@ for sym in exported_symbols2:
         can_be_hidden_count[clz] = can_be_hidden_count[clz] + 1
     else:
         can_be_hidden_count[clz] = 1
+symbols_per_class_count = dict(can_be_hidden_count)
 for sym in imported_symbols2:
     i = sym.rfind("::")
     if i == -1:
@@ -142,8 +143,7 @@ with open("bin/find-can-be-private-symbols.classes.results", "wt") as f:
     for i in can_be_hidden_list:
         if i[0] < 10:
             break
-        f.write(str(i[0]) + " " + i[1] + "\n")
-
+        f.write(str(i[0]) + " out of " + str(symbols_per_class_count[i[1]]) + " " + i[1] + "\n")
 
 with open("bin/find-can-be-private-symbols.functions.results", "wt") as f:
     for sym in sorted(unused_exports):

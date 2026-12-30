@@ -185,7 +185,7 @@ public:
 
 class SalFlashAttention;
 
-class VCL_DLLPUBLIC SalInstanceWidget : public virtual weld::Widget
+class UNLESS_MERGELIBS(VCL_DLLPUBLIC) SalInstanceWidget : public virtual weld::Widget
 {
 protected:
     VclPtr<vcl::Window> m_xWidget;

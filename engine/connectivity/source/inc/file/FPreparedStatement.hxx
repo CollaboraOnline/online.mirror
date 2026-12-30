@@ -30,7 +30,7 @@ namespace connectivity::file
 {
     class OResultSetMetaData;
 
-    class OOO_DLLPUBLIC_FILE SAL_NO_VTABLE OPreparedStatement : public  OStatement_BASE2,
+    class UNLESS_MERGELIBS(OOO_DLLPUBLIC_FILE) SAL_NO_VTABLE OPreparedStatement : public  OStatement_BASE2,
                                 public  css::sdbc::XPreparedStatement,
                                 public  css::sdbc::XParameters,
                                 public  css::sdbc::XResultSetMetaDataSupplier,
@@ -67,6 +67,7 @@ namespace connectivity::file
     public:
         DECLARE_SERVICE_INFO();
         // a Constructor, that is needed for when Returning the Object is needed:
+        IF_MERGELIBS(OOO_DLLPUBLIC_FILE)
         OPreparedStatement( OConnection* _pConnection);
 
         virtual void construct(const OUString& sql) override;
@@ -75,6 +76,7 @@ namespace connectivity::file
         virtual void disposing() override;
         //XInterface
         virtual cpo::uno::Any queryInterface( const cpo::uno::Type & rType ) override;
+        IF_MERGELIBS(OOO_DLLPUBLIC_FILE)
         virtual void acquire() noexcept override;
         virtual void release() noexcept override;
         //XTypeProvider

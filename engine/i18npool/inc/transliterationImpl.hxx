@@ -18,6 +18,7 @@
  */
 #pragma once
 
+#include <config_options.h>
 #include <com/sun/star/i18n/XExtendedTransliteration.hpp>
 #include <cppuhelper/implbase.hxx>
 #include <com/sun/star/lang/XServiceInfo.hpp>
@@ -33,7 +34,7 @@ namespace i18npool {
 
 class transliteration_commonclass;
 
-class I18NPOOL_DLLPUBLIC TransliterationImpl final : public cppu::WeakImplHelper
+class UNLESS_MERGELIBS(I18NPOOL_DLLPUBLIC) TransliterationImpl final : public cppu::WeakImplHelper
 <
     css::i18n::XExtendedTransliteration,
     css::lang::XServiceInfo

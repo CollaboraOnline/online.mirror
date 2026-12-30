@@ -57,7 +57,7 @@ namespace o3tl {
 
 /// A page of the document layout. Upper frame is expected to be an SwRootFrame
 /// instance. At least an SwBodyFrame lower is expected.
-class SW_DLLPUBLIC SwPageFrame final: public SwFootnoteBossFrame
+class UNLESS_MERGELIBS(SW_DLLPUBLIC) IF_MERGELIBS(SAL_DLLPUBLIC_RTTI) SwPageFrame final: public SwFootnoteBossFrame
 {
     friend class SwFrame;
 
@@ -151,6 +151,7 @@ public:
     const SwPageDesc *GetPageDesc() const { return m_pDesc; }
           SwPageDesc *FindPageDesc();
 
+    IF_MERGELIBS(SW_DLLPUBLIC)
                  SwContentFrame  *FindLastBodyContent();
     inline       SwContentFrame  *FindFirstBodyContent();
     inline const SwContentFrame  *FindFirstBodyContent() const;
@@ -375,6 +376,7 @@ public:
     /// If false is returned, then the caller should handle negative difference as (at least) zero difference instead.
     bool CheckPageHeightValidForHideWhitespace(SwTwips nDiff);
 
+    IF_MERGELIBS(SW_DLLPUBLIC)
     const SwHeaderFrame* GetHeaderFrame() const;
     const SwFooterFrame* GetFooterFrame() const;
 

@@ -394,7 +394,7 @@ typedef std::shared_ptr< DiagramDataState > DiagramDataStatePtr;
 
 /** The collected Diagram ModelData
  */
-class SVXCORE_DLLPUBLIC DiagramData_svx
+class UNLESS_MERGELIBS(SVXCORE_DLLPUBLIC) DiagramData_svx
 {
 public:
     typedef std::map< OUString, Points > PointsNameMap;

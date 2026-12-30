@@ -147,7 +147,7 @@ public:
     virtual cpo::uno::Sequence< OUString > getSupportedServiceNames() override;
 };
 
-class SC_DLLPUBLIC ScTableValidationObj final : public cppu::WeakImplHelper<
+class UNLESS_MERGELIBS(SC_DLLPUBLIC) ScTableValidationObj final : public cppu::WeakImplHelper<
                             css::sheet::XSheetCondition,
                             css::sheet::XMultiFormulaTokens,
                             css::beans::XPropertySet,

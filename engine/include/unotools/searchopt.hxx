@@ -20,13 +20,14 @@
 #ifndef INCLUDED_UNOTOOLS_SEARCHOPT_HXX
 #define INCLUDED_UNOTOOLS_SEARCHOPT_HXX
 
+#include <config_options.h>
 #include <unotools/unotoolsdllapi.h>
 #include <memory>
 
 class SvtSearchOptions_Impl;
 enum class TransliterationFlags;
 
-class UNOTOOLS_DLLPUBLIC SvtSearchOptions
+class UNLESS_MERGELIBS(UNOTOOLS_DLLPUBLIC) SvtSearchOptions
 {
     std::unique_ptr<SvtSearchOptions_Impl>  pImpl;
 
@@ -34,9 +35,10 @@ class UNOTOOLS_DLLPUBLIC SvtSearchOptions
     SvtSearchOptions & operator = ( const SvtSearchOptions & ) = delete;
 
 public:
-    SvtSearchOptions();
-    ~SvtSearchOptions();
+    IF_MERGELIBS(UNOTOOLS_DLLPUBLIC) SvtSearchOptions();
+    IF_MERGELIBS(UNOTOOLS_DLLPUBLIC) ~SvtSearchOptions();
 
+    IF_MERGELIBS(UNOTOOLS_DLLPUBLIC)
     void Commit();
 
     TransliterationFlags GetTransliterationFlags() const;
@@ -62,6 +64,7 @@ public:
     void    SetUseAsianOptions( bool bVal );
     void    SetMatchCase( bool bVal );      // also Japanese search option
     void    SetSearchFormatted( bool bVal );
+    IF_MERGELIBS(UNOTOOLS_DLLPUBLIC)
     void    SetNotes( bool bVal);
 
     // Japanese search options

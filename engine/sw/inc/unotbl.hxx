@@ -187,7 +187,7 @@ typedef cppu::ImplInheritanceHelper<
     OTextCursorHelper,
     css::text::XTextTableCursor,
     css::lang::XServiceInfo> SwXTextTableCursor_Base;
-class SW_DLLPUBLIC SwXTextTableCursor final
+class UNLESS_MERGELIBS(SW_DLLPUBLIC) IF_MERGELIBS(SAL_DLLPUBLIC_RTTI) SwXTextTableCursor final
     : public SwXTextTableCursor_Base
     , public SvtListener
 {

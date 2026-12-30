@@ -114,7 +114,7 @@ namespace desktop {
         DECL_LINK(IdleHdl, Timer*, void);
     };
 
-    struct DESKTOP_DLLPUBLIC COKitDocumentImpl : public COKitDocument
+    struct UNLESS_MERGELIBS(DESKTOP_DLLPUBLIC) COKitDocumentImpl : public COKitDocument
     {
         cpo::uno::Reference<css::lang::XComponent> mxComponent;
         std::map<size_t, std::shared_ptr<CallbackFlushHandler>> mpCallbackFlushHandlers;
@@ -137,10 +137,12 @@ namespace desktop {
         std::map<OString, std::map<OString, std::map<int, tools::Rectangle>>>
             maPaintedAreaByRenderState;
 
+        IF_MERGELIBS(DESKTOP_DLLPUBLIC)
         explicit COKitDocumentImpl(cpo::uno::Reference<css::lang::XComponent> xComponent,
                                     int nDocumentId);
         ~COKitDocumentImpl();
 
+        IF_MERGELIBS(DESKTOP_DLLPUBLIC)
         void updateViewsForPaintedTile(int nOrigViewId, const OString& rPart, int nMode,
                                        const tools::Rectangle& rRectangle);
 
