@@ -4359,6 +4359,36 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testA11yCaretInContextParagraph)
     CPPUNIT_ASSERT_EQUAL(ESelection(2, 0, 2, 0), pView->GetTextEditOutlinerView()->GetSelection());
 }
 
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testA11yContextParagraphsAfterEditing)
+{
+    // Given a text box whose paragraphs are "Apples.", "Pears." and "Plums.", with screen reader
+    // support on and the last paragraph edited, the other two given before it:
+    SdXImpressDocument* pXImpressDocument = createDoc("a11y-shape-paragraphs.fodp");
+    SdTestViewCallback aView;
+    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+    pViewShell->GetViewShell()->SetKitAccessibilityState(true);
+    SdrView* pView = pViewShell->GetView();
+    pView->MarkObj(pViewShell->GetActualPage()->GetObj(0), pView->GetSdrPageView());
+    auto pressKey = [pXImpressDocument](int nKey) {
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, nKey);
+        pXImpressDocument->postKeyEvent(COKitKeyEventType::UP, 0, nKey);
+        Scheduler::ProcessEventsToIdle();
+    };
+    pressKey(KEY_RETURN);
+    pressKey(KEY_MOD1 | KEY_END);
+    CPPUNIT_ASSERT_EQUAL(size_t(2), aView.m_aA11yFocusedParagraph.get_child("before").size());
+
+    // When Escape ends the editing, the text box staying selected:
+    pressKey(KEY_ESCAPE);
+    CPPUNIT_ASSERT(!pView->IsTextEdit());
+    CPPUNIT_ASSERT_EQUAL(size_t(1), pView->GetMarkedObjectList().GetMarkCount());
+
+    // Then an empty paragraph is given, with no paragraphs around it:
+    // Without the fix, "Plums." with the two paragraphs before it was the last one given.
+    CPPUNIT_ASSERT_EQUAL(std::string(), aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT(!aView.m_aA11yFocusedParagraph.get_child_optional("before"));
+}
+
 /// Clicks into the cell in column nColumn and row nRow of the first table on the first slide.
 static void clickIntoCell(SdXImpressDocument* pXImpressDocument, sal_Int32 nColumn, sal_Int32 nRow)
 {

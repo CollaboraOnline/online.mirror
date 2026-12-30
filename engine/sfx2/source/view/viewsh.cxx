@@ -3513,6 +3513,7 @@ void KitDocumentFocusListener::onShapeSelectionChanged(
     {
         m_bIsEditingInSelection = false;
         notifyEditingInSelectionState();
+        notifyFocusedParagraphChanged(); // with no paragraphs around it
     }
     // a frame being deleted has no children any more, so its floating table is not found then
     if (const uno::Reference<accessibility::XAccessible> xFrame = m_xSelectedFrame;

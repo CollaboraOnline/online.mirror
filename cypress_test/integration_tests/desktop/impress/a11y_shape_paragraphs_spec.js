@@ -3,7 +3,8 @@
 const helper = require('../../common/helper');
 const a11yHelper = require('../../common/a11y_helper');
 
-// A jump to a copy of a paragraph around the caret puts the caret there, even in a turned shape.
+// A jump to a copy of a paragraph around the caret puts the caret there, even in a turned shape;
+// the copies go with the editing.
 describe(['tagdesktop'], 'Shape text given to the reader', { testIsolation: false }, function () {
 	let win;
 
@@ -111,5 +112,23 @@ describe(['tagdesktop'], 'Shape text given to the reader', { testIsolation: fals
 		});
 		waitForIdle();
 		expectEditing('Plums.', 0);
+	});
+
+	// last, as it ends the editing
+	it('the copies go when Escape ends the editing', function () {
+		editLastParagraph();
+		helper.typeIntoDocument('{uparrow}');
+		waitForIdle();
+		cy.cGet('#a11y-context-before').should('contain.text', 'Apples.');
+		cy.cGet('#a11y-context-after').should('contain.text', 'Plums.');
+		expectEditing('Pears.');
+		helper.typeIntoDocument('{esc}');
+		waitForIdle();
+		cy.then(function () {
+			expect(win.app.map._textInput._isEditingInSelection, 'the text editing')
+				.to.equal(false);
+		});
+		cy.cGet('#a11y-context-before > span').should('not.exist');
+		cy.cGet('#a11y-context-after > span').should('not.exist');
 	});
 });
