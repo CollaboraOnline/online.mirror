@@ -156,6 +156,51 @@ describe('MouseControl: the modifier keys held', function () {
 	});
 });
 
+describe('MouseControl: a move of the mouse with no button held', function () {
+	let savedAnswersPointer: () => boolean;
+	let savedIdleHandler: any;
+	let timesActive: number;
+
+	beforeEach(function () {
+		savedAnswersPointer = RenderGeometrySection.answersPointer;
+		savedIdleHandler = app.idleHandler;
+		timesActive = 0;
+		(app as any).idleHandler = { notifyActive: () => ++timesActive };
+	});
+	afterEach(function () {
+		RenderGeometrySection.answersPointer = savedAnswersPointer;
+		(app as any).idleHandler = savedIdleHandler;
+	});
+
+	// Moves the mouse once. Answers whether the engine is to hear of it.
+	function hover(): boolean {
+		const control = Object.create(MouseControl.prototype);
+		control.currentPosition = new cool.SimplePoint(0, 0);
+		control.myTopLeft = [0, 0];
+		control.containerObject = { isDraggingSomething: () => false };
+		control.refreshPosition = () => {};
+		control.setCursorType = () => {};
+		control.onMouseMove(new cool.SimplePoint(0, 0), null, {
+			type: 'mousemove',
+		});
+		const goesToTheEngine = control.mouseMoveTimer !== undefined;
+		clearTimeout(control.mouseMoveTimer);
+		return goesToTheEngine;
+	}
+
+	it('counts as activity of the user where the client answers for the pointer', function () {
+		RenderGeometrySection.answersPointer = () => true;
+		nodeassert.strictEqual(hover(), false);
+		nodeassert.strictEqual(timesActive, 1);
+	});
+
+	it('counts as activity of the user where the engine answers for the pointer', function () {
+		RenderGeometrySection.answersPointer = () => false;
+		nodeassert.strictEqual(hover(), true);
+		nodeassert.strictEqual(timesActive, 1);
+	});
+});
+
 describe('SelectionSection: a press after one on the edited text', function () {
 	let savedFollowTheGroupButtons: () => void;
 	let handedOn: string[];

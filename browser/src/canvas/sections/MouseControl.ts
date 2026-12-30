@@ -591,16 +591,16 @@ class MouseControl extends CanvasSectionObject {
 		if (!this.containerObject.isDraggingSomething()) {
 			// The engine hears of a mouse at rest for the pointer and the tooltips it shows. Where
 			// the objects here answer for the pointer, the engine shows neither for a hover.
-			if (RenderGeometrySection.answersPointer()) return;
-			this.mouseMoveTimer = setTimeout(() => {
-				this.postCoreMouseEvent(
-					'move',
-					this.currentPosition,
-					count,
-					0,
-					modifier,
-				);
-			}, 100);
+			if (!RenderGeometrySection.answersPointer())
+				this.mouseMoveTimer = setTimeout(() => {
+					this.postCoreMouseEvent(
+						'move',
+						this.currentPosition,
+						count,
+						0,
+						modifier,
+					);
+				}, 100);
 		} else if (e.type === 'touchmove' && this.lastTouchDragPoint) {
 			// For non-touch events, we can select text etc, so we send the mouse button events to core while dragging.
 			// Users can scroll the view using keyboard or mouse wheel, or the scroll bars in those devices.
