@@ -33,8 +33,6 @@ abstract class ClassicCreateContext implements InteractionMode {
 	protected hover: cool.Point | null = null;
 	/// The corner the drag began at, snapped, in twips; null while no drag runs.
 	private from: cool.Point | null = null;
-	/// Where the press was, in twips, as it came, not snapped.
-	private pressedAt: cool.Point | null = null;
 	/// The rectangle of the drag, in twips, as the shape would get it.
 	private box: cool.Range2D | null = null;
 	/// The rectangle sent to the engine, drawn until the engine's answer brings the object.
@@ -175,9 +173,9 @@ abstract class ClassicCreateContext implements InteractionMode {
 	/// The pointer over the page while the mode is on.
 	public abstract pointer(): string;
 
-	/// A click without a drag at that point, snapped, and where it was as it came. Answers
-	/// whether it was taken; one that was not ends the mode, as for most kinds.
-	protected clicked(_at: cool.Point, _pressedAt: cool.Point): boolean {
+	/// A click without a drag at that point, snapped. Answers whether it was taken; one that was
+	/// not ends the mode, as for most kinds.
+	protected clicked(_at: cool.Point): boolean {
 		return false;
 	}
 
@@ -624,7 +622,6 @@ abstract class ClassicCreateContext implements InteractionMode {
 	mouseDown(at: cool.Point, modifier: number): void {
 		if (this.leftThePart()) return;
 		this.from = this.placeOf(at, modifier);
-		this.pressedAt = at;
 		this.hover = null;
 		this.box = null;
 		this.signedSize = null;
@@ -637,8 +634,7 @@ abstract class ClassicCreateContext implements InteractionMode {
 		const least = ClassicCreateContext.twips(ClassicCreateContext.leastSize);
 		// a click, or a drag too small for an object, is the kind's own, or ends the mode
 		if (!dragged || !box || !this.largeEnough(box, least)) {
-			if (!this.clicked(this.from, this.pressedAt ?? this.from))
-				Interaction.leaveMode();
+			if (!this.clicked(this.from)) Interaction.leaveMode();
 			return;
 		}
 		this.send(box);
@@ -1651,7 +1647,7 @@ class ClassicTextCreateContext extends ClassicCreateContext {
 	}
 
 	/// A click makes a text box where it lands, on top of any object there.
-	protected clicked(at: cool.Point, _pressedAt: cool.Point): boolean {
+	protected clicked(at: cool.Point): boolean {
 		const room = ClassicCreateContext.twips(ClassicTextCreateContext.room);
 		this.grows = true;
 		this.send(new cool.Range2D(at.x, at.y, at.x + room, at.y + room));
@@ -1788,7 +1784,7 @@ class ClassicLineCreateContext extends ClassicCreateContext {
 	}
 
 	/// A click that leaves the line too short sets no end, so the end still follows the mouse.
-	protected clicked(_at: cool.Point, _pressedAt: cool.Point): boolean {
+	protected clicked(_at: cool.Point): boolean {
 		return true;
 	}
 

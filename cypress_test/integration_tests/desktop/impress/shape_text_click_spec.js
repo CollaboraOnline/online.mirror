@@ -220,6 +220,8 @@ describe(['tagdesktop'], 'A click on a shape with text on a vector slide', funct
 		});
 		cy.wrap(null).should(function() {
 			expect(win.app.file.textCursor.visible, 'the caret').to.equal(true);
+			expect(win.eval('RenderManager').editAwaitsTheEngine(), 'the edit waits for the engine')
+				.to.equal(false);
 			expect(editedShape(), 'the shape the engine edits').to.equal(shape);
 		});
 	});

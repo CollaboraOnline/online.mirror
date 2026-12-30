@@ -180,8 +180,7 @@ same mode for text, with the office's text pointer, a cross with a text cursor b
 | What | What happens |
 |---|---|
 | Drag | A text box of the dragged width, which grows downwards with its text; a drag only across is enough. |
-| Click on empty space | A text starts at that point and grows to the right while typing, without wrapping. |
-| Click on an object that holds text | The mode ends and the text of that object is edited, with the cursor where it was clicked. |
+| Click | A text starts at that point, on top of any object there, and grows to the right while typing, without wrapping. |
 
 Either new text is in text edit at once, also before the engine has answered: the text shows
 selected with the caret in it, and what is typed shows at once. The engine tells how a new text
