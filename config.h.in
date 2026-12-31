@@ -181,14 +181,6 @@ typedef int pid_t;
 #define EX_OK 0
 #define EX_SOFTWARE 1
 
-#define EXTERNC extern "C"
-#define EXPORT EXTERNC __declspec(dllexport)
-
-#else
-
-#define EXTERNC /**/
-#define EXPORT /**/
-
 #endif
 
 /* The combined server-plus-qt build leaves these undefined above so the coda-qt

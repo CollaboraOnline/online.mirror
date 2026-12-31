@@ -126,7 +126,6 @@ static bool isFakeSocketLogging()
 #define FAKESOCKET_LOG(arg) do { if (isFakeSocketLogging()) { loggingBuffer << arg; } } while (false)
 #endif
 
-EXPORT
 void fakeSocketSetLoggingCallback(void (*callback)(const std::string&))
 {
     loggingCallback = callback;
@@ -155,7 +154,6 @@ static int fakeSocketAllocate(bool isPipe)
     return i*2;
 }
 
-EXPORT
 int fakeSocketSocket()
 {
     const int result = fakeSocketAllocate(false);
@@ -165,7 +163,6 @@ int fakeSocketSocket()
     return result;
 }
 
-EXPORT
 int fakeSocketPipe2(int pipefd[2])
 {
     pipefd[0] = fakeSocketAllocate(true);
@@ -353,7 +350,6 @@ static bool fakeSocketHasAnyPendingActivityGlobal()
 /**
  * Wait for any event on any of the fake sockets (theCV is notified on write/close/connect/etc.)
  */
-EXPORT
 void fakeSocketWaitAny(int timeoutUs)
 {
     if (timeoutUs == 0)
@@ -379,7 +375,6 @@ void fakeSocketWaitAny(int timeoutUs)
     theCV.wait_until(lock, deadline, [](){ return fakeSocketHasAnyPendingActivityGlobal(); });
 }
 
-EXPORT
 int fakeSocketPoll(struct pollfd *pollfds, std::size_t nfds, std::int64_t timeoutMicroseconds)
 {
     FAKESOCKET_LOG("FakeSocket Poll ");
@@ -434,7 +429,6 @@ int fakeSocketPoll(struct pollfd *pollfds, std::size_t nfds, std::int64_t timeou
     return result;
 }
 
-EXPORT
 int fakeSocketListen(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -469,7 +463,6 @@ int fakeSocketListen(int fd)
     return 0;
 }
 
-EXPORT
 int fakeSocketConnect(int fd1, int fd2)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -523,7 +516,6 @@ int fakeSocketConnect(int fd1, int fd2)
     return 0;
 }
 
-EXPORT
 int fakeSocketAccept4(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -576,7 +568,6 @@ int fakeSocketAccept4(int fd)
     return pair2.fd[1];
 }
 
-EXPORT
 int fakeSocketPeer(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -597,7 +588,6 @@ int fakeSocketPeer(int fd)
     return pair.fd[N];
 }
 
-EXPORT
 ssize_t fakeSocketAvailableDataLength(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -628,7 +618,6 @@ ssize_t fakeSocketAvailableDataLength(int fd)
     return result;
 }
 
-EXPORT
 ssize_t fakeSocketRead(int fd, void *buf, size_t nbytes)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -694,7 +683,6 @@ ssize_t fakeSocketRead(int fd, void *buf, size_t nbytes)
     return result;
 }
 
-EXPORT
 ssize_t fakeSocketWrite(int fd, const void *buf, size_t nbytes)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -737,7 +725,6 @@ ssize_t fakeSocketWrite(int fd, const void *buf, size_t nbytes)
     return nbytes;
 }
 
-EXPORT
 int fakeSocketShutdown(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -777,7 +764,6 @@ int fakeSocketShutdown(int fd)
     return 0;
 }
 
-EXPORT
 int fakeSocketClose(int fd)
 {
     std::unique_lock<std::mutex> lock(theMutex);
@@ -845,7 +831,6 @@ static void fakeSocketDumpStateImpl()
     }
 }
 
-EXPORT
 void fakeSocketDumpState()
 {
     std::unique_lock<std::mutex> lock(theMutex);
