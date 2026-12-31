@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 
 /** This is a set of properties to describe the style of characters.@see ParagraphProperties

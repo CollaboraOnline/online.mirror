@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 
 /** The BitmapMode selects an algorithm for filling an area with

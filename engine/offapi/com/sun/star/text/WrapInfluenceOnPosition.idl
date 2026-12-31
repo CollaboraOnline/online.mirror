@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 /** These values specify the influence of the wrapping style of a floating

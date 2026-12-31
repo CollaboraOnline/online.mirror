@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module table {
+module com { module sun { module star { module table {
 
 
 /** provides access to the settings of a chart object in a table or

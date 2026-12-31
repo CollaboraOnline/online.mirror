@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module configuration {  module backend {
+module com { module sun { module star { module configuration { module backend {
 
 
 /** broadcasts changes when data from backend sources has changed.

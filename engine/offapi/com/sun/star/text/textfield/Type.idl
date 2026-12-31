@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module text { module textfield {
+module com { module sun { module star { module text { module textfield {
 
 /**
  * Text field types.

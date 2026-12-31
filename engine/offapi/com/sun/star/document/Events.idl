@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 /** is a collection of all events supported by a document or content of a
     document

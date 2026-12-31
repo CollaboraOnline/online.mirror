@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 
 /** used to be notified when errors in a database form happen.

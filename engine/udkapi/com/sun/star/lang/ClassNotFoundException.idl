@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** This exception is thrown when an application tries to load
     the information on the type through its string name.

@@ -19,7 +19,7 @@
 
 
 
-module com {   module sun {   module star {   module rdf {
+module com { module sun { module star { module rdf {
 
 /** marks an object representing an ODF element that may have RDF meta data
     attached.

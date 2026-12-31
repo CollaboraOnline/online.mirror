@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** allows to create and initialize a new embedded object of specified type.
     <p>

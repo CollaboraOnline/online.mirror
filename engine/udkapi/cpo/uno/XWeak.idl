@@ -19,7 +19,7 @@
 
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 /** the server-side interface to a weak object.
 

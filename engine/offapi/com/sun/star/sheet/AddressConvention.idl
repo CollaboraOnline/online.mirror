@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** These constants specify which address convention to use in the formula

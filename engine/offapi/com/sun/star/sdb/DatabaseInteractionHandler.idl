@@ -21,7 +21,7 @@ module com { module sun { module star { module task {
     interface XInteractionHandler2;
 }; }; }; };
 
-module com {  module sun {  module star {  module sdb {
+module com { module sun { module star { module sdb {
 
 /** describes a service which is able to handle database-related interactions.
 

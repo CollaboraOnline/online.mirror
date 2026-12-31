@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** provides a name for the service to be used in displays.
 

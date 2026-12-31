@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown when a read/write operation is tried on an instance that has
     not been chained properly.

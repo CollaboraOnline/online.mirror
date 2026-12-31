@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** specifies the grid of the diagram in a chart.

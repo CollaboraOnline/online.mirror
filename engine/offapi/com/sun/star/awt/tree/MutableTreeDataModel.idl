@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt {  module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** If you do not want to implement the XTreeDataModel yourself, use this service.

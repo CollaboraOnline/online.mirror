@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** describes properties that apply to the whole spreadsheet document.

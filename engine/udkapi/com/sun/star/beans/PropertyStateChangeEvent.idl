@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module beans {
+module com { module sun { module star { module beans {
 
 
 /** is delivered whenever the state of a "bound" property is changed.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** must be supported by every component that wants to provide data

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** makes it possible to seek to a certain position within a stream.
 

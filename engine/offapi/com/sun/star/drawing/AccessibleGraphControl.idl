@@ -19,7 +19,7 @@
 
 
 // Declarations of interfaces to avoid inclusion of IDL files.
-module com {  module sun {  module star {  module accessibility {
+module com { module sun { module star { module accessibility {
           interface XAccessible;
           interface XAccessibleContext;
           interface XAccessibleComponent;
@@ -30,7 +30,7 @@ module com {  module sun {  module star {  module accessibility {
 
 
 
-module com {  module sun {  module star {  module drawing {
+module com { module sun { module star { module drawing {
 
 /** The service describes the accessible graph controls that are used in the
     image map of the Draw and Impress applications and the contour dialog of

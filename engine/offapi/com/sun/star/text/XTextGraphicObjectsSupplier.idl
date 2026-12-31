@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** provides access to the collection of all embedded and linked graphics
     within this context (i.e. within this document).

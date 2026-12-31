@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** can be thrown by a XTerminateListener to prevent the environment
     (e.g., desktop) from terminating

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt { module grid {
+module com { module sun { module star { module awt { module grid {
 
 /** An event used by a XGridColumn to notify changes in the column.
  */

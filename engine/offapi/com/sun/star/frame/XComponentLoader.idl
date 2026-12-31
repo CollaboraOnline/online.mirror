@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 /** this is a simple interface to load components by a URL into a
     frame environment

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module drawing {
+module com { module sun { module star { module drawing {
 
 
 /** This is a set of properties to describe the style for rendering a Line.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 
 /** A custom presentation can show the pages of its presentation in a

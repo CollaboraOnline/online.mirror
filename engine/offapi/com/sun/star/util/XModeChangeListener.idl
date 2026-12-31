@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** allows to listen for changes in an object's internal mode.

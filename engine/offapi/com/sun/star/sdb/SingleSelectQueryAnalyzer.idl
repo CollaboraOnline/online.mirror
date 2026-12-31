@@ -17,12 +17,12 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module sdbcx {
+ module com { module sun { module star { module sdbcx {
 interface XTablesSupplier;
 interface XColumnsSupplier;
 };};};};
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
  interface XParametersSupplier;
 /** represents a service for analyzing a single select statement.

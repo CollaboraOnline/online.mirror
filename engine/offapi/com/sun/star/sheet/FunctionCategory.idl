@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** used to specify the category of a spreadsheet function.

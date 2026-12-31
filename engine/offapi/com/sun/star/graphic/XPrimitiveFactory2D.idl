@@ -20,14 +20,14 @@
 
 // predefines
 
-module com {  module sun {  module star {  module drawing {
+module com { module sun { module star { module drawing {
     interface XShape;
     interface XDrawPage;
 }; }; }; };
 
 
 
-module com {  module sun {  module star {  module graphic {
+module com { module sun { module star { module graphic {
 
 interface XPrimitive2D;
 

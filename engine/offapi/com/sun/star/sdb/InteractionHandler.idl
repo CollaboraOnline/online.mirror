@@ -21,7 +21,7 @@ module com { module sun { module star { module task {
     published interface XInteractionHandler;
 }; }; }; };
 
-module com {  module sun {  module star {  module sdb {
+module com { module sun { module star { module sdb {
 
 /** is a service for user interaction for databases.
     @deprecated

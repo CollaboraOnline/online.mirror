@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** contains the auto show information of a DataPilotField.

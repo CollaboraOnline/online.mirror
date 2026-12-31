@@ -17,21 +17,21 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module container {
+ module com { module sun { module star { module container {
  published interface XNameAccess;
  published interface XNameContainer;
  published interface XIndexAccess;
  published interface XEnumerationAccess;
 };};};};
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
  published interface XRefreshable;
 };};};};
- module com {  module sun {  module star {  module lang {
+ module com { module sun { module star { module lang {
  published interface XSingleServiceFactory;
 };};};};
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 
 /** describes a container which provides access to database related definitions like

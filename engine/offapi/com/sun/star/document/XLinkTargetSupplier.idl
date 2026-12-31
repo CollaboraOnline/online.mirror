@@ -19,7 +19,7 @@
 
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 
 /** interface is supplied by objects inside a document object model that have

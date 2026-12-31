@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form {  module binding {
+module com { module sun { module star { module form { module binding {
 
 /** This service specifies a list box model which is data-aware and thus can be bound to a
     database field, and additionally supports binding to arbitrary external values.

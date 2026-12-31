@@ -18,11 +18,11 @@
  */
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
  published interface XMultiComponentFactory;
 }; }; }; };
 
-module cpo {  module uno {
+module cpo { module uno {
 
 /** Component context to be passed to a component via
     com::sun::star::lang::XSingleComponentFactory.

@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module rdf {
+module com { module sun { module star { module rdf {
 
 /** represents an error condition that is signaled on evaluating a query
     against an RDF Repository.

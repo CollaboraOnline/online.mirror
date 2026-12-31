@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 
 /** specifies a style sheet for characters within a

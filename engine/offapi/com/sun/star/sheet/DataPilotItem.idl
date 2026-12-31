@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** represents a single item in a data pilot field.

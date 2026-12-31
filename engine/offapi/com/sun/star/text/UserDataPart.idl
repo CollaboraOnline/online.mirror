@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** These constants define which part of the user data is displayed in a
         user data text field (service "sun.one.text.TextField.ExtendedUser")

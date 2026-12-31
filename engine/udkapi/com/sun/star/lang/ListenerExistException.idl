@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module lang {
+ module com { module sun { module star { module lang {
 
 /** is thrown by the XConnectionPoint::advise() method
     to indicate that there is only one listener allowed.

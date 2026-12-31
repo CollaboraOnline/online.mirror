@@ -18,7 +18,7 @@
  */
 
 
-module cpo { module xml {  module sax {
+module cpo { module xml { module sax {
 
 service FastTokenHandler : XFastTokenHandler;
 

@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** extends XSpreadsheets interface to import external sheets.

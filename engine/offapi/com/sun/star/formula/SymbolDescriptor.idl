@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module formula {
+ module com { module sun { module star { module formula {
 
 /** @deprecated draft
     - nWeight should be changed to float as in FontWeight.idl

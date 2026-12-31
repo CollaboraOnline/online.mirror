@@ -29,7 +29,7 @@ interface XModuleUIConfigurationManagerSupplier : ::cpo::uno::XInterface
 
         @param ModuleIdentifier
             a module identifier which identifies an OpenOffice.org module. The
-            module identifier can be retrieved from the
+          module identifier can be retrieved from the
             com::sun::star::frame::ModuleManager service.
 
         @returns

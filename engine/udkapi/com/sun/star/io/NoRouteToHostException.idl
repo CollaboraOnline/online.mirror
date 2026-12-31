@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** Signals that an error occurred while attempting to connect a socket to
     a remote address and port. Typically, the remote host cannot be reached

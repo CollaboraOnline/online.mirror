@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown when inconsistent data comes up while reading a complex
     data type (<code>string</code> or object).

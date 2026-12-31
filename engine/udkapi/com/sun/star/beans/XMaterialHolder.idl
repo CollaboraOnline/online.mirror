@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module beans {
+ module com { module sun { module star { module beans {
 
 /** gives access to the material a (tool-) object is working on.
 

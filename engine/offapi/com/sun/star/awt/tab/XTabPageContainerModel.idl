@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt {  module tab {
+module com { module sun { module star { module awt { module tab {
 
 published interface XTabPageModel;
 

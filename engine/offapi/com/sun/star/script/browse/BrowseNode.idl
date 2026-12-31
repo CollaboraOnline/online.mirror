@@ -19,9 +19,9 @@
 
 module com {
  module sun {
-  module star {
-   module script {
-    module browse {
+ module star {
+ module script {
+  module browse {
 
 /**
     This service provides access to the Macros and Macro containers via the

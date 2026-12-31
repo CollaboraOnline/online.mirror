@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 /** provides access to a numbering level as part of the Numbering Rules.

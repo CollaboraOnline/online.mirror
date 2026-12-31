@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** values specify the horizontal alignment of
     an object within a container object.

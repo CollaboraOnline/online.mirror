@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** extend interface XTerminateListener so a listener will be informed
     in case termination process was canceled by other reasons.

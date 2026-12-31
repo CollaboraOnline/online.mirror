@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 
 /** specifies whether the document printer metric is used.

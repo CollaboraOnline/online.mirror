@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
 
 
 /** represents a number formatter which can preview number

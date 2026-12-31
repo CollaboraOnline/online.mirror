@@ -19,7 +19,7 @@
 
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 /** the base of all UNO exceptions
 

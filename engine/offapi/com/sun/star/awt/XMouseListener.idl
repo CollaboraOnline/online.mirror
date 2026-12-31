@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** makes it possible to receive events from the mouse in a certain window.

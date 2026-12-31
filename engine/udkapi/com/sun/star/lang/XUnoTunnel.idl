@@ -20,7 +20,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 
 /** An interface to tunnel UNO. This means providing access to data or

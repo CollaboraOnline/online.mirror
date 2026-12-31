@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown by instances which need to buffer data.
     <p>It indicates that not enough system resources are available for

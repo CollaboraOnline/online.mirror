@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module document {
+module com { module sun { module star { module document {
 
 /** interface to maintain a list of document revisions
 

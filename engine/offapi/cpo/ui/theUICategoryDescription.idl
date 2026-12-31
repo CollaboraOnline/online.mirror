@@ -36,7 +36,7 @@ module cpo { module ui {
 
     <p>
     To access the user interface command categories of a module, a unique
-    module specifier must be provided to
+  module specifier must be provided to
     com::sun::star::container::XNameAccess::getByName()
     function. The module specifier can be retrieved from the
     com::sun::star::frame::ModuleManager

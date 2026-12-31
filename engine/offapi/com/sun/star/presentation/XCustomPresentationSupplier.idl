@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 
 /** must be supported to provide access to customized

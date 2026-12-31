@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** has to be provided if an object wants to receive an event
     when the master environment (e.g., desktop) is terminated.

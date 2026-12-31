@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 
       /** This is an interface that can be used to link a filter to the

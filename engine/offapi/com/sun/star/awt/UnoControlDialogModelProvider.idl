@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt {
+module com { module sun { module star { module awt {
 
 
 /** specifies a service to load a dialog model and allows to access the control models inside

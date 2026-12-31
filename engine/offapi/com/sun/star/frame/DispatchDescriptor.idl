@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** describes a feature to be retrieved by a URL that
     has to be loaded into a specified frame

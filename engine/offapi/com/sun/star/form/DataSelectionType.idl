@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 /** describes the type of datasource used for a form.
     <p>Please do <em><b>not</b></em> use anymore, this enum is deprecated.

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module i18n {
+module com { module sun { module star { module i18n {
 
 
 /** contains start and end position of a word.

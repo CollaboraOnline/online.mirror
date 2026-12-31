@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** Specifies all the properties for the graphic object of a data point in a

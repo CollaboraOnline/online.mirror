@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown when the IP address of a host could not be determined.
  */

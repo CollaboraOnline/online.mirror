@@ -19,7 +19,7 @@
 
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 
 /** This exception or a subclass can occur at every interface method.

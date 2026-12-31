@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** This enumeration specifies the view mode of a view in a presentation
     document.

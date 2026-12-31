@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** this interface enables inspecting a set of changes forming one batch transaction.
 

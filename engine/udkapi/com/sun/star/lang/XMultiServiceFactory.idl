@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 
 /** Allows creating instances specified by a string name.

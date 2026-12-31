@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 
 /** allows to intercept value request for parametrized SQL statements.

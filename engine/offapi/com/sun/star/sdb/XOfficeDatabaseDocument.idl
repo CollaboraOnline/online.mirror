@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module sdb {
+module com { module sun { module star { module sdb {
 
 /** simplifies the accessing of data sources, and it's corresponding database document and forms, and reports.
 */

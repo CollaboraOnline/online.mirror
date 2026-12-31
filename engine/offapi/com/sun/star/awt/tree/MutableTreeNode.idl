@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt { module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** Represents an editable tree node as used by the MutableTreeDataModel

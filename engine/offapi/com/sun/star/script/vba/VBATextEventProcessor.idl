@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star { module script { module vba {
+module com { module sun { module star { module script { module vba {
 
 
 service VBATextEventProcessor

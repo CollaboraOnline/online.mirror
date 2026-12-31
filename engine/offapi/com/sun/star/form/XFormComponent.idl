@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 
 /** describes a component which may be part of a form.

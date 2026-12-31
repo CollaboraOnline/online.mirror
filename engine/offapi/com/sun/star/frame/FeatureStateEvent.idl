@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** This event is broadcast by a Controller whenever the state of
     the feature changes

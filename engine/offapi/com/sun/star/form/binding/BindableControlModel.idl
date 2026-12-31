@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form { module binding {
+module com { module sun { module star { module form { module binding {
 
 /** specifies the model of a form control which supports binding to an external
     value supplier.

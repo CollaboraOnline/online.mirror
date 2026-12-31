@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** This is the collection of all TextFrame instances within a
     context (e.g. a document).

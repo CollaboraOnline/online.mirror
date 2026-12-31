@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 
 /** Script Module containing some scripting code in a certain scripting language

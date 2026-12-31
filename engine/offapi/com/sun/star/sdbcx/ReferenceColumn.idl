@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module sdbcx {
+ module com { module sun { module star { module sdbcx {
 
 
 /** adds a property to specify the referenced column. This is used to specify

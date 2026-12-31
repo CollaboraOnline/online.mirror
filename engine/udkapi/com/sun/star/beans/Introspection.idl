@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module beans {
+ module com { module sun { module star { module beans {
 
 /** A legacy (single-instance) service variant of theIntrospection singleton.
 

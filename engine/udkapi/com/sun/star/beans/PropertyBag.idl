@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module beans {
+module com { module sun { module star { module beans {
 
 
 /** Implementation of this service can keep any properties and is useful

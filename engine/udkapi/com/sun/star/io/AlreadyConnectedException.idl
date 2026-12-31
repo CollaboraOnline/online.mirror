@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown when a client tries to connect to a resource to which he is
     already connected.

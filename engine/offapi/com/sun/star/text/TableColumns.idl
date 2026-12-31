@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module text {
+module com { module sun { module star { module text {
 
 
 /** represents a collection of all columns of a table.

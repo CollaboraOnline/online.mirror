@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module image {
+ module com { module sun { module star { module image {
 
 
 /** this is a base service for objects inside an image map.

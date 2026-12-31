@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module packages {
+ module com { module sun { module star { module packages {
 
 /** This exception can be thrown in case provided stream is not a raw stream
     representing encrypted package stream.

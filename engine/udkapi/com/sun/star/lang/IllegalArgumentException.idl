@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** This exception is thrown to indicate that a method has
     passed an illegal or inappropriate argument.

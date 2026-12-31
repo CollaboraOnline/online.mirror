@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** Specifies the position of the axis labels with respect to the axis on the scale of the crossing axis.

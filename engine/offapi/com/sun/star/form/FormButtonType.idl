@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 
 /** specifies the action to execute when a button is pressed.

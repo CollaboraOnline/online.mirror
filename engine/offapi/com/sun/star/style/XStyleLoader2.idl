@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module style {
+module com { module sun { module star { module style {
 
 /** extends XStyleLoader interface to import styles from an already opened component.
 

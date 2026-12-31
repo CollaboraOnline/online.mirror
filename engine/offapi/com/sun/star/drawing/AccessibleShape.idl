@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module drawing {
+module com { module sun { module star { module drawing {
 
 /** The AccessibleShape service is implemented by UNO shapes to
     provide accessibility information that describe the shape's features.

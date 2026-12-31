@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 /** specifies the view of a TextDocument.

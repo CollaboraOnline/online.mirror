@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** allows to listen to border resize events of a controller.
  */

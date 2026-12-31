@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** This interface is a container of style sheets of the same style family.
     @see StyleFamilies

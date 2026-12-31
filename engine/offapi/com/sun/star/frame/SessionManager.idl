@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** The SessionManager service provides an interface to the session manager
     of the desktop. A session manager keeps track of applications that are

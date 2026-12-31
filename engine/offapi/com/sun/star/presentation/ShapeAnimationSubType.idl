@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 
 /** Defines the whole shape or a subitem as a target for an

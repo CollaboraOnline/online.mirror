@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** This exception can be thrown in case an object is initialized second time.
  */

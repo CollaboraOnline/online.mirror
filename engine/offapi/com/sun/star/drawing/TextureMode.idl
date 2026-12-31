@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** The TextureMode defines in which way the texture color data
     replaces the object color data.

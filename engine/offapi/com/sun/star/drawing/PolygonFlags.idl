@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** defines how a Bezier curve goes through a point.
  */

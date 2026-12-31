@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module i18n {
+module com { module sun { module star { module i18n {
 
 
 /** New transliteration module enumeration to use with

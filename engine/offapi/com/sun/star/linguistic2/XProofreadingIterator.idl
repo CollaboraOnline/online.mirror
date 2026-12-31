@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module linguistic2 {
+module com { module sun { module star { module linguistic2 {
 
 /** API for the proofreading iterator that mediates between the document and the proofreader.
 */

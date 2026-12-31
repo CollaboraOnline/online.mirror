@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** Interface to write strings to a stream using a special
     character encoding.

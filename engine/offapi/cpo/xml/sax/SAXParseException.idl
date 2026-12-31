@@ -19,7 +19,7 @@
 
 
 
-module cpo { module xml {  module sax {
+module cpo { module xml { module sax {
 
 
 /** stores information for locating the error in the original XML document.

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** This structure describes a single data row, specified by its name

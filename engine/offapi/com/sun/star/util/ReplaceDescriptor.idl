@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** describes what and how to replace strings.

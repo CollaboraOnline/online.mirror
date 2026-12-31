@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module media {
+module com { module sun { module star { module media {
 
 /** a com::sun::star::media::XPlayer factory.
     This helps creating new players.

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form { module binding {
+module com { module sun { module star { module form { module binding {
 
 interface XListEntrySource;
 

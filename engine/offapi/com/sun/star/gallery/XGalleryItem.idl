@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module gallery {
+module com { module sun { module star { module gallery {
 
 
 /** provides access to a single item of a Gallery theme.

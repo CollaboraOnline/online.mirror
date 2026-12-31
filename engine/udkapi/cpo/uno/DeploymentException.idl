@@ -19,7 +19,7 @@
 
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 
 /** Exception signalling a deployment error.

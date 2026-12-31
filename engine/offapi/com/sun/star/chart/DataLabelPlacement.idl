@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** These values specify where the captions/labels of data points are displayed.

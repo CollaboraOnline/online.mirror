@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 
 /** Executing interface for executable components run by the uno executable

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** the root event class for all component-level input events.

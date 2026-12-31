@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** offers an easy way to insert bookmarks by name.@see Text
  */

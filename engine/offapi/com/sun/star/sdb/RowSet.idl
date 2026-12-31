@@ -17,15 +17,15 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module sdbc {
+module com { module sun { module star { module sdbc {
 published interface XConnection;
 };};};};
 
- module com {  module sun {  module star {  module sdbcx {
+ module com { module sun { module star { module sdbcx {
 published interface XDeleteRows;
 };};};};
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 published interface XRowSetApproveBroadcaster;
 published interface XResultSetAccess;

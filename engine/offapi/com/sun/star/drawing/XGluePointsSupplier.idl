@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 
 /** must be supported to provide access to a container of GluePoint2.

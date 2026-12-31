@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** This service contains the collection of automatic style families within the
     container document.

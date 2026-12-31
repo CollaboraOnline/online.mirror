@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** makes it possible to access the text fields used in this context
     (e.g. this document).@see com::sun::star::sheet::SpreadsheetDocument

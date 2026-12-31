@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** These enumeration values are used to specify the alignment of
     the text range delimited by a tabulator.

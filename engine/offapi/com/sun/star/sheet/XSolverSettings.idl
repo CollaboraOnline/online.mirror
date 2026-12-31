@@ -9,7 +9,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** Provides access to the solver settings stored in a specific Calc sheet

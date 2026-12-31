@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** is the environment for components which can instantiate within frames
 

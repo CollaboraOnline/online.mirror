@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module text {
+module com { module sun { module star { module text {
 
 
 /** The TextTableCursor provide methods to navigate through the table structure, to merge and split cells

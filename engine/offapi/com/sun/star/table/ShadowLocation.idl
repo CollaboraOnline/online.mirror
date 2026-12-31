@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module table {
+module com { module sun { module star { module table {
 
 
 /** specifies the location of the shadow in a ShadowFormat.

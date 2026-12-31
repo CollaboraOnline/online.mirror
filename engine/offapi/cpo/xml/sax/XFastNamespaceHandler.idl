@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module cpo { module xml {  module sax {
+module cpo { module xml { module sax {
 
 /** Stores and manages namespace declarations of a sax
     document parsed by XFastParser.

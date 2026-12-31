@@ -18,20 +18,20 @@
  */
 
 
- module com {  module sun {  module star {  module lang {
+ module com { module sun { module star { module lang {
  published interface XMultiServiceFactory;
 };};};};
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
  published interface XComponentLoader;
 };};};};
 
-  module com {  module sun {  module star {  module container {
+ module com { module sun { module star { module container {
  published interface XHierarchicalNameContainer;
 };};};};
 
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 
 /** describes a container which provides access to documents embedded into a database document,

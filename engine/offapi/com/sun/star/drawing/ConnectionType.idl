@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** the direction where the
     connection line leaves the connection point.

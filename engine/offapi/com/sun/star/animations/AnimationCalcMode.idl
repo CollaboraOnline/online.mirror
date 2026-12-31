@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module animations {
+ module com { module sun { module star { module animations {
 
 
 /** Specifies the interpolation mode for the animation.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module sheet {
+ module com { module sun { module star { module sheet {
 
 
 /** represents a pane in a view of a spreadsheet document.

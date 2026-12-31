@@ -19,7 +19,7 @@
 
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 
 /** This service is implemented by objects inside a document object model that

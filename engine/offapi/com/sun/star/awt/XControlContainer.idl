@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** Provides access to the controls within an

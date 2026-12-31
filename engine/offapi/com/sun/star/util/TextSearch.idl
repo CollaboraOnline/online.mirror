@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** search a string with a defined algorithm in another string.

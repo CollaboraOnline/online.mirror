@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** With this enumeration you can arrange the relative position of an object
     within the other objects.

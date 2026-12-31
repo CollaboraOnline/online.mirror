@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
  published interface XEventListener;
 

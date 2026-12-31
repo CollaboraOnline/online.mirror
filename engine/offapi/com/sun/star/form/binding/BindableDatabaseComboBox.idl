@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form {  module binding {
+module com { module sun { module star { module form { module binding {
 
 
 /** This service specifies a model of a combo box (a list box combined with a text

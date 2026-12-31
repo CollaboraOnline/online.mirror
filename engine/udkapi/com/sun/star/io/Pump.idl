@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module io {
+ module com { module sun { module star { module io {
 
 /** the implementation of a data source and a data sink.
     <p>A thread will be created that reads from the input stream and writes

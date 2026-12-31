@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module style {
+module com { module sun { module star { module style {
 
 
 /** is a common service for table cell styles.

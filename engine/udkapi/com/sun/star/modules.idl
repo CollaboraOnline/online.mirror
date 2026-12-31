@@ -34,7 +34,7 @@ module beans {};
 module bridge {
 
     /// interfaces for UNO bridge to OLE automation.
-    module oleautomation {};
+   module oleautomation {};
 
 };
 

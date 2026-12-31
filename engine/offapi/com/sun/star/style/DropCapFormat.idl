@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** This struct describes drop caps at a paragraph object.
  */

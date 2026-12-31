@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** connects to a model and broadcasts status change events.
  */

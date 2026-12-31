@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** This enumeration specifies the position of a text inside a shape in
     relation to the shape.

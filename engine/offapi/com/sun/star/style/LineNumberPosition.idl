@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** These constants are used to specify the position of the numbering
         of lines.

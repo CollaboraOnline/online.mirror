@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** gives access to both the primary and the secondary y-axis of a diagram.@see        XChartDocument

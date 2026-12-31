@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module io {
+ module com { module sun { module star { module io {
 
 /** makes it possible to connect data sinks and sources.
 

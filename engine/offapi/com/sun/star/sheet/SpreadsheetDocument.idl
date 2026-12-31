@@ -21,7 +21,7 @@
 
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** represents a model component which consists of some settings and

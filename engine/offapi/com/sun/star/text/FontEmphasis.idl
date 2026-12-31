@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /**  Determines the type and position of an emphasis mark in Asian texts.
  */

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module image {
+ module com { module sun { module star { module image {
 
 
 /** this service describes a rectangular-shaped region inside

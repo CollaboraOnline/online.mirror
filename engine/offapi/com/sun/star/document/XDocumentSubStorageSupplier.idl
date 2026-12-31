@@ -19,7 +19,7 @@
 
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 /** through this interface documents can provide access to their substorages
 

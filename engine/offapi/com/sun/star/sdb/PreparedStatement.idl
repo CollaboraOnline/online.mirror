@@ -17,11 +17,11 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module sdbcx {
+ module com { module sun { module star { module sdbcx {
  published interface XColumnsSupplier;
 };};};};
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 
 /** represents a precompiled SQL statement. The service differs only in the access

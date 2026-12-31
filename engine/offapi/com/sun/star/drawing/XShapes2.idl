@@ -7,7 +7,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-module com {  module sun {  module star { module drawing {
+module com { module sun { module star { module drawing {
 
 /**
  * Allows insertion of shapes at different positions.

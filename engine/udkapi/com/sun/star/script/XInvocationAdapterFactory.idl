@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 
 /** Interface to create adapter objects giving a type to be supported and a

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt { module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** An instance implementing this interface represents the model data for an entry in a

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form { module validation {
+module com { module sun { module star { module form { module validation {
 
 /** specifies the model of a form control which supports live validation of its
     input.

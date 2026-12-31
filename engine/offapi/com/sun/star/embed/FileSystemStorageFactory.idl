@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** The FileSystemStorageFactory is a service that allows to
     create a FileSystemStorage based on URL. The URL must point

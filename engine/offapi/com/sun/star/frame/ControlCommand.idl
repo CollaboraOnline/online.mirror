@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 
 /** describes a command which can be send to a generic toolbar control.

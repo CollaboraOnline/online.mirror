@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 /** provides an easy way to dispatch a URL using one call instead of multiple ones.
 

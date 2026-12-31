@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 
 /** is intended to provide result of creation of an embedded object by dialog.

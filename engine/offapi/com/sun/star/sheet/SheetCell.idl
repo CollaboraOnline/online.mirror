@@ -23,7 +23,7 @@
 
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** represents a single addressable cell in a spreadsheet document.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
 
 
 /** contains constants that are used to specify the type of a number format.

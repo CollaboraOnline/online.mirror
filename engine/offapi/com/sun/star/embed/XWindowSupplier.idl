@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** provides access to a VCL window implementation.
  */

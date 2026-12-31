@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** makes it possible to create a copy of the object which supports this interface.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** is a TextField which is not specified by itself,
     but dependent on a TextFieldMaster.@see TextFieldMaster

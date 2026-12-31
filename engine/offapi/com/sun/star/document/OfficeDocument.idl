@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 /** abstract service which specifies a storable and printable document
 

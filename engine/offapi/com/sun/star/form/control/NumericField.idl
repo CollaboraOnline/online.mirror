@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {  module control {
+ module com { module sun { module star { module form { module control {
 
 
 /** describes a control for inputting numeric values and which can (but not necessarily has to)

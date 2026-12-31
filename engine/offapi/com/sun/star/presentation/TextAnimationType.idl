@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 
 /** Defines how a target ::com::sun::star::text::XTextRange

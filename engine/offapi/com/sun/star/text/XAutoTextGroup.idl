@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** The interface provide methods to insert, rename and delete autotext entries from the current autotext group.
  */

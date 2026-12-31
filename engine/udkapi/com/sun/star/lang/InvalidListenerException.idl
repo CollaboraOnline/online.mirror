@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** is thrown by the XConnectionPoint::advice() method
     to indicate that the listener has not supplied the necessary

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** The height value of objects like text frames or table rows may
         be interpreted in different ways.

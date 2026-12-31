@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module lang {
+ module com { module sun { module star { module lang {
 
 /** This exception occurs if the object behind this interface has been
     disposed before and can't uphold its method specification anymore.

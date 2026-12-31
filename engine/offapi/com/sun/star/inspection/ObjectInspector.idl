@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module inspection {
+module com { module sun { module star { module inspection {
 
 /** describes a com::sun::star::frame::Controller which can be used to
     browse and modify properties of components.

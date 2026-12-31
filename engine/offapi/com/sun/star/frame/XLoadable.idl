@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** offers a simple way to initialize a component or load it from a URL.
     <p>In case an object supports the interface the object must be initialized

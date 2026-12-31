@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module linguistic2 {
+module com { module sun { module star { module linguistic2 {
 
 /** API for proofreading a text
 */

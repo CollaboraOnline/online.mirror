@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {  module component {
+ module com { module sun { module star { module form { module component {
 
 
 /** specifies the model of a control used for displaying images stored in a database.

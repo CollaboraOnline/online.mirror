@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module beans {
+ module com { module sun { module star { module beans {
 
 /** These constants are used to specify concepts of the
     introspection which apply to methods.

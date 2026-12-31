@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module awt {
+module com { module sun { module star { module awt {
 
 
 /** The XExtendedToolkit is an extension of the

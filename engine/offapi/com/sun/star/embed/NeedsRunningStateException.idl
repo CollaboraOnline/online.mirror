@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 
 /** This exception can be thrown in case a list of accepted verbs of states is

@@ -19,9 +19,9 @@
 
 
  module com {
-  module sun {
-   module star {
-    module frame {
+ module sun {
+ module star {
+  module frame {
 
 /** use com::sun::star::document::XExtendedFilterDetection instead of this
     @deprecated

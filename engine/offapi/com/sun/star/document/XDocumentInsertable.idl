@@ -19,7 +19,7 @@
 
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 
 /** Makes it possible to import a document from a given URL

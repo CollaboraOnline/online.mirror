@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module sdbc {
+module com { module sun { module star { module sdbc {
 
 /** represents the properties for a FLAT connection (session) with a specific
     database. These properties can be used when calling the method

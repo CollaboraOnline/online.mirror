@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module  util {
+module com { module sun { module star {  module  util {
 
 
 /** encapsulates access to the current office installation directory and

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 
 /** describes a controller which can be used to browse and modify properties of form controls.

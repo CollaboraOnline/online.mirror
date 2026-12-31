@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 /** makes it possible to attach script events given by a sequence of
     ScriptEventDescriptor structures to a given interface.

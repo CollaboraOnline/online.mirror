@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 service ModuleDispatcher : com::sun::star::frame::XDispatchProvider;

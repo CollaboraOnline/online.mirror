@@ -17,11 +17,11 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module beans {
+ module com { module sun { module star { module beans {
  published interface XPropertySet;
 };};};};
 
- module com {  module sun {  module star {  module sdbcx {
+ module com { module sun { module star { module sdbcx {
 
 /** provides the creation of a descriptor for a definition object.
  */

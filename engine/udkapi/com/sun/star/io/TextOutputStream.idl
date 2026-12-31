@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** provides functionality to write text data to a
     com::sun::star::io::XOutputStream

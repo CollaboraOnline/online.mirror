@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** this interface enables applying a set of changes in one batch transaction.
 

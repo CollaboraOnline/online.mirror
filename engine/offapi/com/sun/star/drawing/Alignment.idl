@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** The Alignment enumeration is a general way to specify the
     alignment of an object or sub-object relative to another object.

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 
 /** defines which gluepoints are being offered by the EnhancedCustomShape

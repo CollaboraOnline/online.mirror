@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module text {
+module com { module sun { module star { module text {
 
 /** provides access to the numbering rules.
     <p> Numbering rules may be set at a Paragraph object.  The numbering rules are

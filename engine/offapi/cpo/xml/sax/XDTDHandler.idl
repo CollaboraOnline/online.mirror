@@ -19,7 +19,7 @@
 
 
 
-module cpo { module xml {  module sax {
+module cpo { module xml { module sax {
 
 
 /** receives events according to the DTD of the document.

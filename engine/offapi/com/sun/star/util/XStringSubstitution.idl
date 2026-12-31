@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module  util {
+ module com { module sun { module star {  module  util {
 
 /** A common interface for substituting string variables with
     other strings.

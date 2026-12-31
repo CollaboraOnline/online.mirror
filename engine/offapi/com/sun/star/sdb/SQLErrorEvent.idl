@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 
 /** is invoked in case of fired database exception triggered by

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module sdb {
+ module com { module sun { module star { module sdb {
 
 
 /** simplifies the composing of single select statements.

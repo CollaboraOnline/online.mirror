@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module document {
+module com { module sun { module star { module document {
 
 
 /** provides information regarding which MIME types are supported by a filter.

@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** This exception is thrown to indicate that a container has been
     accessed with an illegal index.

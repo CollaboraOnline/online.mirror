@@ -22,35 +22,35 @@ module com { module sun { module star { module form {
     /** collects functionality for binding form controls to external
         data sources.
     */
-    module binding { };
+  module binding { };
 
     /** collects form control model descriptions
     */
-    module component { };
+  module component { };
 
     /** collects form control descriptions
     */
-    module control { };
+  module control { };
 
     /** collects services for inspecting form/components
         @see com::sun::star::inspection::ObjectInspector
         @see com::sun::star::inspection
     */
-    module inspection { };
+  module inspection { };
 
     /** collects functionality needed during a form's runtime, e.g.
         when it is active and interacts with the user.
     */
-    module runtime { };
+  module runtime { };
 
     /** collects functionality for submitting forms to external data sinks
     */
-    module submission { };
+  module submission { };
 
     /** collects functionality to validate form components by help
         of external validator instances
     */
-    module validation { };
+  module validation { };
 
 }; }; }; };
 

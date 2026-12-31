@@ -9,7 +9,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** Specifies the objective type of the solver model

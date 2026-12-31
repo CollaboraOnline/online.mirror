@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
 
 /** broadcasts each tried closing of an object to all interest listener
 

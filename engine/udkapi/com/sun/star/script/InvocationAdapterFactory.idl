@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module script {
+module com { module sun { module star { module script {
 
 /** Provides functionality to create an adapter that supports (a)
     special interface type(s) and maps calls to the interface's

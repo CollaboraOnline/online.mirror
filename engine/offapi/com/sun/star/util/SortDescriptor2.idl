@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** gives access to the properties of a sort descriptor. The properties are

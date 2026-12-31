@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module document {
+module com { module sun { module star { module document {
 
 
 /** this interface converts embedded object URLs from one URL space to another.

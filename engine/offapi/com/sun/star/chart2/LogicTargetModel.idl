@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module chart2 {
+module com { module sun { module star { module chart2 {
 
 /**
   <p>The properties of this service correspond to the similar named attributes

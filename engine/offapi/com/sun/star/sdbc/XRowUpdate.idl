@@ -17,11 +17,11 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module io {
+ module com { module sun { module star { module io {
  published interface XInputStream;
 };};};};
 
- module com {  module sun {  module star {  module sdbc {
+ module com { module sun { module star { module sdbc {
 
 
 /** is used to update data which is collected in a row.

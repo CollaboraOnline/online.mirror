@@ -8,7 +8,7 @@
  *
  */
 
-module com {  module sun {  module star {  module document {
+module com { module sun { module star { module document {
 
 /**
     Default implementation of XGraphicStorageHandler

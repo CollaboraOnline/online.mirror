@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** A service that has to deal with macrofied strings will preprocess those
     strings using the macro expander singleton.

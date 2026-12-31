@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module form { module binding {
+module com { module sun { module star { module form { module binding {
 
 
 /** thrown to indicate that the types of an XValueBinding and

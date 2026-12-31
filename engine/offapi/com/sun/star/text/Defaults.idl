@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 /** provides default settings of a text component for paragraph and

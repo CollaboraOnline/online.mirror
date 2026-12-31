@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 /** script event that gets delivered whenever a script event takes place.
     <p>For that to happen, a "ScriptEventDescriptor" must be registered at

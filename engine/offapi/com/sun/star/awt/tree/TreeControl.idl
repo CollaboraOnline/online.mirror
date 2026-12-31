@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt { module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** A control that displays a set of hierarchical data as an outline.

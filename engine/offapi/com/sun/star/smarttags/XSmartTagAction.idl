@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module smarttags {
+module com { module sun { module star { module smarttags {
 
 
 /** provides access to smart tag actions.

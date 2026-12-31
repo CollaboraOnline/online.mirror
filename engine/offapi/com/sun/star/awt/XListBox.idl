@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** gives access to the items of a list box and makes it possible to

@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module beans {
+module com { module sun { module star { module beans {
 
 
 /** makes it possible to query information about the state of

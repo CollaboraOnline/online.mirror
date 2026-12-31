@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** is used to access named members in a data pilot source

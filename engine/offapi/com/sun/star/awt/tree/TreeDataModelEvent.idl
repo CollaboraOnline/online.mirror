@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt { module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** An event used by a XTreeDataModel to notify changes in the data

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 
 /** This service provides a widening converter converting from one type to another,

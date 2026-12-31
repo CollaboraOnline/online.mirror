@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 /** specifies the animation effects for animating
     text or objects.

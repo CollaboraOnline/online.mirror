@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module sheet {
+ module com { module sun { module star { module sheet {
 
 
 /** allows notification when range selection is completed or aborted.

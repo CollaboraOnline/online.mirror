@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module awt {
+module com { module sun { module star { module awt {
 
 /** describes a menu for top-level windows.
     <p>A menu bar can only be used by top-level windows. They support

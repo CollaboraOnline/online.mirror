@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** This is a temporary interface that is introduced to temporarily optimize
     the document storing process. PLEASE DO NOT USE IT, it might change in any

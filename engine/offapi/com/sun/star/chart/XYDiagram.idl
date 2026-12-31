@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** a service for X/Y diagrams (Also known as scatter charts).

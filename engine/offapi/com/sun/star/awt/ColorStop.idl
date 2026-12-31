@@ -9,7 +9,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** defines a Color-Stop entry for a gradient definition

@@ -18,8 +18,8 @@
  */
 
 module com { module sun { module star {
-    module task { published interface XInteractionHandler2; };
-    module awt { published interface XWindow; };
+  module task { published interface XInteractionHandler2; };
+  module awt { published interface XWindow; };
 }; }; };
 
 module cpo { module task {

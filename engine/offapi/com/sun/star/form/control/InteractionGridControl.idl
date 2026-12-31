@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {  module control {
+ module com { module sun { module star { module form { module control {
 
 
 /** is an extended grid control, which allows the user to customize some of its user interface's aspects.

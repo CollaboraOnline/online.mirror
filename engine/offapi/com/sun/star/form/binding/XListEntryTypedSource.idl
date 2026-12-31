@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module form { module binding {
+module com { module sun { module star { module form { module binding {
 
 
 /** specifies a source of string list entries with corresponding underlying data values

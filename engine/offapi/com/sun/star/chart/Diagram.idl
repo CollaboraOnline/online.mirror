@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** the base service for the diagram of the chart document.

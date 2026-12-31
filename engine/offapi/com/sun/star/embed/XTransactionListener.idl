@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module embed {
+module com { module sun { module star { module embed {
 
 
 /** makes it possible to receive events when a transacted object is committed

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** These properties describe the way the XPagePrintable interface
     prints the page on one printer page.

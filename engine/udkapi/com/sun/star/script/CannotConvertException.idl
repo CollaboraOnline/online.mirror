@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module script {
+ module com { module sun { module star { module script {
 
 
 /** This exception is thrown to indicate that a type conversion can not be performed.

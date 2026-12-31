@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module table {
+module com { module sun { module star { module table {
 
 
 /** used to select whether operations are carried out on columns or rows.

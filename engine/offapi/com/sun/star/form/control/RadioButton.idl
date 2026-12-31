@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {  module control {
+ module com { module sun { module star { module form { module control {
 
 
 /** describes a radio button control which can (but not necessarily has to) be bound to a database field.

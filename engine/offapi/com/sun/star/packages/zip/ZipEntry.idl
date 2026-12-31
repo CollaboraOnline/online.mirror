@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {   module packages {  module zip {
+module com { module sun { module star { module packages { module zip {
 
 
 /** used to represent a ZIP file entry

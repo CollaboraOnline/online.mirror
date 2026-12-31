@@ -18,8 +18,8 @@
  */
 
 module com { module sun { module star {
-    module lang { published interface XInitialization; };
-    module task { published interface XInteractionHandler; };
+  module lang { published interface XInitialization; };
+  module task { published interface XInteractionHandler; };
 }; }; };
 
 module com { module sun { module star { module configuration { module backend {

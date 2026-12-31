@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** represents something from which criteria for filtering can be read.

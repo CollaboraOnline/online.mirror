@@ -18,7 +18,7 @@
  */
 
 
-module cpo {  module loader {
+module cpo { module loader {
 
 
 /** handles activation (loading) of a UNO component.

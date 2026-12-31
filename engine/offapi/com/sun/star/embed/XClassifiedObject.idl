@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** represents common functionality for embedded objects
  */

@@ -19,11 +19,11 @@
 
 module com
 {
-    module sun
+  module sun
     {
-        module star
+      module star
         {
-            module document
+          module document
             {
                 /** Is used for interaction handle to query user decision regarding reloading a
                     document that was recently made editable.

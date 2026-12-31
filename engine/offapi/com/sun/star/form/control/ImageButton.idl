@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {  module control {
+ module com { module sun { module star { module form { module control {
 
 
 /** describes a control which can be used for displaying images on a control acting like a button.

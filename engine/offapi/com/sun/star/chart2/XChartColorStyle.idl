@@ -8,7 +8,7 @@
  */
 
 
-module com {  module sun {  module star {  module chart2 {
+module com { module sun { module star { module chart2 {
 
 /** Interface for chart colors
 */

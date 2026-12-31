@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** makes it possible to access the FootnoteSettings
     within the context (e.g. document).

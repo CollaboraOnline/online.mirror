@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module frame { module status {
+module com { module sun { module star { module frame { module status {
 
 
 /** describes the characteristics of a font.

@@ -19,7 +19,7 @@
 
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 /** must be implemented by anyone who holds the adapter on the client side.@see XWeak
         for description of concepts.

@@ -23,7 +23,7 @@
 
 
 
-module com {  module sun {  module star {  module sheet {
+module com { module sun { module star { module sheet {
 
 
 /** represents a rectangular range of cells in a spreadsheet document.

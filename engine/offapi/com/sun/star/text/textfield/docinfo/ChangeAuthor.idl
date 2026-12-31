@@ -19,7 +19,7 @@
 
 
 module com { module sun { module star {
-    module text { module textfield { module docinfo {
+  module text { module textfield { module docinfo {
 
 /** specifies service of a text field that provides information about the author
   of the last change.

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module smarttags {
+ module com { module sun { module star { module smarttags {
 
 
 /** specifies the which type of text is passed to

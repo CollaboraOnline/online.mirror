@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module io {
+module com { module sun { module star { module io {
 
 /** is thrown when the <code>EOF</code> is reached during reading a datatype
     (<code>long</code>, <code>string</code>, etc.).

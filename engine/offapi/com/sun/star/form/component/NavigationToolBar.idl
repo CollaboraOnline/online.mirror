@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module form {  module component {
+ module com { module sun { module star { module form { module component {
 
 
 /** This service specifies the model for control which provides controller

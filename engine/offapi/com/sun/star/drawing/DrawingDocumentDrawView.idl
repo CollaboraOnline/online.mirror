@@ -17,12 +17,12 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module view {
+module com { module sun { module star { module view {
     published interface XFormLayerAccess;
 }; }; }; };
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 
 /** This component integrates a view to a DrawPages or

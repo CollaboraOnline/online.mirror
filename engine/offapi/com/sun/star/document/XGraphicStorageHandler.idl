@@ -8,7 +8,7 @@
  *
  */
 
-module com {  module sun {  module star {  module document {
+module com { module sun { module star { module document {
 
 /** interface for loading, saving and serializing of XGraphic objects to
     a document storage

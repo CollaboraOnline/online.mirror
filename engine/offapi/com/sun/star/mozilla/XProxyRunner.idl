@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module mozilla {
+ module com { module sun { module star { module mozilla {
 
 
 published interface XCodeProxy;

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
 
 
 /** specifies the settings for number formatting.

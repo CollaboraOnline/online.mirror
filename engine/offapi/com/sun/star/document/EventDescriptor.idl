@@ -18,7 +18,7 @@
  */
 
 
-module com {   module sun {   module star {   module document {
+module com { module sun { module star { module document {
 
 /** specifies an event binding for a document or a document content
 

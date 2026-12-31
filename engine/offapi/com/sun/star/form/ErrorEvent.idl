@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {
+ module com { module sun { module star { module form {
 
 /** occurs in case of fired database exceptions triggered by
     a database form.

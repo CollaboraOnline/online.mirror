@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module presentation {
+ module com { module sun { module star { module presentation {
 
 
 /** This is a container for custom presentations.

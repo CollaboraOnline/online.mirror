@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 
 /** enables a text object to copy attributed text from another text object.

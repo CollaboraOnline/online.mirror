@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module beans {
+module com { module sun { module star { module beans {
 
 
 /** This exception is thrown to indicate that removing a property from an

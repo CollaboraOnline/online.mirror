@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module form {
+module com { module sun { module star { module form {
 
 
 published interface XForms

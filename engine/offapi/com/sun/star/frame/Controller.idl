@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** is an abstract service for a component which offers a deeper integration of
     desktop components than a com::sun::star::awt::XWindow

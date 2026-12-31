@@ -7,7 +7,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
- module com {  module sun {  module star {  module sdbc {
+ module com { module sun { module star { module sdbc {
 
 
 /** provides SQL ROWID value which is a built-in type, a value of which can be thought of as an address for its identified row in a database table.

@@ -64,13 +64,13 @@ module auth {};
 module awt {
 
     /// grid control.
-    module grid {};
+  module grid {};
 
     /// tab pages.
-    module tab {};
+  module tab {};
 
     /// hierarchical (tree) control.
-    module tree {};
+  module tree {};
 
 };
 
@@ -84,20 +84,20 @@ module chart {};
 module chart2 {
 
     /// Chart data provider interfaces.
-    module data {};
+  module data {};
 };
 
 /// Access to the tree of configuration data.
 module configuration {
 
     /// interfaces for configuration backends.
-    module backend {
+  module backend {
         /// XML files backend.
-        module xml {};
+      module xml {};
     };
 
     /// deprecated bootstrapping mechanism.
-    module bootstrap {};
+  module bootstrap {};
 
 };
 
@@ -108,10 +108,10 @@ module cui {};
 module datatransfer {
 
     /// Clipboard specific interfaces.
-    module clipboard {};
+  module clipboard {};
 
     /// Drag&amp;Drop specific interfaces.
-    module dnd {};
+  module dnd {};
 
 };
 
@@ -119,10 +119,10 @@ module datatransfer {
 module deployment {
 
     // this looks like it should not be documented
-    module test {};
+  module test {};
 
     /// interfaces for extension management dialogs.
-    module ui {};
+  module ui {};
 
 };
 
@@ -133,7 +133,7 @@ module document {};
 module drawing {
 
     /// Draw/Impress user interface framework.
-    module framework {};
+  module framework {};
 
 };
 
@@ -144,25 +144,25 @@ module embed {};
 module form {
 
     /// form bindings.
-    module binding {};
+  module binding {};
 
     /// form components (model part of the controls).
-    module component {};
+  module component {};
 
     /// form components (view part of the controls).
-    module control {};
+  module control {};
 
     /// various property handlers for forms.
-    module inspection {};
+  module inspection {};
 
     /// core components of forms.
-    module runtime {};
+  module runtime {};
 
     /// for submission of data from forms.
-    module submission {};
+  module submission {};
 
     /// for validation of form data.
-    module validation {};
+  module validation {};
 
 };
 
@@ -173,7 +173,7 @@ module formula {};
 module frame {
 
     /// various status properties.
-    module status {};
+  module status {};
 
 };
 
@@ -221,10 +221,10 @@ module office {};
 module packages {
 
     /// interfaces for reading and writing manifest.xml files in ODF packages.
-    module manifest {};
+  module manifest {};
 
     /// for direct access to ZIP packages.
-    module zip {};
+  module zip {};
 
 };
 
@@ -235,7 +235,7 @@ module plugin {};
 module presentation {
 
     /// for text fields in presentation documents.
-    module textfield {};
+  module textfield {};
 
 };
 
@@ -295,13 +295,13 @@ module scanner {};
 module script {
 
     /// manage available scripts in some sort of hierarchy.
-    module browse {};
+  module browse {};
 
     /// interfaces for scripting providers.
-    module provider {};
+  module provider {};
 
     /// VBA scripting.
-    module vba {};
+  module vba {};
 
 };
 
@@ -309,10 +309,10 @@ module script {
 module sdb {
 
     /// application UI.
-    module application {};
+  module application {};
 
     /// misc stuff.
-    module tools {};
+  module tools {};
 
 };
 
@@ -353,13 +353,13 @@ module task {};
 module text {
 
     /// text field masters.
-    module fieldmaster {};
+  module fieldmaster {};
 
     /// text fields.
-    module textfield {
+  module textfield {
 
         /// Document Properties text fields.
-        module docinfo {};
+      module docinfo {};
 
     };
 
@@ -372,7 +372,7 @@ module ucb {};
 module ui {
 
     /// dialogs.
-    module dialogs {};
+  module dialogs {};
 
 };
 
@@ -389,41 +389,41 @@ module xforms {};
 module xml {
 
     /// XML encryption interfaces.
-    module crypto {
+  module crypto {
 
         /// XML encryption SAX interfaces.
-        module sax {};
+      module sax {};
 
     };
 
     /// Compressed SAX interfaces.
-    module csax {};
+  module csax {};
 
     /// XML Document Object Model.
-    module dom {
+  module dom {
 
         /// XML Document Object Model events.
-        module events {};
+      module events {};
 
         /// XML Document Object Model views.
-        module views {};
+      module views {};
 
     };
 
     /// no idea what this does but it's all marked "internal".
-    module input {};
+  module input {};
 
     /// SAX interfaces.
-    module sax {};
+  module sax {};
 
     /// something related to creating DOMs from SAX interfaces?
-    module wrapper {};
+  module wrapper {};
 
     /// XPath interfaces.
-    module xpath {};
+  module xpath {};
 
     /// XSLT interfaces.
-    module xslt {};
+  module xslt {};
 
 };
 

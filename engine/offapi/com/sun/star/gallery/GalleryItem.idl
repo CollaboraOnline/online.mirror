@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module gallery {
+module com { module sun { module star { module gallery {
 
 
 /** service to get access to the properties of a single Gallery item

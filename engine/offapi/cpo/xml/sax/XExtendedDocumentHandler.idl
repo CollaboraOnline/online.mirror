@@ -19,7 +19,7 @@
 
 
 
-module cpo { module xml {  module sax {
+module cpo { module xml { module sax {
 
 
 /** this interface does not conform to the SAX-standard.

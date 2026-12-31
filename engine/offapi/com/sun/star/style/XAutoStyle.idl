@@ -20,7 +20,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 
 /** This interface allows access to a single automatic style.

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** This is a collection of instances of TextFieldMaster, defined
     in a context (e.g. in a document).

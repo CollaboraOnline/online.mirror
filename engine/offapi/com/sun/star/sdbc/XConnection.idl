@@ -17,11 +17,11 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
- module com {  module sun {  module star {  module container {
+ module com { module sun { module star { module container {
  published interface XNameAccess;
 };};};};
 
- module com {  module sun {  module star {  module sdbc {
+ module com { module sun { module star { module sdbc {
 
  published interface XStatement;
  published interface XPreparedStatement;

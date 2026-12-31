@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** gives access to the text and formatting of a fixed hyperlink field.

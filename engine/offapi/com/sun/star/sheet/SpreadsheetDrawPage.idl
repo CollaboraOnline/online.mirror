@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module sheet {
+ module com { module sun { module star { module sheet {
 
 
 /** This abstract service is implemented by every page of a

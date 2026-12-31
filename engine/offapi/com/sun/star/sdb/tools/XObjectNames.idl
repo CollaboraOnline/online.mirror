@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module sdb { module tools {
+module com { module sun { module star { module sdb { module tools {
 
 /** encapsulates functionality which you might find useful when writing a
     database application which deals with query and table names.

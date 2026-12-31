@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module chart {
+ module com { module sun { module star { module chart {
 
 
 /** specifies line, spline and symbol diagrams.

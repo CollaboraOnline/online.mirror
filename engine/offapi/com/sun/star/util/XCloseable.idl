@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** makes it possible to release any objects in an ordered manner by using
     a two-step mechanism

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module drawing {
+ module com { module sun { module star { module drawing {
 
 /** defines whether the 3D objects are to be
     drawn in perspective or parallel projection.

@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module document {
+ module com { module sun { module star { module document {
 
 /** allows to initialize document with a storage, to store document to
     a storage, and to set document to be based on provided storage.

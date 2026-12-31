@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module configuration {  module backend {
+module com { module sun { module star { module configuration { module backend {
 
 
 /** This event is fired when a change becomes effective on the source of the event

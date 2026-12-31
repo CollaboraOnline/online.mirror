@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 
 /** represents an object which can format numbers and strings.

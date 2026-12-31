@@ -18,7 +18,7 @@
  */
 
 
-module cpo {  module uno {
+module cpo { module uno {
 
 /** Task (thread) local execution context for UNO.
     Arbitrary values can be retrieved from the context.

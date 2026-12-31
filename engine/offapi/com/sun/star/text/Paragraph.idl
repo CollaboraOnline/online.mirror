@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 
 /** is a piece of text which can take its own paragraph-specific
     attributes (technically, properties).

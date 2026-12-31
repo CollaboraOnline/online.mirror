@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module table {
+module com { module sun { module star { module table {
 
 
 /** represents a single cell within a table.

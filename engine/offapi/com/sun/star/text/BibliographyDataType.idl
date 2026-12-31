@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 /** These values define the type of bibliographic data like book, journal, magazine, etc.
  */
 published constants BibliographyDataType

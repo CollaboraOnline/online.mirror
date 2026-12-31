@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module lang {
+module com { module sun { module star { module lang {
 
 /** makes it possible to set a Locale to be used by the object.
  */

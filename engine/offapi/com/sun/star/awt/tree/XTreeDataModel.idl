@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt {  module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** An instance of this interface is used by the TreeControl to

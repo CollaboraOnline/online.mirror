@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module awt {  module tree {
+module com { module sun { module star { module awt { module tree {
 
 
 /** You can implement this interface and register with XTreeControl::addTreeEditListener()

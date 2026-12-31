@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module embed {
+ module com { module sun { module star { module embed {
 
 /** This is a service that allows to get access to a file system folder using
     storage hierarchy.

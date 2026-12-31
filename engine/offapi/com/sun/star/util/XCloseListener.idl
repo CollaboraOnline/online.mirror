@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module util {
+ module com { module sun { module star { module util {
 
 /** makes it possible to receive events when an object
     is called for closing

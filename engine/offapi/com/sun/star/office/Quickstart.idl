@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module office {
+module com { module sun { module star { module office {
 
 
 service Quickstart : com::sun::star::beans::XFastPropertySet

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module awt {
+ module com { module sun { module star { module awt {
 
 
 /** A combination of these values can be used to specify the reason

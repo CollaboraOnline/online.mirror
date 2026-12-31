@@ -9,7 +9,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-module com {  module sun {  module star {  module chart {
+module com { module sun { module star { module chart {
 
 /** a service for correlation circle plots.
 

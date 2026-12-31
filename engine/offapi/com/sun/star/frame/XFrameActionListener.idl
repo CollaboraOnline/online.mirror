@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** has to be provided if an object wants to receive events
     when several things happen to components within frames of the desktop frame tree.

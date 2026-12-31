@@ -17,16 +17,16 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {
-    module container {
+module com { module sun { module star {
+  module container {
         interface XNameAccess;
     };
-    module lang {
+  module lang {
         interface XComponent;
     };
 };};};
-module com {  module sun {  module star {  module sdb {
-    module tools {
+module com { module sun { module star { module sdb {
+  module tools {
 
 interface XObjectNames;
 

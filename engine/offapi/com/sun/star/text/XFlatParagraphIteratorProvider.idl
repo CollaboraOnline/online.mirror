@@ -23,7 +23,7 @@
 //    the interface pointer will be used to get a unique document id.
 
 
-module com {  module sun {  module star {  module text {
+module com { module sun { module star { module text {
 
 
 /** provides functionality to ...

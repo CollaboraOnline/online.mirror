@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module animations {
+module com { module sun { module star { module animations {
 
 
 service Command : com::sun::star::animations::XCommand;

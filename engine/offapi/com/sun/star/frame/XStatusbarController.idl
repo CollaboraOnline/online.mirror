@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 /** interface to be implemented by a component offering a more complex user
     interface to users within a status bar.

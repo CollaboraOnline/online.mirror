@@ -17,7 +17,7 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
-module cpo {  module loader {
+module cpo { module loader {
 
  published interface XImplementationLoader;
 

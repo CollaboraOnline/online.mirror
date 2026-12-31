@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module form {  module component {
+ module com { module sun { module star { module form { module component {
 
 
 /** specifies the model of a date field control, which is an edit field used to enter a date.

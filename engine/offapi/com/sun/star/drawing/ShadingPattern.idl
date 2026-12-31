@@ -9,7 +9,7 @@
 
 
 
-module com {  module sun {  module star {  module drawing {
+module com { module sun { module star { module drawing {
 
 /** The ShadingPattern determines the background color pattern against
     which characters and graphics are displayed, typically in tables.

@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module container {
+module com { module sun { module star { module container {
 
 
 /** This is the generic interface for supporting the replacement of elements

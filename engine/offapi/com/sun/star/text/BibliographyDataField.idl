@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module text {
+ module com { module sun { module star { module text {
 /** These values define parts of bibliographic data. They are used to create a
         bibliography in a text document.
      <p> Depending on the type of the data some of the fields will usually be left empty.

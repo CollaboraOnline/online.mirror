@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module script { module vba {
+module com { module sun { module star { module script { module vba {
 
 
 /** Converts VBA macro names to script URLs and vice versa.
@@ -37,7 +37,7 @@ interface XVBAMacroResolver
             "VBAProject.Module1.TestMacro", "Module1.TestMacro",
             "VBAProject.TestMacro", and "TestMacro" may refer to the same VBA
             procedure located in "Module" of the project "VBAProject". If the
-            module name is missing, then all modules are searched for a macro
+          module name is missing, then all modules are searched for a macro
             with the specified name.
 
         @return

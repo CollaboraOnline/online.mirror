@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module form { module binding {
+module com { module sun { module star { module form { module binding {
 
 
 /** thrown when an XValueBinding cannot perform a requested

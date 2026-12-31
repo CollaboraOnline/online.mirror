@@ -18,7 +18,7 @@
  */
 
 
- module com {  module sun {  module star {  module sheet {
+ module com { module sun { module star { module sheet {
 
 
 /** describes a change of the active sheet. The new active sheet is given

@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module frame {
+ module com { module sun { module star { module frame {
 
 /** makes it possible to register an XDispatchProvider which
     intercepts all requests of XDispatch to this instance.

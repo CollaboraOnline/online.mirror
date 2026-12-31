@@ -19,7 +19,7 @@
 
 
 
- module com {  module sun {  module star {  module style {
+ module com { module sun { module star { module style {
 
 /** This structure is used to specify the height of a text line.@see LineSpacingMode
  */

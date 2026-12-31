@@ -19,7 +19,7 @@
 
 
 
-module com {  module sun {  module star {  module resource {
+module com { module sun { module star { module resource {
 
 
 /** is used to signal that a resource is missing.

@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module util {
+module com { module sun { module star { module util {
 
 /** this exception can be thrown to prevent the environment of any object
     from closing

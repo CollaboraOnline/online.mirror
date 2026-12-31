@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 /** provides XDispatch objects for certain functions which
     are useful at the UI

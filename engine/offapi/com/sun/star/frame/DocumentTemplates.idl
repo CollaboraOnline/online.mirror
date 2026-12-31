@@ -18,7 +18,7 @@
  */
 
 
-module com {  module sun {  module star {  module frame {
+module com { module sun { module star { module frame {
 
 /** is a service for accessing the document templates of the office
     and manipulate them ( add or rename or remove templates )
