@@ -193,7 +193,7 @@ menuDefinitions.set('AutoSumMenu', [
 	{ text: _('Count'), uno: '.uno:AutoSum?Function:string=count' },
 ] as Array<MenuDefinition>);
 
-enum functionCategories {
+enum FunctionCategories {
 	DATABASE = 1,
 	DATEnTIME = 2,
 	FINANCIAL = 3,
@@ -207,27 +207,27 @@ enum functionCategories {
 }
 
 const functionMenuCategories = {
-	FinancialFunctionsMenu: [functionCategories.FINANCIAL],
-	LogicalFunctionsMenu: [functionCategories.LOGICAL],
-	TextFunctionsMenu: [functionCategories.TEXT],
-	DateAndTimeFunctionsMenu: [functionCategories.DATEnTIME],
-	LookupAndRefFunctionsMenu: [functionCategories.SPREADSHEET],
+	FinancialFunctionsMenu: [FunctionCategories.FINANCIAL],
+	LogicalFunctionsMenu: [FunctionCategories.LOGICAL],
+	TextFunctionsMenu: [FunctionCategories.TEXT],
+	DateAndTimeFunctionsMenu: [FunctionCategories.DATEnTIME],
+	LookupAndRefFunctionsMenu: [FunctionCategories.SPREADSHEET],
 	MathAndTrigFunctionsMenu: [
-		functionCategories.MATHEMATICAL,
-		functionCategories.STATISTICAL,
+		FunctionCategories.MATHEMATICAL,
+		FunctionCategories.STATISTICAL,
 	],
 	MoreFunctionsMenu: [
-		functionCategories.DATABASE,
-		functionCategories.INFORMATION,
-		functionCategories.ARRAY,
+		FunctionCategories.DATABASE,
+		FunctionCategories.INFORMATION,
+		FunctionCategories.ARRAY,
 	],
 };
 
 function getFunctionsMenuArray(
 	funcs: Array<CalcFunction>,
-	category: functionCategories,
+	category: FunctionCategories,
 ): Array<MenuDefinition> {
-	// functionCategories counts from 1, as the InsertFunction command expects.
+	// FunctionCategories counts from 1, as the InsertFunction command expects.
 	// The engine's list counts from 0, so Logical is 5 here and 4 in the list.
 	const names = funcs
 		.filter((func) => func.category === category - 1)
