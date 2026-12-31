@@ -95,7 +95,11 @@ AC_DEFINE_UNQUOTED([COOLWSD_VERSION_HASH],[["$COOLWSD_VERSION_HASH"]],[Collabora
 
 AC_CONFIG_SRCDIR([wsd/COOLWSD.cpp])
 
-AC_DEFINE_UNQUOTED([COOLWSD_BUILDCONFIG],[["$ac_configure_args"]],[Options passed to configure script])
+# The options of a CODA-W build hold Windows paths, and a string literal can not hold their
+# backslashes as they are, so a CODA-W build leaves COOLWSD_BUILDCONFIG undefined.
+if test "$enable_windowsapp" != "yes"; then
+    AC_DEFINE_UNQUOTED([COOLWSD_BUILDCONFIG],[["$ac_configure_args"]],[Options passed to configure script])
+fi
 
 # this is a dummy header, autoheader adds all entries to it
 # don't include config_unused.h anywhere!
@@ -2047,7 +2051,13 @@ if test "$enable_macosapp" = "yes" ; then
 fi
 
 AC_SUBST(LO_PATH)
-AC_DEFINE_UNQUOTED([LO_PATH],["$LO_PATH"],[Path to CollaboraOffice installation])
+# In a CODA-W build LO_PATH is a Windows path. A string literal can not hold its backslashes as
+# they are, so config.h gets a placeholder there.
+LO_PATH_IN_CONFIG_H="$LO_PATH"
+if test "$enable_windowsapp" = "yes"; then
+    LO_PATH_IN_CONFIG_H="/should/not/be/used"
+fi
+AC_DEFINE_UNQUOTED([LO_PATH],["$LO_PATH_IN_CONFIG_H"],[Path to CollaboraOffice installation])
 AC_SUBST(JAILS_PATH)
 AC_SUBST(CACHE_PATH)
 AC_SUBST(SYSTEMPLATE_PATH)
@@ -2910,9 +2920,13 @@ AM_SUBST_NOTMAKE(IOSAPP_CFBUNDLELOCALIZATIONS)
 
 # TODO MACOSAPP_FONTS?
 
-AC_CHECK_FUNCS(ppoll)
-AC_CHECK_FUNCS([memrchr])
-AC_CHECK_FUNCS([pipe2])
+# The compiler that configure finds for a CODA-W build is not the one that compiles the app, and
+# Windows has none of these functions, so their values stay 0 there.
+if test "$enable_windowsapp" != "yes"; then
+    AC_CHECK_FUNCS(ppoll)
+    AC_CHECK_FUNCS([memrchr])
+    AC_CHECK_FUNCS([pipe2])
+fi
 
 ENABLE_CYPRESS=false
 if test "$enable_cypress" = "yes"; then
@@ -3134,7 +3148,7 @@ AC_CONFIG_FILES([Makefile
 
 # maintain config.h.in and config_version.h.in manually
 # config.h.in is for configurable variables that are stable if configure parameters are unchanged
-if test "$enable_iosapp" != "yes" -a "$enable_windowsapp" != "yes"; then
+if test "$enable_iosapp" != "yes"; then
     AC_CONFIG_HEADERS([config.h])
 fi
 
@@ -3166,11 +3180,9 @@ if test `uname -s` = "Darwin"; then
 fi
 
 if test "$enable_windowsapp" = "yes"; then
-    # Don't use AC_CONFIG_HEADERS for windows/coda/config.h because we
-    # don't want to set random stuff that the configure script thinks
-    # it has detected, as that is very misleading because it is run on
-    # WSL. Ideally we shouldn't need to run the configure script when
-    # building CODA-W at all. Later.
+    # Removes the config.h that an earlier version of configure wrote here. The compiler finds
+    # a config.h in this folder before the top-level one.
+    rm -f windows/coda/config.h
 
     # The engine's configure builds a directory whose clang-cl.exe is really
     # ccache and records it as MSBUILD_CCACHE in its config_host.mk, already as
@@ -3193,8 +3205,7 @@ if test "$enable_windowsapp" = "yes"; then
     AC_SUBST([CODA_CCACHE])
     AC_SUBST([CODA_CCACHE_DIR])
 
-    AC_CONFIG_FILES([windows/coda/config.h
-                     windows/coda/config.props])
+    AC_CONFIG_FILES([windows/coda/config.props])
 fi
 
 if test "$enable_androidapp" = "yes"; then

@@ -165,13 +165,33 @@
 /* Makes config variables conditionally static, only in non-debug builds, to allow for overriding them in unit-tests. */
 #undef CONFIG_STATIC_TYPE
 
-/* This top-level config.h is used only in "normal" COOL, thus we
- * don't need the Windows version of EXPORT here, and not EXTERNC
- * either.
- */
+#ifdef _WIN32
+
+/* What the shared code takes from a POSIX system, for CODA-W. */
+
+typedef __int64 ssize_t;
+typedef int pid_t;
+
+/* _putenv_s() sets a variable. It can not remove one. */
+#define setenv(variable, value, one) _putenv_s(variable, value)
+
+#define strcasecmp _stricmp
+
+/* Provides POLLIN, POLLOUT, struct pollfd and the rest of the poll vocabulary. */
+#include <winsock2.h>
+
+#define EX_OK 0
+#define EX_SOFTWARE 1
+
+#define EXTERNC extern "C"
+#define EXPORT EXTERNC __declspec(dllexport)
+
+#else
 
 #define EXTERNC /**/
 #define EXPORT /**/
+
+#endif
 
 /* The combined server-plus-qt build leaves these undefined above so the coda-qt
    target can set them on its own command line. Everything else gets the server values. */
