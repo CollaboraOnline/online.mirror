@@ -294,8 +294,6 @@ public:
     virtual sal_uInt32  GetFirstXFId() const = 0;
     /** Derived classes return true, if this record does not contain at least one valid cell. */
     virtual bool        IsEmpty() const = 0;
-    /** Derived classes return whether the cell contains multi-line text. */
-    virtual bool        IsMultiLineText() const;
 
     /** Derived classes try to merge the contents of the passed cell to own data. */
     virtual bool        TryMerge( const XclExpCellBase& rCell );
@@ -517,28 +515,35 @@ struct XclExpMultiXFId : public XclExpXFId
                             XclExpXFId( nXFId ), mnCount( nCount ) {}
 };
 
-/** Base class for all cell records supporting multiple contents. */
-class XclExpMultiCellBase : public XclExpCellBase
+/** Represents a BLANK or MULBLANK record that describes empty but formatted cells. */
+class XclExpBlankCell : public XclExpCellBase
 {
 public:
-    /** Returns the column index of the last cell this record describes. */
+    explicit            XclExpBlankCell( const XclAddress& rXclPos, const XclExpMultiXFId& rXFId );
+
+    explicit            XclExpBlankCell( const XclExpRoot& rRoot,
+                            const XclAddress& rXclPos, sal_uInt16 nLastXclCol,
+                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId );
+
     virtual sal_uInt16  GetLastXclCol() const override;
-    /** Return the XF identifier of the first contained cell. */
     virtual sal_uInt32  GetFirstXFId() const override;
-    /** Returns true, if this record does not contain at least one valid cell. */
     virtual bool        IsEmpty() const override;
 
-    /** Convert all XF identifiers into the Excel XF indexes. */
     virtual void        ConvertXFIndexes( const XclExpRoot& rRoot ) override;
-    /** Writes the record, calls WriteContents() for each contained cell.
-        @descr  May write several records, if unused XF indexes are contained. */
     virtual void        Save( XclExpStream& rStrm ) override;
     virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
 
-protected:
-    explicit            XclExpMultiCellBase( sal_uInt16 nRecId, sal_uInt16 nMulRecId,
-                            std::size_t nContSize, const XclAddress& rXclPos );
+    /** Tries to merge the contents of the passed cell to own data. */
+    virtual bool        TryMerge( const XclExpCellBase& rCell ) override;
+    /** Inserts the Excel XF index(es) into the passed vector. */
+    virtual void        GetBlankXFIndexes( ScfUInt16Vec& rXFIndexes ) const override;
+    /** Tries to remove unused Excel XF index(es). */
+    virtual void        RemoveUnusedBlankCells( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound ) override;
 
+    /** Return starting column at which all indexes until the end are EXC_XF_DEFAULTCELL .*/
+    sal_uInt16          GetStartColAllDefaultCell() const;
+
+private:
     /** Returns the number of cells this record represents. */
     sal_uInt16          GetCellCount() const;
 
@@ -550,56 +555,15 @@ protected:
                             sal_uInt32 nForcedXFId, sal_uInt16 nCount = 1 );
 
     /** Tries to merge the XF ID list of the passed cell with the own list. */
-    bool                TryMergeXFIds( const XclExpMultiCellBase& rCell );
-    /** Inserts the Excel XF index(es) into the passed vector. */
-    void                GetXFIndexes( ScfUInt16Vec& rXFIndexes ) const;
+    bool                TryMergeXFIds( const XclExpBlankCell& rCell );
 
-    /** Removes unused Excel XF index(es).
-        @param rXFIndexes  Specifies which XF indexes are used.
-        @param nStartAllNotFound Index in rXFIndexes which starts EXC_XF_NOTFOUND until the end.
-    */
-    void                RemoveUnusedXFIndexes( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound );
-
-    /** Return starting column at which all indexes until the end are EXC_XF_DEFAULTCELL .*/
-    sal_uInt16          GetStartColAllDefaultCell() const;
-
-private:
-    /** Derived classes write the remaining contents of the specified cell (without XF index).
-        @param nRelCol  Relative column index (starts with 0 for first cell of this record). */
-    virtual void        WriteContents( XclExpStream& rStrm, sal_uInt16 nRelCol ) = 0;
-    virtual void        WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId, sal_uInt16 nRelCol ) = 0;
+    /** Writes the cell element for the specified contained cell. */
+    static void         WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId );
 
 private:
     typedef ::std::vector< XclExpMultiXFId > XclExpMultiXFIdDeq;
 
-    sal_uInt16          mnMulRecId;     /// Record ID for multiple record variant.
-    std::size_t         mnContSize;     /// Data size of contents for one cell
     XclExpMultiXFIdDeq  maXFIds;        /// The XF identifiers of the cell formatting.
-};
-
-/** Represents a BLANK or MULBLANK record that describes empty but formatted cells. */
-class XclExpBlankCell : public XclExpMultiCellBase
-{
-public:
-    explicit            XclExpBlankCell( const XclAddress& rXclPos, const XclExpMultiXFId& rXFId );
-
-    explicit            XclExpBlankCell( const XclExpRoot& rRoot,
-                            const XclAddress& rXclPos, sal_uInt16 nLastXclCol,
-                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId );
-
-    /** Tries to merge the contents of the passed cell to own data. */
-    virtual bool        TryMerge( const XclExpCellBase& rCell ) override;
-    /** Inserts the Excel XF index(es) into the passed vector. */
-    virtual void        GetBlankXFIndexes( ScfUInt16Vec& rXFIndexes ) const override;
-    /** Tries to remove unused Excel XF index(es). */
-    virtual void        RemoveUnusedBlankCells( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound ) override;
-
-    using               XclExpMultiCellBase::GetStartColAllDefaultCell;
-
-private:
-    /** Writes the remaining contents of the specified cell (without XF index). */
-    virtual void        WriteContents( XclExpStream& rStrm, sal_uInt16 nRelCol ) override;
-    virtual void        WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId, sal_uInt16 nRelCol ) override;
 };
 
 // Rows and Columns

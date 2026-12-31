@@ -560,11 +560,6 @@ XclExpCellBase::XclExpCellBase(
 {
 }
 
-bool XclExpCellBase::IsMultiLineText() const
-{
-    return false;
-}
-
 bool XclExpCellBase::TryMerge( const XclExpCellBase& /*rCell*/ )
 {
     return false;
@@ -722,11 +717,11 @@ LabelCellFormat lclGetLabelCellFormat(
 
 sal_uInt32 lclGetCellXFId(
         const XclExpRoot& rRoot, const ScPatternAttr* pPattern,
-        sal_Int16 nScript, sal_uInt32 nForcedXFId )
+        sal_uInt32 nForcedXFId )
 {
     if( nForcedXFId != EXC_XFID_NOTFOUND )
         return nForcedXFId;
-    return rRoot.GetXFBuffer().Insert( pPattern, nScript );
+    return rRoot.GetXFBuffer().Insert( pPattern, ApiScriptType::LATIN );
 }
 
 } // namespace
@@ -823,7 +818,7 @@ XclExpCell XclExpCell::CreateNumber( const XclExpRoot& rRoot, const XclAddress& 
     // #i41210# always use latin script for number cells - may look wrong for special number formats...
     XclExpCell aCell;
     aCell.meType = Type::Number;
-    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, ApiScriptType::LATIN, nForcedXFId );
+    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, nForcedXFId );
     aCell.mnCol = rXclPos.mnCol;
     aCell.maValue.mfNumber = fValue;
     return aCell;
@@ -835,7 +830,7 @@ XclExpCell XclExpCell::CreateBoolean( const XclExpRoot& rRoot, const XclAddress&
     // #i41210# always use latin script for boolean cells
     XclExpCell aCell;
     aCell.meType = Type::Boolean;
-    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, ApiScriptType::LATIN, nForcedXFId );
+    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, nForcedXFId );
     aCell.mnCol = rXclPos.mnCol;
     aCell.maValue.mbBoolean = bValue;
     return aCell;
@@ -846,7 +841,7 @@ XclExpCell XclExpCell::CreateRk( const XclExpRoot& rRoot, const XclAddress& rXcl
 {
     XclExpCell aCell;
     aCell.meType = Type::Rk;
-    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, ApiScriptType::LATIN, nForcedXFId );
+    aCell.mnXFId = lclGetCellXFId( rRoot, pPattern, nForcedXFId );
     aCell.mnCol = rXclPos.mnCol;
     aCell.maValue.mnRkValue = nRkValue;
     return aCell;
@@ -883,11 +878,7 @@ bool XclExpCell::IsEmpty() const
 
 bool XclExpCell::IsMultiLineText() const
 {
-    if( meType == Type::Label )
-        return mbMultiLine;
-    if( meType == Type::Complex )
-        return maValue.mpCell->IsMultiLineText();
-    return false;
+    return meType == Type::Label && mbMultiLine;
 }
 
 bool XclExpCell::TryMerge( const XclExpCell& rCell )
@@ -1464,36 +1455,28 @@ void XclExpFormulaCell::WriteContents( XclExpStream& rStrm )
 
 // Multiple cell records ======================================================
 
-XclExpMultiCellBase::XclExpMultiCellBase(
-        sal_uInt16 nRecId, sal_uInt16 nMulRecId, std::size_t nContSize, const XclAddress& rXclPos ) :
-    XclExpCellBase( nRecId, 0, rXclPos ),
-    mnMulRecId( nMulRecId ),
-    mnContSize( nContSize )
-{
-}
-
-sal_uInt16 XclExpMultiCellBase::GetLastXclCol() const
+sal_uInt16 XclExpBlankCell::GetLastXclCol() const
 {
     return GetXclCol() + GetCellCount() - 1;
 }
 
-sal_uInt32 XclExpMultiCellBase::GetFirstXFId() const
+sal_uInt32 XclExpBlankCell::GetFirstXFId() const
 {
     return maXFIds.empty() ? XclExpXFBuffer::GetDefCellXFId() : maXFIds.front().mnXFId;
 }
 
-bool XclExpMultiCellBase::IsEmpty() const
+bool XclExpBlankCell::IsEmpty() const
 {
     return maXFIds.empty();
 }
 
-void XclExpMultiCellBase::ConvertXFIndexes( const XclExpRoot& rRoot )
+void XclExpBlankCell::ConvertXFIndexes( const XclExpRoot& rRoot )
 {
     for( auto& rXFId : maXFIds )
         rXFId.ConvertXFIndex( rRoot );
 }
 
-void XclExpMultiCellBase::Save( XclExpStream& rStrm )
+void XclExpBlankCell::Save( XclExpStream& rStrm )
 {
 
     XclExpMultiXFIdDeq::const_iterator aEnd = maXFIds.end();
@@ -1526,21 +1509,16 @@ void XclExpMultiCellBase::Save( XclExpStream& rStrm )
         {
             sal_uInt16 nCount = nEndXclCol - nBegXclCol;
             bool bIsMulti = nCount > 1;
-            std::size_t nTotalSize = GetRecSize() + (2 + mnContSize) * nCount;
+            std::size_t nTotalSize = GetRecSize() + 2 * nCount;
             if( bIsMulti ) nTotalSize += 2;
 
-            rStrm.StartRecord( bIsMulti ? mnMulRecId : GetRecId(), nTotalSize );
+            rStrm.StartRecord( bIsMulti ? EXC_ID_MULBLANK : GetRecId(), nTotalSize );
             rStrm << static_cast<sal_uInt16> (GetXclRow()) << nBegXclCol;
 
-            sal_uInt16 nRelCol = nBegXclCol - GetXclCol();
             for( XclExpMultiXFIdDeq::const_iterator aIt = aRangeBeg; aIt != aRangeEnd; ++aIt )
             {
                 for( sal_uInt16 nIdx = 0; nIdx < aIt->mnCount; ++nIdx )
-                {
                     rStrm << aIt->mnXFIndex;
-                    WriteContents( rStrm, nRelCol );
-                    ++nRelCol;
-                }
             }
             if( bIsMulti )
                 rStrm << static_cast< sal_uInt16 >( nEndXclCol - 1 );
@@ -1549,7 +1527,7 @@ void XclExpMultiCellBase::Save( XclExpStream& rStrm )
     }
 }
 
-void XclExpMultiCellBase::SaveXml( XclExpXmlStream& rStrm )
+void XclExpBlankCell::SaveXml( XclExpXmlStream& rStrm )
 {
     XclExpMultiXFIdDeq::const_iterator aEnd = maXFIds.end();
     XclExpMultiXFIdDeq::const_iterator aRangeBeg = maXFIds.begin();
@@ -1579,8 +1557,7 @@ void XclExpMultiCellBase::SaveXml( XclExpXmlStream& rStrm )
         // export this range as a record
         if( aRangeBeg != aRangeEnd )
         {
-            sal_uInt16 nRelColIdx = nBegXclCol - GetXclCol();
-            sal_Int32  nRelCol    = 0;
+            sal_Int32 nRelCol = 0;
             for( XclExpMultiXFIdDeq::const_iterator aIt = aRangeBeg; aIt != aRangeEnd; ++aIt )
             {
                 for( sal_uInt16 nIdx = 0; nIdx < aIt->mnCount; ++nIdx )
@@ -1588,23 +1565,21 @@ void XclExpMultiCellBase::SaveXml( XclExpXmlStream& rStrm )
                     WriteXmlContents(
                             rStrm,
                             XclAddress( static_cast<sal_uInt16>(nBegXclCol + nRelCol), GetXclRow() ),
-                            aIt->mnXFIndex,
-                            nRelColIdx );
+                            aIt->mnXFIndex );
                     ++nRelCol;
-                    ++nRelColIdx;
                 }
             }
         }
     }
 }
 
-sal_uInt16 XclExpMultiCellBase::GetCellCount() const
+sal_uInt16 XclExpBlankCell::GetCellCount() const
 {
     return std::accumulate(maXFIds.begin(), maXFIds.end(), sal_uInt16(0),
         [](const sal_uInt16& rSum, const XclExpMultiXFId& rXFId) { return rSum + rXFId.mnCount; });
 }
 
-void XclExpMultiCellBase::AppendXFId( const XclExpMultiXFId& rXFId )
+void XclExpBlankCell::AppendXFId( const XclExpMultiXFId& rXFId )
 {
     if( maXFIds.empty() || (maXFIds.back().mnXFId != rXFId.mnXFId) )
         maXFIds.push_back( rXFId );
@@ -1612,7 +1587,7 @@ void XclExpMultiCellBase::AppendXFId( const XclExpMultiXFId& rXFId )
         maXFIds.back().mnCount += rXFId.mnCount;
 }
 
-void XclExpMultiCellBase::AppendXFId( const XclExpRoot& rRoot,
+void XclExpBlankCell::AppendXFId( const XclExpRoot& rRoot,
         const ScPatternAttr* pPattern, sal_uInt16 nScript, sal_uInt32 nForcedXFId, sal_uInt16 nCount )
 {
     sal_uInt32 nXFId = (nForcedXFId == EXC_XFID_NOTFOUND) ?
@@ -1620,7 +1595,7 @@ void XclExpMultiCellBase::AppendXFId( const XclExpRoot& rRoot,
     AppendXFId( XclExpMultiXFId( nXFId, nCount ) );
 }
 
-bool XclExpMultiCellBase::TryMergeXFIds( const XclExpMultiCellBase& rCell )
+bool XclExpBlankCell::TryMergeXFIds( const XclExpBlankCell& rCell )
 {
     if( GetLastXclCol() + 1 == rCell.GetXclCol() )
     {
@@ -1630,9 +1605,9 @@ bool XclExpMultiCellBase::TryMergeXFIds( const XclExpMultiCellBase& rCell )
     return false;
 }
 
-void XclExpMultiCellBase::GetXFIndexes( ScfUInt16Vec& rXFIndexes ) const
+void XclExpBlankCell::GetBlankXFIndexes( ScfUInt16Vec& rXFIndexes ) const
 {
-    OSL_ENSURE( GetLastXclCol() < rXFIndexes.size(), "XclExpMultiCellBase::GetXFIndexes - vector too small" );
+    OSL_ENSURE( GetLastXclCol() < rXFIndexes.size(), "XclExpBlankCell::GetBlankXFIndexes - vector too small" );
     ScfUInt16Vec::iterator aDestIt = rXFIndexes.begin() + GetXclCol();
     for( const auto& rXFId : maXFIds )
     {
@@ -1641,11 +1616,11 @@ void XclExpMultiCellBase::GetXFIndexes( ScfUInt16Vec& rXFIndexes ) const
     }
 }
 
-void XclExpMultiCellBase::RemoveUnusedXFIndexes( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound )
+void XclExpBlankCell::RemoveUnusedBlankCells( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound )
 {
     // save last column before calling maXFIds.clear()
     sal_uInt16 nLastXclCol = GetLastXclCol();
-    OSL_ENSURE( nLastXclCol < rXFIndexes.size(), "XclExpMultiCellBase::RemoveUnusedXFIndexes - XF index vector too small" );
+    OSL_ENSURE( nLastXclCol < rXFIndexes.size(), "XclExpBlankCell::RemoveUnusedBlankCells - XF index vector too small" );
 
     // build new XF index vector, containing passed XF indexes
     maXFIds.clear();
@@ -1671,7 +1646,7 @@ void XclExpMultiCellBase::RemoveUnusedXFIndexes( const ScfUInt16Vec& rXFIndexes,
     // The Save() function will skip all XF indexes equal to EXC_XF_NOTFOUND.
 }
 
-sal_uInt16 XclExpMultiCellBase::GetStartColAllDefaultCell() const
+sal_uInt16 XclExpBlankCell::GetStartColAllDefaultCell() const
 {
     sal_uInt16 col = GetXclCol();
     sal_uInt16 nMaxNonDefCol = col;
@@ -1685,7 +1660,7 @@ sal_uInt16 XclExpMultiCellBase::GetStartColAllDefaultCell() const
 }
 
 XclExpBlankCell::XclExpBlankCell( const XclAddress& rXclPos, const XclExpMultiXFId& rXFId ) :
-    XclExpMultiCellBase( EXC_ID3_BLANK, EXC_ID_MULBLANK, 0, rXclPos )
+    XclExpCellBase( EXC_ID3_BLANK, 0, rXclPos )
 {
     OSL_ENSURE( rXFId.mnCount > 0, "XclExpBlankCell::XclExpBlankCell - invalid count" );
     AppendXFId( rXFId );
@@ -1694,7 +1669,7 @@ XclExpBlankCell::XclExpBlankCell( const XclAddress& rXclPos, const XclExpMultiXF
 XclExpBlankCell::XclExpBlankCell(
         const XclExpRoot& rRoot, const XclAddress& rXclPos, sal_uInt16 nLastXclCol,
         const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId ) :
-    XclExpMultiCellBase( EXC_ID3_BLANK, EXC_ID_MULBLANK, 0, rXclPos )
+    XclExpCellBase( EXC_ID3_BLANK, 0, rXclPos )
 {
     OSL_ENSURE( rXclPos.mnCol <= nLastXclCol, "XclExpBlankCell::XclExpBlankCell - invalid column range" );
     // #i46627# use default script type instead of ApiScriptType::WEAK
@@ -1707,21 +1682,7 @@ bool XclExpBlankCell::TryMerge( const XclExpCellBase& rCell )
     return pBlankCell && TryMergeXFIds( *pBlankCell );
 }
 
-void XclExpBlankCell::GetBlankXFIndexes( ScfUInt16Vec& rXFIndexes ) const
-{
-    GetXFIndexes( rXFIndexes );
-}
-
-void XclExpBlankCell::RemoveUnusedBlankCells( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound )
-{
-    RemoveUnusedXFIndexes( rXFIndexes, nStartAllNotFound );
-}
-
-void XclExpBlankCell::WriteContents( XclExpStream& /*rStrm*/, sal_uInt16 /*nRelCol*/ )
-{
-}
-
-void XclExpBlankCell::WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId, sal_uInt16 /* nRelCol */ )
+void XclExpBlankCell::WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId )
 {
     sax_fastparser::FSHelperPtr& rWorksheet = rStrm.GetCurrentStream();
     rWorksheet->singleElement( XML_c,
