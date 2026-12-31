@@ -362,6 +362,24 @@ void E3dScene::SetCamera(const Camera3D& rNewCamera)
     ImpCleanup3DDepthMapper();
 }
 
+std::optional<E3dScene::BoundingSphere> E3dScene::GetBoundingSphere() const
+{
+    const auto& rContact
+        = static_cast<const sdr::contact::ViewContactOfE3dScene&>(GetViewContact());
+    const basegfx::B3DRange aRange(rContact.getAllContentRange3D());
+    if (aRange.isEmpty())
+        return std::nullopt;
+
+    // The range is in the space of the scene. Its edges keep their right angles when the scene is
+    // turned, so their lengths give the diagonal, which is the diameter of the sphere.
+    const basegfx::B3DHomMatrix& rTransform(GetTransform());
+    const basegfx::B3DVector aX(rTransform * basegfx::B3DVector(aRange.getWidth(), 0.0, 0.0));
+    const basegfx::B3DVector aY(rTransform * basegfx::B3DVector(0.0, aRange.getHeight(), 0.0));
+    const basegfx::B3DVector aZ(rTransform * basegfx::B3DVector(0.0, 0.0, aRange.getDepth()));
+    return BoundingSphere{ rTransform * aRange.getCenter(),
+                           std::hypot(aX.getLength(), aY.getLength(), aZ.getLength()) / 2.0 };
+}
+
 void E3dScene::PlaceCameraForContent()
 {
     // The angle, in degrees, is large enough for the perspective to be seen well.
@@ -375,26 +393,36 @@ void E3dScene::PlaceCameraForContent()
     if (GetPerspective() != ProjectionType::Perspective)
         return;
 
-    const auto& rContact
-        = static_cast<const sdr::contact::ViewContactOfE3dScene&>(GetViewContact());
-    const basegfx::B3DRange aRange(rContact.getAllContentRange3D());
-    if (aRange.isEmpty())
+    const std::optional<BoundingSphere> oSphere(GetBoundingSphere());
+    if (!oSphere)
         return;
 
-    // The range is in the space of the scene. Its edges keep their right angles when the scene is
-    // turned, so their lengths give the diagonal, which is the width of the ball.
-    const basegfx::B3DHomMatrix& rTransform(GetTransform());
-    const basegfx::B3DVector aX(rTransform * basegfx::B3DVector(aRange.getWidth(), 0.0, 0.0));
-    const basegfx::B3DVector aY(rTransform * basegfx::B3DVector(0.0, aRange.getHeight(), 0.0));
-    const basegfx::B3DVector aZ(rTransform * basegfx::B3DVector(0.0, 0.0, aRange.getDepth()));
-    const double fRadius(std::hypot(aX.getLength(), aY.getLength(), aZ.getLength()) / 2.0);
-    const basegfx::B3DPoint aCenter(rTransform * aRange.getCenter());
-
-    const double fEye(aCenter.getZ() + fRadius / std::sin(basegfx::deg2rad(fViewAngle) / 2.0));
+    const double fEye(oSphere->maMiddle.getZ()
+                      + oSphere->mfRadius / std::sin(basegfx::deg2rad(fViewAngle) / 2.0));
     const double fDistance(
         std::max(fEye - m_aCamera.GetEyeOffset(nFocalLength / 100.0), fLeastDistance));
     SetMergedItem(makeSvx3DDistanceItem(static_cast<sal_uInt32>(fDistance + 0.5)));
     SetMergedItem(makeSvx3DFocalLengthItem(nFocalLength));
+}
+
+bool E3dScene::IsCameraTooNear() const
+{
+    // PlaceCameraForContent places the camera at two times the radius of the sphere.
+    constexpr double fLeastRadii = 1.5;
+
+    if (GetPerspective() != ProjectionType::Perspective)
+        return false;
+
+    const std::optional<BoundingSphere> oSphere(GetBoundingSphere());
+    if (!oSphere)
+        return false;
+
+    // The camera looks against its VPN, so the distance counts along it.
+    const B3dCamera& rCamera(GetCameraSet());
+    basegfx::B3DVector aToTheCamera(rCamera.GetVPN());
+    aToTheCamera.normalize();
+    const basegfx::B3DVector aFromTheMiddle(rCamera.GetVRP() - oSphere->maMiddle);
+    return aToTheCamera.scalar(aFromTheMiddle) < fLeastRadii * oSphere->mfRadius;
 }
 
 // Inform parent of changes of a child

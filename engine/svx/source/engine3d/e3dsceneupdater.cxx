@@ -83,6 +83,19 @@ PartInTheView partAt(const drawinglayer::geometry::ViewInformation3D& rView,
     return { basegfx::B2DPoint(aSeen.getX(), aSeen.getY()), aSeenAside.getX() - aSeen.getX(),
              aSeenAside.getY() - aSeen.getY() };
 }
+
+/// Whether the content of a scene with a perspective reaches the camera or lies behind it.
+bool reachesTheCamera(const E3dScene& rScene)
+{
+    const auto& rContact
+        = static_cast<const sdr::contact::ViewContactOfE3dScene&>(rScene.GetViewContact());
+    const basegfx::B3DRange aContent(rContact.getAllContentRange3D());
+    if (aContent.isEmpty())
+        return false;
+    const drawinglayer::geometry::ViewInformation3D& rView
+        = rContact.getViewInformation3D(aContent);
+    return !isInFront(rView, seenByTheCamera(rView, rScene.GetTransform(), aContent).getMaxZ());
+}
 }
 
 E3DModifySceneSnapRectUpdater::E3DModifySceneSnapRectUpdater(const SdrObject* pObject,
@@ -228,12 +241,13 @@ E3DModifySceneSnapRectUpdater::~E3DModifySceneSnapRectUpdater()
     }
 }
 
-E3dSceneFitter::E3dSceneFitter(E3dScene& rScene)
+E3dSceneFitter::E3dSceneFitter(E3dScene& rScene, bool bKeepCamera)
     : mrScene(rScene)
     , maOldContent(static_cast<const sdr::contact::ViewContactOfE3dScene&>(rScene.GetViewContact())
                        .getAllContentRange3D())
-    , maOldTransform(rScene.GetTransform())
     , mbHadPerspective(rScene.GetPerspective() == ProjectionType::Perspective)
+    , mbKeepCamera(bKeepCamera)
+    , mbWasReached(reachesTheCamera(rScene))
 {
     // Undo runs this action last, so the scene gets its old frame and camera back at the end.
     SdrModel& rModel(mrScene.getSdrModelFromSdrObject());
@@ -246,13 +260,21 @@ E3dSceneFitter::~E3dSceneFitter()
 {
     SdrModel& rModel(mrScene.getSdrModelFromSdrObject());
     const bool bUndo(rModel.IsUndoEnabled());
-    const bool bPlaceCamera(
-        mrScene.GetPerspective() == ProjectionType::Perspective
-        && (!mbHadPerspective || maOldTransform != mrScene.GetTransform()
-            || maOldContent
-                   != static_cast<const sdr::contact::ViewContactOfE3dScene&>(
-                          mrScene.GetViewContact())
-                          .getAllContentRange3D()));
+    bool bPlaceCamera(false);
+    if (mrScene.GetPerspective() == ProjectionType::Perspective)
+    {
+        const bool bNewContent(maOldContent
+                               != static_cast<const sdr::contact::ViewContactOfE3dScene&>(
+                                      mrScene.GetViewContact())
+                                      .getAllContentRange3D());
+        if (!mbHadPerspective)
+            bPlaceCamera = true;
+        else if (mbKeepCamera)
+            bPlaceCamera = mbWasReached || reachesTheCamera(mrScene)
+                           || (bNewContent && mrScene.IsCameraTooNear());
+        else
+            bPlaceCamera = bNewContent;
+    }
     if (bPlaceCamera)
     {
         // The camera is held by attributes, which the scene shares with the objects inside it.

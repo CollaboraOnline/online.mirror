@@ -7708,8 +7708,9 @@ static basegfx::B2DHomMatrix lcl_turnTheShearOver(const basegfx::B2DHomMatrix& r
 /*
     A turn in 3D: per object its id and its new 3D transform, sixteen numbers row by row as the
     records write it. As when the office's own 3D turn ends, all of them change in one step to
-    undo. After the last change a root scene with a perspective places its camera again, and every
-    root scene takes its 2D size from what it holds.
+    undo. The camera of a root scene stays where it is, as in the copy a drag of the client runs on.
+    Only a camera that is too near for the content of the scene after the last change is placed
+    again. Every root scene takes its 2D size from what it holds.
     That size moves every 3D object of the scene on the slide, so all of them are answered for.
 */
 /// The 3D object that stands at the same place in the copy a drag of the client runs on, where
@@ -7796,7 +7797,7 @@ static void lcl_turnIn3D(const SdrPage& rPage, const SdrPageView& rPageView, con
 
         if (E3dScene* pScene = pObject->getRootE3dSceneFromE3dObject();
             pScene && !aScenes.contains(pScene))
-            aScenes.emplace(pScene, std::make_unique<E3dSceneFitter>(*pScene));
+            aScenes.emplace(pScene, std::make_unique<E3dSceneFitter>(*pScene, true));
 
         const basegfx::B3DHomMatrix aWas(pObject->GetTransform());
         pObject->SetTransform(aTransform);

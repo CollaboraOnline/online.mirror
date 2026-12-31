@@ -515,7 +515,9 @@ public:
     void testFrameFitsWhatTheCameraSees();
     void testBoxKeepsItsProportionsInTheFrame();
     void testCameraFollowsTheDepth();
-    void testCameraFollowsATurnIn3D();
+    void testCameraStaysInATurnIn3D();
+    void testCameraLeavesRoomForATurn();
+    void testCameraLeavesTheContent();
     void testObjectGluePointCommands();
 
     CPPUNIT_TEST_SUITE(DesktopKitTest);
@@ -737,7 +739,9 @@ public:
     CPPUNIT_TEST(testFrameFitsWhatTheCameraSees);
     CPPUNIT_TEST(testBoxKeepsItsProportionsInTheFrame);
     CPPUNIT_TEST(testCameraFollowsTheDepth);
-    CPPUNIT_TEST(testCameraFollowsATurnIn3D);
+    CPPUNIT_TEST(testCameraStaysInATurnIn3D);
+    CPPUNIT_TEST(testCameraLeavesRoomForATurn);
+    CPPUNIT_TEST(testCameraLeavesTheContent);
     CPPUNIT_TEST(testObjectGluePointCommands);
     CPPUNIT_TEST_SUITE_END();
 
@@ -9004,11 +9008,16 @@ void DesktopKitTest::testTurnIn3DDuringADragChangesTheCopy()
     boost::property_tree::read_json(aStream, aTree);
     CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(0), aTree.get_child("actions").size());
 
-    // once the drag ends, the change goes to the scene
+    // once the drag ends, the change goes to the scene, which then looks as the copy did
+    const basegfx::B3DPoint aEyeOfTheCopy(pCopy->GetCameraSet().GetVRP());
+    const tools::Rectangle aFrameOfTheCopy(pCopy->GetSnapRect());
     pView->EndCloneInteraction();
     pDocument->setObjectTransform(turn3DOf(*pSphere, aTurned).getStr(), "turn3d");
     Scheduler::ProcessEventsToIdle();
     CPPUNIT_ASSERT_EQUAL(turn3DOf(*pSphere, aTurned), turn3DOf(*pSphere, pSphere->GetTransform()));
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(aEyeOfTheCopy.getZ(), pScene->GetCameraSet().GetVRP().getZ(),
+                                 1e-6);
+    CPPUNIT_ASSERT_EQUAL(aFrameOfTheCopy, pScene->GetSnapRect());
 }
 
 void DesktopKitTest::testTurnIn3DMovesTheInnerScene()
@@ -10202,7 +10211,7 @@ void DesktopKitTest::testCameraFollowsTheDepth()
     CPPUNIT_ASSERT_DOUBLES_EQUAL(fDeepPlace, seenFrom(), 1e-6);
 }
 
-void DesktopKitTest::testCameraFollowsATurnIn3D()
+void DesktopKitTest::testCameraStaysInATurnIn3D()
 {
     // a root scene holding a sphere and, beside it, a scene with a cube
     COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
@@ -10220,6 +10229,19 @@ void DesktopKitTest::testCameraFollowsATurnIn3D()
     const double fPlace = seenFrom();
     const tools::Rectangle aFrame(pScene->GetSnapRect());
 
+    // One undo step puts the camera and the frame of the file back, and redo sets them again.
+    auto undoAndRedo = [&]()
+    {
+        const double fChangedPlace = seenFrom();
+        const tools::Rectangle aChangedFrame(pScene->GetSnapRect());
+        post(".uno:Undo");
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+        CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
+        post(".uno:Redo");
+        CPPUNIT_ASSERT_DOUBLES_EQUAL(fChangedPlace, seenFrom(), 1e-6);
+        CPPUNIT_ASSERT_EQUAL(aChangedFrame, pScene->GetSnapRect());
+    };
+
     // Another material does not change the size of the content, so the camera of the file stays.
     const OString aSceneId(OString::number(pScene->GetUniqueID()));
     pDocument->setObjectMaterial(aSceneId.getStr(), 0x102030, 0x040506, 0x708090, 60);
@@ -10227,24 +10249,89 @@ void DesktopKitTest::testCameraFollowsATurnIn3D()
     CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
     CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
 
-    // A turn places the camera again.
+    // A turn leaves the camera of the file where it is, too.
     basegfx::B3DHomMatrix aTurned(pScene->GetTransform());
     aTurned.rotate(0.3, 0.5, 0.0);
     pDocument->setObjectTransform(turn3DOf(*pScene, aTurned).getStr(), "turn3d");
     Scheduler::ProcessEventsToIdle();
-    CPPUNIT_ASSERT(std::abs(fPlace - seenFrom()) > 100.0);
-    checkCameraFitsTheContent(*pScene);
-    const double fTurnedPlace = seenFrom();
-    const tools::Rectangle aTurnedFrame(pScene->GetSnapRect());
-
-    // One undo step puts the camera and the frame back, and redo sets them again.
-    post(".uno:Undo");
     CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
-    CPPUNIT_ASSERT_EQUAL(aFrame, pScene->GetSnapRect());
-    post(".uno:Redo");
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(fTurnedPlace, seenFrom(), 1e-6);
-    CPPUNIT_ASSERT_EQUAL(aTurnedFrame, pScene->GetSnapRect());
+    undoAndRedo();
     CPPUNIT_ASSERT_EQUAL(turn3DOf(*pScene, aTurned), turn3DOf(*pScene, pScene->GetTransform()));
+    post(".uno:Undo");
+
+    // The sphere moves to the camera, 16885 in front of the origin, so the camera moves back.
+    const E3dObject* pSphere = DynCastE3dObject(pScene->GetSubList()->GetObj(0));
+    CPPUNIT_ASSERT(pSphere);
+    basegfx::B3DHomMatrix aNear(pSphere->GetTransform());
+    aNear.translate(0.0, 0.0, 15000.0);
+    pDocument->setObjectTransform(turn3DOf(*pSphere, aNear).getStr(), "turn3d");
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    checkCameraFitsTheContent(*pScene);
+    undoAndRedo();
+}
+
+void DesktopKitTest::testCameraLeavesRoomForATurn()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    const E3dObject* pSphere = DynCastE3dObject(pScene->GetSubList()->GetObj(0));
+    CPPUNIT_ASSERT(pSphere);
+
+    auto seenFrom = [pScene]() { return pScene->GetCameraSet().GetVRP().getZ(); };
+    auto transform = [pDocument](const E3dObject& rObject, const basegfx::B3DHomMatrix& rTransform)
+    {
+        pDocument->setObjectTransform(turn3DOf(rObject, rTransform).getStr(), "turn3d");
+        Scheduler::ProcessEventsToIdle();
+    };
+    const double fPlace = seenFrom();
+
+    // The sphere moves a little away from the cube, and the camera stays.
+    basegfx::B3DHomMatrix aMoved(pSphere->GetTransform());
+    aMoved.translate(-2000.0, 0.0, 0.0);
+    transform(*pSphere, aMoved);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fPlace, seenFrom(), 1e-6);
+
+    // Far from the cube, the sphere would come close to the camera in a turn of the scene, so the
+    // camera moves back at once.
+    aMoved.translate(-14000.0, 0.0, 0.0);
+    transform(*pSphere, aMoved);
+    CPPUNIT_ASSERT_GREATER(fPlace, seenFrom());
+    checkCameraFitsTheContent(*pScene);
+    const double fFarPlace = seenFrom();
+
+    // The turn of the wide scene leaves the camera where it is.
+    basegfx::B3DHomMatrix aTurned(pScene->GetTransform());
+    aTurned.rotate(0.0, 1.5, 0.0);
+    transform(*pScene, aTurned);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(fFarPlace, seenFrom(), 1e-6);
+}
+
+void DesktopKitTest::testCameraLeavesTheContent()
+{
+    // a root scene holding a sphere and, beside it, a scene with a cube
+    COKitDocumentImpl* pDocument = loadDoc("3d-scene.fodp");
+    pDocument->initializeForRendering("{}");
+    SdrPageView* pPageView = nullptr;
+    const E3dScene* pScene = DynCastE3dScene(firstObjectOfThePage(pPageView));
+    CPPUNIT_ASSERT(pScene);
+    E3dObject* pSphere = DynCastE3dObject(pScene->GetSubList()->GetObj(0));
+    CPPUNIT_ASSERT(pSphere);
+
+    // The camera is inside the sphere, as a file can have it.
+    const basegfx::B3DHomMatrix aBehind(pSphere->GetTransform());
+    basegfx::B3DHomMatrix aAround(aBehind);
+    aAround.translate(0.0, 0.0, 15000.0);
+    pSphere->SetTransform(aAround);
+
+    // Once the sphere is in front of the camera again, the camera is placed for the content.
+    pDocument->setObjectTransform(turn3DOf(*pSphere, aBehind).getStr(), "turn3d");
+    Scheduler::ProcessEventsToIdle();
+    checkCameraFitsTheContent(*pScene);
 }
 
 void DesktopKitTest::testSetObjectLight()

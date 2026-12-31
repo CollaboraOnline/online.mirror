@@ -22,7 +22,6 @@
 
 #include <config_options.h>
 #include <svx/svxdllapi.h>
-#include <basegfx/matrix/b3dhommatrix.hxx>
 #include <basegfx/range/b3drange.hxx>
 #include <drawinglayer/geometry/viewinformation3d.hxx>
 #include <optional>
@@ -88,8 +87,11 @@ public:
    while an instance lives. Its destructor then
 
    - places the camera again, if the scene has a perspective and its content
-     or its transformation changed, or if it had no perspective before. Any
-     other change, such as another color, leaves the camera where it is.
+     changed, or if it had no perspective before. Any other change, such as
+     another color, leaves the camera where it is. With bKeepCamera a camera
+     with a perspective also stays when the content changes, unless it is too
+     near for the new content, see E3dScene::IsCameraTooNear, or the content
+     reached it before the change or reaches it after.
    - fits the 2D geometry of the scene to the content and to the camera.
 
    If the model records undo, both become part of the undo group that is open
@@ -99,13 +101,15 @@ class SVXCORE_DLLPUBLIC E3dSceneFitter
 {
     E3dScene& mrScene;
     basegfx::B3DRange maOldContent;
-    basegfx::B3DHomMatrix maOldTransform;
     bool mbHadPerspective;
+    bool mbKeepCamera;
+    /// whether the content reached the camera at the time of construction
+    bool mbWasReached;
     std::optional<E3DModifySceneSnapRectUpdater> moFrameUpdater;
 
 public:
     /// rScene is the outermost scene
-    explicit E3dSceneFitter(E3dScene& rScene);
+    explicit E3dSceneFitter(E3dScene& rScene, bool bKeepCamera = false);
     ~E3dSceneFitter();
 
     E3dSceneFitter(const E3dSceneFitter&) = delete;

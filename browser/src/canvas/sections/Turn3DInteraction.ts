@@ -31,8 +31,7 @@ interface TurnedIn3D {
 	own. Ctrl, Shift and Alt snap each of them to the steps they snap a turn to; Space switches
 	the pair of axes, as a click on the handle does. While it runs the lines of the objects are
 	drawn turned, as the camera sees them from where it stands now. At the end the engine is told
-	the new 3D transforms, which it applies as one step. In a perspective it then places the camera
-	again for the size of what the scene holds.
+	the new 3D transforms, which it applies as one step.
 */
 class Turn3DInteraction extends SelectionInteraction {
 	/// The pairs of axes a drag turns about: the first by a drag across, the second by a drag

@@ -27,6 +27,7 @@
 #include <svx/obj3d.hxx>
 #include <svx/svx3ditems.hxx>
 #include <memory>
+#include <optional>
 
 /*************************************************************************
 |*
@@ -74,6 +75,15 @@ class SVXCORE_DLLPUBLIC E3dScene final : public E3dObject, public SdrObjList
 
     void SetDefaultAttributes();
     void ImpCleanup3DDepthMapper();
+
+    // The bounding sphere of the whole content, with the transformation of the scene applied.
+    // Nothing for a scene without content.
+    struct BoundingSphere
+    {
+        basegfx::B3DPoint maMiddle;
+        double mfRadius;
+    };
+    std::optional<BoundingSphere> GetBoundingSphere() const;
 
     virtual rtl::Reference<SdrObject> implCloneSdrObject(SdrModel& rTargetModel) const override;
 
@@ -123,11 +133,16 @@ public:
     void SetCamera(const Camera3D& rNewCamera);
     const Camera3D& GetCamera() const { return m_aCamera; }
 
-    // Places the camera of a scene with a perspective, so that a ball around the whole content
-    // takes up 60 degrees in its eye. The place depends on the size of the content in 3D and not on
-    // the frame of the scene on the page. A scene without content or in a parallel projection keeps
-    // its camera.
+    // Places the camera of a scene with a perspective, so that the bounding sphere of the whole
+    // content takes up 60 degrees in its eye. The place depends on the size of the content in 3D and
+    // not on the frame of the scene on the page. A scene without content or in a parallel projection
+    // keeps its camera.
     void PlaceCameraForContent();
+
+    // Whether the camera of a scene with a perspective stands so near to the bounding sphere of
+    // the whole content that a turn of the scene makes the front of the content much too large. The
+    // camera has some room before that, compared with where PlaceCameraForContent places it.
+    bool IsCameraTooNear() const;
 
     void removeAllNonSelectedObjects();
 
