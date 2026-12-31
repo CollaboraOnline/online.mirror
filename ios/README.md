@@ -11,7 +11,7 @@ You will need:
 * **A Mac with [Xcode](https://apps.apple.com/gb/app/xcode/id497799835) installed.**
 * **A physical iOS or iPadOS device, or the iOS Simulator.** The engine is built either for a device or for the Simulator, and the app then runs only where its engine does. The steps below build for a device, and [Build for the iOS Simulator](#build-for-the-ios-simulator) says what to change for the Simulator. Building for `My Mac (Designed for iPad)` on Mac Silicon will run but is unstable (bugs sometimes appear on Mac but not on a device, or vice versa), so we strongly suggest a physical device or the Simulator.
 
-Install [Homebrew](https://brew.sh/) (from https://github.com/Homebrew/brew/releases/latest), adding `/opt/homebrew/bin` and `/opt/homebrew/sbin` to your PATH, then install the build toolchain:
+Install [Homebrew](https://brew.sh/) (from the [latest release](https://github.com/Homebrew/brew/releases/latest)), adding `/opt/homebrew/bin` and `/opt/homebrew/sbin` to your PATH, then install the build toolchain:
 
 ```bash
 brew install autoconf automake libtool pkg-config

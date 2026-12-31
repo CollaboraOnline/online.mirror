@@ -230,7 +230,7 @@ flatpak build-bundle repo CollaboraOffice.Debug.flatpak \
 Collabora Office is also packaged as a snap. The `snap/snapcraft.yaml` builds the
 engine and the Qt app together, so it does not need the separate engine build
 above. From the top of the monorepo, with
-[snapcraft](https://snapcraft.io/docs/installing-snapcraft) installed (it builds
+[snapcraft](https://documentation.ubuntu.com/snapcraft/stable/how-to/setup/set-up-snapcraft/) installed (it builds
 in an LXD container by default):
 
 ```bash
