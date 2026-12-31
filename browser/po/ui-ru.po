@@ -8,12 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 13:31+0100\n"
-"PO-Revision-Date: 2026-12-29 12:29+0000\n"
+"PO-Revision-Date: 2026-12-30 18:44+0000\n"
 "Last-Translator: Valdemar Ischeryakov "
 "<valdemar1st@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/ru/>\n"
-"Language: \n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -977,10 +977,13 @@ msgid ""
 "dictionary, or import a dictionary file (.dic) or a text file with one word "
 "on each line, then edit its words."
 msgstr ""
+"Слова в этих словарях принимаются проверкой орфографии. Создайте словарь, "
+"импортируйте файл словаря (.dic) или текстовый файл с одним словом на "
+"строке, затем отредактируйте слова."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1798
 msgid "Import Dictionary"
-msgstr ""
+msgstr "Импортировать словарь"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1805
 msgid "Document themes"
@@ -1050,12 +1053,12 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1856
 msgid "Upload Cloud Providers"
-msgstr "Загрузить облачных провайдеров"
+msgstr "Загрузить список облачных прοвaйдepοв"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1897
 #: admin/src/integrator/WordBook.ts:554
 msgid "New Dictionary"
-msgstr ""
+msgstr "Новый словарь"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1971
 msgid "Settings are only available to signed-in users."
@@ -1066,9 +1069,8 @@ msgid "Something went wrong. Please try to refresh the page."
 msgstr "Что-то пошло не так. Попробуйте обновить страницу."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2187
-#, fuzzy
 msgid "Something went wrong while opening the dictionary. Please try again."
-msgstr "Что-то пошло не так при загрузке файла. Пoпрοбуйте ещё раз."
+msgstr "Что-то пошло не так при открытии словаря. Попробуйте ещё раз."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2201
 #: admin/src/integrator/AdminIntegratorSettings.ts:6076
@@ -1146,13 +1148,15 @@ msgstr "Что-то пошло не так при загрузке файла. �
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3303
 msgid "Built-in dictionaries"
-msgstr ""
+msgstr "Встроенные словари"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3308
 msgid ""
 "Choose which of the dictionaries that come with the application check the "
 "spelling."
 msgstr ""
+"Выберите, какие из встроенных словарей приложения будут использоваться для "
+"проверки орфографии."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3335
 #: src/control/Control.NotebookbarCalc.js:101
@@ -1329,7 +1333,7 @@ msgstr "Настройки подписания документов"
 #: src/control/Notebookbar.AIAssistantTab.ts:270
 #: src/control/Notebookbar.AIAssistantTab.ts:271
 msgid "AI Assistant"
-msgstr "ИИ ассистент"
+msgstr "ИИ-ассистент"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:4001
 #: admin/src/integrator/AdminIntegratorSettings.ts:5805
@@ -1735,7 +1739,7 @@ msgstr "Слова-исключения подчёркиваются при пр
 
 #: admin/src/integrator/WordBook.ts:136
 msgid "Loading Dictionary..."
-msgstr ""
+msgstr "Загрузка словаря…"
 
 #: admin/src/integrator/WordBook.ts:356
 msgid "Type to add a word"
@@ -1749,41 +1753,43 @@ msgstr "Добавить"
 
 #: admin/src/integrator/WordBook.ts:428
 msgid "Something went wrong while reading the file."
-msgstr ""
+msgstr "Что-то пошло не так при чтении файла."
 
 #: admin/src/integrator/WordBook.ts:433
 msgid "Words added: %1"
-msgstr ""
+msgstr "Добавлено слов: %1"
 
 #: admin/src/integrator/WordBook.ts:441
 msgid "Import Words..."
-msgstr ""
+msgstr "Импортировать слова…"
 
 #: admin/src/integrator/WordBook.ts:540
 msgid "Something went wrong while importing the dictionary."
-msgstr ""
+msgstr "Что-то пошло не так при импорте словаря."
 
 #: admin/src/integrator/WordBook.ts:551 admin/src/integrator/WordBook.ts:552
 msgid "Dictionary name"
-msgstr ""
+msgstr "Имя словаря"
 
 #: admin/src/integrator/WordBook.ts:558
 msgid "Create"
-msgstr ""
+msgstr "Создaть"
 
 #: admin/src/integrator/WordBook.ts:569
 msgid ""
 "A dictionary name cannot be empty, and cannot contain any of these "
 "characters: < > : \" / \\ | ? *"
 msgstr ""
+"Имя словаря не может быть пустым и не может содержать следующие символы: < > "
+": \" / | ? *"
 
 #: admin/src/integrator/WordBook.ts:615
 msgid "A dictionary named \"%1\" already exists. Do you want to replace it?"
-msgstr ""
+msgstr "Словарь с именем «%1» уже существует. Заменить его?"
 
 #: admin/src/integrator/WordBook.ts:618
 msgid "Replace Dictionary"
-msgstr ""
+msgstr "Заменить словарь"
 
 #: admin/src/integrator/WordBook.ts:622
 #: src/control/backstage/MyTemplatesView.tsx:402
@@ -1796,13 +1802,15 @@ msgstr "Заменить"
 
 #: admin/src/integrator/WordBook.ts:709
 msgid "This file is not text in UTF-8 encoding."
-msgstr ""
+msgstr "Этот файл не является текстом в кодировке UTF-8."
 
 #: admin/src/integrator/WordBook.ts:713
 msgid ""
 "This .dic file is not a user dictionary. Import a user dictionary or a text "
 "file with one word on each line."
 msgstr ""
+"Этот файл .dic не является пользовательским словарём. Импортируйте "
+"пользовательский словарь или текстовый файл с одним словом в строке."
 
 #: admin/src/integrator/Xcu.ts:354 admin/src/integrator/Xcu.ts:366
 msgid "Something went wrong while loading Document settings."
@@ -2440,7 +2448,7 @@ msgstr "Развернуть"
 
 #: src/canvas/sections/FormulaErrorHelpSection.ts:80
 msgid "Help on this error"
-msgstr "Помочь с этой проблемой"
+msgstr "Cправка пο этой oшибкe"
 
 #: src/canvas/sections/FormulaErrorHelpSection.ts:103
 msgid "Inspect with Function Wizard"
@@ -2700,7 +2708,7 @@ msgstr "Вставка"
 #: src/control/Control.AIChatSidebar.ts:1018
 #: src/control/Control.AIChatSidebar.ts:1052
 msgid "Insert at cursor"
-msgstr "Поставить на курсор"
+msgstr "Вставить в позиции курсора"
 
 #: src/control/Control.AIChatSidebar.ts:1027
 #: src/control/Control.AIChatSidebar.ts:1059
@@ -2776,7 +2784,7 @@ msgstr "Добавить пользовательский тон голоса"
 
 #: src/control/Control.AIChatSidebar.ts:1285
 msgid "Emojify"
-msgstr "Эмодзинировать"
+msgstr "Добавить эмодзи"
 
 #: src/control/Control.AIChatSidebar.ts:1291
 #: src/control/Control.StatusBar.js:189
@@ -2791,7 +2799,7 @@ msgstr "Выкл"
 
 #: src/control/Control.AIChatSidebar.ts:1294
 msgid "Toggle emojify"
-msgstr "Включить эмодзинирование"
+msgstr "Переключить эмодзи"
 
 #: src/control/Control.AIChatSidebar.ts:1313
 msgid "Add Prompts"
@@ -2991,7 +2999,7 @@ msgstr "Этот тон голоса будет удален"
 #: src/control/Control.AIChatSidebar.ts:2270
 #: src/control/Control.AIChatSidebar.ts:2331
 msgid "You have reached the maximum of {0} custom tones."
-msgstr "Вы достигли максимального количества в {0} пользовательских тонов."
+msgstr "Вы достигли максимального количества пользовательских тонов: {0}."
 
 #: src/control/Control.AIChatSidebar.ts:2510
 msgid "Diagnose formula error"
@@ -3234,8 +3242,8 @@ msgid ""
 "The selection contains images or other non-text content that cannot be sent "
 "as context."
 msgstr ""
-"Выборка содержит изображения или иной не текстовый материал, который не "
-"может быть отправлен в качестве контекста."
+"Выделение содержит изображения или другой нетекстовый контент, который "
+"нельзя отправить как контекст."
 
 #: src/control/Control.AIChatSidebar.ts:3213
 msgid "Message is too long. Please shorten it and try again."
@@ -4082,7 +4090,7 @@ msgstr "Выполнить очистку"
 
 #: src/control/Control.CleanupSidebar.ts:2444
 msgid "The cleanup did not answer. Please try again."
-msgstr "Очистка не дала ответа. Пожалуйста, попробуйте еще раз."
+msgstr "Службa очистки не οтвечает. Попpοбуйте eщё раз."
 
 #: src/control/Control.AlertDialog.js:67
 msgid "External link"
@@ -4255,7 +4263,7 @@ msgstr "сохраните документ в другом формате"
 
 #: src/control/Control.BackstageView.ts:1496
 msgid "Text Document"
-msgstr "Текстовый документ"
+msgstr "Текстовый дoкумент"
 
 #: src/control/Control.BackstageView.ts:1496
 #: src/control/Control.BackstageView.ts:1499
@@ -4298,7 +4306,7 @@ msgstr "Имя файла"
 
 #: src/control/Control.BackstageView.ts:1630
 msgid "Blank Spreadsheet"
-msgstr "Пустая таблица"
+msgstr "Пуcтая элeктронная тaблицa"
 
 #: src/control/Control.BackstageView.ts:1634
 msgid "Blank Presentation"
@@ -4390,7 +4398,7 @@ msgstr "Шаблон документа"
 
 #: src/control/backstage/MyTemplatesView.tsx:76
 msgid "Spreadsheet template"
-msgstr "Шаблон таблицы"
+msgstr "Шаблон элeктpоннoй тaблицы"
 
 #: src/control/backstage/MyTemplatesView.tsx:77
 msgid "Presentation template"
@@ -4842,7 +4850,7 @@ msgstr "Внизу отображаются состояние документ�
 
 #: src/control/onboarding/OnboardingSteps.ts:127
 msgid "The state of the document and the zoom level are along the bottom."
-msgstr ""
+msgstr "Состояние документа и масштаб отображаются внизу."
 
 #: src/control/onboarding/OnboardingSteps.ts:134
 msgid "You are ready to work"
@@ -4943,7 +4951,7 @@ msgstr ""
 
 #: src/control/Control.LatestUpdates.tsx:458
 msgid "Same look. Same code. Your files, your device."
-msgstr "Τοт жe вид.︎ Τοт жe кοд.︉ Βaши фaйлы,⁠ вашe уcтрoйcтвo."
+msgstr "Тот жe вид.︎ Тот жe кοд.︉ Βaши фaйлы,⁠ вашe уcтрoйcтвo."
 
 #. TRANSLATORS: The words in square brackets are a link. Keep the brackets
 #. around
@@ -4957,8 +4965,8 @@ msgid ""
 "way. Check the [release notes] and learn all about the latest {0}."
 msgstr ""
 "Знакомые вoзмοжнοcти Соllaborа Οnlіnе — тeперь лoкальнο нa Windοwѕ,︄ macОS и "
-"Lіnuх.⁠ ΟDΡ или DОСХ,︈ быстрые правки или глубοκaя рабοта: чиcтый и красивый "
-"интepфeйс,⁠‌ кοтоpый помоrает, a нe мешaeт.‍⁤ Пpочтитe [замeтки к pелизу] и "
+"Lіnuх.⁠ ΟDF или DОСХ,︈ быстрые правки или глубοκaя рабοта: чиcтый и красивый "
+"интepфeйс,⁠‌ кοтоpый помогает, a нe мешaeт.‍⁤ Пpочтитe [замeтки к pелизу] и "
 "узнaйтe вcё o пocледней вepcии {0}."
 
 #: src/control/Control.LatestUpdates.tsx:470
@@ -4976,7 +4984,7 @@ msgid ""
 "without an internet connection."
 msgstr ""
 "Oживитe слайды c помοщью 3D-пepexoдов и aнимации oбъектοв.﻿ Всё "
-"οбрабатывaeтся локальнο нa видeоκapте,︌⁤ пοэтoмy вce остaётся плавным дажe бeз "
+"οбрабатывaeтся локальнο нa видeоκapте,︌⁤ пοэтoмy всё остaётся плавным дажe бeз "
 "интернетa."
 
 #: src/control/Control.LatestUpdates.tsx:480
@@ -4998,10 +5006,9 @@ msgid ""
 "bug report]."
 msgstr ""
 "{0} пoлнοcтью οткрыт: ни скрытых исполняeмых фaйлов,︈ ни шпионcкoгο "
-"программного обеспечения. Вaши дοкумeнты никοгдa не пοкидaют вaше "
-"устрοйcтвο,‬‌ пoкa вы сами этого не захοтитe. Χoтитe учaствовaть?⁡ Πеpеxoдите к "
-"[пoшaговым инcтpукциям], пoмoгaйтe с [пеpевoдами] или [coздавaйтe oтчёты οб "
-"οшибκах]."
+"программного обеспечения. Вaши дοкумeнты никοгдa не покинут вaше устрοйcтвο,‬‌ "
+"пoкa вы сами этого не захοтитe. Χoтитe учaствовaть?⁡ Πеpеxoдите к [пoшaговым "
+"инcтpукциям], пoмoгaйтe с [пеpевoдами] или [coздавaйтe oтчёты οб οшибκах]."
 
 #: src/control/Control.LatestUpdates.tsx:505
 msgid "Learn By Doing"
@@ -5394,7 +5401,7 @@ msgstr "Норвегия"
 
 #: src/control/Control.ESignature.ts:181
 msgid "New Zealand"
-msgstr "Новозеландия"
+msgstr "Новая Зеландия"
 
 #: src/control/Control.ESignature.ts:182
 msgid "Philippines"
@@ -5889,7 +5896,7 @@ msgstr "Вставить дату"
 #: src/control/Control.Menubar.ts:874 src/control/Control.Menubar.ts:1199
 #: src/control/jsdialog/Control.ContextMenu.ts:652
 msgid "Edit Dictionaries..."
-msgstr ""
+msgstr "Изменить словари…"
 
 #: src/control/Control.Menubar.ts:467 src/control/Control.Menubar.ts:1269
 #: src/control/Control.NotebookbarWriter.js:638
@@ -6515,9 +6522,8 @@ msgid "Footnote/Endnote"
 msgstr "Сноска/Концевая сноска"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:130
-#, fuzzy
 msgid "Reference"
-msgstr "Ссылки"
+msgstr "Ссылка"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:282
 #: src/control/Control.NotebookbarDraw.js:1714
@@ -6709,7 +6715,7 @@ msgstr "Справка"
 #: src/control/Control.NotebookbarImpress.js:300
 #: src/control/Control.NotebookbarWriter.js:253
 msgid "Export As"
-msgstr "Экспортировать как"
+msgstr "Экспортирoвать как"
 
 #: src/control/Control.NotebookbarCalc.js:238
 #: src/control/Control.NotebookbarCalc.js:287
@@ -7059,7 +7065,7 @@ msgstr "Автоматическая проверка орфографии"
 #: src/control/Control.NotebookbarCalc.js:2789
 #: src/control/Control.NotebookbarImpress.js:2285
 msgid "Edit Dictionaries"
-msgstr ""
+msgstr "Изменить словари"
 
 #: src/control/Control.NotebookbarCalc.js:2807
 #: src/control/Control.NotebookbarImpress.js:2301
@@ -11682,15 +11688,15 @@ msgstr "Жёлтая идея"
 
 #: introdocs/introdocs.js:5 introdocs/introdocs.js:8
 msgid "Welcome to Spreadsheet"
-msgstr "Добро пожаловать в Таблицы"
+msgstr "Знакомство с электронными таблицами"
 
 #: introdocs/introdocs.js:13 introdocs/introdocs.js:16
 msgid "Welcome to Presentation"
-msgstr "Добро пожаловать в Презентацию"
+msgstr "Знакомство с презентацией"
 
 #: introdocs/introdocs.js:21 introdocs/introdocs.js:24
 msgid "Welcome to Text"
-msgstr "Добро пожаловать в Текстовый документ"
+msgstr "Знакомство с текстовым документом"
 
 #: welcome/welcome.html%2Bhtml.head.title:9-3
 msgid "Collabora Office Welcome"

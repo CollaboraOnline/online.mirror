@@ -9,15 +9,15 @@
     </message>
     <message>
         <source>Select Printer:</source>
-        <translation>Выбрать Принтер:</translation>
+        <translation>Выбрать принтер:</translation>
     </message>
     <message>
         <source>Default Printer</source>
-        <translation>Стандартный Принтер</translation>
+        <translation>Стандартный принтер</translation>
     </message>
     <message>
         <source>Print to File</source>
-        <translation>Распечатать в Файл</translation>
+        <translation>Распечатать в файл</translation>
     </message>
     <message>
         <source>Enter file path...</source>
@@ -25,11 +25,11 @@
     </message>
     <message>
         <source>Save Print Output As</source>
-        <translation>Сохранить Вывод Принтера Как</translation>
+        <translation>Сохранить результат печати как</translation>
     </message>
     <message>
         <source>PDF Files (*.pdf);;All Files (*)</source>
-        <translation>Файлы PDF (*.pdf);; Все Файлы (*)</translation>
+        <translation>Файлы PDF (*.pdf);; Все файлы (*)</translation>
     </message>
     <message>
         <source>Print</source>
@@ -41,7 +41,7 @@
     </message>
     <message>
         <source>Print to File Error</source>
-        <translation>Вывести в Файл Ошибку</translation>
+        <translation>Ошибка печати в файл</translation>
     </message>
     <message>
         <source>Failed to save document to file. Please check the file path and permissions.</source>
@@ -49,7 +49,7 @@
     </message>
     <message>
         <source>Print Error</source>
-        <translation>Ошибка Печати</translation>
+        <translation>Ошибка печати</translation>
     </message>
     <message>
         <source>Failed to print document. Please check your printer settings.</source>
@@ -57,19 +57,19 @@
     </message>
     <message>
         <source>All Files (*)</source>
-        <translation>Все Файлы (*)</translation>
+        <translation>Все файлы (*)</translation>
     </message>
     <message>
         <source>Save Document</source>
-        <translation>Сохранить Документ</translation>
+        <translation>Сохранить документ</translation>
     </message>
     <message>
         <source>Open File</source>
-        <translation>Открыть Файл</translation>
+        <translation>Открыть файл</translation>
     </message>
     <message>
         <source>Export As</source>
-        <translation>Экспортировать Как</translation>
+        <translation>Экспoртировать как</translation>
     </message>
     <message>
         <source>Export Error</source>
@@ -121,7 +121,7 @@
     </message>
     <message>
         <source>Save File</source>
-        <translation>Сохранить Файл</translation>
+        <translation>Сохранить файл</translation>
     </message>
     <message>
         <source>Choose the folder that holds the files this document links to</source>
@@ -133,11 +133,11 @@
     </message>
     <message>
         <source>Text Document</source>
-        <translation>Текстовый Документ</translation>
+        <translation>Текстовый дoкумент</translation>
     </message>
     <message>
         <source>Spreadsheet</source>
-        <translation>Таблица</translation>
+        <translation>Электронная таблица</translation>
     </message>
     <message>
         <source>Drawing</source>
