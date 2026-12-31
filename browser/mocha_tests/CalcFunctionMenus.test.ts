@@ -12,6 +12,7 @@
 // The places of these groups in the engine's list of categories.
 const LOGICAL = 4;
 const MATHEMATICAL = 5;
+const ADDIN = 10;
 
 // The tests run in order on one page, like a user who has opened a spreadsheet.
 describe('The function menus of the Formulas tab', function () {
@@ -95,5 +96,11 @@ describe('The function menus of the Formulas tab', function () {
 			menuEntries('MathAndTrigFunctionsMenu')[0].uno,
 			'.uno:InsertFunction?FunctionName:string=Z%C3%84HLENWENN&FunctionCategory:short=6',
 		);
+	});
+
+	it('show the add-in functions in More Functions', async function () {
+		await engineSends([{ name: 'BIN2DEC', category: ADDIN }], false);
+
+		nodeassert.equal(menuEntries('MoreFunctionsMenu')[0]?.text, 'BIN2DEC');
 	});
 });

@@ -204,6 +204,7 @@ enum FunctionCategories {
 	STATISTICAL = 8,
 	SPREADSHEET = 9,
 	TEXT = 10,
+	ADDIN = 11,
 }
 
 const functionMenuCategories = {
@@ -220,6 +221,7 @@ const functionMenuCategories = {
 		FunctionCategories.DATABASE,
 		FunctionCategories.INFORMATION,
 		FunctionCategories.ARRAY,
+		FunctionCategories.ADDIN,
 	],
 };
 
