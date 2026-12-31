@@ -4776,6 +4776,7 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testCommandValues)
     // {
     //   "commandName": ".uno:CalcFunctionList",
     //   "commandValues": {
+    //     "english": true,
     //     "categories": [ { "name": "Database" }, { "name": "Date&Time" }, ... ],
     //     "functions": [
     //       ...
@@ -4786,6 +4787,7 @@ CPPUNIT_TEST_FIXTURE(ScTiledRenderingTest, testCommandValues)
     // }
     CPPUNIT_ASSERT_EQUAL(std::string(".uno:CalcFunctionList"),
                          aTree.get<std::string>("commandName"));
+    CPPUNIT_ASSERT(aTree.get<bool>("commandValues.english"));
     // A function refers to its category by index, so check some of them by position.
     std::vector<std::string> aCategories;
     for (const auto& rCategory : aTree.get_child("commandValues.categories"))

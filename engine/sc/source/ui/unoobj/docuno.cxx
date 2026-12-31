@@ -1791,6 +1791,7 @@ void ScModelObj::getCommandValues(tools::JsonWriter& rJsonWriter, const KitParse
             }
 
             auto aValues = rJsonWriter.startNode("commandValues");
+            rJsonWriter.put("english", bEnglish);
 
             // Categories
             {
