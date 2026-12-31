@@ -7,12 +7,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:31+0100\n"
+"POT-Creation-Date: 2026-12-31 12:02+0100\n"
 "PO-Revision-Date: 2026-12-30 06:14+0000\n"
 "Last-Translator: Rob Pearson <rob.dunedin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
 "collabora-online/collabora-ui/en_GB/>\n"
-"Language: en_GB\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -268,9 +268,9 @@ msgstr "Log Levels"
 #: src/control/Control.AlertDialog.js:44
 #: src/control/Control.AlertDialog.js:115
 #: src/control/backstage/CloudDialogs.tsx:318
-#: src/control/Control.VersionHistory.js:88
+#: src/control/Control.VersionHistory.js:89
 #: src/control/Control.MobileWizardWindow.js:278
-#: src/control/Control.UIManager.ts:3804 src/control/Control.Zotero.js:191
+#: src/control/Control.UIManager.ts:3815 src/control/Control.Zotero.js:191
 #: src/control/jsdialog/Widget.SidebarContainers.tsx:71 src/app/Socket.ts:1125
 #: src/app/Socket.ts:2879 src/app/Socket.ts:3305 src/app/Socket.ts:3316
 #: welcome/welcome.html%2Bhtml.body.button:53-3
@@ -339,11 +339,11 @@ msgstr "Warning"
 #: src/control/CrashReportPrompt.ts:159
 #: src/control/Control.DocumentNameInput.js:99
 #: src/control/Control.DocumentNameInput.js:110
-#: src/control/Control.DocumentRepair.js:77
+#: src/control/Control.DocumentRepair.js:78
 #: src/control/Control.ESignatureDialog.ts:132
 #: src/control/Control.LanguageDialog.js:120
-#: src/control/Control.PartsPreview.js:2385
-#: src/control/Control.PartsPreview.js:2539 src/slideimport/SlideLinks.ts:1449
+#: src/control/Control.PartsPreview.js:2412
+#: src/control/Control.PartsPreview.js:2566 src/slideimport/SlideLinks.ts:1449
 #: src/control/Control.ServerAuditDialog.ts:404
 #: src/control/Control.TableStylesDialog.ts:83 src/control/Control.Tabs.js:724
 #: src/control/Control.Tabs.js:733 src/control/Control.Tabs.js:772
@@ -351,17 +351,17 @@ msgstr "Warning"
 #: src/control/Control.Zotero.js:411 src/control/Parts.js:717
 #: src/control/Permission.js:145 src/control/Permission.js:155
 #: src/control/Permission.js:419 src/control/Toolbar.js:340
-#: src/control/Toolbar.js:880 src/app/Socket.ts:1191 src/app/Socket.ts:2234
+#: src/control/Toolbar.js:886 src/app/Socket.ts:1191 src/app/Socket.ts:2234
 #: src/app/Socket.ts:2441 src/app/Socket.ts:3204 src/app/Socket.ts:3219
 #: src/app/Socket.ts:3357 src/main.js:149 src/main.js:152 src/main.js:775
 #: src/map/Clipboard.js:1752 src/map/handler/Map.Feedback.js:103
 #: src/map/handler/Map.SlideShow.js:60 src/map/handler/Map.SlideShow.js:177
 #: src/map/handler/Map.SlideShow.js:305 src/map/handler/Map.SlideShow.js:316
 #: src/map/handler/Map.WOPI.js:972 src/map/handler/Map.WOPI.js:1089
-#: src/slideshow/SlideShowPresenter.ts:1644
-#: src/slideshow/SlideShowPresenter.ts:1659
 #: src/slideshow/SlideShowPresenter.ts:1674
-#: src/slideshow/SlideShowPresenter.ts:1700
+#: src/slideshow/SlideShowPresenter.ts:1689
+#: src/slideshow/SlideShowPresenter.ts:1704
+#: src/slideshow/SlideShowPresenter.ts:1730
 #: src/control/Control.Extension.ts:1961
 msgid "OK"
 msgstr "OK"
@@ -389,15 +389,15 @@ msgstr "OK"
 #: src/control/backstage/MyTemplatesView.tsx:447
 #: src/control/backstage/CloudDialogs.tsx:75
 #: src/control/backstage/CloudDialogs.tsx:220
-#: src/control/Control.DocumentRepair.js:71
+#: src/control/Control.DocumentRepair.js:72
 #: src/control/Control.DownloadProgress.js:81
-#: src/control/Control.VersionHistory.js:255
+#: src/control/Control.VersionHistory.js:256
 #: src/control/Control.LanguageDialog.js:114
 #: src/control/Control.MobileTopBar.ts:43 src/slideimport/SlideLinks.ts:967
 #: src/control/Control.TableStylesDialog.ts:78
-#: src/control/Control.UIManager.ts:3230 src/control/Control.UIManager.ts:3325
-#: src/control/Control.UIManager.ts:3491 src/control/Control.UIManager.ts:3583
-#: src/control/Control.UIManager.ts:3768 src/control/Control.Zotero.js:360
+#: src/control/Control.UIManager.ts:3255 src/control/Control.UIManager.ts:3336
+#: src/control/Control.UIManager.ts:3502 src/control/Control.UIManager.ts:3594
+#: src/control/Control.UIManager.ts:3779 src/control/Control.Zotero.js:360
 #: src/control/Parts.js:712 src/control/Permission.js:947
 #: src/control/Permission.js:1060 src/control/Permission.js:1131
 #: src/control/Permission.js:1217 src/app/Socket.ts:2164
@@ -1167,8 +1167,8 @@ msgstr "All"
 #: src/control/Control.AIChatSidebar.ts:1543
 #: src/control/Control.AIChatSidebar.ts:2248
 #: src/control/backstage/CloudDialogs.tsx:273
-#: src/control/Control.VersionHistory.js:254
-#: src/control/Control.PartsPreview.js:2382
+#: src/control/Control.VersionHistory.js:255
+#: src/control/Control.PartsPreview.js:2409
 #: src/control/jsdialog/Control.ContextMenu.ts:561
 #: src/control/jsdialog/Definitions.DialogModification.ts:185
 #: src/docdispatcher.ts:1230
@@ -1269,7 +1269,7 @@ msgid "Maximum storage for versions (MB)"
 msgstr "Maximum storage for versions (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3822
-#: src/control/Control.VersionHistory.js:199
+#: src/control/Control.VersionHistory.js:200
 msgid "in use for all documents."
 msgstr "in use for all documents."
 
@@ -2442,12 +2442,12 @@ msgid "Help fix this error with AI"
 msgstr "Help fix this error with AI"
 
 #: src/canvas/sections/HeaderFooterBoundarySection.ts:151
-#: src/layer/marker/A11yTextInput.js:965
+#: src/layer/marker/A11yTextInput.js:969
 msgid "Header"
 msgstr "Header"
 
 #: src/canvas/sections/HeaderFooterBoundarySection.ts:159
-#: src/layer/marker/A11yTextInput.js:967
+#: src/layer/marker/A11yTextInput.js:971
 msgid "Footer"
 msgstr "Footer"
 
@@ -4131,7 +4131,7 @@ msgstr "Open"
 #: src/control/Control.NotebookbarImpress.js:353
 #: src/control/Control.NotebookbarWriter.js:272
 #: src/control/Control.NotebookbarWriter.js:305
-#: src/control/PermissionMode.ts:326
+#: src/control/PermissionMode.ts:336
 msgid "Share"
 msgstr "Share"
 
@@ -4242,7 +4242,7 @@ msgstr "Parts"
 #: src/control/backstage/TemplatesView.tsx:211
 #: src/control/backstage/MyTemplatesView.tsx:220
 #: src/control/backstage/CloudDialogs.tsx:168
-#: src/control/Control.DocumentRepair.js:140
+#: src/control/Control.DocumentRepair.js:141
 msgid "Type"
 msgstr "Type"
 
@@ -4422,7 +4422,7 @@ msgstr "Actions"
 #: src/control/Control.NotebookbarDraw.js:420
 #: src/control/Control.NotebookbarImpress.js:516
 #: src/control/Control.NotebookbarWriter.js:469
-#: src/control/Control.UIManager.ts:699
+#: src/control/Control.UIManager.ts:702
 msgid "Rename"
 msgstr "Rename"
 
@@ -4828,8 +4828,8 @@ msgstr "Done"
 #: src/control/Control.Zotero.js:270 src/control/Control.Zotero.js:469
 #: src/slideshow/engine/SlideShowHandler.ts:117
 #: src/slideshow/PresenterConsole.js:34
-#: src/slideshow/SlideShowPresenter.ts:1008
-#: src/slideshow/SlideShowPresenter.ts:1061
+#: src/slideshow/SlideShowPresenter.ts:1052
+#: src/slideshow/SlideShowPresenter.ts:1109
 #: welcome/welcome.html%2Bhtml.body.div.div.div.button:48-6
 msgid "Next"
 msgstr "Next"
@@ -5018,32 +5018,32 @@ msgstr "Cannot change the file format"
 msgid "Repair Document"
 msgstr "Repair Document"
 
-#: src/control/Control.DocumentRepair.js:124
+#: src/control/Control.DocumentRepair.js:125
 #: src/control/Control.UserList.ts:513
 msgid "You"
 msgstr "You"
 
-#: src/control/Control.DocumentRepair.js:140
+#: src/control/Control.DocumentRepair.js:141
 msgid "What?"
 msgstr "What?"
 
-#: src/control/Control.DocumentRepair.js:140
+#: src/control/Control.DocumentRepair.js:141
 msgid "Who?"
 msgstr "Who?"
 
-#: src/control/Control.DocumentRepair.js:140
+#: src/control/Control.DocumentRepair.js:141
 msgid "When?"
 msgstr "When?"
 
-#: src/control/Control.DocumentRepair.js:160
+#: src/control/Control.DocumentRepair.js:161
 msgid "You have not done anything to rollback yet..."
 msgstr "You have not done anything to rollback yet..."
 
-#: src/control/Control.DocumentRepair.js:170
+#: src/control/Control.DocumentRepair.js:171
 msgid "Redo"
 msgstr "Redo"
 
-#: src/control/Control.DocumentRepair.js:171
+#: src/control/Control.DocumentRepair.js:172
 msgid "Undo"
 msgstr "Undo"
 
@@ -5097,20 +5097,20 @@ msgstr "Content copied to clipboard"
 msgid "Download failed"
 msgstr "Download failed"
 
-#: src/control/Control.VersionHistory.js:82
-#: src/control/Control.VersionHistory.js:252
+#: src/control/Control.VersionHistory.js:83
+#: src/control/Control.VersionHistory.js:253
 msgid "Delete history"
 msgstr "Delete history"
 
-#: src/control/Control.VersionHistory.js:94
+#: src/control/Control.VersionHistory.js:95
 msgid "Open a copy"
 msgstr "Open a copy"
 
-#: src/control/Control.VersionHistory.js:162
+#: src/control/Control.VersionHistory.js:163
 msgid "When"
 msgstr "When"
 
-#: src/control/Control.VersionHistory.js:162
+#: src/control/Control.VersionHistory.js:163
 #: src/control/Control.Menubar.ts:1458
 #: src/control/Notebookbar.WriterTableTab.ts:209
 #: src/control/Control.NotebookbarCalc.js:1199
@@ -5119,19 +5119,19 @@ msgstr "When"
 msgid "Size"
 msgstr "Size"
 
-#: src/control/Control.VersionHistory.js:173
+#: src/control/Control.VersionHistory.js:174
 msgid "No versions of this document have been kept yet."
 msgstr "No versions of this document have been kept yet."
 
-#: src/control/Control.VersionHistory.js:192
+#: src/control/Control.VersionHistory.js:193
 msgid "Versions are kept on this computer."
 msgstr "Versions are kept on this computer."
 
-#: src/control/Control.VersionHistory.js:193
+#: src/control/Control.VersionHistory.js:194
 msgid "Versions are not being kept."
 msgstr "Versions are not being kept."
 
-#: src/control/Control.VersionHistory.js:253
+#: src/control/Control.VersionHistory.js:254
 msgid "Delete all kept versions of this document from this computer?"
 msgstr "Delete all kept versions of this document from this computer?"
 
@@ -5481,7 +5481,7 @@ msgstr "Idle document - please click to reload and resume editing"
 msgid "Idle document - please tap to reload and resume editing"
 msgstr "Idle document - please tap to reload and resume editing"
 
-#: src/control/Control.JSDialog.js:566
+#: src/control/Control.JSDialog.js:568
 msgid "Close dialog"
 msgstr "Close dialogue"
 
@@ -5629,7 +5629,7 @@ msgstr "Create Master Document..."
 
 #: src/control/Control.Menubar.ts:159 src/control/Control.Menubar.ts:507
 #: src/control/Control.Menubar.ts:729 src/control/Control.Menubar.ts:904
-#: src/control/Control.UIManager.ts:699
+#: src/control/Control.UIManager.ts:702
 msgid "Rename Document"
 msgstr "Rename Document"
 
@@ -6087,8 +6087,8 @@ msgstr "Below Average..."
 #: src/control/Control.NotebookbarImpress.js:1520
 #: src/control/Control.NotebookbarWriter.js:1128
 #: src/control/Control.NotebookbarWriter.js:1141
-#: src/control/Control.Zotero.js:220 src/control/Toolbar.js:657
-#: src/control/Toolbar.js:658 src/control/Toolbar.js:703
+#: src/control/Control.Zotero.js:220 src/control/Toolbar.js:663
+#: src/control/Toolbar.js:664 src/control/Toolbar.js:709
 msgid "Search"
 msgstr "Search"
 
@@ -6122,27 +6122,27 @@ msgstr "Reset to Default Language"
 msgid "More..."
 msgstr "More..."
 
-#: src/control/Control.Menubar.ts:2157
+#: src/control/Control.Menubar.ts:2158
 msgid "Menu"
 msgstr "Menu"
 
-#: src/control/Control.Menubar.ts:2385
+#: src/control/Control.Menubar.ts:2386
 msgid "Use Compact View"
 msgstr "Use Compact View"
 
-#: src/control/Control.Menubar.ts:2387
+#: src/control/Control.Menubar.ts:2388
 msgid "Use Tabbed View"
 msgstr "Use Tabbed View"
 
-#: src/control/Control.Menubar.ts:2691
+#: src/control/Control.Menubar.ts:2692
 msgid "Insert Shape"
 msgstr "Insert Shape"
 
-#: src/control/Control.Menubar.ts:2788
+#: src/control/Control.Menubar.ts:2789
 msgid "The signature line can now be moved or resized as needed."
 msgstr "The signature line can now be moved or resized as needed."
 
-#: src/control/Control.Menubar.ts:2793
+#: src/control/Control.Menubar.ts:2794
 msgid "Finish electronic signing"
 msgstr "Finish electronic signing"
 
@@ -6775,7 +6775,7 @@ msgid "Bad"
 msgstr "Bad"
 
 #: src/control/Control.NotebookbarCalc.js:1104
-#: src/control/PermissionMode.ts:521
+#: src/control/PermissionMode.ts:533
 msgid "Editing"
 msgstr "Editing"
 
@@ -7098,7 +7098,7 @@ msgid "Curves"
 msgstr "Curves"
 
 #: src/control/Control.NotebookbarImpress.js:132
-#: src/slideshow/SlideShowPresenter.ts:1383
+#: src/slideshow/SlideShowPresenter.ts:1413
 msgid "Slide Show"
 msgstr "Slide Show"
 
@@ -7311,7 +7311,7 @@ msgstr "Spelling Options"
 msgid "Element Categories"
 msgstr "Element Categories"
 
-#: src/control/Control.ContextToolbar.ts:220
+#: src/control/Control.ContextToolbar.ts:222
 msgid "Switch to Editing"
 msgstr "Switch to Editing"
 
@@ -7490,92 +7490,96 @@ msgstr "Linked to a section of %1, disconnected"
 msgid "Linked to a section of %1"
 msgstr "Linked to a section of %1"
 
-#: src/control/Control.PartsPreview.js:1819
+#: src/control/Control.PartsPreview.js:1823
 msgid "%n slide"
 msgid_plural "%n slides"
 msgstr[0] "%n slide"
 msgstr[1] "%n slides"
 
-#: src/control/Control.PartsPreview.js:1820
+#: src/control/Control.PartsPreview.js:1824
 msgid "Toggle presentation %1"
 msgstr "Toggle presentation %1"
 
-#: src/control/Control.PartsPreview.js:2269
-#: src/control/Control.PartsPreview.js:2536
+#: src/control/Control.PartsPreview.js:2275
+#: src/control/Control.PartsPreview.js:2563
 msgid "Rename Section"
 msgstr "Rename Section"
 
-#: src/control/Control.PartsPreview.js:2276
+#: src/control/Control.PartsPreview.js:2282
+msgid "Duplicate Section"
+msgstr ""
+
+#: src/control/Control.PartsPreview.js:2289
 msgid "Remove Section"
 msgstr "Remove Section"
 
-#: src/control/Control.PartsPreview.js:2284
+#: src/control/Control.PartsPreview.js:2297
 msgid "Remove Section & Slides"
 msgstr "Remove Section & Slides"
 
-#: src/control/Control.PartsPreview.js:2293
+#: src/control/Control.PartsPreview.js:2306
 msgid "Move Section Up"
 msgstr "Move Section Up"
 
-#: src/control/Control.PartsPreview.js:2302
+#: src/control/Control.PartsPreview.js:2315
 msgid "Move Section Down"
 msgstr "Move Section Down"
 
-#: src/control/Control.PartsPreview.js:2313
+#: src/control/Control.PartsPreview.js:2326
 msgid "Update Section"
 msgstr "Update Section"
 
-#: src/control/Control.PartsPreview.js:2321
+#: src/control/Control.PartsPreview.js:2334
 msgid "Unlink Section"
 msgstr "Unlink Section"
 
-#: src/control/Control.PartsPreview.js:2328
+#: src/control/Control.PartsPreview.js:2341
 msgid "Unlink Section & Slides"
 msgstr "Unlink Section & Slides"
 
-#: src/control/Control.PartsPreview.js:2337
+#: src/control/Control.PartsPreview.js:2350
 msgid "Collapse All Sections"
 msgstr "Collapse All Sections"
 
-#: src/control/Control.PartsPreview.js:2345
+#: src/control/Control.PartsPreview.js:2358
 msgid "Expand All Sections"
 msgstr "Expand All Sections"
 
-#: src/control/Control.PartsPreview.js:2376 src/docdispatcher.ts:1211
+#: src/control/Control.PartsPreview.js:2403 src/docdispatcher.ts:1211
 msgid "Delete section \"%1\" and its %n slide?"
 msgid_plural "Delete section \"%1\" and its %n slides?"
 msgstr[0] "Delete section \"%1\" and its %n slide?"
 msgstr[1] "Delete section \"%1\" and its %n slides?"
 
-#: src/control/Control.PartsPreview.js:2443
+#: src/control/Control.PartsPreview.js:2470
 msgid "Close Panel"
 msgstr "Close Panel"
 
-#: src/control/Control.PartsPreview.js:2452
+#: src/control/Control.PartsPreview.js:2479
 msgid "Collapse Presentation"
 msgstr "Collapse Presentation"
 
-#: src/control/Control.PartsPreview.js:2452
+#: src/control/Control.PartsPreview.js:2479
 msgid "Expand Presentation"
 msgstr "Expand Presentation"
 
-#: src/control/Control.PartsPreview.js:2459
+#: src/control/Control.PartsPreview.js:2486
 msgid "Open in Panel"
 msgstr "Open in Panel"
 
-#: src/control/Control.PartsPreview.js:2467
+#: src/control/Control.PartsPreview.js:2494
 msgid "Update Presentation"
 msgstr "Update Presentation"
 
-#: src/control/Control.PartsPreview.js:2475
+#: src/control/Control.PartsPreview.js:2502
 msgid "Unlink Presentation"
 msgstr "Unlink Presentation"
 
-#: src/control/Control.PartsPreview.js:2482
+#: src/control/Control.PartsPreview.js:2509
 msgid "Unlink Presentation & Contents"
 msgstr "Unlink Presentation & Contents"
 
-#: src/control/Control.PartsPreview.js:2537
+#: src/control/Control.PartsPreview.js:2564
 msgid "Enter new section name:"
 msgstr "Enter new section name:"
 
@@ -8098,8 +8102,8 @@ msgstr "Keep mine"
 #: src/control/Control.Zotero.js:257 src/control/Control.Zotero.js:454
 #: src/slideshow/engine/SlideShowHandler.ts:116
 #: src/slideshow/PresenterConsole.js:33
-#: src/slideshow/SlideShowPresenter.ts:1002
-#: src/slideshow/SlideShowPresenter.ts:1050
+#: src/slideshow/SlideShowPresenter.ts:1046
+#: src/slideshow/SlideShowPresenter.ts:1102
 msgid "Previous"
 msgstr "Previous"
 
@@ -8953,31 +8957,31 @@ msgstr "Insert connectors"
 msgid "Main"
 msgstr "Main"
 
-#: src/control/Control.UIManager.ts:289
+#: src/control/Control.UIManager.ts:292
 msgid "You are currently in View mode, press {0} to edit"
 msgstr "You are currently in View mode, press {0} to edit"
 
-#: src/control/Control.UIManager.ts:699
+#: src/control/Control.UIManager.ts:702
 msgid "Enter new name"
 msgstr "Enter new name"
 
-#: src/control/Control.UIManager.ts:1574
+#: src/control/Control.UIManager.ts:1584
 msgid "The AI Assistant is turned off."
 msgstr "The AI Assistant is turned off."
 
-#: src/control/Control.UIManager.ts:1576
+#: src/control/Control.UIManager.ts:1586
 msgid "You can turn it on again in the AI Assistant tab."
 msgstr "You can turn it on again in the AI Assistant tab."
 
-#: src/control/Control.UIManager.ts:2350
+#: src/control/Control.UIManager.ts:2360
 msgid "Hide Menu"
 msgstr "Hide Menu"
 
-#: src/control/Control.UIManager.ts:2383
+#: src/control/Control.UIManager.ts:2393
 msgid "Show Menu"
 msgstr "Show Menu"
 
-#: src/control/Control.UIManager.ts:3028
+#: src/control/Control.UIManager.ts:3038
 msgid ""
 "An embedded script uses the legacy com.sun.star UNO API, which may be "
 "removed in future releases."
@@ -8985,31 +8989,31 @@ msgstr ""
 "An embedded script uses the legacy com.sun.star UNO API, which may be "
 "removed in future releases."
 
-#: src/control/Control.UIManager.ts:3558
+#: src/control/Control.UIManager.ts:3569
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/control/Control.UIManager.ts:3604
+#: src/control/Control.UIManager.ts:3615
 msgid "The confirmation does not match the password"
 msgstr "The confirmation does not match the password"
 
-#: src/control/Control.UIManager.ts:3826
+#: src/control/Control.UIManager.ts:3837
 msgid "Copy error details"
 msgstr "Copy error details"
 
-#: src/control/Control.UIManager.ts:3873
+#: src/control/Control.UIManager.ts:3884
 msgid "Show technical details"
 msgstr "Show technical details"
 
-#: src/control/Control.UIManager.ts:3887
+#: src/control/Control.UIManager.ts:3898
 msgid "Technical Details:"
 msgstr "Technical Details:"
 
-#: src/control/Control.UIManager.ts:3891
+#: src/control/Control.UIManager.ts:3902
 msgid "Error details copied to clipboard"
 msgstr "Error details copied to clipboard"
 
-#: src/control/Control.UIManager.ts:3901
+#: src/control/Control.UIManager.ts:3912
 msgid "Failed to copy error details"
 msgstr "Failed to copy error details"
 
@@ -9041,11 +9045,11 @@ msgstr "Avatar for {user}"
 msgid "User List Summary"
 msgstr "User List Summary"
 
-#: src/control/Control.UserList.ts:741
+#: src/control/Control.UserList.ts:753
 msgid "Following"
 msgstr "Following"
 
-#: src/control/Control.UserList.ts:810 src/control/Control.UserList.ts:845
+#: src/control/Control.UserList.ts:822 src/control/Control.UserList.ts:857
 msgid "Always follow the editor"
 msgstr "Always follow the editor"
 
@@ -9584,7 +9588,7 @@ msgstr "Renaming..."
 msgid "Document signing is disabled for remote documents."
 msgstr "Document signing is disabled for remote documents."
 
-#: src/control/Toolbar.js:978
+#: src/control/Toolbar.js:984
 msgid "Unable to share"
 msgstr "Unable to share"
 
@@ -9596,36 +9600,41 @@ msgstr "Top Margin"
 msgid "Bottom Margin"
 msgstr "Bottom Margin"
 
-#: src/control/PermissionMode.ts:244
+#: src/control/PermissionMode.ts:254
 #: src/control/jsdialog/Widget.HTMLContent.ts:92
 msgid "Permission Mode"
 msgstr "Permission Mode"
 
-#: src/control/PermissionMode.ts:251
+#: src/control/PermissionMode.ts:261 src/control/PermissionMode.ts:558
 #: src/control/jsdialog/Widget.HTMLContent.ts:121
 msgid "Read-only"
 msgstr "Read-only"
 
-#: src/control/PermissionMode.ts:294
+#: src/control/PermissionMode.ts:304
 msgid "Viewing Mode"
 msgstr "Viewing Mode"
 
-#: src/control/PermissionMode.ts:295
+#: src/control/PermissionMode.ts:305
 msgid "Editing Mode"
 msgstr "Editing Mode"
 
-#: src/control/PermissionMode.ts:297
+#: src/control/PermissionMode.ts:307
 msgid "Review Mode"
 msgstr "Review Mode"
 
-#: src/control/PermissionMode.ts:312 src/control/PermissionMode.ts:524
-#: src/control/PermissionMode.ts:530 src/control/PermissionMode.ts:536
+#: src/control/PermissionMode.ts:322 src/control/PermissionMode.ts:536
+#: src/control/PermissionMode.ts:542 src/control/PermissionMode.ts:548
 msgid "Viewing"
 msgstr "Viewing"
 
-#: src/control/PermissionMode.ts:521
+#: src/control/PermissionMode.ts:533
 msgid "Reviewing"
 msgstr "Reviewing"
+
+#: src/control/PermissionMode.ts:567
+#, fuzzy
+msgid "Permission Mode: {0}"
+msgstr "Permission Mode"
 
 #. TRANSLATORS: the submenu lists the objects at the caret, an entry selects
 #. one
@@ -10870,65 +10879,65 @@ msgstr "Document cannot be renamed, please check your permissions."
 msgid "Document cannot be exported. Please try again."
 msgstr "Document cannot be exported. Please try again."
 
-#: src/layer/marker/A11yTextInput.js:142
+#: src/layer/marker/A11yTextInput.js:146
 msgid "Slide"
 msgstr "Slide"
 
-#: src/layer/marker/A11yTextInput.js:166
-#: src/layer/marker/A11yTextInput.js:2472
+#: src/layer/marker/A11yTextInput.js:170
+#: src/layer/marker/A11yTextInput.js:2476
 msgid "{0} selected"
 msgstr "{0} selected"
 
-#: src/layer/marker/A11yTextInput.js:572
-#: src/layer/marker/A11yTextInput.js:1415
+#: src/layer/marker/A11yTextInput.js:576
+#: src/layer/marker/A11yTextInput.js:1419
 msgid "Comment by {0}: {1}"
 msgstr "Comment by {0}: {1}"
 
 #. TRANSLATORS: {0} is the type, the author and the time of a tracked change,
 #. {1} its text
-#: src/layer/marker/A11yTextInput.js:601
+#: src/layer/marker/A11yTextInput.js:605
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
 
-#: src/layer/marker/A11yTextInput.js:938
+#: src/layer/marker/A11yTextInput.js:942
 msgid "Heading level {0}"
 msgstr "Heading level {0}"
 
-#: src/layer/marker/A11yTextInput.js:969
+#: src/layer/marker/A11yTextInput.js:973
 msgid "Footnote"
 msgstr "Footnote"
 
-#: src/layer/marker/A11yTextInput.js:971
+#: src/layer/marker/A11yTextInput.js:975
 msgid "Endnote"
 msgstr "Endnote"
 
-#: src/layer/marker/A11yTextInput.js:979
+#: src/layer/marker/A11yTextInput.js:983
 msgid "Out of header"
 msgstr "Out of header"
 
-#: src/layer/marker/A11yTextInput.js:981
+#: src/layer/marker/A11yTextInput.js:985
 msgid "Out of footer"
 msgstr "Out of footer"
 
-#: src/layer/marker/A11yTextInput.js:983
+#: src/layer/marker/A11yTextInput.js:987
 msgid "Out of footnote"
 msgstr "Out of footnote"
 
-#: src/layer/marker/A11yTextInput.js:985
+#: src/layer/marker/A11yTextInput.js:989
 msgid "Out of endnote"
 msgstr "Out of endnote"
 
-#: src/layer/marker/A11yTextInput.js:2362
+#: src/layer/marker/A11yTextInput.js:2366
 msgid "Out of table"
 msgstr "Out of table"
 
-#: src/layer/marker/A11yTextInput.js:2369
+#: src/layer/marker/A11yTextInput.js:2373
 msgid "%n row"
 msgid_plural "%n rows"
 msgstr[0] "%n row"
 msgstr[1] "%n rows"
 
-#: src/layer/marker/A11yTextInput.js:2370
+#: src/layer/marker/A11yTextInput.js:2374
 msgid "%n column"
 msgid_plural "%n columns"
 msgstr[0] "%n column"
@@ -10936,39 +10945,39 @@ msgstr[1] "%n columns"
 
 #. TRANSLATORS: {0} is a row count, {1} a column count, both already
 #. TRANSLATORS: in their plural form, e.g. "3 rows" and "1 column"
-#: src/layer/marker/A11yTextInput.js:2373
+#: src/layer/marker/A11yTextInput.js:2377
 msgid "Table with {0} and {1}"
 msgstr "Table with {0} and {1}"
 
-#: src/layer/marker/A11yTextInput.js:2378
+#: src/layer/marker/A11yTextInput.js:2382
 msgid "Row {0} through {1}"
 msgstr "Row {0} through {1}"
 
-#: src/layer/marker/A11yTextInput.js:2381
+#: src/layer/marker/A11yTextInput.js:2385
 msgid "Row {0}"
 msgstr "Row {0}"
 
-#: src/layer/marker/A11yTextInput.js:2389
+#: src/layer/marker/A11yTextInput.js:2393
 msgid "Column {0} through {1}"
 msgstr "Column {0} through {1}"
 
-#: src/layer/marker/A11yTextInput.js:2392
+#: src/layer/marker/A11yTextInput.js:2396
 msgid "Column {0}"
 msgstr "Column {0}"
 
-#: src/layer/marker/A11yTextInput.js:2440
+#: src/layer/marker/A11yTextInput.js:2444
 msgid "Editing activated. "
 msgstr "Editing activated. "
 
-#: src/layer/marker/A11yTextInput.js:2474
+#: src/layer/marker/A11yTextInput.js:2478
 msgid "Has text: "
 msgstr "Has text: "
 
-#: src/layer/marker/A11yTextInput.js:2480
+#: src/layer/marker/A11yTextInput.js:2484
 msgid "{0} unselected"
 msgstr "{0} unselected"
 
-#: src/layer/marker/A11yTextInput.js:2485
+#: src/layer/marker/A11yTextInput.js:2489
 msgid "{0} deleted"
 msgstr "{0} deleted"
 
@@ -11219,22 +11228,22 @@ msgid "Print dialog"
 msgstr "Print dialogue"
 
 #: src/map/handler/Map.SlideShow.js:59
-#: src/slideshow/SlideShowPresenter.ts:1641
+#: src/slideshow/SlideShowPresenter.ts:1671
 msgid "Empty Slide Show"
 msgstr "Empty Slide Show"
 
 #: src/map/handler/Map.SlideShow.js:60
-#: src/slideshow/SlideShowPresenter.ts:1642
+#: src/slideshow/SlideShowPresenter.ts:1672
 msgid "All slides are hidden."
 msgstr "All slides are hidden."
 
 #: src/map/handler/Map.SlideShow.js:175
-#: src/slideshow/SlideShowPresenter.ts:1669
+#: src/slideshow/SlideShowPresenter.ts:1699
 msgid "Windowed Presentation Blocked"
 msgstr "Windowed Presentation Blocked"
 
 #: src/map/handler/Map.SlideShow.js:176
-#: src/slideshow/SlideShowPresenter.ts:1671
+#: src/slideshow/SlideShowPresenter.ts:1701
 msgid ""
 "Presentation was blocked. Please allow pop-ups in your browser. This lets "
 "slide shows to be displayed in separated windows, allowing for easy screen "
@@ -11249,12 +11258,12 @@ msgid "Windowed Presentation: "
 msgstr "Windowed Presentation: "
 
 #: src/map/handler/Map.SlideShow.js:210
-#: src/slideshow/SlideShowPresenter.ts:1279
+#: src/slideshow/SlideShowPresenter.ts:1309
 msgid "Presenting in another window"
 msgstr "Presenting in another window"
 
 #: src/map/handler/Map.SlideShow.js:211
-#: src/slideshow/SlideShowPresenter.ts:1466
+#: src/slideshow/SlideShowPresenter.ts:1496
 msgid "Close Presentation"
 msgstr "Close Presentation"
 
@@ -11267,22 +11276,22 @@ msgid "End Presentation"
 msgstr "End Presentation"
 
 #: src/map/handler/Map.SlideShow.js:303
-#: src/slideshow/SlideShowPresenter.ts:1656
+#: src/slideshow/SlideShowPresenter.ts:1686
 msgid "Already presenting"
 msgstr "Already presenting"
 
 #: src/map/handler/Map.SlideShow.js:304
-#: src/slideshow/SlideShowPresenter.ts:1657
+#: src/slideshow/SlideShowPresenter.ts:1687
 msgid "You are already presenting this document"
 msgstr "You are already presenting this document"
 
 #: src/map/handler/Map.SlideShow.js:314
-#: src/slideshow/SlideShowPresenter.ts:1697
+#: src/slideshow/SlideShowPresenter.ts:1727
 msgid "Presentation disabled"
 msgstr "Presentation disabled"
 
 #: src/map/handler/Map.SlideShow.js:315
-#: src/slideshow/SlideShowPresenter.ts:1698
+#: src/slideshow/SlideShowPresenter.ts:1728
 msgid "Presentation mode has been disabled for this document"
 msgstr "Presentation mode has been disabled for this document"
 
@@ -11352,7 +11361,7 @@ msgid "Last Slide"
 msgstr "Last Slide"
 
 #: src/slideshow/engine/SlideShowHandler.ts:125
-#: src/slideshow/SlideShowPresenter.ts:1040
+#: src/slideshow/SlideShowPresenter.ts:1095
 msgid "End Show"
 msgstr "End Show"
 
@@ -11377,13 +11386,13 @@ msgid "Pause... ( %SECONDS% )"
 msgstr "Pause... ( %SECONDS% )"
 
 #: src/slideshow/PresenterConsole.js:35 src/slideshow/PresenterConsole.js:1255
-#: src/slideshow/SlideShowPresenter.ts:1076
-#: src/slideshow/SlideShowPresenter.ts:1090
+#: src/slideshow/SlideShowPresenter.ts:1116
+#: src/slideshow/SlideShowPresenter.ts:1125
 msgid "Disable Animations"
 msgstr "Disable Animations"
 
 #: src/slideshow/PresenterConsole.js:38
-#: src/slideshow/SlideShowPresenter.ts:1106
+#: src/slideshow/SlideShowPresenter.ts:1138
 msgid "Exchange"
 msgstr "Exchange"
 
@@ -11428,7 +11437,7 @@ msgid "The link is not valid."
 msgstr "The link is not valid."
 
 #: src/slideshow/PresenterConsole.js:1254
-#: src/slideshow/SlideShowPresenter.ts:1089
+#: src/slideshow/SlideShowPresenter.ts:1124
 msgid "Enable Animations"
 msgstr "Enable Animations"
 
@@ -11455,21 +11464,22 @@ msgstr "Click to exit presentation..."
 msgid "%1 is presenting"
 msgstr "%1 is presenting"
 
-#: src/slideshow/SlideShowPresenter.ts:1002
+#: src/slideshow/SlideShowPresenter.ts:1046
 msgid "You are on the first slide"
 msgstr "You are on the first slide"
 
-#: src/slideshow/SlideShowPresenter.ts:1010
+#: src/slideshow/SlideShowPresenter.ts:1054
 msgid "Waiting for presenter to advance"
 msgstr "Waiting for presenter to advance"
 
-#: src/slideshow/SlideShowPresenter.ts:1910
-msgid "Stop Following"
-msgstr "Stop Following"
-
-#: src/slideshow/SlideShowPresenter.ts:1915
+#: src/slideshow/SlideShowPresenter.ts:1151
+#: src/slideshow/SlideShowPresenter.ts:1945
 msgid "Follow Presenter"
 msgstr "Follow Presenter"
+
+#: src/slideshow/SlideShowPresenter.ts:1940
+msgid "Stop Following"
+msgstr "Stop Following"
 
 #: src/control/Control.Extension.ts:624 src/control/Control.Extension.ts:702
 msgid "Extension command failed: %1"
