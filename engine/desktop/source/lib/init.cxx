@@ -11587,6 +11587,19 @@ std::string COKitDocumentImpl::getCommandValues(const char* pCommand)
             return aJsonWriter.finishAndGetAsStdString();
         }
 
+        const KitCalcHelper aCalcHelper(SfxViewShell::Current());
+        if (SfxViewShell* pCalcViewShell = aCalcHelper.GetCalcViewShell())
+        {
+            auto pCalcDoc
+                = dynamic_cast<ITiledRenderable*>(pCalcViewShell->GetCurrentDocument().get());
+            if (pCalcDoc && pCalcDoc->supportsCommand(aParsed))
+            {
+                tools::JsonWriter aJsonWriter;
+                pCalcDoc->getCommandValues(aJsonWriter, aParsed);
+                return aJsonWriter.finishAndGetAsStdString();
+            }
+        }
+
         SetLastExceptionMsg(OUString::fromUtf8(aCommand) + u" : Unknown command, no values returned"_ustr);
         return {};
     }

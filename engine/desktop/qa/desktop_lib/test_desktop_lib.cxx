@@ -4693,12 +4693,17 @@ void DesktopKitTest::testCommandInPlaceSpreadsheet()
     // slide, which has no text selected to make bold.
     CPPUNIT_ASSERT(aView.m_stateBold);
 
+    // The spreadsheet also lists its functions, which the presentation does not know.
+    const std::string aFunctionList = pDocument->getCommandValues(".uno:CalcFunctionList");
+    CPPUNIT_ASSERT(aFunctionList.find("\"VLOOKUP\"") != std::string::npos);
+
     // And once the spreadsheet is left by a press on the slide below it, the slide gives the state
     // again, though its own did not change while the spreadsheet was active.
     pDocument->postMouseEvent(COKitMouseEventType::BUTTONDOWN, 8000, 8300, 1, MOUSE_LEFT, 0);
     pDocument->postMouseEvent(COKitMouseEventType::BUTTONUP, 8000, 8300, 1, MOUSE_LEFT, 0);
     Scheduler::ProcessEventsToIdle();
     CPPUNIT_ASSERT(!aView.m_stateBold);
+    CPPUNIT_ASSERT(pDocument->getCommandValues(".uno:CalcFunctionList").empty());
 }
 
 void DesktopKitTest::testTextCursorAtUnknownObjectInPresentation()
