@@ -155,6 +155,7 @@ Util::LoadTimings KitLoadTimings;
 #include <qt/QtClipboard.hpp>
 #include <qt/QtFileManager.hpp>
 #include <qt/QtFilePicker.hpp>
+#include <qt/qt.hpp>
 #endif
 
 using Poco::Exception;
@@ -3195,7 +3196,7 @@ std::shared_ptr<COKitDocument> Document::load(const std::shared_ptr<ChildSession
 
     invalidateCanonicalId(session->getId());
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(QTAPP)
     load_next_document();
 #endif
     return _loKitDocument;

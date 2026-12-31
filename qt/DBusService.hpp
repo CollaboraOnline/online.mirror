@@ -23,7 +23,8 @@ namespace RecoveredDocuments { struct Document; }
 namespace coda
 {
     // displayUris are used in a flatpak sandbox which contains real host locations. A file that
-    // does not exist gets a message and no tab. Returns whether a document opened or was shown.
+    // does not exist gets a message and no tab. Several files open one at a time, each when the
+    // one before it has loaded. Returns whether a document opened, was shown, or waits to open.
     bool openFiles(const QStringList& files, const QStringList& displayUris = {});
     // Opens the documents of the last crash as tabs, each from its recovered copy if it has one,
     // otherwise from its own file. Returns whether a tab opened.

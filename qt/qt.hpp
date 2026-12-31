@@ -28,6 +28,9 @@ extern int coolwsd_server_socket_fd;
 extern const char* user_name;
 extern COKit* lo_kit;
 
+/// Opens the next of the files that wait to open, if there is one. Any thread can call this.
+extern void load_next_document();
+
 /// Registers the QNetworkAccessManager-based HTTP transport used by the AI proxy
 /// (AIChatSession) on the desktop. Call once at startup on the GUI thread.
 void registerAIHttpTransport();

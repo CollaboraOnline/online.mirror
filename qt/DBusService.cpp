@@ -39,6 +39,8 @@
 #include <QStandardPaths>
 #include <QTimer>
 
+#include <deque>
+
 constexpr const char* SERVICE_NAME = "com.collaboraoffice.Office";
 constexpr const char* OBJECT_PATH = "/com/collaboraoffice/Office";
 
@@ -54,22 +56,29 @@ namespace coda
         return Poco::URI(Poco::Path(*hostPath)).toString();
     }
 
-    bool openFiles(const QStringList& files, const QStringList& displayUris)
+    struct FileToOpen
     {
-        if (files.isEmpty())
-            return false;
+        QString file;
+        // The location of the file on the host, when the path is one inside a sandbox.
+        QString displayUri;
+    };
 
+    // The files that wait to open, in the order they open in. Several documents open one at a
+    // time: the next one starts only when the kit has loaded the one before it. Only the GUI
+    // thread uses it.
+    static std::deque<FileToOpen> filesToOpen;
+
+    // Opens the files at the front of filesToOpen, up to the first one that starts to load a
+    // document, and leaves the rest waiting. Brings the window of that document to the front when
+    // surface is set. Returns whether a document opened or was shown.
+    static bool openWaitingFiles(bool surface)
+    {
         bool opened = false;
-        QStringList missingFiles;
-        TabbedWindow* tw = nullptr;
-        for (int i = 0; i < files.size(); ++i)
+        while (!filesToOpen.empty())
         {
-            const QString& file = files[i];
-            if (!QFileInfo::exists(file))
-            {
-                missingFiles << file;
-                continue;
-            }
+            const FileToOpen next = std::move(filesToOpen.front());
+            filesToOpen.pop_front();
+            const QString& file = next.file;
 
             Poco::URI fileURL(Poco::Path(file.toStdString()));
 
@@ -81,18 +90,14 @@ namespace coda
             {
                 WebView* templateDocument =
                     WebView::openTemplateAsNewDocument(Application::getProfile(), fileURL);
-                if (!templateDocument)
-                {
-                    QMessageBox::warning(
-                        nullptr, QObject::tr("Template Error"),
-                        QObject::tr("Could not create a new document from this template."));
-                }
-                else
-                {
-                    opened = true;
-                }
                 // A template is a source to start from, not a document the user
                 // edited, so it does not belong in the recent files list.
+                if (templateDocument)
+                    return true;
+
+                QMessageBox::warning(
+                    nullptr, QObject::tr("Template Error"),
+                    QObject::tr("Could not create a new document from this template."));
                 continue;
             }
 
@@ -105,19 +110,43 @@ namespace coda
                 continue;
             }
 
-            if (!tw)
-                tw = TabbedWindow::getOrCreate(Application::getProfile());
+            TabbedWindow* tw = TabbedWindow::getOrCreate(Application::getProfile());
             tw->openFile(fileURL);
-            opened = true;
 
             QFileInfo fileInfo(file);
             Poco::URI uri(Poco::Path(fileInfo.absoluteFilePath().toStdString()));
-            const QString displayUri = i < displayUris.size() ? displayUris[i] : QString();
-            Application::getRecentFiles().add(uri.toString(), displayUri.toStdString());
+            Application::getRecentFiles().add(uri.toString(), next.displayUri.toStdString());
             Application::addToDesktopRecentFiles(fileInfo.absoluteFilePath());
+            if (surface)
+                surfaceWindow(tw);
+            return true;
         }
-        if (tw)
-            surfaceWindow(tw);
+        return opened;
+    }
+
+    bool openFiles(const QStringList& files, const QStringList& displayUris)
+    {
+        if (files.isEmpty())
+            return false;
+
+        // Files that are already waiting are being opened one by one, and these follow them.
+        const bool queueIdle = filesToOpen.empty();
+        QStringList missingFiles;
+        bool opened = false;
+        for (int i = 0; i < files.size(); ++i)
+        {
+            if (!QFileInfo::exists(files[i]))
+            {
+                missingFiles << files[i];
+                continue;
+            }
+            filesToOpen.push_back(
+                { files[i], i < displayUris.size() ? displayUris[i] : QString() });
+            opened = true;
+        }
+
+        if (queueIdle && opened)
+            opened = openWaitingFiles(true) || !filesToOpen.empty();
 
         if (!missingFiles.isEmpty())
         {
@@ -198,6 +227,14 @@ namespace coda
         tw->manager()->addDocumentTab(uri, /*asDraft*/ true);
         surfaceWindow(tw);
     }
+}
+
+void load_next_document()
+{
+    // The files open on the GUI thread, whichever thread asks for the next one.
+    if (QCoreApplication* application = QCoreApplication::instance())
+        QMetaObject::invokeMethod(
+            application, [] { coda::openWaitingFiles(false); }, Qt::QueuedConnection);
 }
 
 DBusService::DBusService(QObject* parent)
