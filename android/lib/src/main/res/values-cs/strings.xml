@@ -28,4 +28,8 @@
     <string name="all_files_access_grant">Povolit přístup</string>
     <string name="do_not_ask_again">Znovu se neptat</string>
     <string name="failed_to_save_file">Změny se nepodařilo uložit do souboru</string>
+    <string name="webview_too_old_title">Je třeba aktualizovat WebView</string>
+    <string name="webview_too_old_message">Aplikace %1$s zobrazuje dokumenty pomocí součásti WebView tohoto zařízení, její verze je však příliš stará.\n\nNainstalováno: %2$s, verze %3$d\nPožadováno: verze %4$d nebo novější\n\nZkontrolujte, zda je pro ni k dispozici aktualizace. Pokud není, toto zařízení nemůže v aplikaci %1$s otevírat dokumenty.</string>
+    <string name="webview_update">Vyhledat aktualizaci</string>
+    <string name="webview_too_old_close">Zavřít</string>
 </resources>
