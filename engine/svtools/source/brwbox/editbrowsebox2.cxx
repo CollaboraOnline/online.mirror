@@ -32,7 +32,6 @@ namespace svt
 {
     using namespace com::sun::star::accessibility;
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::accessibility::AccessibleEventId;
 
 rtl::Reference<comphelper::OAccessible>

@@ -33,7 +33,6 @@
 #include <mutex>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace cppu
 {

@@ -67,7 +67,6 @@ using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::sdb;
 using namespace ::com::sun::star::sdbc;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::view;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::lang;

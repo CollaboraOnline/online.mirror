@@ -30,7 +30,6 @@
 using namespace ::com::sun::star::sdbc;
 using namespace ::com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::osl;
 using namespace ::comphelper;
 using namespace ::cppu;

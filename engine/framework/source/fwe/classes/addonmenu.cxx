@@ -31,7 +31,6 @@
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::beans;
-using namespace ::cpo::uno;
 
 namespace framework
 {

@@ -17,7 +17,6 @@
 
 using namespace ::com::sun::star::animations;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

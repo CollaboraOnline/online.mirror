@@ -33,7 +33,6 @@
 
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 using ::com::sun::star::beans::PropertyValue;
 using ::com::sun::star::document::XEventsSupplier;

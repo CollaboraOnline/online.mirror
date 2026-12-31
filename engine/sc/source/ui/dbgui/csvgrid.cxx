@@ -94,7 +94,6 @@ std::optional<boost::property_tree::ptree> parseEventJson(std::u16string_view rD
 }
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString SEP_PATH = u"Office.Calc/Dialogs/CSVImport"_ustr;
 constexpr OUString FIXED_WIDTH_LIST = u"FixedWidthList"_ustr;

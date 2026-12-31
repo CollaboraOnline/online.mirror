@@ -55,7 +55,6 @@ namespace
 
 using namespace ::cpo::uno;
 using namespace com::sun::star::beans;
-using namespace ::cpo::uno;
 
 CompressGraphicsDialog::CompressGraphicsDialog( weld::Window* pParent, SdrGrafObj* pGraphicObj, SfxBindings& rBindings ) :
     GenericDialogController( pParent, u"svx/ui/compressgraphicdialog.ui"_ustr, u"CompressGraphicDialog"_ustr ),

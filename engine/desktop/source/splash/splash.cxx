@@ -42,7 +42,6 @@
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::task;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

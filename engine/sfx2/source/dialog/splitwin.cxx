@@ -38,7 +38,6 @@
 #include <utility>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 #define VERSION 1
 #define nPixel  30L

@@ -60,7 +60,6 @@
 
 using namespace com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::beans;
 using namespace cpo::registry;
 using namespace css::lang;

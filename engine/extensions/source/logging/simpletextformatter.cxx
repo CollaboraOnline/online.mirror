@@ -31,7 +31,6 @@ namespace logging
 {
 using css::logging::LogRecord;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

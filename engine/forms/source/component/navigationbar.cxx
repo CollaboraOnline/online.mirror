@@ -35,13 +35,11 @@ namespace frm
 {
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::beans;
     using namespace ::com::sun::star::form;
     using namespace ::com::sun::star::awt;
     using namespace ::com::sun::star::io;
     using namespace ::com::sun::star::util;
-    using namespace ::comphelper;
 
     namespace WritingMode2 = ::com::sun::star::text::WritingMode2;
 

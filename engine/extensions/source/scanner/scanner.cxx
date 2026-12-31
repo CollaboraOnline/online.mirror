@@ -25,7 +25,6 @@
 
 using namespace ::cpo::uno;
 using namespace css::scanner;
-using namespace ::cpo::uno;
 
 Reference< XInterface > ScannerManager_CreateInstance( const Reference< css::lang::XMultiServiceFactory >& /*rxFactory*/ )
 {

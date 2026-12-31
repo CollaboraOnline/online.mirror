@@ -26,7 +26,6 @@ using namespace ::svt;
 using namespace css::beans;
 using namespace cpo::task;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 RemoteFilesDialog::RemoteFilesDialog( weld::Window* pParent, PickerFlags nBits )
     : SvtFileDialog_Base( pParent, u"fps/ui/remotefilesdialog.ui"_ustr, u"RemoteFilesDialog"_ustr )

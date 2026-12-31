@@ -16,7 +16,6 @@
 #include <oox/token/tokens.hxx>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace oox {
 

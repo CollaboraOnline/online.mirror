@@ -33,7 +33,6 @@ constexpr OUString UIELEMENT_PROPNAME_TYPE = u"Type"_ustr;
 constexpr OUString UIELEMENT_PROPNAME_FRAME = u"Frame"_ustr;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::frame;
 

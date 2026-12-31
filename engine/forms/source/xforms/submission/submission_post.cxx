@@ -29,7 +29,6 @@
 #include <comphelper/diagnose_ex.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::ucb;
 using namespace cpo::task;
 using namespace css::io;

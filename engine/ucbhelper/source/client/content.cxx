@@ -70,7 +70,6 @@ using namespace com::sun::star::sdbc;
 using namespace ::cpo::task;
 using namespace ::cpo::ucb;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace ucbhelper
 {

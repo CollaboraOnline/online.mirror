@@ -24,7 +24,6 @@
 #include <com/sun/star/sdb/CommandDefinition.hpp>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::comphelper;
 using namespace ::cppu;

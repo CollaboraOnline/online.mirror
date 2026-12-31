@@ -36,7 +36,6 @@ using ::cppu::OWeakObject;
 using ::cppu::WeakImplHelper;
 using namespace ::com::sun::star::io;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::lang;
 
 namespace comphelper

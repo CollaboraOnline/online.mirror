@@ -37,7 +37,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString aVndSunStarUNO = u"vnd.sun.star.UNO:"_ustr;
 

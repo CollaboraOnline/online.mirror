@@ -46,7 +46,6 @@ using namespace com::sun::star::accessibility::AccessibleTableModelChangeType;
 using com::sun::star::accessibility::AccessibleTableModelChange;
 using namespace com::sun::star::accessibility;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace svt;
 
 namespace

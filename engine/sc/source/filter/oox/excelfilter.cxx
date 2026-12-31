@@ -41,7 +41,6 @@ namespace oox::xls {
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::sheet;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::oox::core;
 
 using ::oox::drawingml::table::TableStyleListPtr;

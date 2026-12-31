@@ -29,7 +29,6 @@
 #include <cassert>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // converts the openoffice text/html clipboard format to the HTML Format
 // well known under MS Windows

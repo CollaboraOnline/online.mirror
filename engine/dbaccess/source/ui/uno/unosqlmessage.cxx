@@ -45,7 +45,6 @@ namespace dbaui
 {
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::lang;
     using namespace ::com::sun::star::beans;
 

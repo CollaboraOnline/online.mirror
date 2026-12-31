@@ -35,7 +35,6 @@ using namespace com::sun::star::lang;
 using namespace com::sun::star::beans;
 using namespace com::sun::star::sdbc;
 using namespace com::sun::star::sdbcx;
-using namespace ::cpo::uno;
 
 OFileDriver::OFileDriver(cpo::uno::Reference< cpo::uno::XComponentContext > _xContext)
     : ODriver_BASE(m_aMutex)

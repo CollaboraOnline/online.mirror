@@ -66,7 +66,6 @@
 #include <utility>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::io;
 using namespace ::cpo::ucb;
 using namespace ::cpo::task;

@@ -26,7 +26,6 @@ using namespace dbaccess;
 using namespace ::com::sun::star::sdbc;
 using namespace ::com::sun::star::sdb;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::container;
 using namespace ::osl;
 using namespace ::cppu;

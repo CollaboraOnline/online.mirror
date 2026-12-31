@@ -26,7 +26,6 @@
 
 using namespace connectivity::evoab;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::sdbc;
 
 OEvoabCatalog::OEvoabCatalog(OEvoabConnection* _pCon) :

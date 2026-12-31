@@ -42,7 +42,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::util;
 
 BindDispatch_Impl::BindDispatch_Impl( cpo::uno::Reference< css::frame::XDispatch > _xDisp, css::util::URL _aURL, SfxStateCache *pStateCache, const SfxSlot* pS )

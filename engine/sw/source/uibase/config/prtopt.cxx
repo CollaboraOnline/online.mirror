@@ -25,7 +25,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // Ctor
 Sequence<OUString> SwPrintOptions::GetPropertyNames() const

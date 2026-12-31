@@ -31,7 +31,6 @@
 
 using namespace ::cpo::uno;
 using namespace ::cpo::ui;
-using namespace ::cpo::uno;
 
 
 FileControl::FileControl( vcl::Window* pParent, WinBits nStyle ) :

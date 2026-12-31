@@ -37,7 +37,6 @@ using namespace com::sun::star::lang;
 using namespace com::sun::star::script;
 using namespace com::sun::star::sdbc;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::util;
 
 enum class PropsSet {

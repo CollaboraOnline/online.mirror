@@ -34,7 +34,6 @@
 
 using namespace ::std;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 using namespace ::__cxxabiv1;
 
 

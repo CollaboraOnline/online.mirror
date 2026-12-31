@@ -42,7 +42,6 @@
 namespace dbaccess
 {
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::lang;

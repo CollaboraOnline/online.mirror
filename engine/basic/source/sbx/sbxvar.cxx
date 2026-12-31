@@ -36,7 +36,6 @@
 #include <utility>
 #include <filefmt.hxx>
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // SbxVariable
 

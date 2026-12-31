@@ -40,7 +40,6 @@
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::linguistic2;
-using namespace ::cpo::uno;
 using namespace linguistic;
 
 // static function -------------------------------------------------------

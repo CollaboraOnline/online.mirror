@@ -23,7 +23,6 @@
 #include <comphelper/sequence.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 
 

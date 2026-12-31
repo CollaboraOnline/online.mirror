@@ -34,7 +34,6 @@
 namespace dbaui
 {
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::svt;
 

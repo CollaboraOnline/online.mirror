@@ -52,7 +52,6 @@ using namespace ::cpo::bridge;
 using namespace cpo::bridge::ModelDependent;
 using namespace com::sun::star::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace oletest;
 using namespace cppu;
 

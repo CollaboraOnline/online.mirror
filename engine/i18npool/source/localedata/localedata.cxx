@@ -39,7 +39,6 @@ namespace cpo::uno { class XComponentContext; }
 
 using namespace com::sun::star::i18n;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star;
 using i18npool::DataLocaleLibrary;

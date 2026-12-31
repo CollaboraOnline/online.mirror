@@ -30,7 +30,6 @@ using namespace ::com::sun::star::lang;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::accessibility;
 using namespace ::comphelper;
-using namespace ::cpo::uno;
 
 // VCLXAccessibleMenu
 

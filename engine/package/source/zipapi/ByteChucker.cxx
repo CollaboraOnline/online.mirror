@@ -23,7 +23,6 @@
 
 using namespace ::com::sun::star::io;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 ByteChucker::ByteChucker(Reference<XOutputStream> const & xOstream)
 : xStream(xOstream)

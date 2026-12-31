@@ -33,7 +33,6 @@ namespace basctl
 
 using namespace com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 Renderable::Renderable (BaseWindow* pWin)
 : cppu::WeakComponentImplHelper< cpo::view::XRenderable >( maMutex )

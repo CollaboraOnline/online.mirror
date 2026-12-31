@@ -52,7 +52,6 @@ using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::datatransfer;
 using namespace ::com::sun::star::datatransfer::clipboard;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::io;
 using namespace ::com::sun::star::lang;
 

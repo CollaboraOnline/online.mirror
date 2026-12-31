@@ -25,7 +25,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 VCLXAccessibleDropDownComboBox::VCLXAccessibleDropDownComboBox(ComboBox* pComboBox)

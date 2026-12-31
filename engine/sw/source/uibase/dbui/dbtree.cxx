@@ -43,7 +43,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::sdb;

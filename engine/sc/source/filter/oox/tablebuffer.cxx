@@ -38,7 +38,6 @@ namespace oox::xls {
 
 using namespace ::com::sun::star::sheet;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 TableStyleInfo::TableStyleInfo():
     mbShowFirstColumn( false ),

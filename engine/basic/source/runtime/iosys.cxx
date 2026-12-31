@@ -43,7 +43,6 @@
 using namespace ::cpo::uno;
 using namespace ::cpo::ucb;
 using namespace com::sun::star::io;
-using namespace ::cpo::uno;
 
 
 namespace {

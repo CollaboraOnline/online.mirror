@@ -25,7 +25,6 @@
 
 using namespace com::sun::star::accessibility;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 AccessibleCheckBoxCell::AccessibleCheckBoxCell(const Reference<XAccessible>& _rxParent,
                                                vcl::IAccessibleTableProvider& _rBrowseBox,

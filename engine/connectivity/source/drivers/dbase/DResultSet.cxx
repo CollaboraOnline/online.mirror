@@ -34,7 +34,6 @@ using namespace connectivity::dbase;
 using namespace connectivity::file;
 using namespace ::cppu;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::beans;
 using namespace com::sun::star::sdbc;

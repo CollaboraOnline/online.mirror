@@ -39,7 +39,6 @@
 #include <typeinfo>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 void MapReturn(long d0, long d1, typelib_TypeClass eReturnType, long *pRegisterReturn)
 {

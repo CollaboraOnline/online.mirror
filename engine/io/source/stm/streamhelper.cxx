@@ -25,7 +25,6 @@
 #include <com/sun/star/io/BufferSizeExceededException.hpp>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 #include "streamhelper.hxx"

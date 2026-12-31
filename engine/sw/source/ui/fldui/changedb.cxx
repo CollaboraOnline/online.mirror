@@ -40,7 +40,6 @@
 using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::sdb;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 // edit insert-field
 SwChangeDBDlg::SwChangeDBDlg(SwView const & rVw)

@@ -31,7 +31,6 @@
 using namespace cppu;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace cpo::registry;
 

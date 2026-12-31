@@ -26,7 +26,6 @@
 #include <editeng/eerdll.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::text;
 
 

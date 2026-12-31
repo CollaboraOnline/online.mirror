@@ -74,7 +74,6 @@
 #include <DocumentLinksAdministrationManager.hxx>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 #define GLOBAL_UPDATE_TIMEOUT 2000
 

@@ -24,7 +24,6 @@
 #include <xmloff/XMLConstantsPropertyHandler.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 XMLConstantsPropertyHandler::~XMLConstantsPropertyHandler()
 {

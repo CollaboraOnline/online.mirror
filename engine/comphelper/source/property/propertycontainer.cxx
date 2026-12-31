@@ -25,7 +25,6 @@ namespace comphelper
 
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 OPropertyContainer::OPropertyContainer(::cppu::OBroadcastHelper& _rBHelper)
     :OPropertySetHelper(_rBHelper)

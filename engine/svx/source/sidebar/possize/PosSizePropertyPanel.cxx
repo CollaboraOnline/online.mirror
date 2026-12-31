@@ -52,7 +52,6 @@
 
 using namespace css;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString USERITEM_NAME = u"FitItem"_ustr;
 

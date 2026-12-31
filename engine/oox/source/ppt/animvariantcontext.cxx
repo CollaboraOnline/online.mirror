@@ -30,7 +30,6 @@
 
 using namespace ::oox::core;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace oox::ppt {
     AnimVariantContext::AnimVariantContext( FragmentHandler2 const & rParent, sal_Int32 aElement, Any & aValue )

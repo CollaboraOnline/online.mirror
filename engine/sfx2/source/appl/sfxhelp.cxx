@@ -56,7 +56,6 @@
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::frame;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 /// Return the locale we prefer for displaying help
 static OUString const & HelpLocaleString()

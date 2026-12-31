@@ -63,7 +63,6 @@ using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::chart2;
 using namespace ::com::sun::star::chart2::data;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

@@ -23,7 +23,6 @@
 #include <com/sun/star/linguistic2/ProofreadingResult.hpp>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace
 {

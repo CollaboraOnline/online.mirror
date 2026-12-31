@@ -59,7 +59,6 @@ const SCSIZE ASCIIDLG_MAXROWS                = MAXROWCOUNT;
 constexpr sal_uInt32 kMaxEmbeddedLinefeeds = 500;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 // The values of this enum are stored in config's "SeparatorType" node

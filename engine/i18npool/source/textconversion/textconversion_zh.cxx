@@ -31,7 +31,6 @@ using namespace com::sun::star::lang;
 using namespace com::sun::star::i18n;
 using namespace com::sun::star::linguistic2;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 namespace i18npool {

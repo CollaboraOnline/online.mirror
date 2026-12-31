@@ -29,7 +29,6 @@ using namespace ::osl;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::io;
 using namespace ::cpo::connection;
-using namespace ::cpo::uno;
 
 
 namespace stoc_connector {

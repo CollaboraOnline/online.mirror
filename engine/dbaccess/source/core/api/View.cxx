@@ -30,7 +30,6 @@ namespace dbaccess
 {
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using ::com::sun::star::sdbc::XConnection;
     using ::com::sun::star::lang::XMultiServiceFactory;
 

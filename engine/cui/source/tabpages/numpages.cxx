@@ -98,11 +98,6 @@ using namespace ::cpo;
 using namespace ::cpo::uno;
 
 using namespace css;
-using namespace ::cpo::uno;
-using namespace css::beans;
-using namespace css::lang;
-using namespace css::text;
-using namespace css::container;
 
 #define MAX_BMP_WIDTH               16
 #define MAX_BMP_HEIGHT              16

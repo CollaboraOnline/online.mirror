@@ -34,7 +34,6 @@
 using cpo::uno::Reference;
 using namespace com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::beans;
 using namespace cppu;

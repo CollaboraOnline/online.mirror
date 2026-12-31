@@ -38,7 +38,6 @@
 
 using namespace ::utl                   ;
 using namespace ::cpo::uno   ;
-using namespace cpo::uno;
 using namespace ::com::sun::star;
 
 // PROPERTYHANDLE defines must be sequential from zero for Commit/Load

@@ -32,7 +32,6 @@
 using namespace ::com::sun::star;
 using namespace ::cpo::uno ;
 using namespace ::cpo::security ;
-using namespace ::cpo::uno;
 
 namespace {
     // Helper functions from nss/lib/certdb/genname.c

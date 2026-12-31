@@ -32,7 +32,6 @@ using namespace dbtools;
 using namespace connectivity::file;
 using namespace ::com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::sdbcx;
 using namespace ::com::sun::star::sdbc;
 using namespace ::com::sun::star::container;

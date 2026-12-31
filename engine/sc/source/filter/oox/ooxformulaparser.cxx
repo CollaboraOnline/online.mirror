@@ -33,7 +33,6 @@ using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::sheet;
 using namespace ::com::sun::star::table;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 class OOXMLFormulaParserImpl : private FormulaFinalizer
 {

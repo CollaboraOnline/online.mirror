@@ -34,7 +34,6 @@ using namespace ::cpo::uno;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::connection;
 using namespace ::com::sun::star::io;
-using namespace ::cpo::uno;
 
 
 namespace io_acceptor

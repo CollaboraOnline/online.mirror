@@ -60,7 +60,6 @@
 #include <com/sun/star/frame/XDispatchProvider.hpp>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::beans;
 

@@ -26,7 +26,6 @@
 using namespace connectivity::file;
 using namespace connectivity;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::sdbc;
 
 cpo::uno::Reference< css::beans::XPropertySet > OColumns::createObject(const OUString& _rName)

@@ -36,7 +36,6 @@ using namespace comphelper;
 using namespace connectivity::sdbcx;
 using namespace dbtools;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::sdbcx;
 using namespace ::com::sun::star::sdbc;

@@ -52,7 +52,6 @@
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
 using namespace ::cpo::reflection;
-using namespace ::cpo::uno;
 
 namespace cppu
 {

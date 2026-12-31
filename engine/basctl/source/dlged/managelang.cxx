@@ -43,7 +43,6 @@ namespace basctl
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::resource;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 bool localesAreEqual( const Locale& rLocaleLeft, const Locale& rLocaleRight )
 {

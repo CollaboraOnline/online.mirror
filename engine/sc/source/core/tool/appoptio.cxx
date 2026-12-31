@@ -33,7 +33,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 //      ScAppOptions - Application Options
 

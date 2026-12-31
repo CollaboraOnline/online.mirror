@@ -12,7 +12,6 @@
 #include <zlib.h>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 using namespace ZipUtils;
 
 InflateZlib::InflateZlib(bool bNoWrap)

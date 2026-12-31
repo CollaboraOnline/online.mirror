@@ -41,7 +41,6 @@
 
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 void MapReturn(const ia64::RegReturn &rRet, double dret, typelib_TypeDescription * pReturnTypeDescr, bool bSimpleReturn, sal_uInt64 *pRegisterReturn)
 {

@@ -50,7 +50,6 @@ namespace oox::xls {
 
 using namespace ::com::sun::star::sheet;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 using ::oox::core::Relation;
 using ::oox::core::Relations;

@@ -39,7 +39,6 @@
 
 using namespace dbtools;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::beans;

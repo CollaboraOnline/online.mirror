@@ -31,7 +31,6 @@ namespace dbtools
 
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace css::beans;
     using namespace css::sdbc;
     using namespace css::lang;

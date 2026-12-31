@@ -40,7 +40,6 @@ const int nVtableOffsets = 4;
 
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

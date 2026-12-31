@@ -36,7 +36,6 @@
 #include <libxml/xpathInternals.h>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 using namespace ::com::sun::star;
 
 /// Sample tests for import

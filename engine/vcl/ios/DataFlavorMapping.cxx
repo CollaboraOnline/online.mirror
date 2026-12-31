@@ -42,7 +42,6 @@
 
 using namespace css::datatransfer;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace cppu;
 

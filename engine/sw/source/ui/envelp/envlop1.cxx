@@ -40,7 +40,6 @@
 
 using namespace ::cpo::uno;
 using namespace ::com::sun::star;
-using namespace ::cpo::uno;
 
 SwEnvPreview::SwEnvPreview()
     : m_pDialog(nullptr)

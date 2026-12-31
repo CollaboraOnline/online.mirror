@@ -52,7 +52,6 @@ namespace editeng
     using namespace ::com::sun::star::i18n;
     using namespace ::com::sun::star::i18n::TextConversionOption;
     using namespace ::com::sun::star::i18n::TextConversionType;
-    using namespace ::cpo::uno;
 
     class HangulHanjaConversion_Impl
     {

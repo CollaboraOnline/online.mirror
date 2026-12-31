@@ -64,7 +64,6 @@ using namespace ::com::sun::star::sdbc;
 using namespace ::cpo::ucb;
 using namespace ::cpo::ui::dialogs;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 SearchThread::SearchThread(SearchProgress* pProgress,

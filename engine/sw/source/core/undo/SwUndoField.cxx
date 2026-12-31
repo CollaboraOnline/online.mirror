@@ -32,7 +32,6 @@
 #include <osl/diagnose.h>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 SwUndoField::SwUndoField(const SwPosition & rPos )
     : SwUndo(SwUndoId::FIELD, rPos.GetDoc())

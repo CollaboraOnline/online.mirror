@@ -28,7 +28,6 @@
 #include <rtl/ref.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::i18n;

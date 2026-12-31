@@ -25,7 +25,6 @@
 using namespace fileaccess;
 using namespace com::sun::star;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 XPropertySetInfo_impl::XPropertySetInfo_impl( TaskManager* pMyShell,const OUString& aUnqPath )
     : m_pMyShell( pMyShell ),

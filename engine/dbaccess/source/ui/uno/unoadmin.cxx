@@ -27,7 +27,6 @@ namespace dbaui
 {
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::beans;
 
 ODatabaseAdministrationDialog::ODatabaseAdministrationDialog(const Reference< XComponentContext >& _rxORB)

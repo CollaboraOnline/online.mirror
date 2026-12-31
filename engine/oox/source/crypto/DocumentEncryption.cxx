@@ -25,7 +25,6 @@ namespace oox::crypto {
 
 using namespace css::io;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::beans;
 
 DocumentEncryption::DocumentEncryption(const Reference< XComponentContext >& rxContext,

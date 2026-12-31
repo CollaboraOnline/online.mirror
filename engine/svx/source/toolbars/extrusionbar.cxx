@@ -53,7 +53,6 @@ using namespace ::svx;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::drawing;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // Declare the default interface. (The slotmap must not be empty, so
 // we enter something which never occurs here (hopefully).)

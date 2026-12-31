@@ -33,7 +33,6 @@ namespace frm
 
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::lang;
     using namespace ::com::sun::star::util;
     using namespace ::com::sun::star::form::binding;

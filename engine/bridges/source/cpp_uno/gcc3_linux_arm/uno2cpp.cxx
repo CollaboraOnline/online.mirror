@@ -97,7 +97,6 @@ int hasVFP()
 #endif
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace arm
 {

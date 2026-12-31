@@ -11,7 +11,6 @@
 #include <string.h>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 using namespace ZipUtils;
 
 InflateZstd::InflateZstd(bool)

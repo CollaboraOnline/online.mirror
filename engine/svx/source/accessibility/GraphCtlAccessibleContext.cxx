@@ -48,7 +48,6 @@ using namespace ::osl;
 using namespace ::accessibility;
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::drawing;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::accessibility;

@@ -24,7 +24,6 @@
 #include <sax/tools/converter.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::util;
 
 bool XMLDurationMS16PropHdl_Impl::importXML(

@@ -44,7 +44,6 @@ using namespace css::beans;
 using namespace css::graphic;
 using namespace css::io;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace comphelper
 {

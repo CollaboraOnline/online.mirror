@@ -40,7 +40,6 @@ namespace cpo::ucb { class XCommandEnvironment; }
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
 using namespace ::cpo::ucb;
-using namespace ::cpo::uno;
 
 void ScGlobal::InitAddIns()
 {

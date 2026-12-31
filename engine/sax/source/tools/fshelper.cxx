@@ -23,7 +23,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace sax_fastparser {
 

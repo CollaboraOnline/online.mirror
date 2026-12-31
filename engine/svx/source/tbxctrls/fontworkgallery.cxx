@@ -53,7 +53,6 @@
 #include <svx/dialmgr.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 
 namespace svx

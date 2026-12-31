@@ -2802,7 +2802,6 @@ void SwWW8ImplReader::StopApo()
         */
         else if (!m_xWFlyPara->nSp28 && m_xSFlyPara->GetFlyFormat())
         {
-            using namespace sw::util;
             SfxItemSet aFlySet( m_xSFlyPara->GetFlyFormat()->GetAttrSet() );
 
             SwFormatFrameSize aSize(aFlySet.Get(RES_FRM_SIZE));

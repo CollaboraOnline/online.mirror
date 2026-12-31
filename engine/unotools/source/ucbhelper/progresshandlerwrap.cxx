@@ -25,7 +25,6 @@ namespace utl
 {
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::task;
 
 ProgressHandlerWrap::ProgressHandlerWrap( cpo::uno::Reference< cpo::task::XStatusIndicator > xSI )

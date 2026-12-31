@@ -26,7 +26,6 @@
 namespace svxform
 {
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::datatransfer;
 
     OLocalExchange::OLocalExchange( )

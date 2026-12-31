@@ -29,7 +29,6 @@
 using namespace connectivity::flat;
 using namespace connectivity::file;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::beans;
 using namespace css::sdbcx;
 using namespace css::sdbc;

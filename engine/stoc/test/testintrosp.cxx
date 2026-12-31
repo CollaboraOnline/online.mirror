@@ -45,7 +45,6 @@
 using namespace cppu;
 using namespace ModuleA;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace css::beans;
 using namespace cpo::registry;

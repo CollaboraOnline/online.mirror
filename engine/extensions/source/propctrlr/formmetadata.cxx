@@ -33,7 +33,6 @@
 namespace pcr
 {
     using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
     //= OPropertyInfoImpl

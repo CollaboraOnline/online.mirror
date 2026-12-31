@@ -47,7 +47,6 @@ using namespace css::i18n;
 using namespace css::lang;
 using namespace cpo::ucb;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

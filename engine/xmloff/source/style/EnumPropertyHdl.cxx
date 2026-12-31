@@ -25,7 +25,6 @@
 #include <cpo/uno/Any.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 

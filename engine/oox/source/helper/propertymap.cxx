@@ -66,7 +66,6 @@ using ::com::sun::star::container::XIndexReplace;
 using namespace ::com::sun::star;
 using namespace ::com::sun::star::drawing;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using ::com::sun::star::style::LineSpacing;
 using ::com::sun::star::text::WritingMode;
 using ::com::sun::star::drawing::TextHorizontalAdjust;
@@ -79,7 +78,6 @@ using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::drawing;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

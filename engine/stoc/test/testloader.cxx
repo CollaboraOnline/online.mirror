@@ -38,7 +38,6 @@
 #endif
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::loader;
 using namespace css::lang;
 using namespace osl;

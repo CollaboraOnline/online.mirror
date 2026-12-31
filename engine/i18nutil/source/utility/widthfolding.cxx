@@ -22,7 +22,6 @@
 #include "widthfolding_data.h"
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 namespace i18nutil {

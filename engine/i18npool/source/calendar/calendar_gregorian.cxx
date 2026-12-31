@@ -124,7 +124,6 @@ static void debug_i18n_cal_dump( const ::icu::Calendar & r )
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::i18n;
 using namespace ::com::sun::star::lang;
-using namespace ::cpo::uno;
 
 
 namespace i18npool {

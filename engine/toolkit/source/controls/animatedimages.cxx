@@ -43,7 +43,6 @@ using namespace css::awt;
 using namespace css::container;
 using namespace css::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

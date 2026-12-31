@@ -33,7 +33,6 @@
 #include <typeinfo>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

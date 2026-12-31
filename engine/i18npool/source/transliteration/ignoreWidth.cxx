@@ -25,7 +25,6 @@
 namespace cpo::uno { class XComponentContext; }
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace i18npool {
 

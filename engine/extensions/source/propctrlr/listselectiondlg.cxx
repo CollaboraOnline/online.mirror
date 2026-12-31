@@ -27,7 +27,6 @@
 namespace pcr
 {
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::beans;
 
     ListSelectionDialog::ListSelectionDialog(weld::Window* pParent, const Reference< XPropertySet >& _rxListBox,

@@ -49,7 +49,6 @@ using namespace ::com::sun::star::drawing;
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::text;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 using ::oox::core::XmlFilterBase;
 

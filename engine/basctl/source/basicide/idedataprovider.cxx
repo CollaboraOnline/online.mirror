@@ -33,7 +33,6 @@ using namespace css::container;
 using namespace ::cpo::uno;
 using namespace css::lang;
 using namespace cpo::reflection;
-using namespace cpo::uno;
 
 namespace
 {

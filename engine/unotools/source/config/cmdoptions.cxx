@@ -36,7 +36,6 @@
 using namespace ::utl;
 using namespace ::osl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 
 #define PATHDELIMITER                                   "/"

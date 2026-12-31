@@ -72,7 +72,6 @@
 #include <memory>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::view;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::lang;

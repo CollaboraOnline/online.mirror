@@ -37,7 +37,6 @@
 using namespace css;
 using namespace css::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::accessibility;
 
 SwAccessibleNoTextHyperlink::SwAccessibleNoTextHyperlink( SwAccessibleNoTextFrame *p, const SwFrame *aFrame ) :

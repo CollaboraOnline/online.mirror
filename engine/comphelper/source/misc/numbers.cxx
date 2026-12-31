@@ -80,7 +80,6 @@ cpo::uno::Any getNumberFormatDecimals(const cpo::uno::Reference<css::util::XNumb
 
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::util;
 using namespace ::com::sun::star::beans;
 

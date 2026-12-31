@@ -27,7 +27,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 XMLRectangleMembersHdl::XMLRectangleMembersHdl( sal_Int32 nType )

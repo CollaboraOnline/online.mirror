@@ -39,7 +39,6 @@
 //  namespaces
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString PROPERTYNAME_MACRO_TRUSTEDAUTHORS = u"TrustedAuthors"_ustr;
 constexpr OUString PROPERTYNAME_TRUSTEDAUTHOR_SUBJECTNAME = u"SubjectName"_ustr;

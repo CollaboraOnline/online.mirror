@@ -31,7 +31,6 @@
 using namespace css;
 using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace com::sun::star;
 
 namespace sc_apitest
 {

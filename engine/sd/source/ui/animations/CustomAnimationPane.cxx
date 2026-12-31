@@ -90,7 +90,6 @@ using namespace ::com::sun::star::presentation;
 using namespace ::com::sun::star::text;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::drawing;
 using ::cpo::view::XSelectionSupplier;
 using ::com::sun::star::beans::XPropertySet;

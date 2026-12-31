@@ -32,7 +32,6 @@ namespace svx
 
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::beans;
-using namespace ::cpo::uno;
 
 SFX_IMPL_TOOLBOX_CONTROL( FormatPaintBrushToolBoxControl, SfxBoolItem );
 

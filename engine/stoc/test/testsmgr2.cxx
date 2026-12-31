@@ -33,7 +33,6 @@
 
 using namespace ::cppu;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace css::container;
 using namespace cpo::registry;

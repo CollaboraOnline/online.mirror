@@ -33,7 +33,6 @@ using namespace css;
 using namespace ::cpo::uno;
 using namespace css::io;
 using namespace css::graphic;
-using namespace ::cpo::uno;
 using drawinglayer::primitive2d::Primitive2DSequence;
 using drawinglayer::primitive2d::Primitive2DContainer;
 using drawinglayer::primitive2d::Primitive2DReference;

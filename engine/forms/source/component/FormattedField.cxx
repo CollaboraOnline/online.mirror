@@ -58,7 +58,6 @@
 using namespace comphelper;
 using namespace dbtools;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::sdb;
 using namespace css::sdbc;
 using namespace css::beans;

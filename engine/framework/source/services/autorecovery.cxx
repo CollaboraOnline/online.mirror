@@ -105,7 +105,6 @@
 #include <officecfg/Setup.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::document;
 using namespace css::frame;
 using namespace css::lang;

@@ -52,7 +52,6 @@ using namespace css::document;
 using namespace css::io;
 using namespace css::lang;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 // xmloff/xmlkyd.hxx
 constexpr OUString sXML_CDATA = u"CDATA"_ustr;

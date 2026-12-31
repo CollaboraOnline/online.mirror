@@ -27,7 +27,6 @@ using namespace css;
 using namespace ::cpo::uno;
 using namespace css::text;
 using namespace css::style;
-using namespace ::cpo::uno;
 
 Reference<XDefaultNumberingProvider> SvxNumOptionsTabPageHelper::GetNumberingProvider()
 {

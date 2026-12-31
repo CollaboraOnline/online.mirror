@@ -45,7 +45,6 @@ using namespace ::com::sun::star::sheet;
 using namespace ::com::sun::star::sheet::ReferenceFlags;
 using namespace ::com::sun::star::table;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // formula finalizer ==========================================================
 

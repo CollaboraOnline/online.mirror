@@ -25,7 +25,6 @@
 
 using namespace css::awt;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace comphelper
 {

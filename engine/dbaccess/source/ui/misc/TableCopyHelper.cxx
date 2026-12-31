@@ -46,7 +46,6 @@ namespace dbaui
 using namespace ::dbtools;
 using namespace ::svx;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::task;
 using namespace ::com::sun::star::beans;
 using namespace ::com::sun::star::container;

@@ -43,7 +43,6 @@ using namespace test;
 using namespace cppu;
 using namespace osl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::script;
 using namespace css::beans;
 using namespace css::lang;

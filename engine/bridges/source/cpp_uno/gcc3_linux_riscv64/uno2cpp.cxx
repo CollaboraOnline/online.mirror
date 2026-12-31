@@ -39,7 +39,6 @@
 #include "abi.hxx"
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace
 {

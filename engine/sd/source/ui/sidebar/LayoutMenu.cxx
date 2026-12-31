@@ -306,7 +306,6 @@ IMPL_LINK_NOARG(LayoutMenu, LayoutSelected, weld::IconView&, bool)
 */
 void LayoutMenu::AssignLayoutToSelectedSlides (AutoLayout aLayout)
 {
-    using namespace ::sd::slidesorter;
     using namespace ::sd::slidesorter::controller;
 
     do

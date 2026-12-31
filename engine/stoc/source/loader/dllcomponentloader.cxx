@@ -41,7 +41,6 @@ namespace cpo::registry { class XRegistryKey; }
 
 using namespace com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::loader;
 using namespace css::lang;
 using namespace cpo::registry;

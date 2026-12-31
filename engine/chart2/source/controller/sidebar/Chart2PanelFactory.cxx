@@ -41,7 +41,6 @@
 #include "ChartGradientsPanel.hxx"
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace chart::sidebar {
 

@@ -47,7 +47,6 @@
 #include <vcl/uitest/eventdescription.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::accessibility;
 
 namespace

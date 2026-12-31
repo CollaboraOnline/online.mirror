@@ -66,7 +66,6 @@ namespace comphelper
 
 using namespace ::comphelper;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::lang;
 

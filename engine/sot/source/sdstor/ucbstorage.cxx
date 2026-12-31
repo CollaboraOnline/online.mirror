@@ -73,7 +73,6 @@ namespace cpo::ucb { class XCommandEnvironment; }
 using namespace ::com::sun::star::lang;
 using namespace ::com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::com::sun::star::io;
 using namespace ::com::sun::star::sdbc;

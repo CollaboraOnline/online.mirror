@@ -28,7 +28,6 @@ using namespace ::cpo::ucb;
 using namespace ::com::sun::star::sdbc;
 using namespace ::com::sun::star::io;
 using namespace ::com::sun::star::container;
-using namespace ::cpo::uno;
 
 using namespace dbaccess;
 

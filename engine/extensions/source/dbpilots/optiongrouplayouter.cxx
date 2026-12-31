@@ -41,7 +41,6 @@ namespace dbp
 #define MIN_WIDTH           600
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::drawing;
     using namespace ::com::sun::star::beans;
     using namespace ::com::sun::star::awt;

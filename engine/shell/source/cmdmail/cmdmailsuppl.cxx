@@ -46,7 +46,6 @@ using osl::FileBase;
 using namespace cppu;
 using namespace com::sun::star::system::SimpleMailClientFlags;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::configuration;
 

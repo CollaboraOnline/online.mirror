@@ -29,7 +29,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 using sc::TwipsToEvenHMM;

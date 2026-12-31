@@ -22,7 +22,6 @@
 #include <transliteration_OneToOne.hxx>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 namespace i18npool {

@@ -68,7 +68,6 @@ using namespace ::com::sun::star::sdbc;
 using namespace ::cpo::task;
 using namespace ::cpo::ucb;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::io;
 using namespace ::com::sun::star::beans;
 using namespace ::comphelper;

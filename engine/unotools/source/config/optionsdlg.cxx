@@ -27,7 +27,6 @@
 
 using namespace com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString ROOT_NODE = u"OptionsDialogGroups"_ustr;
 constexpr OUString PAGES_NODE = u"Pages"_ustr;

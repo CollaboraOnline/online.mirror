@@ -29,7 +29,6 @@
 using namespace css::lang;
 using namespace cpo::reflection;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace stoc_corefl
 {

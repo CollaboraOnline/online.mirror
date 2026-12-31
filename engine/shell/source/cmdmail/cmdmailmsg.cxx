@@ -23,7 +23,6 @@ using com::sun::star::container::NoSuchElementException;
 using com::sun::star::container::XNameAccess;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 void CmdMailMsg::setBody( const OUString& aBody )

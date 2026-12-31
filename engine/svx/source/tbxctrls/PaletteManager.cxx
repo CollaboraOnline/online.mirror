@@ -529,7 +529,6 @@ void PaletteManager::DispatchColorCommand(const OUString& aCommand, const NamedC
 {
     using namespace css;
     using namespace ::cpo::uno;
-    using namespace cpo::uno;
     using namespace css::frame;
     using namespace css::beans;
     using namespace css::util;

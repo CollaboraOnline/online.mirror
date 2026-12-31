@@ -50,7 +50,6 @@ constexpr OUString aSlotNewDocDirect = u".uno:AddDirect"_ustr;
 constexpr OUString aSlotAutoPilot = u".uno:AutoPilotMenu"_ustr;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::frame;
 using namespace com::sun::star::beans;

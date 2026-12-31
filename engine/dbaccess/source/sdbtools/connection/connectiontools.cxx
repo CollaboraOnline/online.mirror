@@ -32,7 +32,6 @@ namespace sdbtools
 
     using namespace ::com::sun::star;
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using ::cpo::uno::Reference;
     using ::com::sun::star::sdb::tools::XObjectNames;
     using ::cpo::uno::Sequence;

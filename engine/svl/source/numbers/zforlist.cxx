@@ -62,7 +62,6 @@ using namespace ::com::sun::star;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::i18n;
 using namespace ::com::sun::star::lang;
-using namespace ::cpo::uno;
 
 // Constants for type offsets per Country/Language (CL)
 #define ZF_STANDARD              0

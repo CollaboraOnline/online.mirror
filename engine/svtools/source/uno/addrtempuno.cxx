@@ -34,7 +34,6 @@ namespace {
 #define UNODIALOG_PROPERTY_ID_ALIASES       100
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace css::util;
     using namespace css::beans;
     using namespace css::sdbc;

@@ -31,7 +31,6 @@ namespace framework{
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cppu;
 
 //  constructor

@@ -52,7 +52,6 @@ com_sun_star_comp_dbaccess_LegacyInteractionHandler_get_implementation(
 namespace dbaui
 {
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::sdb;
     using namespace ::cpo::task;
     using namespace ::dbtools;

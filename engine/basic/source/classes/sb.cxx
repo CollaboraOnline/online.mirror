@@ -59,7 +59,6 @@ constexpr OUString SB_RTLNAME = u"@SBRTL"_ustr;
 //  i#i68894#
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using cpo::uno::Reference;
 using cpo::uno::Any;
 using cpo::uno::UNO_QUERY;

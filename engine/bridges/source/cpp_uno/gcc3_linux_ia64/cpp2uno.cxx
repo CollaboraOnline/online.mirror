@@ -35,7 +35,6 @@
 extern "C" { extern void (*privateSnippetExecutor)(); }
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

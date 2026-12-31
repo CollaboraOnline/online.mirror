@@ -113,7 +113,6 @@ sal_uInt16 const ControllerSlotMap[] =    // slots of the controller
 };
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::awt;
 using namespace ::com::sun::star::sdbc;
 using namespace ::com::sun::star::beans;

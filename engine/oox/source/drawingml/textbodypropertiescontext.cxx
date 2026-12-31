@@ -43,7 +43,6 @@ using namespace ::com::sun::star;
 using namespace ::com::sun::star::drawing;
 using namespace ::com::sun::star::text;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace oox::drawingml {
 

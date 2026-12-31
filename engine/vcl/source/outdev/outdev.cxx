@@ -50,7 +50,6 @@ namespace {
 #endif
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 // Begin initializer and accessor public functions
 

@@ -34,7 +34,6 @@
 using namespace osl;
 using namespace cppu;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::datatransfer;
 using namespace com::sun::star::lang;
 

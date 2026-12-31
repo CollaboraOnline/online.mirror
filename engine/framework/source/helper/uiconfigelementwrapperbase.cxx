@@ -47,7 +47,6 @@ constexpr OUString UIELEMENT_PROPNAME_XMENUBAR = u"XMenuBar"_ustr;
 constexpr OUString UIELEMENT_PROPNAME_NOCLOSE = u"NoClose"_ustr;
 using namespace com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::frame;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::container;

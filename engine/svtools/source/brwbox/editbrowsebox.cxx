@@ -36,7 +36,6 @@ namespace svt
 
 using namespace com::sun::star::accessibility;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 

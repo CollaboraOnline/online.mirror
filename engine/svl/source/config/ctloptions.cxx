@@ -38,7 +38,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 #define CFG_READONLY_DEFAULT false
 

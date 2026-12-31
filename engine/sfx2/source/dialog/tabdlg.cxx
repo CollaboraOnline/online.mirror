@@ -38,7 +38,6 @@
 #include <helpids.h>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString USERITEM_NAME = u"UserItem"_ustr;
 

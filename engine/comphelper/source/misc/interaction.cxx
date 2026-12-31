@@ -29,7 +29,6 @@ namespace comphelper
 
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::cpo::task;
 
     OInteractionRequest::OInteractionRequest(Any _aRequestDescription)

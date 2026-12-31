@@ -36,7 +36,6 @@
 using namespace ::cppu;
 using namespace css::awt;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::util;
 using namespace css::beans;
 using namespace css::lang;

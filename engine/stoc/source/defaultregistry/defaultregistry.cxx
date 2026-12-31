@@ -32,7 +32,6 @@
 namespace cpo::uno { class XComponentContext; }
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::registry;
 using namespace css::lang;
 using namespace css::container;

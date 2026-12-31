@@ -36,7 +36,6 @@
 #include <numeric>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::i18n;
 using namespace com::sun::star::lang;
 

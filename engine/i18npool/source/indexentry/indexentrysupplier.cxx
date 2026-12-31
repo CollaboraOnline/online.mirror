@@ -26,7 +26,6 @@
 
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::lang;
-using namespace ::cpo::uno;
 
 namespace i18npool {
 

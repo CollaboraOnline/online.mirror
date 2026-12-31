@@ -83,7 +83,6 @@
 using namespace ::com::sun::star::beans;
 using namespace ::cpo::ui::dialogs;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::cpo::ucb;
 using namespace ::com::sun::star::container;
 using namespace ::cpo::task;

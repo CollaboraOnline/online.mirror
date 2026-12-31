@@ -57,7 +57,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 SFX_IMPL_INTERFACE(SwDrawShell, SwDrawBaseShell)
 

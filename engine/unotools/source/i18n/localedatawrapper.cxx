@@ -52,7 +52,6 @@ const sal_uInt16 nCurrFormatDefault = 0;
 using namespace ::com::sun::star;
 using namespace ::com::sun::star::i18n;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

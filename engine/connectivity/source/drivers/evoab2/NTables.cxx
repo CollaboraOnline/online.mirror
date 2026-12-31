@@ -29,7 +29,6 @@ using namespace ::cppu;
 using namespace connectivity::evoab;
 using namespace connectivity::sdbcx;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::sdbc;
 
 cpo::uno::Reference< css::beans::XPropertySet > OEvoabTables::createObject(const OUString& aName)

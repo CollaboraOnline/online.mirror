@@ -30,7 +30,6 @@
 using namespace ::cpo::uno;
 using namespace cpo::task;
 using namespace css::io;
-using namespace ::cpo::uno;
 using namespace ucbhelper;
 
 

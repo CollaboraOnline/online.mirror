@@ -60,7 +60,6 @@ using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::frame::status;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::util;
-using namespace ::cpo::uno;
 
 
 SFX_IMPL_TOOLBOX_CONTROL_ARG(SfxToolBoxControl, SfxStringItem, true);

@@ -42,7 +42,6 @@ using namespace osl;
 using namespace com::sun::star::lang;
 using namespace ::cpo::uno;
 using namespace com::sun::star::script;
-using namespace cpo::uno;
 using namespace ::cpo::bridge;
 using namespace cpo::bridge::ModelDependent;
 

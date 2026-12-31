@@ -30,7 +30,6 @@
 
 using namespace ::cpo::uno;
 using namespace css::scanner;
-using namespace ::cpo::uno;
 
 BitmapTransporter::BitmapTransporter()
 {

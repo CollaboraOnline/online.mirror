@@ -28,7 +28,6 @@
 
 using namespace css;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

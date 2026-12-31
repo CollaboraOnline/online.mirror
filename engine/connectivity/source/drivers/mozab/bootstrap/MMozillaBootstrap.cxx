@@ -24,7 +24,6 @@
 #include "MNSProfileDiscover.hxx"
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::mozilla;
 using namespace connectivity::mozab;

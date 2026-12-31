@@ -32,7 +32,6 @@
 
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 static void lcl_FillGreetingsBox(weld::ComboBox& rBox,
                         SwMailMergeConfigItem const & rConfig,

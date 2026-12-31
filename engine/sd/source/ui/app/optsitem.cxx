@@ -34,7 +34,6 @@
 
 using namespace ::utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 template< class T > static T getSafeValue( const Any& rAny )
 {

@@ -23,7 +23,6 @@
 #include <cpo/uno/Sequence.hxx>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 
 static const cpo::uno::Sequence<OUString>& getColumnTypes()

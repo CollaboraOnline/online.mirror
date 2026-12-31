@@ -36,7 +36,6 @@ namespace svt
 
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::cpo::task;
     using namespace ::cpo::ucb;
     using namespace ::com::sun::star::container;

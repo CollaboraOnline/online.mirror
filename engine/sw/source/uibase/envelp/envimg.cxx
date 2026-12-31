@@ -38,7 +38,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 
 SfxPoolItem* SwEnvItem::CreateDefault() { return new SwEnvItem; }

@@ -38,7 +38,6 @@
 //  Defines
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace css::frame;
 using namespace css::util;

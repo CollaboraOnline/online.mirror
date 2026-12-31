@@ -41,7 +41,6 @@ using namespace com::sun::star::script;
 using namespace com::sun::star::sdbc;
 using namespace ::cpo::ucb;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::util;
 using namespace cppu;
 

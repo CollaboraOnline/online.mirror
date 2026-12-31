@@ -28,7 +28,6 @@ namespace oox {
 
 using namespace ::com::sun::star::container;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

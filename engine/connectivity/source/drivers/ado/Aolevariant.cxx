@@ -34,7 +34,6 @@
 
 using namespace com::sun::star::beans;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::bridge::oleautomation;
 using namespace connectivity::ado;
 

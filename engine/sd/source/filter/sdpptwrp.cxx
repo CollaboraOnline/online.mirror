@@ -37,7 +37,6 @@
 #include <sfx2/frame.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 using namespace ::cpo::task;
 using namespace ::com::sun::star::frame;

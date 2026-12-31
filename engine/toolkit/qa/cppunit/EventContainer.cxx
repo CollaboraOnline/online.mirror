@@ -26,7 +26,6 @@ using namespace css::container;
 using namespace css::lang;
 using namespace css::script;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace
 {

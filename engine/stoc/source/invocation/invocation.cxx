@@ -48,7 +48,6 @@
 #include <vector>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace css::script;
 using namespace cpo::reflection;

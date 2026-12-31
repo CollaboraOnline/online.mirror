@@ -59,7 +59,6 @@
 namespace svt
 {
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::com::sun::star::container;
     using namespace ::cpo::ui::dialogs;
     using namespace ::com::sun::star::util;

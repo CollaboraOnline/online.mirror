@@ -32,7 +32,6 @@ namespace pcr
 
 
     using namespace ::cpo::uno;
-using namespace cpo::uno;
     using namespace ::cpo::xsd;
     using namespace ::com::sun::star::beans;
 

@@ -32,7 +32,6 @@
 #include <cppuhelper/supportsservice.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace css::beans;
 using namespace css::frame;

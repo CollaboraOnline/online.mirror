@@ -44,7 +44,6 @@
 using namespace ::oox::core;
 using namespace ::com::sun::star;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 using ::com::sun::star::table::BorderLine2;
 

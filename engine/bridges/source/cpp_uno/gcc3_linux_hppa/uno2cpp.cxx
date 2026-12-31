@@ -39,7 +39,6 @@
 #include <typeinfo>
 
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 void callVirtualMethod(void * pThis, sal_uInt32 nVtableIndex,
     void * pRegisterReturn, typelib_TypeDescription *pReturnTypeDescr, bool bRegisterReturn,

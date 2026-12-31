@@ -31,7 +31,6 @@
 #include <workwin.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 constexpr OUString USERITEM_NAME = u"UserItem"_ustr;
 

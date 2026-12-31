@@ -32,7 +32,6 @@
 #include <string_view>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 
 constexpr OUString PATHDELIMITER = u"/"_ustr;

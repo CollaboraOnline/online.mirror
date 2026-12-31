@@ -34,7 +34,6 @@ using namespace cpo::bridge;
 using namespace cpo::connection;
 using namespace css::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace desktop
 {

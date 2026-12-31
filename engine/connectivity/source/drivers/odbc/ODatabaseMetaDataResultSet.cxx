@@ -37,7 +37,6 @@ using namespace cppu;
 
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::beans;
 using namespace com::sun::star::sdbc;
 using namespace com::sun::star::util;

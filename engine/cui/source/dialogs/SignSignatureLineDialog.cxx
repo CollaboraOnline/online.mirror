@@ -40,12 +40,10 @@ using namespace css;
 using namespace ::cpo::uno;
 using namespace css::beans;
 using namespace css::frame;
-using namespace css::frame;
 using namespace css::text;
 using namespace css::graphic;
 using namespace cpo::security;
 using namespace cpo::ui::dialogs;
-using namespace ::cpo::uno;
 
 SignSignatureLineDialog::SignSignatureLineDialog(weld::Widget* pParent, Reference<XModel> xModel)
     : SignatureLineDialogBase(pParent, std::move(xModel), u"cui/ui/signsignatureline.ui"_ustr,

@@ -104,8 +104,6 @@ const sal_uInt64 n2power48 = SAL_CONST_UINT64( 281474976710656); // 2^48
 
 ScCalcConfig *ScInterpreter::mpGlobalConfig = nullptr;
 
-using namespace formula;
-
 void ScInterpreter::ScIfJump()
 {
     const short* pJump = static_cast<const FormulaJumpToken*>(pCur)->GetJump();

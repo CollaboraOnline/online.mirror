@@ -28,7 +28,6 @@
 
 using namespace ::utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
     std::map<OUString, ContentTypeId> mPropNameToContentTypeId

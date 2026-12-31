@@ -32,7 +32,6 @@
 
 using namespace css;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace css::lang;
 using namespace cpo::reflection;
 using namespace cppu;

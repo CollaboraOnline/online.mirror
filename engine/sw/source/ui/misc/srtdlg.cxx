@@ -60,7 +60,6 @@ static sal_Unicode    cDeli  = '\t';
 
 using namespace ::cpo::uno;
 using namespace ::com::sun::star;
-using namespace ::cpo::uno;
 
 // determine lines and columns for table selection
 static bool lcl_GetSelTable( SwWrtShell const &rSh, sal_uInt16& rX, sal_uInt16& rY )

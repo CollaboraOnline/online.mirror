@@ -37,7 +37,6 @@
 using namespace ::std;
 using namespace ::osl;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 using namespace ::__cxxabiv1;
 
 extern sal_Int32 * pHack;

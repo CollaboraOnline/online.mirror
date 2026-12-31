@@ -21,7 +21,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 namespace lang = ::com::sun::star::lang;
 
 

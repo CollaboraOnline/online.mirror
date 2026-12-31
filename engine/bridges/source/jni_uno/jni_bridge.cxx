@@ -412,8 +412,6 @@ OUString JNI_context::get_stack_trace( jobject jo_exc ) const
 
 }
 
-using namespace ::jni_uno;
-
 extern "C" {
 
 static void java_env_dispose(uno_Environment * env) {

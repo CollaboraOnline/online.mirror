@@ -46,7 +46,6 @@ namespace oox::xls {
 using namespace ::com::sun::star::sheet;
 using namespace ::com::sun::star::table;
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 namespace {
 
@@ -225,7 +224,6 @@ void DefinedName::createNameObject( sal_Int32 nIndex )
 
     // special flags for this name
     sal_Int32 nNameFlags = 0;
-    using namespace ::com::sun::star::sheet;
     if( !isGlobalName() ) switch( mcBuiltinId )
     {
         case BIFF_DEFNAME_CRITERIA:

@@ -55,7 +55,6 @@ using namespace com::sun::star;
 static std::vector<SfxFrame*> gaFramesArr_Impl;
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::util;
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::container;

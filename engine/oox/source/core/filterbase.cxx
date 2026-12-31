@@ -56,7 +56,6 @@ using namespace ::com::sun::star::io;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::task;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 using ::com::sun::star::container::XNameAccess;
 using ::comphelper::SequenceAsHashMap;

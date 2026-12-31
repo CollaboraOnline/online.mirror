@@ -50,7 +50,6 @@
 #include <CustomAnimationEffect.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace sd {
 

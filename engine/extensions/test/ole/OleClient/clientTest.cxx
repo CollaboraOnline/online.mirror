@@ -45,7 +45,6 @@ END_OBJECT_MAP()
 
 using namespace com::sun::star::lang;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace com::sun::star::script;
 using namespace cpo::bridge::oleautomation;
 using namespace cppu;

@@ -24,7 +24,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 const Sequence<OUString>& SwDBConfig::GetPropertyNames()
 {

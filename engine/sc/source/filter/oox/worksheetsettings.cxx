@@ -37,7 +37,6 @@
 namespace oox::xls {
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 namespace {
 

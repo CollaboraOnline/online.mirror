@@ -35,7 +35,6 @@
 
 using namespace utl;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::beans;
 
 static void lcl_assertEndingItem(xmlreader::XmlReader& reader)

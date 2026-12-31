@@ -35,7 +35,6 @@
 #include <caption.hxx>
 
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 
 #define GLOB_NAME_CALC      0
 #define GLOB_NAME_IMPRESS   1

@@ -42,7 +42,6 @@
 namespace svt
 {
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using ::com::sun::star::util::XNumberFormatter;
 using ::com::sun::star::util::NumberFormatter;
 using ::com::sun::star::util::XNumberFormatsSupplier;

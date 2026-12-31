@@ -22,7 +22,6 @@
 namespace dbaui
 {
 using namespace ::cpo::uno;
-using namespace ::cpo::uno;
 
 // OStringListItem
 OStringListItem::OStringListItem(sal_Int16 _nWhich, const Sequence<OUString>& _rList)

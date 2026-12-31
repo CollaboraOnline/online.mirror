@@ -77,7 +77,6 @@ using namespace cpo::java;
 using namespace css::lang;
 using namespace cpo::loader;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace cpo::registry;
 
 using namespace ::cppu;

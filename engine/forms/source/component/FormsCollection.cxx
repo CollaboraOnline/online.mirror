@@ -27,7 +27,6 @@
 using namespace comphelper;
 using namespace frm;
 using namespace ::cpo::uno;
-using namespace cpo::uno;
 using namespace ::com::sun::star::form;
 using namespace ::com::sun::star::util;
 

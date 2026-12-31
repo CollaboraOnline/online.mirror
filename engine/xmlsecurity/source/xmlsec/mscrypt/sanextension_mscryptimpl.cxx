@@ -34,7 +34,6 @@
 using namespace ::com::sun::star;
 using namespace ::cpo::uno ;
 using namespace ::cpo::security ;
-using namespace ::cpo::uno;
 using ::cpo::security::XCertificateExtension ;
 
 
