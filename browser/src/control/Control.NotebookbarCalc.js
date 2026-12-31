@@ -22,6 +22,12 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 		return consumed;
 	},
 
+	create: function(container) {
+		window.L.Control.NotebookbarWriter.prototype.create.call(this, container);
+		if (!this.map.calcFunctions)
+			app.socket.sendMessage('commandvalues command=.uno:CalcFunctionList');
+	},
+
 	getTabs: function() {
 		return this._filterExtensionsTab(this._insertContributedNotebookbarTabs([
 			{
@@ -2210,6 +2216,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-FinancialFunctions:FinancialFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Financial'),
 										'accessibility': { focusBack: true,	combination: 'ZR', de: null }
@@ -2228,6 +2235,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-LogicalFunctions:LogicalFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Logical'),
 										'accessibility': { focusBack: true,	combination: 'ZL', de: null }
@@ -2240,6 +2248,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-TextFunctions:TextFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Text'),
 										'accessibility': { focusBack: true,	combination: 'ZT', de: null }
@@ -2258,6 +2267,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-DateAndTimeFunctions:DateAndTimeFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Date & Time'),
 										'accessibility': { focusBack: true,	combination: 'ZD', de: null }
@@ -2270,6 +2280,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-LookupAndRefFunctions:LookupAndRefFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Lookup & Reference'),
 										'accessibility': { focusBack: true,	combination: 'ZK', de: null }
@@ -2288,6 +2299,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-MathAndTrigFunctions:MathAndTrigFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('Math & Trig'),
 										'accessibility': { focusBack: true,	combination: 'ZM', de: null }
@@ -2300,6 +2312,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
 									{
 										id: 'Formula-MoreFunctions:MoreFunctionsMenu',
 										type: 'menubutton',
+										expectsMenuFromEngine: true,
 										noLabel: true,
 										text: _('More Functions'),
 										'accessibility': { focusBack: true,	combination: 'ZX', de: null }

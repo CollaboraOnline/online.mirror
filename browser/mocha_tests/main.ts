@@ -136,6 +136,7 @@
 /// <reference path="./CalcHeldBlocks.test.ts" />
 /// <reference path="./CalcChangeColors.test.ts" />
 /// <reference path="./CalcChangeMarks.test.ts" />
+/// <reference path="./CalcFunctionMenus.test.ts" />
 /// <reference path="./CalcVectorManager.test.ts" />
 /// <reference path="./LocalCellCursor.test.ts" />
 /// <reference path="./CloneInteraction.test.ts" />

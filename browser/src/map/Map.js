@@ -323,6 +323,12 @@ window.L.Map = window.L.Evented.extend({
 				// format.
 				this.filterExtensions = Array.isArray(e.commandValues) ? e.commandValues : [];
 			}
+			else if (e.commandName === '.uno:CalcFunctionList' && e.commandValues && !e.commandValues.english) {
+				// english is true only for the list that the AI chat asks for, so skip that one.
+				// It is false for the list of the menus, also when the user's language is English.
+				this.calcFunctions = e.commandValues.functions;
+				JSDialog.SetFunctionMenus(this.calcFunctions);
+			}
 			else if (e.commandName === '.uno:SecurityLabel') {
 				// Initial value on load (getCommandValues).
 				this._updateSecurityLabelBanner(e.commandValues && e.commandValues.marking);

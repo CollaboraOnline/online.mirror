@@ -70,7 +70,8 @@ function _menubuttonControl(
 		if (!data.command) data.command = menuId as string;
 
 		const isSplitButton = !!data.applyCallback;
-		const hasDropdownArrow = menuEntries.length > 1 || isSplitButton;
+		const hasDropdownArrow =
+			menuEntries.length > 1 || isSplitButton || data.expectsMenuFromEngine;
 		const options = {
 			hasDropdownArrow: hasDropdownArrow,
 			opensSameDropdown: hasDropdownArrow && !isSplitButton,
@@ -95,7 +96,7 @@ function _menubuttonControl(
 					else app.dispatcher.dispatch(command);
 				};
 
-		if (menuEntries.length == 0) {
+		if (menuEntries.length == 0 && !data.expectsMenuFromEngine) {
 			control.container.setAttribute('disabled', 'true');
 		}
 
@@ -169,6 +170,8 @@ function _menubuttonControl(
 			let freshMenu = builder._menus.get(
 				menuId as string,
 			) as Array<MenuDefinition>;
+			if (data.expectsMenuFromEngine && freshMenu.length === 0) return;
+
 			if (freshMenu.length && freshMenu[0].type === 'colorpicker') {
 				// make copy and fill with information to identify color command
 				freshMenu = JSON.parse(JSON.stringify(freshMenu));

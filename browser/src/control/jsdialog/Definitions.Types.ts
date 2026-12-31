@@ -335,11 +335,9 @@ interface HtmlContentJson extends WidgetJSON {
 	text?: string;
 }
 
-type FunctionNameAlias = {
-	en: string;
-	de?: string;
-	fr?: string;
-	es?: string;
+type CalcFunction = {
+	name: string; // The function name in the user's language, such as WENN in German.
+	category?: number; // The group, such as Logical or Text, starts from 0.
 };
 
 interface ContainerWidgetJSON extends WidgetJSON {
@@ -498,6 +496,7 @@ interface PushButtonWidget extends WidgetJSON {
 
 // type: 'menubutton'
 interface MenuButtonWidgetJSON extends WidgetJSON {
+	expectsMenuFromEngine?: boolean; // The engine sends the localized menu, so it is empty at first.
 	menu?: Array<MenuDefinition>; // custom menu
 	// split button action for the left part: either a callback or the name of a
 	// UNO command or of a dispatcher action
