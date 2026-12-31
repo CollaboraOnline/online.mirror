@@ -19,6 +19,9 @@ set -e
 self=$(cd "$(dirname "$0")" && pwd)/${0##*/}
 srcdir=${self%/scripts/*}
 
+# The release tarball has the generated files in the source directory, and no autogen.sh.
+[ -e "$srcdir/autogen.sh" ] || cd "$srcdir"
+
 # Autotools look for their input in the current directory. In MSYS2, the link can be a copy.
 function link_source {
     ! cmp -s "$srcdir/$1" "$1" || return 0
@@ -60,6 +63,15 @@ automake)
         if [ -f "$srcdir/${input%.in}.am" ]; then
             link_source "${input%.in}.am"
             makefiles+=("$input")
+            # Automake puts these files into the tarball when it finds them.
+            for file in AUTHORS COPYING ChangeLog NEWS README README.md
+            do
+                file=$(dirname "$input")/$file
+                if [ -f "$srcdir/$file" ] && [ ! -e "$file" ]; then
+                    temporary+=("$file")
+                    link_source "$file"
+                fi
+            done
         elif [ -f "$srcdir/$input" ] && [ ! -e "$input" ]; then
             temporary+=("$input")
             link_source "$input"
@@ -71,16 +83,17 @@ automake)
     generated='Makefile\.in|aclocal\.m4|autom4te\.cache|compile|config\.guess|config\.sub'
     generated+='|config_unused\.h\.in~?|configure~?|depcomp|install-sh|ltmain\.sh|missing'
     generated+='|m4(/[^ ]*)?'
+    wrapper="'\$(abs_top_srcdir)/scripts/${self##*/}'"
     for makefile in "${makefiles[@]}"
     do
         edit "$makefile" \
             -e ':a' -e "s,\\\$\((top_)?srcdir\)/($generated)( |:|\$),\$(\1builddir)/\2\4," -e 'ta' \
             -e 's,\$\(am__cd\) \$\((top_)?srcdir\)( &&),$(am__cd) $(\1builddir)\2,' \
             -e 's,cd \$\((top_)?srcdir\)( && \$\(AUTOMAKE\)),cd $(\1builddir)\2,' \
-            -e "s,^ACLOCAL = .*,ACLOCAL = '$self' aclocal," \
-            -e "s,^AUTOCONF = .*,AUTOCONF = '$self' autoconf," \
-            -e "s,^AUTOHEADER = .*,AUTOHEADER = '$self' autoheader," \
-            -e "s,^AUTOMAKE = .*,AUTOMAKE = '$self' automake,"
+            -e "s,^ACLOCAL = .*,ACLOCAL = $wrapper aclocal," \
+            -e "s,^AUTOCONF = .*,AUTOCONF = $wrapper autoconf," \
+            -e "s,^AUTOHEADER = .*,AUTOHEADER = $wrapper autoheader," \
+            -e "s,^AUTOMAKE = .*,AUTOMAKE = $wrapper automake,"
     done
     ;;
 *)

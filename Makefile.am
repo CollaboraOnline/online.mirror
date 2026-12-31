@@ -574,7 +574,7 @@ noinst_HEADERS = \
                  tools/ConfigMigrationAssistant.hpp
 
 dist-hook:
-	git log -1 --format=%h --abbrev=10 > $(distdir)/dist_git_hash 2> /dev/null || rm $(distdir)/dist_git_hash
+	git -C $(srcdir) log -1 --format=%h --abbrev=10 > $(distdir)/dist_git_hash 2> /dev/null || rm $(distdir)/dist_git_hash
 	$(QUIET_MKDIRP) mkdir -p $(distdir)/bundled/include/COKit/
 	cp @LOKIT_PATH@/COKit/COKit.hxx \
 	   @LOKIT_PATH@/COKit/COKitTypes.hxx \
@@ -589,8 +589,10 @@ dist-hook:
 # uno-localizations.json.
 	$(PYTHON) $(abs_top_srcdir)/scripts/genlangmaps.py $(distdir) $(abs_top_srcdir)/engine
 	$(PYTHON) $(abs_top_srcdir)/scripts/unocommands.py --update $(distdir) $(abs_top_srcdir)/engine
-	$(PYTHON) $(abs_top_srcdir)/scripts/unocommands.py --translate $(distdir) $(abs_top_srcdir)/engine/translations
-	$(PYTHON) $(abs_top_srcdir)/scripts/unoshortcuts.py --update $(distdir) $(abs_top_srcdir)/engine
+	PYTHONPYCACHEPREFIX=$(abs_top_builddir)/browser/release/pycache \
+		$(PYTHON) $(abs_top_srcdir)/scripts/unocommands.py --translate $(distdir) $(abs_top_srcdir)/engine/translations
+	PYTHONPYCACHEPREFIX=$(abs_top_builddir)/browser/release/pycache \
+		$(PYTHON) $(abs_top_srcdir)/scripts/unoshortcuts.py --update $(distdir) $(abs_top_srcdir)/engine
 
 EXTRA_DIST = \
              $(server_mans) \
@@ -651,6 +653,7 @@ EXTRA_DIST = \
              gbuild/pch/precompiled_shared.hxx \
              gbuild/pch/precompiled_wsd.cxx \
              gbuild/pch/precompiled_wsd.hxx \
+             scripts/autotools-builddir \
              scripts/coolwsd-file-plugin-passthrough \
              scripts/create-product-sbom.py \
              scripts/create-sbom.py \

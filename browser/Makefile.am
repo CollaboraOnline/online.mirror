@@ -1326,7 +1326,7 @@ dist-hook:
 		-not -path './dist/*' \
 		-not -path './debug/*' \
 		-not -path './release/*' \
-		-exec cp -p --parents {} $(distdir) \;
+		-exec cp -p --parents {} $(abspath $(distdir)) \;
 
 SUBDIRS = l10n images integration_tests
 
