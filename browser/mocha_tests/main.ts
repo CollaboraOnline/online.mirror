@@ -221,4 +221,5 @@
 /// <reference path="./CaretKeys.test.ts" />
 /// <reference path="./NotebookbarLayout.test.ts" />
 /// <reference path="./FormulaBarReadingDirection.test.ts" />
+/// <reference path="./TimerRegistry.test.ts" />
 // NOTE: reference new tests here ...

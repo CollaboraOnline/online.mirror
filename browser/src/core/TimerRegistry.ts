@@ -27,6 +27,7 @@ interface TimerEntry {
 interface FrameEntry {
 	tag: string;
 	type: 'frame';
+	// The id that the owner window gave the frame.
 	id: number;
 	fireCount: number;
 	cancelled: boolean;
@@ -36,8 +37,9 @@ interface FrameEntry {
 
 class TimerRegistry {
 	private timers: Map<ReturnType<typeof setTimeout>, TimerEntry> = new Map();
-	// Animation frames count their ids on their own, so an id can equal the id of a timer.
+	// Each window counts its animation frames on its own, so the key is not a window's id.
 	private frames: Map<number, FrameEntry> = new Map();
+	private lastFrameKey = 0;
 
 	setTimeout(
 		tag: string,
@@ -94,16 +96,17 @@ class TimerRegistry {
 		callback: () => void,
 		owner: Window = window,
 	): number {
+		const key = ++this.lastFrameKey;
 		const id = owner.requestAnimationFrame(() => {
-			const entry = this.frames.get(id);
+			const entry = this.frames.get(key);
 			if (entry) {
 				entry.fireCount++;
 			}
 			callback();
-			this.frames.delete(id);
+			this.frames.delete(key);
 		});
 
-		this.frames.set(id, {
+		this.frames.set(key, {
 			tag,
 			type: 'frame',
 			id,
@@ -112,15 +115,15 @@ class TimerRegistry {
 			owner,
 		});
 
-		return id;
+		return key;
 	}
 
-	cancelAnimationFrame(id: number): void {
-		const entry = this.frames.get(id);
+	cancelAnimationFrame(key: number): void {
+		const entry = this.frames.get(key);
 		if (entry) {
 			entry.cancelled = true;
-			entry.owner.cancelAnimationFrame(id);
-			this.frames.delete(id);
+			entry.owner.cancelAnimationFrame(entry.id);
+			this.frames.delete(key);
 		}
 	}
 
