@@ -49,7 +49,6 @@
 #include <memory>
 #include <map>
 
-using namespace com::sun::star;
 using namespace ::cpo;
 
 struct SfxShell_Impl: public SfxBroadcaster

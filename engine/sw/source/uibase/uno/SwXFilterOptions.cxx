@@ -33,7 +33,6 @@
 #include <memory>
 
 using namespace ::com::sun::star;
-using namespace ::cpo::ui::dialogs;
 using namespace ::com::sun::star::document;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo;

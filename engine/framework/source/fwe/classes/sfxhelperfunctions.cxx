@@ -145,7 +145,6 @@ bool IsDockingWindowVisible( const cpo::uno::Reference< css::frame::XFrame >& rF
         return false;
 }
 
-using namespace ::com::sun::star;
 uno::Reference<ui::XContextChangeEventListener> GetFirstListenerWith(
     cpo::uno::Reference<cpo::uno::XComponentContext> const & xComponentContext,
     uno::Reference<cpo::uno::XInterface> const& xEventFocus,

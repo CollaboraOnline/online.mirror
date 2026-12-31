@@ -25,7 +25,6 @@
 #include "SalGtkPicker.hxx"
 
 using namespace ::cpo::ui::dialogs::ExtendedFilePickerElementIds;
-using namespace ::cpo::ui::dialogs::CommonFilePickerElementIds;
 
 // translate control ids to resource ids
 

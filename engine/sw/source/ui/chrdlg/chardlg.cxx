@@ -36,7 +36,6 @@
 
 #include <vcl/tabs.hrc>
 
-using namespace ::cpo::ui::dialogs;
 using namespace ::cpo::uno;
 using namespace ::sfx2;
 

@@ -47,7 +47,6 @@ using namespace ::com::sun::star;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo;
 using namespace ::cpo::uno;
-using namespace ::cpo::ucb;
 using namespace ::com::sun::star::util;
 using namespace ::com::sun::star::embed;
 using namespace ::com::sun::star::container;

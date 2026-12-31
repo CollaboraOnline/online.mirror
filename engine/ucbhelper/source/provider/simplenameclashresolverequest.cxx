@@ -23,7 +23,6 @@
 #include <cppuhelper/queryinterface.hxx>
 #include <ucbhelper/simplenameclashresolverequest.hxx>
 
-using namespace com::sun::star;
 using namespace cpo;
 
 namespace ucbhelper {

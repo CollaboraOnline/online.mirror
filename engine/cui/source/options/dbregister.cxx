@@ -49,7 +49,6 @@ namespace svx
 {
 
 
-using namespace ::cpo::ui::dialogs;
 using namespace ::svt;
 
 // class RegistrationItemSetHolder  -------------------------------------------------

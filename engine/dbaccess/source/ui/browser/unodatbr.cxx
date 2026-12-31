@@ -108,7 +108,6 @@ using namespace ::com::sun::star::util;
 using namespace ::com::sun::star::frame;
 using namespace ::com::sun::star::container;
 using namespace ::com::sun::star::lang;
-using namespace ::cpo::ui::dialogs;
 using namespace ::cpo::task;
 using namespace ::com::sun::star::form;
 using namespace ::com::sun::star::i18n;

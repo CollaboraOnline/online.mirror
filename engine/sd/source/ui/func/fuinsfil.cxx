@@ -65,7 +65,6 @@ using namespace ::com::sun::star::lang;
 using namespace ::cpo;
 using namespace ::cpo::uno;
 using namespace ::cpo::ui::dialogs;
-using namespace ::com::sun::star;
 
 typedef ::std::pair< OUString, OUString > FilterDesc;
 

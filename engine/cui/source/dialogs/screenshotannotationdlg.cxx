@@ -55,7 +55,6 @@
 #include <vcl/transfer.hxx>
 #include <cppuhelper/implbase.hxx>
 
-using namespace com::sun::star;
 using namespace ::cpo;
 
 namespace

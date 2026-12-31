@@ -20,7 +20,6 @@
 #include <cpo/ucb/URLAuthenticationRequest.hpp>
 #include <ucbhelper/simpleauthenticationrequest.hxx>
 
-using namespace com::sun::star;
 using namespace cpo;
 using namespace ucbhelper;
 

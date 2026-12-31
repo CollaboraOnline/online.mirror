@@ -34,7 +34,6 @@
 #include <fpicker/fpsofficeResMgr.hxx>
 
 using namespace ::cpo::ui::dialogs::ExtendedFilePickerElementIds;
-using namespace ::cpo::ui::dialogs::CommonFilePickerElementIds;
 
 #define FOLDERPICKER_TITLE            500
 #define FOLDER_PICKER_DEF_DESCRIPTION 501

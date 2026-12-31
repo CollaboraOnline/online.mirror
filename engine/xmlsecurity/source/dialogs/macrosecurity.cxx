@@ -43,7 +43,6 @@
 #include <vcl/svapp.hxx>
 
 using namespace comphelper;
-using namespace ::com::sun::star;
 using namespace ::cpo;
 
 

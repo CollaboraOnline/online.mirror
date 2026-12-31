@@ -40,7 +40,6 @@
 #include <osl/diagnose.h>
 
 
-using namespace ::com::sun::star;
 using namespace ::com::sun::star::lang;
 using namespace ::cpo::ui::dialogs;
 using namespace ::cpo;

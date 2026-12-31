@@ -31,7 +31,6 @@
 
 #include <strings.hrc>
 
-using namespace ::com::sun::star;
 using namespace ::cpo;
 
 SwJavaEditDialog::SwJavaEditDialog(weld::Window* pParent, SwWrtShell* pWrtSh)

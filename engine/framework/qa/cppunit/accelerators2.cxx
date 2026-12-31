@@ -29,7 +29,6 @@
 #include <filesystem>
 #include <array>
 
-using namespace css;
 using namespace css::awt;
 using namespace css::beans;
 using namespace css::container;

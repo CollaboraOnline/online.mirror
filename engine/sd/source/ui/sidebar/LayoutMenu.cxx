@@ -60,7 +60,6 @@
 #include <string_view>
 #include <vector>
 
-using namespace ::com::sun::star;
 using namespace ::com::sun::star::text;
 using namespace ::cpo;
 using namespace ::cpo::uno;

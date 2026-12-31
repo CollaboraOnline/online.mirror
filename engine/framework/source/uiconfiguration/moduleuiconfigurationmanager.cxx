@@ -64,7 +64,6 @@
 #include <mutex>
 #include <string_view>
 
-using namespace css;
 using namespace ::cpo;
 using namespace ::cpo::uno;
 using namespace com::sun::star::io;

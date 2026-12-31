@@ -37,7 +37,6 @@ using namespace ::com::sun::star;
 using namespace ::cpo::ui::dialogs;
 using namespace ::cpo::ui::dialogs::TemplateDescription;
 using namespace ::cpo::ui::dialogs::ExtendedFilePickerElementIds;
-using namespace ::cpo::ui::dialogs::CommonFilePickerElementIds;
 using namespace cpo::uno;
 
 namespace {
