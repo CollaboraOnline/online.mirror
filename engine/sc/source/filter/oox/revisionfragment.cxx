@@ -142,7 +142,7 @@ protected:
                 {
                     // The value is a rich text string.
                     ScDocument& rDoc = getScDocument();
-                    EditTextObject aTextObj = mxRichString->convert(rDoc.GetEditEngine(), nullptr);
+                    EditTextObject aTextObj = mxRichString->convert(rDoc.GetEditEngine(), nullptr, false);
                     svl::SharedStringPool& rPool = rDoc.GetSharedStringPool();
                     aTextObj.NormalizeString(rPool);
                     mrCellValue.set(std::move(aTextObj));

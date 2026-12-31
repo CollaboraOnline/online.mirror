@@ -1683,6 +1683,7 @@ void ScDocRowHeightUpdater::update(const bool bOnlyUsedRows)
 
     ScProgress aProgress(mrDoc.GetDocumentShell(), ScResId(STR_PROGRESS_HEIGHTING), nCellCount, true);
 
+    auto pEditSizeCache = std::make_shared<sc::RowHeightEditSizeCache>();
     double fZoom(1.0);
     sal_uInt64 nProgressStart = 0;
     for (const auto& rTabRanges : *mpTabRangesArray)
@@ -1692,6 +1693,7 @@ void ScDocRowHeightUpdater::update(const bool bOnlyUsedRows)
             continue;
 
         sc::RowHeightContext aCxt(mrDoc.MaxRow(), mfPPTX, mfPPTY, fZoom, fZoom, mpOutDev);
+        aCxt.setEditSizeCache(pEditSizeCache);
         ScFlatBoolRowSegments::RangeData aData;
         ScFlatBoolRowSegments::RangeIterator aRangeItr(rTabRanges.maRanges);
         for (bool bFound = aRangeItr.getFirst(aData); bFound; bFound = aRangeItr.getNext(aData))
@@ -1720,6 +1722,7 @@ void ScDocRowHeightUpdater::updateAll(const bool bOnlyUsedRows)
 
     ScProgress aProgress(mrDoc.GetDocumentShell(), ScResId(STR_PROGRESS_HEIGHTING), nCellCount, true);
 
+    auto pEditSizeCache = std::make_shared<sc::RowHeightEditSizeCache>();
     double fZoom(1.0);
     sal_uInt64 nProgressStart = 0;
     for (SCTAB nTab = 0; nTab < mrDoc.GetTableCount(); ++nTab)
@@ -1728,6 +1731,7 @@ void ScDocRowHeightUpdater::updateAll(const bool bOnlyUsedRows)
             continue;
 
         sc::RowHeightContext aCxt(mrDoc.MaxRow(), mfPPTX, mfPPTY, fZoom, fZoom, mpOutDev);
+        aCxt.setEditSizeCache(pEditSizeCache);
         SCCOL nEndCol = 0;
         SCROW nEndRow = mrDoc.MaxRow();
         if (!bOnlyUsedRows || mrDoc.GetPrintArea(nTab, nEndCol, nEndRow))

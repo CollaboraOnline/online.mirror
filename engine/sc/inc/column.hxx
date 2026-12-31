@@ -60,6 +60,7 @@ class DocumentStreamAccess;
 class CellValues;
 class TableValues;
 class RowHeightContext;
+class RowHeightEditSizeCache;
 class CompileFormulaContext;
 struct SetFormulaDirtyContext;
 class ColumnIterator;
@@ -582,7 +583,7 @@ public:
         SCROW nRow, OutputDevice* pDev, double nPPTX, double nPPTY,
         double fZoomX, double fZoomY,
         bool bWidth, const ScNeededSizeOptions& rOptions, const ScPatternAttr** pPatternChange,
-        bool bInPrintTwips = false ) const;
+        bool bInPrintTwips = false, sc::RowHeightEditSizeCache* pSizeCache = nullptr ) const;
 
     sal_uInt16 GetOptimalColWidth(
         OutputDevice* pDev, double nPPTX, double nPPTY,

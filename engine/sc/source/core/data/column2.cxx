@@ -70,6 +70,7 @@
 #include <limits>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <utility>
 
 // factor from font size to optimal cell height (text width)
@@ -89,7 +90,8 @@ tools::Long ScColumn::GetNeededSize(
     SCROW nRow, OutputDevice* pDev, double nPPTX, double nPPTY,
     double fZoomX, double fZoomY,
     bool bWidth, const ScNeededSizeOptions& rOptions,
-    const ScPatternAttr** ppPatternChange, bool bInPrintTwips ) const
+    const ScPatternAttr** ppPatternChange, bool bInPrintTwips,
+    sc::RowHeightEditSizeCache* pSizeCache ) const
 {
     // If bInPrintTwips is set, the size calculated should be in print twips,
     // else it should be in pixels.
@@ -286,6 +288,70 @@ tools::Long ScColumn::GetNeededSize(
 
     SvtScriptType nScript = rDocument.GetScriptType(nCol, nRow, nTab);
     if (nScript == SvtScriptType::NONE) nScript = ScGlobal::GetDefaultScriptType();
+
+    std::optional<sc::RowHeightEditSizeCache::Key> aCacheKey;
+    {
+        bool bCondPass = pSizeCache && !bWidth && aCell.getType() == CELLTYPE_EDIT && !bBreak
+            && eOrient == SvxCellOrientation::Standard && !nRotate && !bAsianVertical && !pCondSet
+            && !rDocument.GetTableFormatSet(nCol, nRow, nTab)
+            && !rDocument.GetPreviewCellStyle(nCol, nRow, nTab)
+            && !rDocument.GetPreviewFont(nCol, nRow, nTab);
+        if (bCondPass)
+        {
+            const EditTextObject& rEdit = *aCell.getEditText();
+            bool bSimple = !rEdit.HasField();
+            sc::RowHeightEditSizeCache::Key aKey;
+            const sal_Int32 nParaCount = rEdit.GetParagraphCount();
+            if (bSimple)
+            {
+                aKey.maParagraphs.reserve(nParaCount);
+                aKey.maParagraphAttribs.reserve(nParaCount);
+                std::vector<EECharAttrib> aAttrs;
+                for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
+                {
+                    aKey.maParagraphAttribs.push_back(rEdit.GetParaAttribs(nPara));
+                    aAttrs.clear();
+                    rEdit.GetCharAttribs(nPara, aAttrs);
+                    if (!aAttrs.empty())
+                    {
+                        bSimple = false;
+                        break;
+                    }
+                    OUString aStyle;
+                    SfxStyleFamily eFamily;
+                    rEdit.GetStyleSheet(nPara, aStyle, eFamily);
+                    if (!aStyle.isEmpty())
+                    {
+                        bSimple = false;
+                        break;
+                    }
+                    if (rEdit.GetNumberingDepth(nPara) >= 0
+                        || rEdit.GetNumberingStartValue(nPara) >= 0
+                        || rEdit.IsNumberingRestart(nPara))
+                    {
+                        bSimple = false;
+                        break;
+                    }
+                    aKey.maParagraphs.push_back(rEdit.GetText(nPara));
+                }
+            }
+            if (bSimple)
+            {
+                aKey.mnPatternKey = pPattern->GetPAKey();
+                aKey.mfPPTX = nPPTX;
+                aKey.mfPPTY = nPPTY;
+                aKey.mfZoomX = fZoomX;
+                aKey.mfZoomY = fZoomY;
+                aKey.mnScript = static_cast<sal_uInt16>(nScript);
+                aKey.mbInPrintTwips = bInPrintTwips;
+                aKey.mbTotalSize = rOptions.bTotalSize;
+                tools::Long nCached = 0;
+                if (pSizeCache->lookup(aKey, nCached))
+                    return nCached;
+                aCacheKey.emplace(std::move(aKey));
+            }
+        }
+    }
 
     //  also call SetFont for edit cells, because bGetFont may be set only once
     //  bGetFont is set also if script type changes
@@ -618,6 +684,9 @@ tools::Long ScColumn::GetNeededSize(
         pDev->SetMapMode( aOld );
         pDev->SetFont( aOldFont );
     }
+
+    if (aCacheKey)
+        pSizeCache->insert(std::move(*aCacheKey), nValue);
 
     if (bWidth)
     {
@@ -1092,7 +1161,8 @@ void ScColumn::GetOptimalHeight(
                                 std::min(
                                     GetNeededSize( nRow, rCxt.getOutputDevice(), rCxt.getPPTX(), rCxt.getPPTY(),
                                                    rCxt.getZoomX(), rCxt.getZoomY(), false, aOptions,
-                                                   &pPattern) / rCxt.getPPTY(),
+                                                   &pPattern, false, rCxt.getEditSizeCache())
+                                        / rCxt.getPPTY(),
                                     double(std::numeric_limits<sal_uInt16>::max())));
                             if (nHeight > rHeights.GetValue(nRow))
                                 rHeights.SetValue(nRow, nRow, nHeight);

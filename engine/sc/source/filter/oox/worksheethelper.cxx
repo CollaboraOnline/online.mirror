@@ -1693,12 +1693,9 @@ void WorksheetHelper::putRichString( const ScAddress& rAddress, RichString& rStr
 {
     ScEditEngineDefaulter& rEE = getEditEngine();
 
-    rEE.SetSingleLine(bSingleLine);
-
     // The cell will own the text object instance returned from convert().
-    getDocImport().setEditCell(rAddress, std::make_unique<EditTextObject>(rString.convert(rEE, pFirstPortionFont)));
-
-    rEE.SetSingleLine(false);
+    getDocImport().setEditCell(
+        rAddress, std::make_unique<EditTextObject>(rString.convert(rEE, pFirstPortionFont, bSingleLine)));
 }
 
 void WorksheetHelper::putFormulaTokens( const ScAddress& rAddress, const ApiTokenSequence& rTokens )

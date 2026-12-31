@@ -244,7 +244,8 @@ public:
         @param rxText  The XText interface of the target object.
      */
     void                convert( const cpo::uno::Reference< css::text::XText >& rxText );
-    EditTextObject      convert( ScEditEngineDefaulter& rEE, const oox::xls::Font* pFont );
+    EditTextObject      convert( ScEditEngineDefaulter& rEE, const oox::xls::Font* pFont,
+                                 bool bSingleLine );
 
     RichStringPortion& getPortion(sal_Int32 nPortionIdx) { return maTextPortions[nPortionIdx]; }
 

@@ -405,7 +405,8 @@ OUString RichString::getStringContent() const
     return sString.makeStringAndClear();
 }
 
-EditTextObject RichString::convert( ScEditEngineDefaulter& rEE, const oox::xls::Font* pFirstPortionFont )
+EditTextObject RichString::convert( ScEditEngineDefaulter& rEE, const oox::xls::Font* pFirstPortionFont,
+                                    bool bSingleLine )
 {
     ESelection aSelection;
 
@@ -414,6 +415,7 @@ EditTextObject RichString::convert( ScEditEngineDefaulter& rEE, const oox::xls::
     // fdo#84370 - diving into editeng is not thread safe.
     SolarMutexGuard aGuard;
 
+    rEE.SetSingleLine(bSingleLine);
     rEE.SetTextCurrentDefaults(sString);
 
     for( auto& rTextPortion : maTextPortions )
@@ -422,7 +424,9 @@ EditTextObject RichString::convert( ScEditEngineDefaulter& rEE, const oox::xls::
         pFirstPortionFont = nullptr;
     }
 
-    return rEE.CreateTextObject();
+    EditTextObject aTextObject(rEE.CreateTextObject());
+    rEE.SetSingleLine(false);
+    return aTextObject;
 }
 
 // private --------------------------------------------------------------------
