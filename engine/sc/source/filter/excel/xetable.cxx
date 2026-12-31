@@ -2660,6 +2660,11 @@ void XclExpRowBuffer::AppendCell( sal_uInt32 nXclRow, XclExpCell xCell, bool bIs
     GetOrCreateRow( nXclRow, false ).AppendCell( std::move( xCell ), bIsMergedBase );
 }
 
+void XclExpRowBuffer::ReserveCells(sal_uInt32 nXclRow, size_t nCount)
+{
+    GetOrCreateRow(nXclRow, false).ReserveCells(nCount);
+}
+
 void XclExpRowBuffer::CreateEmptyRow( SCROW nScRow )
 {
     GetOrCreateRow( static_cast< sal_uInt32 >( nScRow ), true );
@@ -3045,6 +3050,20 @@ bool lcl_RowWritesNoCell( const std::vector< XclExpUsedArea >& rRowAreas,
     return true;
 }
 
+size_t lcl_CountRowCells(const std::vector<XclExpUsedArea>& rRowAreas)
+{
+    size_t nCount = 0;
+    bool bPrevBlank = false;
+    for (const XclExpUsedArea& rArea : rRowAreas)
+    {
+        const bool bBlank = rArea.aScCell.isEmpty();
+        if (!bBlank || !bPrevBlank) // adjacent blank cells are merged
+            ++nCount;
+        bPrevBlank = bBlank;
+    }
+    return nCount;
+}
+
 /** The pictures that sit in the cells of one sheet, by row and then by column. */
 typedef std::map< SCCOL, Graphic > XclExpInCellImageRow;
 typedef std::map< SCROW, XclExpInCellImageRow > XclExpInCellImages;
@@ -3256,6 +3275,7 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
             nPendingEmptyScRow = -1;
         }
 
+        maRowBfr.ReserveCells(nScRow, lcl_CountRowCells(aRowAreas));
         for( size_t nArea = 0; nArea < aRowAreas.size(); ++nArea )
         {
             if( GetOutput() == EXC_OUTPUT_XML_2007 )

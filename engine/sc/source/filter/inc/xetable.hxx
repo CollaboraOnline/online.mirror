@@ -912,6 +912,7 @@ public:
 
     /** Appends the passed cell object to this row. */
     void                AppendCell( XclExpCell xCell, bool bIsMergedBase );
+    void ReserveCells(size_t nCount) { maCells.reserve(nCount); }
 
     /** Converts complex cell XF identifiers into Excel XF indexes, removes
         unused blank cells and calculates default row formatting. Inline cells
@@ -981,6 +982,7 @@ public:
 
     /** Appends the passed cell object to the specified row. */
     void                AppendCell( sal_uInt32 nXclRow, XclExpCell xCell, bool bIsMergedBase );
+    void ReserveCells(sal_uInt32 nXclRow, size_t nCount);
     /** Forces insertion of all ROW records before the passed row. */
     void                CreateRows( SCROW nFirstFreeScRow );
     /** Records that the passed row exists and holds no cell. A ROW record is inserted only
