@@ -8,11 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 13:31+0100\n"
-"PO-Revision-Date: 2026-12-27 11:51+0000\n"
-"Last-Translator: tigran54 <tigran54@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-30 06:14+0000\n"
+"Last-Translator: Tigran Zargaryan "
+"<tigranflib@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Armenian <https://hosted.weblate.org/projects/collabora-"
 "online/collabora-ui/hy/>\n"
-"Language: \n"
+"Language: hy\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -975,10 +976,13 @@ msgid ""
 "dictionary, or import a dictionary file (.dic) or a text file with one word "
 "on each line, then edit its words."
 msgstr ""
+"Այս բառարաններում առկա բառերն ընդունվում են ուղղագրության ստուգիչի կողմից։ "
+"Ստեղծե՛ք բառարան կամ ներմուծե՛ք բառարանի նիշք (.dic) կամ տեքստային նիշք "
+"(որում յուրաքանչյուր տողում մեկ բառ է գրված), այնուհետև խմբագրե՛ք դրա բառերը։"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1798
 msgid "Import Dictionary"
-msgstr ""
+msgstr "Ներմուծեք բառարան"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1805
 msgid "Document themes"
@@ -1054,7 +1058,7 @@ msgstr "Վերբեռնել ամպային մատակարարներ"
 #: admin/src/integrator/AdminIntegratorSettings.ts:1897
 #: admin/src/integrator/WordBook.ts:554
 msgid "New Dictionary"
-msgstr ""
+msgstr "Նոր բառարան"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1971
 msgid "Settings are only available to signed-in users."
@@ -1065,9 +1069,8 @@ msgid "Something went wrong. Please try to refresh the page."
 msgstr "Ինչ-որ բան սխալ է գնացել։ Խնդրում ենք փորձել թարմացնել էջը։"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2187
-#, fuzzy
 msgid "Something went wrong while opening the dictionary. Please try again."
-msgstr "Նիշքը վերբեռնելիս ինչ-որ սխալ է տեղի ունեցել։ Խնդրում ենք կրկին փորձել։"
+msgstr "Բառարանը բացելիս ինչ-որ բան սխալ ընթացավ։ Խնդրում ենք փորձել կրկին։"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2201
 #: admin/src/integrator/AdminIntegratorSettings.ts:6076
@@ -1144,13 +1147,15 @@ msgstr "Նիշքը վերբեռնելիս ինչ-որ սխալ է տեղի ու�
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3303
 msgid "Built-in dictionaries"
-msgstr ""
+msgstr "Ներկառուցված բառարաններ"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3308
 msgid ""
 "Choose which of the dictionaries that come with the application check the "
 "spelling."
 msgstr ""
+"Ընտրեք, թե հավելվածի հետ տրամադրվող բառարաններից որոնք են ստուգելու "
+"ուղղագրությունը։"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3335
 #: src/control/Control.NotebookbarCalc.js:101
@@ -1734,7 +1739,7 @@ msgstr "Բացառության բառերն ընդգծվում են ուղղագ
 
 #: admin/src/integrator/WordBook.ts:136
 msgid "Loading Dictionary..."
-msgstr ""
+msgstr "Բառարանը բեռնվում է..."
 
 #: admin/src/integrator/WordBook.ts:356
 msgid "Type to add a word"
@@ -1748,41 +1753,44 @@ msgstr "Ավելացնել"
 
 #: admin/src/integrator/WordBook.ts:428
 msgid "Something went wrong while reading the file."
-msgstr ""
+msgstr "Նիշքը կարդալիս ինչ-որ բան սխալ ընթացավ։"
 
 #: admin/src/integrator/WordBook.ts:433
 msgid "Words added: %1"
-msgstr ""
+msgstr "Ավելացված բառեր: %1"
 
 #: admin/src/integrator/WordBook.ts:441
 msgid "Import Words..."
-msgstr ""
+msgstr "Ներմուծեք բառեր..."
 
 #: admin/src/integrator/WordBook.ts:540
 msgid "Something went wrong while importing the dictionary."
-msgstr ""
+msgstr "Բառարանը ներմուծելիս ինչ-որ բան սխալ ընթացավ։"
 
 #: admin/src/integrator/WordBook.ts:551 admin/src/integrator/WordBook.ts:552
 msgid "Dictionary name"
-msgstr ""
+msgstr "Բառարանի անուն"
 
 #: admin/src/integrator/WordBook.ts:558
 msgid "Create"
-msgstr ""
+msgstr "Ստեղծել"
 
 #: admin/src/integrator/WordBook.ts:569
 msgid ""
 "A dictionary name cannot be empty, and cannot contain any of these "
 "characters: < > : \" / \\ | ? *"
 msgstr ""
+"Բառարանի անվանումը չի կարող դատարկ լինել և չի կարող պարունակել հետևյալ "
+"նշաններից որևէ մեկը < > : \" / \\ | ? *"
 
 #: admin/src/integrator/WordBook.ts:615
 msgid "A dictionary named \"%1\" already exists. Do you want to replace it?"
 msgstr ""
+"\"%1\" անունով բառարանն արդեն գոյություն ունի։ Ցանկանո՞ւմ եք փոխարինել այն։"
 
 #: admin/src/integrator/WordBook.ts:618
 msgid "Replace Dictionary"
-msgstr ""
+msgstr "Փոխարինել բառարանը"
 
 #: admin/src/integrator/WordBook.ts:622
 #: src/control/backstage/MyTemplatesView.tsx:402
@@ -1795,13 +1803,15 @@ msgstr "Փոխարինել"
 
 #: admin/src/integrator/WordBook.ts:709
 msgid "This file is not text in UTF-8 encoding."
-msgstr ""
+msgstr "Այս նիշքը UTF-8 կոդավորմամբ տեքստ չէ։"
 
 #: admin/src/integrator/WordBook.ts:713
 msgid ""
 "This .dic file is not a user dictionary. Import a user dictionary or a text "
 "file with one word on each line."
 msgstr ""
+"Այս .dic նիշքը օգտատիրոջ բառարան չէ։ Ներմուծեք օգտատիրոջ բառարան կամ "
+"տեքստային նիշք, որում յուրաքանչյուր տողի վրա մեկ բառ է գրված։"
 
 #: admin/src/integrator/Xcu.ts:354 admin/src/integrator/Xcu.ts:366
 msgid "Something went wrong while loading Document settings."
@@ -4832,7 +4842,7 @@ msgstr ""
 
 #: src/control/onboarding/OnboardingSteps.ts:127
 msgid "The state of the document and the zoom level are along the bottom."
-msgstr ""
+msgstr "Փաստաթղթի վիճակը և խոշորացման աստիճանը գտնվում են ներքևի մասում։"
 
 #: src/control/onboarding/OnboardingSteps.ts:134
 msgid "You are ready to work"
@@ -5882,7 +5892,7 @@ msgstr "Զետեղեք ամսաթիվ"
 #: src/control/Control.Menubar.ts:874 src/control/Control.Menubar.ts:1199
 #: src/control/jsdialog/Control.ContextMenu.ts:652
 msgid "Edit Dictionaries..."
-msgstr ""
+msgstr "Խմբագրել բառարանները..."
 
 #: src/control/Control.Menubar.ts:467 src/control/Control.Menubar.ts:1269
 #: src/control/Control.NotebookbarWriter.js:638
@@ -6510,9 +6520,8 @@ msgid "Footnote/Endnote"
 msgstr "Տողատակ/Էջատակ"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:130
-#, fuzzy
 msgid "Reference"
-msgstr "Հղումներ"
+msgstr "Մեջբերում"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:282
 #: src/control/Control.NotebookbarDraw.js:1714
@@ -7054,7 +7063,7 @@ msgstr "Ուղղագրության ինքնաշխատ ստուգում"
 #: src/control/Control.NotebookbarCalc.js:2789
 #: src/control/Control.NotebookbarImpress.js:2285
 msgid "Edit Dictionaries"
-msgstr ""
+msgstr "Խմբագրել բառարանները"
 
 #: src/control/Control.NotebookbarCalc.js:2807
 #: src/control/Control.NotebookbarImpress.js:2301
