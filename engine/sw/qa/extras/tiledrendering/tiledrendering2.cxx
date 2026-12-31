@@ -4051,6 +4051,107 @@ CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yShapeSelectionDelete)
     }
 }
 
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yShapeTextEditingEnd)
+{
+    // Given a shape anchored as a character, holding a few paragraphs, whose text is edited after
+    // Shift+F4 from the start of the text and Enter:
+    SwXTextDocument* pXTextDocument = createDoc("a11y-shape-text.fodt");
+    SwTestViewCallback aView;
+    SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
+    pWrtShell->GetSfxViewShell()->SetKitAccessibilityState(true);
+    Scheduler::ProcessEventsToIdle();
+    dispatchCommand(mxComponent, u".uno:JumpToNextFrame"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT_EQUAL(std::string("Box"), aView.m_aA11ySelection.get<std::string>("name", ""));
+    auto startEditing = [pXTextDocument, pWrtShell]() {
+        // the shape's text has the focus only while the window has it, lost on idle here
+        pWrtShell->GetWin()->GrabFocus();
+        pXTextDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, KEY_RETURN);
+        pXTextDocument->postKeyEvent(COKitKeyEventType::UP, 0, KEY_RETURN);
+        Scheduler::ProcessEventsToIdle();
+        CPPUNIT_ASSERT(pWrtShell->GetDrawView()->IsTextEdit());
+    };
+    startEditing();
+    CPPUNIT_ASSERT_EQUAL(std::string("1"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("enabled", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Plums."),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT(!aView.m_aA11yFocusedParagraph.get_child("before").empty());
+    const int nReports = aView.m_nA11ySelectionCallbackCount;
+
+    // When the editing ends by the steps of Escape, whose key event does not end it here:
+    pWrtShell->EndTextEdit();
+    pWrtShell->GetView().ExitDraw();
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(!pWrtShell->GetDrawView()->IsTextEdit());
+    CPPUNIT_ASSERT_EQUAL(size_t(1), pWrtShell->GetSelectedObjCount());
+
+    // Then that is reported, with an empty paragraph and the shape still selected:
+    // Without the fix, nothing was reported.
+    CPPUNIT_ASSERT_EQUAL(std::string("0"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("enabled", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string(), aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT(!aView.m_aA11yFocusedParagraph.get_child_optional("before"));
+    CPPUNIT_ASSERT_EQUAL(nReports + 1, aView.m_nA11ySelectionCallbackCount);
+    CPPUNIT_ASSERT_EQUAL(std::string("add"), aView.m_aA11ySelection.get<std::string>("action", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Box"), aView.m_aA11ySelection.get<std::string>("name", ""));
+
+    // And when the editing starts again, that is reported again, with the shape's name:
+    startEditing();
+    CPPUNIT_ASSERT_EQUAL(std::string("1"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("enabled", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Box"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("selection", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Plums."),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+}
+
+CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yShapeTextEditingAnchoredToParagraph)
+{
+    // Given a shape anchored to a paragraph, holding two paragraphs, selected from the keyboard
+    // (Shift+F4 from the end of the paragraph before):
+    SwXTextDocument* pXTextDocument = createDoc("a11y-shape-text.fodt");
+    SwTestViewCallback aView;
+    SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
+    pWrtShell->GetSfxViewShell()->SetKitAccessibilityState(true);
+    pWrtShell->EndPara();
+    Scheduler::ProcessEventsToIdle();
+    const int nReports = aView.m_nA11ySelectionCallbackCount;
+    dispatchCommand(mxComponent, u".uno:JumpToNextFrame"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+    // the shape attached on its selection gives no report of its own
+    CPPUNIT_ASSERT_EQUAL(nReports + 1, aView.m_nA11ySelectionCallbackCount);
+    CPPUNIT_ASSERT_EQUAL(std::string("Card"), aView.m_aA11ySelection.get<std::string>("name", ""));
+
+    // When the editing of its text starts (Enter):
+    // the shape's text has the focus only while the window has it, lost on idle here
+    pWrtShell->GetWin()->GrabFocus();
+    pXTextDocument->postKeyEvent(COKitKeyEventType::DOWN, 0, KEY_RETURN);
+    pXTextDocument->postKeyEvent(COKitKeyEventType::UP, 0, KEY_RETURN);
+    Scheduler::ProcessEventsToIdle();
+    CPPUNIT_ASSERT(pWrtShell->GetDrawView()->IsTextEdit());
+
+    // Then that is reported, with the paragraph of the caret at the end of the text:
+    // Without the fix, nothing was reported, as the shape was not attached.
+    CPPUNIT_ASSERT_EQUAL(std::string("1"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("enabled", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Limes."),
+                         aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+
+    // And when the editing ends by the steps of Escape:
+    pWrtShell->EndTextEdit();
+    pWrtShell->GetView().ExitDraw();
+    Scheduler::ProcessEventsToIdle();
+
+    // Then that is reported too, with the shape still selected:
+    CPPUNIT_ASSERT_EQUAL(std::string("0"),
+                         aView.m_aA11yEditingInSelection.get<std::string>("enabled", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string(), aView.m_aA11yFocusedParagraph.get<std::string>("content"));
+    CPPUNIT_ASSERT_EQUAL(nReports + 2, aView.m_nA11ySelectionCallbackCount);
+    CPPUNIT_ASSERT_EQUAL(std::string("add"), aView.m_aA11ySelection.get<std::string>("action", ""));
+    CPPUNIT_ASSERT_EQUAL(std::string("Card"), aView.m_aA11ySelection.get<std::string>("name", ""));
+}
+
 CPPUNIT_TEST_FIXTURE(SwTiledRenderingTest, testA11yTextFrameSelection)
 {
     // Given a text frame anchored to a paragraph, and the cursor at the end of the paragraph

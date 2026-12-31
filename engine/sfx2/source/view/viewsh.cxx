@@ -3657,6 +3657,17 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                     if (!xAccText.is())
                         return;
 
+                    // Writer gives no selection event when the editing of a shape's text ends
+                    if (nOldState == AccessibleStateType::ACTIVE && m_bIsEditingInSelection
+                        && isText(m_nDocumentType)
+                        && hasToBeActiveForEditing(getParentRole(xContext), m_nDocumentType))
+                    {
+                        const uno::Reference<XAccessible> xShape = xContext->getAccessibleParent();
+                        m_xSelectedObject = xShape; // for the next start of editing
+                        onShapeSelectionChanged(xShape, u"add"_ustr);
+                        return;
+                    }
+
                     switch (nState)
                     {
                         case AccessibleStateType::ACTIVE:
@@ -3936,6 +3947,13 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                     m_xSelectedObject = xSelectedObject;
                 SAL_INFO("kit.a11y", "KitDocumentFocusListener::notifyEvent: SELECTION_CHANGED: "
                                          "m_xSelectedObject.is(): " << m_xSelectedObject.is());
+                // a shape under the document view, as one anchored to a paragraph, may be
+                // unattached, while its text reports the editing; its selection is given below
+                if (aEvent.EventId == AccessibleEventId::SELECTION_CHANGED_ADD
+                    && !isAttached(xSelectedObject))
+                    attachRecursive(xSelectedObject, xContext,
+                                    xContext->getAccessibleStateSet()
+                                        & ~AccessibleStateType::SELECTED);
 
                 OUString sAction = selectionEventTypeToString(aEvent.EventId);
                 sal_Int16 nRole = xContext->getAccessibleRole();
@@ -3990,8 +4008,8 @@ void KitDocumentFocusListener::notifyEvent(const accessibility::AccessibleEventO
                 uno::Reference< accessibility::XAccessible > xChild;
                 if( (aEvent.OldValue >>= xChild) && xChild.is() )
                 {
-                    // a selected shape under the document view is not attached, so detaching it
-                    // reports nothing
+                    // a selected shape under the document view is not always attached, and
+                    // detaching it then reports no deletion
                     if (xChild == m_xSelectedObject && !isAttached(xChild))
                     {
                         m_xSelectedObject.clear();

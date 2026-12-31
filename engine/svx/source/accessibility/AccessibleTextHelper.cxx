@@ -50,6 +50,7 @@
 #include <editeng/unoedprx.hxx>
 #include <editeng/AccessibleParaManager.hxx>
 #include <editeng/AccessibleEditableTextPara.hxx>
+#include <svx/AccessibleShape.hxx>
 #include <svx/svdmodel.hxx>
 #include <svx/svdpntv.hxx>
 #include <cell.hxx>
@@ -1313,11 +1314,13 @@ void AccessibleTextHelper_Impl::Notify( SfxBroadcaster& /*rBC*/, const SfxHint& 
         if (rHint.GetId() == SfxHintId::ThisIsAnSdrHint)
         {
             const SdrHint* pSdrHint = static_cast< const SdrHint* >( &rHint );
-            // process drawing layer events right away, if not
-            // within an open EE notification frame. Otherwise,
-            // event processing would be delayed until next EE
-            // notification sequence.
             maEventQueue.Append( *pSdrHint );
+            // no edit engine notification follows the end of editing; processing it focuses the
+            // shape, while a table cell's or an input line's editing also ends on a move to
+            // another cell, and nothing takes that focus back from the table or the input line
+            if (pSdrHint->GetKind() == SdrHintKind::EndEdit
+                && dynamic_cast<AccessibleShape*>(mpFrontEnd.get()) && IsActive())
+                ProcessQueue();
         }
         else if (rHint.GetId() == SfxHintId::SvxViewChanged)
         {
