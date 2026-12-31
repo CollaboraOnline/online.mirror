@@ -2974,6 +2974,8 @@ void SwTextNode::EraseText(const SwContentIndex &rIdx, const sal_Int32 nCount,
         m_Text = m_Text.replaceAt(nStartIdx, nCnt, u"");
     }
 
+    std::vector<SwTextAttr*> aDeletedAttrs;
+
     // GCAttr(); don't remove all empty ones, just the ones that are in the
     // range but not at the end of the range.
 
@@ -2999,7 +3001,7 @@ void SwTextNode::EraseText(const SwContentIndex &rIdx, const sal_Int32 nCount,
             if (isTXTATR(nWhich) && (nHintStart < nEndIdx))
             {
                 m_pSwpHints->DeleteAtPos(i);
-                DestroyAttr( pHt );
+                aDeletedAttrs.push_back( pHt );
                 --i;
             }
             continue;
@@ -3030,7 +3032,7 @@ void SwTextNode::EraseText(const SwContentIndex &rIdx, const sal_Int32 nCount,
            )
         {
             m_pSwpHints->DeleteAtPos(i);
-            DestroyAttr( pHt );
+            aDeletedAttrs.push_back( pHt );
             --i;
         }
     }
@@ -3040,6 +3042,10 @@ void SwTextNode::EraseText(const SwContentIndex &rIdx, const sal_Int32 nCount,
     TryDeleteSwpHints();
 
     Update(rIdx, nCnt, UpdateMode::Negative);
+
+    // Destroying a footnote deletes its content, which needs valid positions in this paragraph.
+    for (SwTextAttr* pAttr : aDeletedAttrs)
+        DestroyAttr(pAttr);
 
     if(1 == nCnt)
     {
