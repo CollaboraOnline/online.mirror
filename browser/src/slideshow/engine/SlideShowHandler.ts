@@ -1134,11 +1134,7 @@ class SlideShowHandler {
 			// The activities read the clock, so one update per animation frame shows each
 			// frame where the effect is by then, and leaves the main thread free in between.
 			this.bIsIdle = false;
-			this.nNextUpdateFrame = app.timerRegistry.requestAnimationFrame(
-				'slideshowupdate',
-				this.updateHandler,
-				renderer ? renderer.canvasWindow : window,
-			);
+			this.requestUpdateFrame();
 		} else if (bTimerEventsLeft) {
 			let nNextTimeout = this.aTimerEventQueue.nextTimeout();
 			if (nNextTimeout < SlideShowHandler.MINIMUM_TIMEOUT)
@@ -1158,6 +1154,24 @@ class SlideShowHandler {
 
 		// The frame that the activities asked for shows the state they have just set.
 		if (renderer) renderer.renderPendingFrame();
+	}
+
+	/// Ask for the pending frames again, after a window of the slideshow was hidden or shown.
+	moveFrameRequests() {
+		if (this.nNextUpdateFrame !== null) {
+			app.timerRegistry.cancelAnimationFrame(this.nNextUpdateFrame);
+			this.requestUpdateFrame();
+		}
+		this.slideRenderer?.moveFrameRequest();
+	}
+
+	private requestUpdateFrame() {
+		const renderer = this.slideRenderer;
+		this.nNextUpdateFrame = app.timerRegistry.requestAnimationFrame(
+			'slideshowupdate',
+			this.updateHandler,
+			renderer ? renderer.frameWindow : window,
+		);
 	}
 
 	private cancelNextUpdate() {

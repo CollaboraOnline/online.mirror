@@ -354,6 +354,14 @@ class PresenterConsole {
 		);
 		this._boundOnKeyDown = this._onKeyDown.bind(this);
 		this._proxyPresenter.addEventListener('keydown', this._boundOnKeyDown);
+		this._boundOnVisibilityChange = () => {
+			const handler = this._presenter._slideShowHandler;
+			if (handler) handler.moveFrameRequests();
+		};
+		// The document of the canvas turns hidden after the main one, so its own event is the one to use.
+		this._canvasDocument = this._presenter._slideRenderer.canvasWindow.document;
+		for (const doc of [this._canvasDocument, this._proxyPresenter.document])
+			doc.addEventListener('visibilitychange', this._boundOnVisibilityChange);
 
 		// Declare some basic elements that we will use often in next function calls
 		this._prevButton = this._proxyPresenter.document.querySelector('#prev');
@@ -1536,6 +1544,11 @@ class PresenterConsole {
 
 		this._proxyPresenter.removeEventListener('resize', this._boundOnResize);
 		this._proxyPresenter.removeEventListener('keydown', this._boundOnKeyDown);
+		this._canvasDocument.removeEventListener(
+			'visibilitychange',
+			this._boundOnVisibilityChange,
+		);
+		delete this._canvasDocument;
 		this._proxyPresenter.clearInterval(this._timer);
 		if (this._tooltip) this._tooltip.disable();
 		this._proxyPresenter.close();

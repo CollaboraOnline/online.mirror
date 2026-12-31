@@ -19,6 +19,7 @@ abstract class SlideRenderer {
 	protected _canvas: HTMLCanvasElement;
 	protected _renderedSlideIndex: number = undefined;
 	protected _requestAnimationFrameId: number = null;
+	private _requestedFrameWindow: Window = null;
 	private readonly renderFrameHandler = this.renderFrame.bind(this);
 	private _activeLayers: Set<string> = new Set();
 	// Grows each time an animation starts, also one that ends at once.
@@ -38,20 +39,39 @@ abstract class SlideRenderer {
 		return this._canvas?.ownerDocument?.defaultView || window;
 	}
 
+	/// The window whose animation frames drive the slideshow. A hidden canvas window gets none,
+	/// so the presenter console's window takes over while that one is on screen.
+	public get frameWindow(): Window {
+		const canvasWindow = this.canvasWindow;
+		if (!canvasWindow.document.hidden) return canvasWindow;
+		const consoleWindow: Window | undefined =
+			app.map.presenterConsole?._proxyPresenter;
+		return consoleWindow && !consoleWindow.document.hidden ?
+				consoleWindow
+			:	canvasWindow;
+	}
+
 	/// Draw the slide on the next animation frame. At most one frame is
 	/// pending, so the slide is drawn once per frame.
 	public requestRender(): void {
 		if (this._paused || this._requestAnimationFrameId !== null) return;
-		this._requestAnimationFrameId = this.canvasWindow.requestAnimationFrame(
-			this.renderFrameHandler,
-		);
+		this._requestedFrameWindow = this.frameWindow;
+		this._requestAnimationFrameId =
+			this._requestedFrameWindow.requestAnimationFrame(this.renderFrameHandler);
 	}
 
 	/// Draw the pending frame now, when there is one.
 	public renderPendingFrame(): void {
 		if (this._requestAnimationFrameId === null) return;
-		this.canvasWindow.cancelAnimationFrame(this._requestAnimationFrameId);
+		this.cancelPendingFrame();
 		this.renderFrame();
+	}
+
+	/// Ask for the pending frame again, from the window that drives the slideshow now.
+	public moveFrameRequest(): void {
+		if (this._requestAnimationFrameId === null) return;
+		this.cancelPendingFrame();
+		this.requestRender();
 	}
 
 	/// Stop drawing while a slide transition draws into the canvas. Drawing goes on when the
@@ -59,7 +79,13 @@ abstract class SlideRenderer {
 	public pauseRendering(): void {
 		this._paused = true;
 		if (this._requestAnimationFrameId === null) return;
-		this.canvasWindow.cancelAnimationFrame(this._requestAnimationFrameId);
+		this.cancelPendingFrame();
+	}
+
+	private cancelPendingFrame(): void {
+		this._requestedFrameWindow.cancelAnimationFrame(
+			this._requestAnimationFrameId,
+		);
 		this._requestAnimationFrameId = null;
 	}
 

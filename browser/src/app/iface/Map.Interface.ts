@@ -55,6 +55,10 @@ interface MapInterface extends Evented {
 		openContextMenuForFocusedTab(): void;
 	};
 
+	presenterConsole?: {
+		_proxyPresenter?: Window;
+	};
+
 	removeLayer(layer: any): void;
 	addLayer(layer: any): void;
 
