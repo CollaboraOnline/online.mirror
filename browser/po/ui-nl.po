@@ -8,12 +8,12 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 13:31+0100\n"
-"PO-Revision-Date: 2026-12-27 06:18+0000\n"
+"PO-Revision-Date: 2026-12-30 11:52+0000\n"
 "Last-Translator: Stephan Paternotte <stephan-"
 "p@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/nl/>\n"
-"Language: \n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -976,10 +976,14 @@ msgid ""
 "dictionary, or import a dictionary file (.dic) or a text file with one word "
 "on each line, then edit its words."
 msgstr ""
+"Woorden in deze woordenboeken worden geaccepteerd door de spellingcontrole. "
+"Maak een woordenboek aan of importeer een woordenboekbestand (.dic) of een "
+"tekstbestand met één woord op elke regel, en bewerk vervolgens de woorden "
+"ervan."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1798
 msgid "Import Dictionary"
-msgstr ""
+msgstr "Woordenboek importeren"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1805
 msgid "Document themes"
@@ -1056,7 +1060,7 @@ msgstr "Cloud-dienstverleners uploaden"
 #: admin/src/integrator/AdminIntegratorSettings.ts:1897
 #: admin/src/integrator/WordBook.ts:554
 msgid "New Dictionary"
-msgstr ""
+msgstr "Nieuw woordenboek"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1971
 msgid "Settings are only available to signed-in users."
@@ -1067,11 +1071,9 @@ msgid "Something went wrong. Please try to refresh the page."
 msgstr "Er ging iets mis. Probeer de pagina te vernieuwen."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2187
-#, fuzzy
 msgid "Something went wrong while opening the dictionary. Please try again."
 msgstr ""
-"Er is iets misgegaan tijdens het uploaden van het bestand. Probeer het "
-"opnieuw."
+"Er is iets misgegaan bij het openen van het woordenboek. Probeer het opnieuw."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2201
 #: admin/src/integrator/AdminIntegratorSettings.ts:6076
@@ -1152,13 +1154,15 @@ msgstr ""
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3303
 msgid "Built-in dictionaries"
-msgstr ""
+msgstr "Ingebouwde woordenboeken"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3308
 msgid ""
 "Choose which of the dictionaries that come with the application check the "
 "spelling."
 msgstr ""
+"Kies welke woordenboeken bij de spellingscontrole van de applicatie worden "
+"geleverd."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3335
 #: src/control/Control.NotebookbarCalc.js:101
@@ -1749,7 +1753,7 @@ msgstr ""
 
 #: admin/src/integrator/WordBook.ts:136
 msgid "Loading Dictionary..."
-msgstr ""
+msgstr "Woordenboek laden…"
 
 #: admin/src/integrator/WordBook.ts:356
 msgid "Type to add a word"
@@ -1763,41 +1767,44 @@ msgstr "Toevoegen"
 
 #: admin/src/integrator/WordBook.ts:428
 msgid "Something went wrong while reading the file."
-msgstr ""
+msgstr "Er is iets misgegaan tijdens het lezen van het bestand."
 
 #: admin/src/integrator/WordBook.ts:433
 msgid "Words added: %1"
-msgstr ""
+msgstr "Woorden toegevoegd: %1"
 
 #: admin/src/integrator/WordBook.ts:441
 msgid "Import Words..."
-msgstr ""
+msgstr "Woorden importeren…"
 
 #: admin/src/integrator/WordBook.ts:540
 msgid "Something went wrong while importing the dictionary."
-msgstr ""
+msgstr "Er is iets misgegaan bij het importeren van het woordenboek."
 
 #: admin/src/integrator/WordBook.ts:551 admin/src/integrator/WordBook.ts:552
 msgid "Dictionary name"
-msgstr ""
+msgstr "Naam van het woordenboek"
 
 #: admin/src/integrator/WordBook.ts:558
 msgid "Create"
-msgstr ""
+msgstr "Aanmaken"
 
 #: admin/src/integrator/WordBook.ts:569
 msgid ""
 "A dictionary name cannot be empty, and cannot contain any of these "
 "characters: < > : \" / \\ | ? *"
 msgstr ""
+"De naam van een woordenboek mag niet leeg zijn en mag geen van deze tekens "
+"bevatten: < > : \" / \\ | ? *"
 
 #: admin/src/integrator/WordBook.ts:615
 msgid "A dictionary named \"%1\" already exists. Do you want to replace it?"
 msgstr ""
+"Er bestaat al een woordenboek met de naam \"%1\". Wilt u deze vervangen?"
 
 #: admin/src/integrator/WordBook.ts:618
 msgid "Replace Dictionary"
-msgstr ""
+msgstr "Woordenboek vervangen"
 
 #: admin/src/integrator/WordBook.ts:622
 #: src/control/backstage/MyTemplatesView.tsx:402
@@ -1810,13 +1817,15 @@ msgstr "Vervangen"
 
 #: admin/src/integrator/WordBook.ts:709
 msgid "This file is not text in UTF-8 encoding."
-msgstr ""
+msgstr "Dit bestand bevat geen tekst in UTF-8-codering."
 
 #: admin/src/integrator/WordBook.ts:713
 msgid ""
 "This .dic file is not a user dictionary. Import a user dictionary or a text "
 "file with one word on each line."
 msgstr ""
+"Dit .dic-bestand is geen gebruikerswoordenboek. Importeer een "
+"gebruikerswoordenboek of een tekstbestand met één woord op elke regel."
 
 #: admin/src/integrator/Xcu.ts:354 admin/src/integrator/Xcu.ts:366
 msgid "Something went wrong while loading Document settings."
@@ -4875,7 +4884,7 @@ msgstr ""
 
 #: src/control/onboarding/OnboardingSteps.ts:127
 msgid "The state of the document and the zoom level are along the bottom."
-msgstr ""
+msgstr "De status van het document en het zoomniveau bevinden zich onderaan."
 
 #: src/control/onboarding/OnboardingSteps.ts:134
 msgid "You are ready to work"
@@ -5920,7 +5929,7 @@ msgstr "Datum invoegen"
 #: src/control/Control.Menubar.ts:874 src/control/Control.Menubar.ts:1199
 #: src/control/jsdialog/Control.ContextMenu.ts:652
 msgid "Edit Dictionaries..."
-msgstr ""
+msgstr "Woordenboeken bewerken…"
 
 #: src/control/Control.Menubar.ts:467 src/control/Control.Menubar.ts:1269
 #: src/control/Control.NotebookbarWriter.js:638
@@ -6547,9 +6556,8 @@ msgid "Footnote/Endnote"
 msgstr "Voetnoot/eindnoot"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:130
-#, fuzzy
 msgid "Reference"
-msgstr "Verwijzingen"
+msgstr "Verwijzinging"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:282
 #: src/control/Control.NotebookbarDraw.js:1714
@@ -7091,7 +7099,7 @@ msgstr "Automatische spellingcontrole"
 #: src/control/Control.NotebookbarCalc.js:2789
 #: src/control/Control.NotebookbarImpress.js:2285
 msgid "Edit Dictionaries"
-msgstr ""
+msgstr "Woordenboeken bewerken"
 
 #: src/control/Control.NotebookbarCalc.js:2807
 #: src/control/Control.NotebookbarImpress.js:2301
