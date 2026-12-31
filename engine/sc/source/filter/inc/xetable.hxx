@@ -318,8 +318,6 @@ private:
     XclAddress          maXclPos;       /// Address of the cell.
 };
 
-typedef rtl::Reference< XclExpCellBase > XclExpCellRef;
-
 // Single cell records ========================================================
 
 /** Base class for all cell records not supporting multiple contents. */
@@ -338,15 +336,15 @@ public:
     virtual void        Save( XclExpStream& rStrm ) override;
 
 protected:
-    explicit            XclExpSingleCellBase( sal_uInt16 nRecId, std::size_t nContSize,
+    explicit            XclExpSingleCellBase( sal_uInt16 nRecId, sal_uInt32 nContSize,
                             const XclAddress& rXclPos, sal_uInt32 nXFId );
 
     explicit            XclExpSingleCellBase( const XclExpRoot& rRoot,
-                            sal_uInt16 nRecId, std::size_t nContSize, const XclAddress& rXclPos,
+                            sal_uInt16 nRecId, sal_uInt32 nContSize, const XclAddress& rXclPos,
                             const ScPatternAttr* pPattern, sal_Int16 nScript, sal_uInt32 nForcedXFId );
 
-    void         SetContSize( std::size_t nContSize ) { mnContSize = nContSize; }
-    std::size_t  GetContSize() const { return mnContSize; }
+    void         SetContSize( sal_uInt32 nContSize ) { mnContSize = nContSize; }
+    sal_uInt32   GetContSize() const { return mnContSize; }
 
     void         SetXFId( sal_uInt32 nXFId ) { maXFId.mnXFId = nXFId; }
     sal_uInt32   GetXFId() const { return maXFId.mnXFId; }
@@ -359,39 +357,7 @@ private:
 
 private:
     XclExpXFId          maXFId;         /// The XF identifier of the cell formatting.
-    std::size_t         mnContSize;     /// The size of the cell contents.
-};
-
-/** Represents a NUMBER record that describes a cell with a double value. */
-class XclExpNumberCell : public XclExpSingleCellBase
-{
-public:
-    explicit            XclExpNumberCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
-                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
-                            double fValue );
-
-    virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
-private:
-    virtual void        WriteContents( XclExpStream& rStrm ) override;
-
-private:
-    double              mfValue;        /// The cell value.
-};
-
-/** Represents a BOOLERR record that describes a cell with a Boolean value. */
-class XclExpBooleanCell : public XclExpSingleCellBase
-{
-public:
-    explicit            XclExpBooleanCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
-                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
-                            bool bValue );
-
-    virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
-private:
-    virtual void        WriteContents( XclExpStream& rStrm ) override;
-
-private:
-    bool                mbValue;        /// The cell value.
+    sal_uInt32          mnContSize;     /// The size of the cell contents.
 };
 
 /** Represents a cell that holds a picture.
@@ -418,38 +384,100 @@ private:
 class XclExpHyperlinkHelper;
 class EditTextObject;
 
-/** Represents a BIFF8+ text cell record (LABELSST).
+/** One entry in a row's cell list.
 
-    The text is stored in the shared string table, so the cell only keeps its
-    index there.
+    The fixed-size cell kinds used by large sheets are stored inline, so a row
+    does not allocate a separate record object for every label or number. The
+    remaining variable-size cell records keep their XclExpCellBase subclasses
+    and are owned by this object when the type is Complex.
  */
-class XclExpLabelCell : public XclExpSingleCellBase
+class XclExpCell
 {
 public:
-    /** Constructs the record from an unformatted Calc string cell. */
-    explicit            XclExpLabelCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+    enum class Type : sal_uInt8
+    {
+        None,       /// Empty placeholder while a cell is being built.
+        Label,      /// BIFF8+ LABELSST cell: SST index and multiline flag.
+        Number,     /// NUMBER cell with an IEEE double value.
+        Boolean,    /// BOOLERR cell with a Boolean value.
+        Rk,         /// RK value (single RK or part of a MULRK record).
+        Complex     /// Owned XclExpCellBase object (formula, blank, rich value).
+    };
+
+    XclExpCell() noexcept;
+    ~XclExpCell();
+    XclExpCell( const XclExpCell& ) = delete;
+    XclExpCell& operator=( const XclExpCell& ) = delete;
+    XclExpCell( XclExpCell&& rOther ) noexcept;
+    XclExpCell& operator=( XclExpCell&& rOther ) noexcept;
+
+    explicit operator bool() const { return meType != Type::None; }
+
+    /** Creates a label cell as inline BIFF8 LABELSST representation. */
+    static XclExpCell CreateLabel( const XclExpRoot& rRoot, const XclAddress& rXclPos,
                             const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
                             const OUString& rStr );
 
-    /** Constructs the record from a formatted Calc edit cell. */
-    explicit            XclExpLabelCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+    /** Creates a label cell from a formatted Calc edit cell. */
+    static XclExpCell CreateLabel( const XclExpRoot& rRoot, const XclAddress& rXclPos,
                             const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
                             const EditTextObject* pEditText, XclExpHyperlinkHelper& rHlinkHelper );
 
-    /** Returns true if the cell contains multi-line text. */
-    virtual bool        IsMultiLineText() const override;
+    static XclExpCell CreateNumber( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId, double fValue );
 
-    virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
+    static XclExpCell CreateBoolean( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId, bool bValue );
+
+    static XclExpCell CreateRk( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId, sal_Int32 nRkValue );
+
+    /** Takes ownership of a complex record object. */
+    static XclExpCell CreateComplex( XclExpCellBase* pCell );
+
+    sal_uInt16 GetXclCol() const;
+    sal_uInt16 GetLastXclCol() const;
+    sal_uInt32 GetFirstXFId() const;
+    bool IsEmpty() const;
+    bool IsMultiLineText() const;
+    bool TryMerge( const XclExpCell& rCell );
+    void ConvertXFIndexes( const XclExpRoot& rRoot );
+    void GetBlankXFIndexes( ScfUInt16Vec& rXFIndexes ) const;
+    void RemoveUnusedBlankCells( const ScfUInt16Vec& rXFIndexes, size_t nStartAllNotFound );
+
+    /** Returns the owned record for a complex cell, or nullptr for an inline cell. */
+    const XclExpCellBase* GetComplexCell() const;
+
+    /** Writes the record(s) for this cell. nRow is used by the inline records. */
+    void Save( XclExpStream& rStrm, sal_uInt32 nRow );
+    void SaveXml( XclExpXmlStream& rStrm, sal_uInt32 nRow );
+
+    bool IsRk() const { return meType == Type::Rk; }
+    sal_Int32 GetRkValue() const { return maValue.mnRkValue; }
+    sal_uInt16 GetXFIndex( const XclExpRoot& rRoot ) const;
+
 private:
-    /** Initializes the record contents. Called from constructors. */
-    void                Init( const XclExpRoot& rRoot,
-                            const ScPatternAttr* pPattern, XclExpStringRef const & xText );
+    static XclExpCell CreateLabelCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
+                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
+                            XclExpStringRef const & xText );
 
-    virtual void        WriteContents( XclExpStream& rStrm ) override;
+    union Value
+    {
+        double mfNumber;
+        sal_Int32 mnRkValue;
+        sal_uInt32 mnSstIndex;
+        XclExpCellBase* mpCell;
+        bool mbBoolean;
+        Value() noexcept : mnRkValue( 0 ) {}
+        Value( const Value& ) = default;
+        Value& operator=( const Value& ) = default;
+    };
 
-private:
-    sal_uInt32          mnSstIndex;     /// Index into Shared String Table.
-    bool                mbMultiLine;    /// True = cell text contains line breaks or wrap is enabled.
+    Value maValue;          /// Type-specific payload (8 bytes).
+    sal_uInt32 mnXFId;      /// Temporary XF identifier.
+    sal_uInt16 mnCol;       /// Column index for inline cells.
+    Type meType;            /// Kind of this cell.
+    bool mbMultiLine;       /// Label only: cell text contains line breaks or wrap is enabled.
 };
 
 class ScFormulaCell;
@@ -572,26 +600,6 @@ private:
     /** Writes the remaining contents of the specified cell (without XF index). */
     virtual void        WriteContents( XclExpStream& rStrm, sal_uInt16 nRelCol ) override;
     virtual void        WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId, sal_uInt16 nRelCol ) override;
-};
-
-/** Represents an RK or MULRK record that describes cells with a compressed double values. */
-class XclExpRkCell : public XclExpMultiCellBase
-{
-public:
-    explicit            XclExpRkCell( const XclExpRoot& rRoot, const XclAddress& rXclPos,
-                            const ScPatternAttr* pPattern, sal_uInt32 nForcedXFId,
-                            sal_Int32 nRkValue );
-
-    /** Tries to merge the contents of the passed cell to own data. */
-    virtual bool        TryMerge( const XclExpCellBase& rCell ) override;
-
-private:
-    /** Writes the remaining contents of the specified cell (without XF index). */
-    virtual void        WriteContents( XclExpStream& rStrm, sal_uInt16 nRelCol ) override;
-    virtual void        WriteXmlContents( XclExpXmlStream& rStrm, const XclAddress& rAddress, sal_uInt32 nXFId, sal_uInt16 nRelCol ) override;
-
-private:
-    ScfInt32Vec         maRkValues;     /// The cell values.
 };
 
 // Rows and Columns
@@ -871,14 +879,14 @@ private:
 
 /** Represents a ROW record and additionally contains all cells records of a row.
 
-    This class contains all cell records of a row in a spreadsheet. There are 2
-    cell records in Excel that support storing a range of cells in one record
-    (MULBLANK for multiple blank cells, and MULRK for multiple RK values). The
-    insertion functions try to merge a new inserted cell with existing
-    neighbors, if this is supported by the current type of cell record.
+    This class contains all cell records of a row in a spreadsheet. Cell records
+    that occupy several columns (MULBLANK for blank cells) are merged by the
+    insertion functions. Contiguous RK values are stored inline and grouped into
+    MULRK records when the row is written.
 
-    The Finalize() function converts the XF identifiers of all cell records to
-    the final Excel XF indexes. Then a default
+    The Finalize() function converts the XF identifiers of complex cell records
+    to the final Excel XF indexes, removes unused blank cells and calculates
+    default row formatting. Inline cells resolve their XF index when written.
  */
 class XclExpRow : public XclExpRecord, protected XclExpRoot
 {
@@ -894,7 +902,7 @@ public:
     /** Returns the height of the row in twips. */
     sal_uInt16   GetHeight() const { return mnHeight; }
     /** Returns true, if this row does not contain at least one valid cell. */
-    bool         IsEmpty() const { return maCellList.IsEmpty(); }
+    bool         IsEmpty() const { return maCells.empty(); }
     /** Returns true, if this row is hidden. */
     bool         IsHidden() const { return ::get_flag( mnFlags, EXC_ROW_HIDDEN ); }
     /** Returns true, if this row contains a manually set height. */
@@ -903,9 +911,11 @@ public:
     bool         IsEnabled() const { return mbEnabled; }
 
     /** Appends the passed cell object to this row. */
-    void                AppendCell( XclExpCellRef const & xCell, bool bIsMergedBase );
+    void                AppendCell( XclExpCell xCell, bool bIsMergedBase );
 
-    /** Converts all XF identifiers into the Excel XF indexes. */
+    /** Converts complex cell XF identifiers into Excel XF indexes, removes
+        unused blank cells and calculates default row formatting. Inline cells
+        resolve their XF index when written. */
     void                Finalize( const ScfUInt16Vec& rColXFIndexes,
                                   ScfUInt16Vec& aXFIndexes,
                                   size_t nStartColAllDefault,
@@ -939,14 +949,13 @@ public:
     void         SetXclRowRpt( sal_uInt32 nRpt ){ mnXclRowRpt = nRpt; }
 private:
     /** Inserts a cell at the specified list position, tries to merge with neighbors. */
-    void                InsertCell( XclExpCellRef xCell, size_t nPos, bool bIsMergedBase );
+    void                InsertCell( XclExpCell xCell, size_t nPos, bool bIsMergedBase );
 
     /** Writes the contents of the ROW record. */
     virtual void        WriteBody( XclExpStream& rStrm ) override;
 
 private:
-    XclExpRecordList< XclExpCellBase >
-                        maCellList;         /// List of cell records for this row.
+    std::vector< XclExpCell > maCells;      /// Cell records for this row.
     sal_uInt32          mnXclRow;           /// Excel row index of this row.
     sal_uInt16          mnHeight;           /// Row height in twips.
     sal_uInt16          mnFlags;            /// Flags for the ROW record.
@@ -970,15 +979,17 @@ class XclExpRowBuffer : public XclExpRecordBase, protected XclExpRoot
 public:
     explicit            XclExpRowBuffer( const XclExpRoot& rRoot );
 
-    /** Appends the passed cell object to the row that the cell specifies. */
-    void                AppendCell( XclExpCellRef const & xCell, bool bIsMergedBase );
+    /** Appends the passed cell object to the specified row. */
+    void                AppendCell( sal_uInt32 nXclRow, XclExpCell xCell, bool bIsMergedBase );
     /** Forces insertion of all ROW records before the passed row. */
     void                CreateRows( SCROW nFirstFreeScRow );
     /** Records that the passed row exists and holds no cell. A ROW record is inserted only
         where the row settings differ from the row before it. */
     void                CreateEmptyRow( SCROW nScRow );
 
-    /** Converts all XF identifiers into the Excel XF indexes and calculates default formats.
+    /** Converts complex cell XF identifiers into Excel XF indexes, removes
+        unused blank cells and calculates default formats. Inline cells resolve
+        their XF index when written.
         @param rDefRowData  (out-param) The default row format is returned here.
         @param rColXFIndexes  The column default XF indexes.
         @param nStartColAllDefault Index in rColXFIndexes which starts EXC_XF_DEFAULTCELL until the end.
@@ -1042,7 +1053,9 @@ class XclExpCellTable : public XclExpRecordBase, protected XclExpRoot
 public:
     explicit            XclExpCellTable( const XclExpRoot& rRoot );
 
-    /** Converts all XF identifiers into the Excel XF indexes and calculates default formats. */
+    /** Finalizes column and row buffers and calculates default formats. Complex
+        cell XF identifiers are converted here; inline cells resolve their XF
+        index when written. */
     void                Finalize(bool bXLS);
 
     /** Returns the reference to an internal record specified by the passed record id.
