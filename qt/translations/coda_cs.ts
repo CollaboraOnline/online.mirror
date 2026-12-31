@@ -81,7 +81,7 @@
     </message>
     <message>
         <source>This folder holds the drafts and is cleaned up automatically. Choose another location.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tato složka obsahuje koncepty a automaticky se pročišťuje. Vyberte jiné umístění.</translation>
     </message>
     <message>
         <source>Cannot open remote document</source>
@@ -93,19 +93,19 @@
     </message>
     <message>
         <source>Save As</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit jako</translation>
     </message>
     <message>
         <source>The document is open under this name. To save it as %1, choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument je otevřen pod tímto názvem. Chcete-li jej uložit jako %1, vyberte jiný název.</translation>
     </message>
     <message>
         <source>The document is open under this name. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument je otevřen pod tímto názvem. Vyberte jiný název.</translation>
     </message>
     <message>
         <source>The name ends in .%1, but the document is saved as %2. Choose a name ending in .%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Název končí na .%1, ale dokument je uložen ve formátu %2. Zvolte název končící na .%3.</translation>
     </message>
     <message>
         <source>Add Template</source>
@@ -145,7 +145,7 @@
     </message>
     <message>
         <source>%1 (Draft)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (koncept)</translation>
     </message>
     <message>
         <source>Template Error</source>
@@ -157,16 +157,17 @@
     </message>
     <message>
         <source>The file %1 does not exist.</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor %1 neexistuje.</translation>
     </message>
     <message>
         <source>These files do not exist:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyto soubory neexistují:
+%1</translation>
     </message>
     <message>
         <source>File Not Found</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor nebyl nalezen</translation>
     </message>
     <message>
         <source>New Document Error</source>
@@ -182,47 +183,47 @@
     </message>
     <message>
         <source>Signing in to %1...</source>
-        <translation type="unfinished"></translation>
+        <translation>Přihlašování k %1...</translation>
     </message>
     <message>
         <source>%1 asks for a user name and password.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 požaduje uživatelské jméno a heslo.</translation>
     </message>
     <message>
         <source>Not secure: the connection is not encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nezabezpečeno: spojení není šifrováno.</translation>
     </message>
     <message>
         <source>Sign in - %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Přihlášení – %1</translation>
     </message>
     <message>
         <source>User name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Uživatelské jméno:</translation>
     </message>
     <message>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Heslo:</translation>
     </message>
     <message>
         <source>Changes not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Změny nebyly uloženy</translation>
     </message>
     <message>
         <source>The document closed before your latest changes could reach the server. They are still here. Save them on this computer, then upload the file to the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument byl zavřen dříve, než se vaše poslední změny stihly dostat na server. Změny jsou stále zde. Uložte je do tohoto počítače a poté soubor nahrajte na server.</translation>
     </message>
     <message>
         <source>Save Locally...</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit místně...</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Zavřít</translation>
+        <translation>Zavřít</translation>
     </message>
     <message>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>Znovu nezobrazovat</translation>
     </message>
     <message>
         <source>Account not opened</source>
@@ -230,135 +231,135 @@
     </message>
     <message>
         <source>%1 redirected to %2, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 přesměroval na %2, proto účet nebyl otevřen.</translation>
     </message>
     <message>
         <source>The sign-in to %1 was cancelled, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přihlášení k %1 bylo zrušeno, proto účet nebyl otevřen.</translation>
     </message>
     <message>
         <source>Window not opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Okno nebylo otevřeno</translation>
     </message>
     <message>
         <source>A page asked to open a window, but the request could not be confirmed as coming from %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stránka požádala o otevření okna, ale nepodařilo se potvrdit, že požadavek pochází z %1.</translation>
     </message>
     <message>
         <source>Content from another site, shown on %1, asked to open a window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obsah z jiného webu zobrazený na %1 požádal o otevření okna.</translation>
     </message>
     <message>
         <source>The editor asked to open a window, which a document from %1 cannot open yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Editor požádal o otevření okna, které dokument z %1 zatím nemůže otevřít.</translation>
     </message>
     <message>
         <source>Downloading %1...</source>
-        <translation type="unfinished"></translation>
+        <translation>Stahuje se %1...</translation>
     </message>
     <message>
         <source>Download failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Stažení se nezdařilo</translation>
     </message>
     <message>
         <source>%1 could not be downloaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 se nepodařilo stáhnout.</translation>
     </message>
     <message>
         <source>Document not opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument nebyl otevřen</translation>
     </message>
     <message>
         <source>The page shows a second frame from the document&apos;s server, so the document was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stránka zobrazuje druhý rámec ze serveru dokumentu, proto dokument nebyl otevřen.</translation>
     </message>
     <message>
         <source>The editor frame went to another site before the server&apos;s editor could start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rámec editoru přešel na jiný web dříve, než se editor serveru mohl spustit.</translation>
     </message>
     <message>
         <source>The document from %1 was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokument z %1 nebyl otevřen.</translation>
     </message>
     <message>
         <source>%1 does not allow editing in %2, so the document is open in the server&apos;s own editor. To edit documents from %1 in %2, ask the server&apos;s administrator to allow that (client_document_loading.enable in coolwsd.xml).</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 nepovoluje úpravy v %2, proto je dokument otevřen ve vlastním editoru serveru. Chcete-li upravovat dokumenty z %1 v %2, požádejte správce serveru o povolení této funkce (client_document_loading.enable v coolwsd.xml).</translation>
     </message>
     <message>
         <source>This version of %2 is too old to edit documents from %1, so the document is open in the server&apos;s own editor. To edit documents from %1 in %2, update your copy of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tato verze aplikace %2 je příliš stará pro úpravu dokumentů z %1, proto je dokument otevřen ve vlastním editoru serveru. Chcete-li upravovat dokumenty z %1 v %2, aktualizujte svou aplikaci %2.</translation>
     </message>
     <message>
         <source>%1 runs a version of Collabora Office for Web that does not support editing in %2, so the document is open in the server&apos;s own editor.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 používá verzi Collabora Office for Web, která nepodporuje úpravy v %2, proto je dokument otevřen ve vlastním editoru serveru.</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Možnosti</translation>
     </message>
     <message>
         <source>%1 Document Recovery</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovení dokumentů – %1</translation>
     </message>
     <message>
         <source>%1 could not finish recovering the documents you were working on. Click &apos;Recover Selected&apos; to recover the selected documents and discard the others, or click &apos;Discard All&apos; to discard all of them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplikaci %1 se nepodařilo dokončit obnovu dokumentů, na kterých jste pracovali. Kliknutím na „Obnovit vybrané“ obnovíte vybrané dokumenty a zahodíte ostatní. Kliknutím na „Zahodit vše“ zahodíte všechny dokumenty.</translation>
     </message>
     <message>
         <source>Recover Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit vybrané</translation>
     </message>
     <message>
         <source>Discard All</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahodit vše</translation>
     </message>
     <message>
         <source>Are you sure you want to discard all the documents?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete zahodit všechny dokumenty?</translation>
     </message>
     <message>
         <source>Are you sure you want to discard the documents that are not selected?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete zahodit nevybrané dokumenty?</translation>
     </message>
     <message>
         <source>Document Recovery</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovení dokumentů</translation>
     </message>
     <message>
         <source>Saving documents</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukládání dokumentů</translation>
     </message>
     <message>
         <source>The editor frame loaded a page from another site.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rámec editoru načetl stránku z jiného webu.</translation>
     </message>
     <message>
         <source>Address not opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa nebyla otevřena</translation>
     </message>
     <message>
         <source>Only web addresses open in the browser. This one starts with &quot;%1:&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>V prohlížeči se otevírají pouze webové adresy. Tato adresa začíná na „%1:“.</translation>
     </message>
     <message>
         <source>%1 asks for a user name and password, and it is not the account&apos;s site. Sign in anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 požaduje uživatelské jméno a heslo, ale nejde o web účtu. Přesto se přihlásit?</translation>
     </message>
     <message>
         <source>The sign-in was cancelled, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přihlášení bylo zrušeno, proto účet nebyl otevřen.</translation>
     </message>
     <message>
         <source>The sign-in failed, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přihlášení se nezdařilo, proto účet nebyl otevřen.</translation>
     </message>
     <message>
         <source>The web view for %1 could not be started, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Webové zobrazení pro %1 se nepodařilo spustit, proto účet nebyl otevřen.</translation>
     </message>
     <message>
         <source>The WebView2 runtime is too old to open %1, so the account was not opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prostředí WebView2 je příliš staré pro otevření %1, proto účet nebyl otevřen.</translation>
     </message>
 </context>
 <context>
@@ -376,7 +377,7 @@
     <message>
         <source>The Start page is already open</source>
         <extracomment>Tooltip of the + button at the end of the tab strip while the Start page is the active tab</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Úvodní stránka je již otevřena</translation>
     </message>
     <message>
         <source>(untitled)</source>
@@ -386,22 +387,22 @@
     <message>
         <source>Draft</source>
         <extracomment>Badge in a tab whose document is a draft, not yet saved to a file of its own</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Koncept</translation>
     </message>
     <message>
         <source>Minimize</source>
         <extracomment>Tooltip of the button that minimizes the window</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Minimalizovat</translation>
     </message>
     <message>
         <source>Maximize</source>
         <extracomment>Tooltip of the button that maximizes the window</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Maximalizovat</translation>
     </message>
     <message>
         <source>Restore</source>
         <extracomment>Tooltip of the button that brings a maximized window back to its size</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit</translation>
     </message>
     <message>
         <source>Close</source>

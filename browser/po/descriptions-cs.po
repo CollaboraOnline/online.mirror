@@ -1,13 +1,14 @@
 # Jan Holesovsky <kendy@collabora.com>, 2020.
 # Weblate <noreply@weblate.org>, 2020.
 # Stanislav Horáček <stanislav.horacek@gmail.com>, 2021, 2024.
+# Michal Várady <majkl82@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 13:31+0200\n"
-"PO-Revision-Date: 2024-11-15 21:00+0000\n"
-"Last-Translator: Stanislav Horáček <stanislav.horacek@gmail.com>\n"
+"PO-Revision-Date: 2026-12-30 06:13+0000\n"
+"Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/collabora-online/"
 "app-store-descriptions/cs/>\n"
 "Language: cs\n"
@@ -15,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Translate Toolkit 3.18.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. App name - 50 chars limit
 #: descriptions/google-play.html%2Bhtml.body.h3:5-1
@@ -101,6 +102,9 @@ msgid ""
 "interface as Collabora Office for Web and Collabora Office for Desktop, so "
 "it reads and saves documents the same way."
 msgstr ""
+"Collabora Office pro Android používá stejné jádro a uživatelské rozhraní "
+"jako Collabora Office for Web a Collabora Office for Desktop, a proto "
+"dokumenty čte a ukládá stejným způsobem."
 
 #. Long description
 #: descriptions/google-play.html%2Bhtml.body.p:48-1

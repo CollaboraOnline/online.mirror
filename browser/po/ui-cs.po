@@ -12,17 +12,17 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-29 13:31+0100\n"
-"PO-Revision-Date: 2026-11-23 01:10+0000\n"
+"PO-Revision-Date: 2026-12-30 06:14+0000\n"
 "Last-Translator: Michal Várady <majkl82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/collabora-online/"
 "collabora-ui/cs/>\n"
-"Language: \n"
+"Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: admin/admin.strings.js:15
 msgid "Admin console"
@@ -485,6 +485,8 @@ msgid ""
 "The alias_groups groups are ignored because the mode is \"first\", not "
 "\"groups\""
 msgstr ""
+"Skupiny alias_groups se ignorují, protože režim je \"first\", nikoli "
+"\"groups\""
 
 #: admin/src/AdminSocketServerAudit.js:59
 #: src/control/Control.ServerAuditDialog.ts:127
@@ -492,6 +494,8 @@ msgid ""
 "coolwsd.xml has no alias_groups element, so a document opened through two "
 "names of one WOPI host is opened twice"
 msgstr ""
+"Soubor coolwsd.xml neobsahuje element alias_groups, takže dokument otevřený "
+"pod dvěma názvy téhož hostitele WOPI se otevře dvakrát"
 
 #: admin/src/AdminSocketServerAudit.js:64
 #: src/control/Control.ServerAuditDialog.ts:143
@@ -537,7 +541,7 @@ msgstr "Opravdu si přejete tento server vypnout?"
 
 #: admin/src/AdminSocketSettings.js:112
 msgid "Warning: the installed packages don't match"
-msgstr ""
+msgstr "Upozornění: nainstalované balíčky se neshodují"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:515
 msgid "Shared Config URL is missing in initial variables."
@@ -936,15 +940,15 @@ msgstr "Chyba při čtení souboru"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1750
 msgid "The file is not a JSON file. Please choose a .json file."
-msgstr ""
+msgstr "Soubor není ve formátu JSON. Vyberte soubor .json."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1754
 msgid "The file is larger than 512 KB."
-msgstr ""
+msgstr "Soubor je větší než 512 KB."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1766
 msgid "The file is not a cloud provider list."
-msgstr ""
+msgstr "Soubor neobsahuje seznam poskytovatelů cloudových služeb."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1776
 msgid "Autotext"
@@ -973,10 +977,13 @@ msgid ""
 "dictionary, or import a dictionary file (.dic) or a text file with one word "
 "on each line, then edit its words."
 msgstr ""
+"Slova v těchto slovnících kontrola pravopisu přijímá. Vytvořte slovník nebo "
+"importujte soubor slovníku (.dic) či textový soubor s jedním slovem na řádku "
+"a poté jeho slova upravte."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1798
 msgid "Import Dictionary"
-msgstr ""
+msgstr "Importovat slovník"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1805
 msgid "Document themes"
@@ -1034,22 +1041,24 @@ msgstr "Nahrát zásady zabezpečení"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1848
 msgid "Cloud providers"
-msgstr ""
+msgstr "Poskytovatelé cloudových služeb"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1850
 msgid ""
 "Upload a file (.json) with the labels and logos of more cloud providers. "
 "The desktop app adds these providers to the ones that it already offers."
 msgstr ""
+"Nahrajte soubor (.json) s názvy a logy dalších poskytovatelů cloudových "
+"služeb. Desktopová aplikace tyto poskytovatele přidá k těm, které již nabízí."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1856
 msgid "Upload Cloud Providers"
-msgstr ""
+msgstr "Nahrát poskytovatele cloudových služeb"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1897
 #: admin/src/integrator/WordBook.ts:554
 msgid "New Dictionary"
-msgstr ""
+msgstr "Nový slovník"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:1971
 msgid "Settings are only available to signed-in users."
@@ -1060,9 +1069,8 @@ msgid "Something went wrong. Please try to refresh the page."
 msgstr "Něco se pokazilo. Zkuste stránku obnovit."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2187
-#, fuzzy
 msgid "Something went wrong while opening the dictionary. Please try again."
-msgstr "Při nahrávání souboru se něco pokazilo. Zkuste to znovu."
+msgstr "Při otevírání slovníku se něco pokazilo. Zkuste to znovu."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2201
 #: admin/src/integrator/AdminIntegratorSettings.ts:6076
@@ -1138,13 +1146,14 @@ msgstr "Při nahrávání souboru se něco pokazilo. Zkuste to znovu."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3303
 msgid "Built-in dictionaries"
-msgstr ""
+msgstr "Vestavěné slovníky"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3308
 msgid ""
 "Choose which of the dictionaries that come with the application check the "
 "spelling."
 msgstr ""
+"Vyberte, které ze slovníků dodaných s aplikací mají kontrolovat pravopis."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3335
 #: src/control/Control.NotebookbarCalc.js:101
@@ -1239,56 +1248,60 @@ msgstr ""
 #: src/control/Control.VersionHistory.js:29
 #: src/control/Control.VersionHistory.js:30
 msgid "Version History"
-msgstr ""
+msgstr "Historie verzí"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3757
 msgid ""
 "Copies of your documents are kept on this computer as you save, so you can "
 "go back to an earlier version."
 msgstr ""
+"Při ukládání se na tomto počítači uchovávají kopie dokumentů, abyste se "
+"mohli vrátit ke starší verzi."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3767
 msgid "Keep versions of my documents"
-msgstr ""
+msgstr "Uchovávat verze mých dokumentů"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3795
 msgid "Maximum versions per document"
-msgstr ""
+msgstr "Maximální počet verzí na dokument"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3798
 msgid "Minutes between kept versions"
-msgstr ""
+msgstr "Počet minut mezi uloženými verzemi"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3803
 msgid "Maximum document size to version (MB)"
-msgstr ""
+msgstr "Maximální velikost dokumentu pro uchování verzí (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3810
 msgid "Maximum storage for versions (MB)"
-msgstr ""
+msgstr "Maximální prostor pro verze (MB)"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3822
 #: src/control/Control.VersionHistory.js:199
 msgid "in use for all documents."
-msgstr ""
+msgstr "se používá pro všechny dokumenty."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3830
 msgid "Delete all versions"
-msgstr ""
+msgstr "Odstranit všechny verze"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3831
 msgid "Delete all kept versions of all documents from this computer"
-msgstr ""
+msgstr "Odstranit z tohoto počítače všechny uložené verze všech dokumentů"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3835
 msgid "Delete all kept versions of all documents from this computer?"
-msgstr ""
+msgstr "Odstranit z tohoto počítače všechny uložené verze všech dokumentů?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3900
 msgid ""
 "The new storage limit is below the storage in use. At least %1 of kept "
 "versions will be deleted. Continue?"
 msgstr ""
+"Nový limit úložiště je nižší než využité místo. Bude odstraněno alespoň %1 "
+"uložených verzí. Pokračovat?"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3925
 #: admin/src/integrator/AdminIntegratorSettings.ts:6325
@@ -1724,7 +1737,7 @@ msgstr "Slova ze slovníku výjimek jsou při kontrole pravopisu podtržena"
 
 #: admin/src/integrator/WordBook.ts:136
 msgid "Loading Dictionary..."
-msgstr ""
+msgstr "Načítá se slovník..."
 
 #: admin/src/integrator/WordBook.ts:356
 msgid "Type to add a word"
@@ -1738,41 +1751,43 @@ msgstr "Přidat"
 
 #: admin/src/integrator/WordBook.ts:428
 msgid "Something went wrong while reading the file."
-msgstr ""
+msgstr "Při čtení souboru se něco pokazilo."
 
 #: admin/src/integrator/WordBook.ts:433
 msgid "Words added: %1"
-msgstr ""
+msgstr "Přidaná slova: %1"
 
 #: admin/src/integrator/WordBook.ts:441
 msgid "Import Words..."
-msgstr ""
+msgstr "Importovat slova..."
 
 #: admin/src/integrator/WordBook.ts:540
 msgid "Something went wrong while importing the dictionary."
-msgstr ""
+msgstr "Při importu slovníku se něco pokazilo."
 
 #: admin/src/integrator/WordBook.ts:551 admin/src/integrator/WordBook.ts:552
 msgid "Dictionary name"
-msgstr ""
+msgstr "Název slovníku"
 
 #: admin/src/integrator/WordBook.ts:558
 msgid "Create"
-msgstr ""
+msgstr "Vytvořit"
 
 #: admin/src/integrator/WordBook.ts:569
 msgid ""
 "A dictionary name cannot be empty, and cannot contain any of these "
 "characters: < > : \" / \\ | ? *"
 msgstr ""
+"Název slovníku nesmí být prázdný a nesmí obsahovat žádný z těchto znaků: < > "
+": \" / \\ | ? *"
 
 #: admin/src/integrator/WordBook.ts:615
 msgid "A dictionary named \"%1\" already exists. Do you want to replace it?"
-msgstr ""
+msgstr "Slovník s názvem „%1“ již existuje. Chcete jej nahradit?"
 
 #: admin/src/integrator/WordBook.ts:618
 msgid "Replace Dictionary"
-msgstr ""
+msgstr "Nahradit slovník"
 
 #: admin/src/integrator/WordBook.ts:622
 #: src/control/backstage/MyTemplatesView.tsx:402
@@ -1785,13 +1800,15 @@ msgstr "Nahradit"
 
 #: admin/src/integrator/WordBook.ts:709
 msgid "This file is not text in UTF-8 encoding."
-msgstr ""
+msgstr "Tento soubor není text v kódování UTF-8."
 
 #: admin/src/integrator/WordBook.ts:713
 msgid ""
 "This .dic file is not a user dictionary. Import a user dictionary or a text "
 "file with one word on each line."
 msgstr ""
+"Tento soubor .dic není uživatelský slovník. Importujte uživatelský slovník "
+"nebo textový soubor s jedním slovem na řádku."
 
 #: admin/src/integrator/Xcu.ts:354 admin/src/integrator/Xcu.ts:366
 msgid "Something went wrong while loading Document settings."
@@ -2016,7 +2033,7 @@ msgstr "Vpravo dole"
 
 #: src/app/HandleGroups.ts:2214
 msgid "Connector Entry Point"
-msgstr ""
+msgstr "Spojovací bod"
 
 #: src/app/HandleGroups.ts:2262
 msgid "Up"
@@ -2032,7 +2049,7 @@ msgstr "Ukotvení"
 
 #: src/app/HandleGroups.ts:2309
 msgid "Default connector entry points cannot be edited."
-msgstr ""
+msgstr "Výchozí spojovací body nelze upravovat."
 
 #: src/app/HandleGroups.ts:2598 src/app/HandleGroups.ts:3825
 #: src/control/jsdialog/Definitions.Menu.ts:2560
@@ -2187,7 +2204,7 @@ msgstr "Video na pozadí"
 
 #: src/control/VideoBackgroundDialog.ts:78
 msgid "All slides that use this master slide get this video."
-msgstr ""
+msgstr "Toto video se použije u všech snímků, které používají tuto předlohu."
 
 #: src/control/VideoBackgroundDialog.ts:111
 msgid "Choose Your Own Video..."
@@ -2196,7 +2213,7 @@ msgstr "Vybrat vlastní video..."
 #: src/control/VideoBackgroundDialog.ts:117
 #: src/control/Control.SlideLinkCompare.tsx:871
 msgid "Apply"
-msgstr ""
+msgstr "Použít"
 
 #: src/canvas/sections/CommentListSection.ts:2336
 #: src/canvas/sections/CommentListSection.ts:2349
@@ -2357,7 +2374,7 @@ msgstr "Aktuální verze"
 #. every tracked change marked.
 #: src/canvas/sections/CompareChangesLabelSection.ts:172
 msgid "Changes"
-msgstr ""
+msgstr "Změny"
 
 #: src/canvas/sections/CompareChangesLabelSection.ts:185
 msgid "%1: Initial Version"
@@ -2372,7 +2389,7 @@ msgstr "%1: Aktuální verze"
 #. every tracked change marked. %1 is the file name.
 #: src/canvas/sections/CompareChangesLabelSection.ts:191
 msgid "%1: Changes"
-msgstr ""
+msgstr "%1: Změny"
 
 #: src/canvas/sections/CompareChangesLabelSection.ts:218
 msgid "Last edited by %1 on %2"
@@ -2388,11 +2405,11 @@ msgstr "Dokument obsahuje nepodporovaná multimédia"
 
 #: src/canvas/sections/SelectionSection.ts:452
 msgid "Turn"
-msgstr ""
+msgstr "Otočit"
 
 #: src/canvas/sections/SelectionSection.ts:460
 msgid "Shear"
-msgstr ""
+msgstr "Zkosit"
 
 #: src/canvas/sections/SelectionSection.ts:2435
 msgid "Waiting for redo..."
@@ -2404,7 +2421,7 @@ msgstr "Čeká se na vrácení zpět..."
 
 #: src/canvas/sections/Turn3DInteraction.ts:1043
 msgid "Turn about %1 and %2"
-msgstr ""
+msgstr "Otočit kolem %1 a %2"
 
 #: src/canvas/sections/URLPopUpSection.ts:89
 #: src/control/Control.HyperlinkWizard.ts:41
@@ -3735,78 +3752,80 @@ msgstr ""
 
 #: src/control/Control.AIFirstUseNotice.ts:76
 msgid "Using AI for the First Time"
-msgstr ""
+msgstr "První použití AI"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Best
 #: src/control/Control.AIFirstUseNotice.ts:187
 msgid "Green ({0}): an open model on a self-hosted server"
-msgstr ""
+msgstr "Zelená ({0}): otevřený model na vlastním serveru"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Good
 #: src/control/Control.AIFirstUseNotice.ts:193
 msgid "Orange ({0}): an open model from an online service"
-msgstr ""
+msgstr "Oranžová ({0}): otevřený model z online služby"
 
 #. TRANSLATORS: {0} is the name of the rating, such as Poor
 #: src/control/Control.AIFirstUseNotice.ts:199
 msgid "Red ({0}): a closed model"
-msgstr ""
+msgstr "Červená ({0}): uzavřený model"
 
 #. TRANSLATORS: {0} is the name of the rating, such as
 #. Unknown
 #: src/control/Control.AIFirstUseNotice.ts:206
 msgid "Gray ({0}): the model is not known"
-msgstr ""
+msgstr "Šedá ({0}): model není známý"
 
 #. TRANSLATORS: {0} is the name of the AI model, such as llama3.1
 #: src/control/Control.AIFirstUseNotice.ts:216
 msgid "What you type and the content you select are sent to the AI model {0}."
 msgstr ""
+"Text, který napíšete, a obsah, který vyberete, se odešlou modelu AI {0}."
 
 #: src/control/Control.AIFirstUseNotice.ts:221
 msgid "What you type and the content you select are sent to an AI model."
-msgstr ""
+msgstr "Text, který napíšete, a obsah, který vyberete, se odešlou modelu AI."
 
 #: src/control/Control.AIFirstUseNotice.ts:229
 msgid ""
 "You are about to use an artificial intelligence (AI) feature for the first "
 "time."
-msgstr ""
+msgstr "Chystáte se poprvé použít funkci umělé inteligence (AI)."
 
 #: src/control/Control.AIFirstUseNotice.ts:231
 msgid "The AI Assistant is an AI system, not a person."
-msgstr ""
+msgstr "AI asistent je systém umělé inteligence, nikoli člověk."
 
 #: src/control/Control.AIFirstUseNotice.ts:239
 msgid "Its answers can be wrong, so check them before you use them."
-msgstr ""
+msgstr "Jeho odpovědi mohou být chybné, proto je před použitím zkontrolujte."
 
 #: src/control/Control.AIFirstUseNotice.ts:259
 msgid ""
 "The AI Assistant and every answer it writes are marked with a sparkle icon."
-msgstr ""
+msgstr "AI asistent i každá jeho odpověď jsou označeny ikonou jiskry."
 
 #: src/control/Control.AIFirstUseNotice.ts:272
 msgid "In the AI Assistant, a colored dot rates the AI model in use:"
 msgstr ""
+"V AI asistentovi označuje barevná tečka hodnocení používaného modelu AI:"
 
 #: src/control/Control.AIFirstUseNotice.ts:299
 msgid "If you do not want to use AI, select Turn Off AI Assistant."
-msgstr ""
+msgstr "Pokud nechcete AI používat, zvolte Vypnout AI asistenta."
 
 #: src/control/Control.AIFirstUseNotice.ts:300
 msgid "You can turn it on again at any time in the AI Assistant tab."
-msgstr ""
+msgstr "Znovu jej můžete kdykoli zapnout na kartě AI asistent."
 
 #: src/control/Control.AIFirstUseNotice.ts:306
 #: src/control/Notebookbar.AIAssistantTab.ts:320
 #: src/control/Notebookbar.AIAssistantTab.ts:321
 msgid "Turn Off AI Assistant"
-msgstr ""
+msgstr "Vypnout AI asistenta"
 
 #: src/control/Control.AIFirstUseNotice.ts:319
 msgid "Continue"
-msgstr ""
+msgstr "Pokračovat"
 
 #: src/control/Control.CleanupSidebar.ts:204
 msgid "Images stored with more detail than a slide can show"
@@ -3861,11 +3880,11 @@ msgstr "obrázky beze změny"
 
 #: src/control/Control.CleanupSidebar.ts:362
 msgid "%1 DPI, JPEG quality %2"
-msgstr ""
+msgstr "%1 DPI, kvalita JPEG %2"
 
 #: src/control/Control.CleanupSidebar.ts:368
 msgid "%1, for sharing"
-msgstr ""
+msgstr "%1, pro sdílení"
 
 #: src/control/Control.CleanupSidebar.ts:379
 msgid "%1 can be cleaned up"
@@ -4023,9 +4042,8 @@ msgid "Image resolution"
 msgstr "Rozlišení obrázků"
 
 #: src/control/Control.CleanupSidebar.ts:818
-#, fuzzy
 msgid "JPEG quality"
-msgstr "Kvalita JPEG (%)"
+msgstr "Kvalita JPEG"
 
 #: src/control/Control.CleanupSidebar.ts:843
 msgid "Prepare for sharing"
@@ -4060,6 +4078,8 @@ msgid ""
 "Scan to find what makes this presentation large, such as big images, hidden "
 "slides and unused master slides."
 msgstr ""
+"Prohledáním zjistíte, co zvětšuje tuto prezentaci, například velké obrázky, "
+"skryté snímky a nepoužité předlohy snímků."
 
 #: src/control/Control.CleanupSidebar.ts:1066
 msgid "saves %1"
@@ -4208,11 +4228,10 @@ msgid "Recent"
 msgstr "Poslední"
 
 #: src/control/Control.BackstageView.ts:804
-#, fuzzy
 msgid ""
 "Close the windows and documents of this account before you change its "
 "address."
-msgstr "Před odebráním účtu zavřete jeho okna a dokumenty."
+msgstr "Před změnou adresy tohoto účtu zavřete jeho okna a dokumenty."
 
 #: src/control/Control.BackstageView.ts:851
 msgid "Close the windows and documents of this account before you remove it."
@@ -4247,9 +4266,8 @@ msgid "export your documents in different formats"
 msgstr "exportujte své dokumenty v různých formátech"
 
 #: src/control/Control.BackstageView.ts:1420
-#, fuzzy
 msgid "save your document in a different format"
-msgstr "exportujte své dokumenty v různých formátech"
+msgstr "uložte dokument v jiném formátu"
 
 #: src/control/Control.BackstageView.ts:1496
 msgid "Text Document"
@@ -4370,7 +4388,7 @@ msgstr "Vestavěné šablony"
 
 #: src/control/backstage/TemplatesView.tsx:271
 msgid "From %1"
-msgstr ""
+msgstr "Od %1"
 
 #: src/control/backstage/TemplatesView.tsx:314
 #: src/control/backstage/MyTemplatesView.tsx:211
@@ -4604,57 +4622,63 @@ msgstr "Přetažením soubor otevřete"
 
 #: src/control/CrashReportPrompt.ts:50
 msgid "The app closed unexpectedly on %1."
-msgstr ""
+msgstr "Aplikace se neočekávaně ukončila: %1."
 
 #: src/control/CrashReportPrompt.ts:57
 msgid ""
 "A crash report was saved. You can help to fix the problem by sending it to "
 "the developers, or save a copy and give it to your support contact."
 msgstr ""
+"Byla uložena zpráva o pádu. Pomoci s odstraněním problému můžete jejím "
+"odesláním vývojářům nebo uložením kopie a jejím předáním pracovníkům podpory."
 
 #: src/control/CrashReportPrompt.ts:60
 msgid ""
 "A crash report was saved. You can help to fix the problem by saving a copy "
 "and giving it to your support contact."
 msgstr ""
+"Byla uložena zpráva o pádu. Pomoci s odstraněním problému můžete uložením "
+"její kopie a předáním pracovníkům podpory."
 
 #: src/control/CrashReportPrompt.ts:65
 msgid "%1 closed unexpectedly"
-msgstr ""
+msgstr "Aplikace %1 se neočekávaně ukončila"
 
 #: src/control/CrashReportPrompt.ts:77
 msgid "Do not ask again"
-msgstr ""
+msgstr "Znovu se neptat"
 
 #: src/control/CrashReportPrompt.ts:88
 msgid "Don't Send"
-msgstr ""
+msgstr "Neodesílat"
 
 #: src/control/CrashReportPrompt.ts:92
 msgid "Save a Copy..."
-msgstr ""
+msgstr "Uložit kopii..."
 
 #: src/control/CrashReportPrompt.ts:129
 msgid "Crash report saved"
-msgstr ""
+msgstr "Zpráva o pádu uložena"
 
 #: src/control/CrashReportPrompt.ts:130
 msgid "The crash report was saved to %1."
-msgstr ""
+msgstr "Zpráva o pádu byla uložena do %1."
 
 #: src/control/CrashReportPrompt.ts:146
 msgid "Crash report sent"
-msgstr ""
+msgstr "Zpráva o pádu odeslána"
 
 #: src/control/CrashReportPrompt.ts:148
 msgid ""
 "Thank you. If you contact your support about this crash, give them this "
 "crash ID:"
 msgstr ""
+"Děkujeme. Pokud budete kvůli tomuto pádu kontaktovat podporu, uveďte toto ID "
+"pádu:"
 
 #: src/control/CrashReportPrompt.ts:156
 msgid "Crash report not sent"
-msgstr ""
+msgstr "Zpráva o pádu nebyla odeslána"
 
 #: src/control/AccessibilityNotice.tsx:34
 #: src/control/AccessibilityNotice.tsx:64
@@ -4673,53 +4697,55 @@ msgstr "Odmítnout"
 
 #: src/control/SignInPage.tsx:43
 msgid "Signing in opens a new window."
-msgstr ""
+msgstr "Při přihlášení se otevře nové okno."
 
 #: src/control/SignInPage.tsx:52
 msgid "Sign in"
-msgstr ""
+msgstr "Přihlásit se"
 
 #: src/control/SignInPage.tsx:72
 msgid "Your sign-in has expired"
-msgstr ""
+msgstr "Vaše přihlášení vypršelo"
 
 #: src/control/SignInPage.tsx:73
 msgid "This document is protected"
-msgstr ""
+msgstr "Tento dokument je chráněný"
 
 #: src/control/SignInPage.tsx:77
 msgid "Sign in again to save the document."
-msgstr ""
+msgstr "Chcete-li dokument uložit, přihlaste se znovu."
 
 #: src/control/SignInPage.tsx:78
 msgid "Sign in to open it."
-msgstr ""
+msgstr "Chcete-li jej otevřít, přihlaste se."
 
 #: src/control/SignInPage.tsx:82
 msgid "The sign-in did not succeed. Try again."
-msgstr ""
+msgstr "Přihlášení se nezdařilo. Zkuste to znovu."
 
 #: src/control/SignInPage.tsx:153
 msgid ""
 "The browser blocked the sign-in window. Allow pop-ups for this page and try "
 "again."
 msgstr ""
+"Prohlížeč zablokoval přihlašovací okno. Povolte pro tuto stránku vyskakovací "
+"okna a zkuste to znovu."
 
 #: src/control/SignInPage.tsx:158
 msgid "Complete the sign-in in the new window."
-msgstr ""
+msgstr "Dokončete přihlášení v novém okně."
 
 #: src/control/SignInPage.tsx:159
 msgid "Open the sign-in window again"
-msgstr ""
+msgstr "Znovu otevřít přihlašovací okno"
 
 #: src/control/SignInPage.tsx:175
 msgid "Signing in..."
-msgstr ""
+msgstr "Přihlašování..."
 
 #: src/control/onboarding/OnboardingSteps.ts:25
 msgid "Welcome to {productname}"
-msgstr ""
+msgstr "Vítejte v {productname}"
 
 #: src/control/onboarding/OnboardingSteps.ts:30
 msgid "This short tour points out the parts of the screen you will use most."
@@ -4829,7 +4855,7 @@ msgstr ""
 
 #: src/control/onboarding/OnboardingSteps.ts:127
 msgid "The state of the document and the zoom level are along the bottom."
-msgstr ""
+msgstr "Stav dokumentu a úroveň přiblížení jsou uvedeny dole."
 
 #: src/control/onboarding/OnboardingSteps.ts:134
 msgid "You are ready to work"
@@ -4887,13 +4913,15 @@ msgid ""
 "to the [step-by-step instructions] and build {0}. You can also help out "
 "with [translations] or by [filing a bug report]."
 msgstr ""
+"Chcete přispět, ale nevíte, kde začít? Podle [podrobného návodu] sestavte {0}"
+". Pomoci můžete také s [překlady] nebo [nahlášením chyby]."
 
 #. TRANSLATORS: {0} is the name of the product, such as Collabora Online
 #. TRANSLATORS: {0} is the name of the product, such as Collabora Office
 #: src/control/Control.LatestUpdates.tsx:421
 #: src/control/Control.LatestUpdates.tsx:457
 msgid "Meet {0}"
-msgstr ""
+msgstr "Seznamte se s {0}"
 
 #. TRANSLATORS: The word in square brackets is a link. Keep the brackets
 #. around
@@ -4904,6 +4932,9 @@ msgid ""
 "to explore and to use with others in the browser. Various [apps] are also "
 "available for mobile."
 msgstr ""
+"Využijte nejnovější vývoj v oblasti online kancelářských nástrojů, který "
+"můžete zdarma používat, zkoumat a používat společně s ostatními v "
+"prohlížeči. Pro mobilní zařízení jsou k dispozici také různé [aplikace]."
 
 #: src/control/Control.LatestUpdates.tsx:435
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:28-7
@@ -4919,10 +4950,12 @@ msgid ""
 "Check the [release notes] and learn all about the latest {0}, aimed at home "
 "users and small teams."
 msgstr ""
+"V [poznámkách k vydání] se dozvíte vše o nejnovější verzi {0}, určené "
+"domácím uživatelům a malým týmům."
 
 #: src/control/Control.LatestUpdates.tsx:458
 msgid "Same look. Same code. Your files, your device."
-msgstr ""
+msgstr "Stejný vzhled. Stejný kód. Vaše soubory, vaše zařízení."
 
 #. TRANSLATORS: The words in square brackets are a link. Keep the brackets
 #. around
@@ -4935,14 +4968,18 @@ msgid ""
 "beautiful interface that helps you get work done without getting in the "
 "way. Check the [release notes] and learn all about the latest {0}."
 msgstr ""
+"Známé a výkonné prostředí Collabora Online nyní běží místně ve Windows, "
+"macOS a Linuxu. ODF nebo DOCX, rychlé úpravy i podrobná práce: přehledné a "
+"příjemné rozhraní vám pomůže soustředit se na práci. V [poznámkách k vydání] "
+"se dozvíte vše o nejnovější verzi {0}."
 
 #: src/control/Control.LatestUpdates.tsx:470
 msgid "Presentations That Move"
-msgstr ""
+msgstr "Prezentace v pohybu"
 
 #: src/control/Control.LatestUpdates.tsx:471
 msgid "3D transitions and animations"
-msgstr ""
+msgstr "3D přechody a animace"
 
 #: src/control/Control.LatestUpdates.tsx:474
 msgid ""
@@ -4950,14 +4987,17 @@ msgid ""
 "Everything renders locally on your graphics card, so it stays smooth even "
 "without an internet connection."
 msgstr ""
+"Oživte své snímky pomocí 3D přechodů a animací objektů. Vše se vykresluje "
+"místně na vaší grafické kartě, takže přehrávání zůstává plynulé i bez "
+"připojení k internetu."
 
 #: src/control/Control.LatestUpdates.tsx:480
 msgid "Open Source And Community"
-msgstr ""
+msgstr "Otevřený software a komunita"
 
 #: src/control/Control.LatestUpdates.tsx:481
 msgid "Your files, your device"
-msgstr ""
+msgstr "Vaše soubory, vaše zařízení"
 
 #. TRANSLATORS: The words in square brackets are links. Keep the brackets, in
 #. the
@@ -4969,24 +5009,30 @@ msgid ""
 "to the [step-by-step instructions], help out with [translations] or [file a "
 "bug report]."
 msgstr ""
+"{0} je plně otevřený software: žádné skryté spustitelné soubory ani "
+"špehovací software. Vaše dokumenty neopustí zařízení bez vašeho souhlasu. "
+"Chcete se zapojit? Postupujte podle [podrobného návodu], pomozte s "
+"[překlady] nebo [nahlaste chybu]."
 
 #: src/control/Control.LatestUpdates.tsx:505
 msgid "Learn By Doing"
-msgstr ""
+msgstr "Učte se při práci"
 
 #: src/control/Control.LatestUpdates.tsx:509
 msgid ""
 "A ready-made document walks you through the features step by step. You try "
 "them as you go."
 msgstr ""
+"Připravený dokument vás krok za krokem provede funkcemi. Můžete si je rovnou "
+"vyzkoušet."
 
 #: src/control/Control.LatestUpdates.tsx:641
 msgid "Explore Introduction Template"
-msgstr ""
+msgstr "Prozkoumat úvodní šablonu"
 
 #: src/control/Control.LatestUpdates.tsx:644
 msgid "A detailed walkthrough of what you can do"
-msgstr ""
+msgstr "Podrobný průvodce dostupnými možnostmi"
 
 #: src/control/Control.Command.js:73
 msgid "Unlock"
@@ -5009,6 +5055,8 @@ msgid ""
 "This document cannot be saved in another file format, so the extension of "
 "its name cannot change."
 msgstr ""
+"Tento dokument nelze uložit v jiném formátu, proto nelze změnit příponu jeho "
+"názvu."
 
 #: src/control/Control.DocumentNameInput.js:96
 msgid "Invalid document name"
@@ -5016,7 +5064,7 @@ msgstr "Neplatný název dokumentu"
 
 #: src/control/Control.DocumentNameInput.js:107
 msgid "Cannot change the file format"
-msgstr ""
+msgstr "Formát souboru nelze změnit"
 
 #: src/control/Control.DocumentRepair.js:27
 #: src/control/Control.DocumentRepair.js:28
@@ -5106,18 +5154,16 @@ msgstr "Stahování se nezdařilo"
 
 #: src/control/Control.VersionHistory.js:82
 #: src/control/Control.VersionHistory.js:252
-#, fuzzy
 msgid "Delete history"
-msgstr "Odstranit tento tón"
+msgstr "Odstranit historii"
 
 #: src/control/Control.VersionHistory.js:94
 msgid "Open a copy"
-msgstr ""
+msgstr "Otevřít kopii"
 
 #: src/control/Control.VersionHistory.js:162
-#, fuzzy
 msgid "When"
-msgstr "Kdy?"
+msgstr "Kdy"
 
 #: src/control/Control.VersionHistory.js:162
 #: src/control/Control.Menubar.ts:1458
@@ -5130,19 +5176,19 @@ msgstr "Velikost"
 
 #: src/control/Control.VersionHistory.js:173
 msgid "No versions of this document have been kept yet."
-msgstr ""
+msgstr "Zatím nebyly uloženy žádné verze tohoto dokumentu."
 
 #: src/control/Control.VersionHistory.js:192
 msgid "Versions are kept on this computer."
-msgstr ""
+msgstr "Verze se uchovávají na tomto počítači."
 
 #: src/control/Control.VersionHistory.js:193
 msgid "Versions are not being kept."
-msgstr ""
+msgstr "Verze se neuchovávají."
 
 #: src/control/Control.VersionHistory.js:253
 msgid "Delete all kept versions of this document from this computer?"
-msgstr ""
+msgstr "Odstranit z tohoto počítače všechny uložené verze tohoto dokumentu?"
 
 #: src/control/Control.ESignature.ts:127
 msgid "Andorra"
@@ -5707,7 +5753,7 @@ msgstr "Vedle sebe"
 #: src/control/Control.Menubar.ts:190
 #: src/control/jsdialog/Definitions.Menu.ts:1910
 msgid "Changes and Original"
-msgstr ""
+msgstr "Změny a původní verze"
 
 #: src/control/Control.Menubar.ts:191 src/control/Control.Menubar.ts:558
 #: src/control/Control.NotebookbarImpress.js:837
@@ -5830,9 +5876,8 @@ msgstr "Předvolby citací"
 
 #: src/control/Control.Menubar.ts:437 src/control/Control.Menubar.ts:666
 #: src/control/Control.Menubar.ts:1155
-#, fuzzy
 msgid "Table Styles..."
-msgstr "Styly tabulky"
+msgstr "Styly tabulky..."
 
 #: src/control/Control.Menubar.ts:441 src/control/Control.Menubar.ts:1512
 msgid "Insert Rich Text"
@@ -5858,7 +5903,7 @@ msgstr "Vložit datum"
 #: src/control/Control.Menubar.ts:874 src/control/Control.Menubar.ts:1199
 #: src/control/jsdialog/Control.ContextMenu.ts:652
 msgid "Edit Dictionaries..."
-msgstr ""
+msgstr "Upravit slovníky..."
 
 #: src/control/Control.Menubar.ts:467 src/control/Control.Menubar.ts:1269
 #: src/control/Control.NotebookbarWriter.js:638
@@ -5869,7 +5914,7 @@ msgstr "Čtení obrazovky"
 #: src/control/Control.Menubar.ts:882 src/control/Control.Menubar.ts:1210
 #: src/control/Control.NotebookbarWriter.js:543
 msgid "User Manual"
-msgstr ""
+msgstr "Uživatelská příručka"
 
 #: src/control/Control.Menubar.ts:486 src/control/Control.Menubar.ts:708
 #: src/control/Control.Menubar.ts:883 src/control/Control.Menubar.ts:1211
@@ -5957,15 +6002,15 @@ msgstr "Lokální multimédia..."
 
 #: src/control/Control.Menubar.ts:577
 msgid "Record"
-msgstr ""
+msgstr "Nahrávat"
 
 #: src/control/Control.Menubar.ts:578
 msgid "Camera..."
-msgstr ""
+msgstr "Kamera..."
 
 #: src/control/Control.Menubar.ts:579
 msgid "Audio..."
-msgstr ""
+msgstr "Zvuk..."
 
 #: src/control/Control.Menubar.ts:581
 msgid "Background Video..."
@@ -6336,7 +6381,7 @@ msgstr "Navrhněte graf pro vybraná data."
 #: src/control/Notebookbar.AIAssistantTab.ts:258
 #: src/control/Notebookbar.AIAssistantTab.ts:259
 msgid "Turn On AI Assistant"
-msgstr ""
+msgstr "Zapnout AI asistenta"
 
 #: src/control/Notebookbar.CalcTableTab.ts:45
 #: src/control/Notebookbar.TableDesignTabBase.ts:54
@@ -6456,11 +6501,11 @@ msgstr "Doba trvání"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:117
 msgid "Sound"
-msgstr ""
+msgstr "Zvuk"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:134
 msgid "Loop Until Next Sound"
-msgstr ""
+msgstr "Opakovat až do dalšího zvuku"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:156
 msgid "On Mouse Click"
@@ -6484,7 +6529,6 @@ msgid "Footnote/Endnote"
 msgstr "Poznámka pod čarou / vysvětlivka"
 
 #: src/control/Notebookbar.WriterReferencesTab.ts:130
-#, fuzzy
 msgid "Reference"
 msgstr "Odkazy"
 
@@ -6575,7 +6619,7 @@ msgstr "Tloušťka:"
 
 #: src/control/Control.Notebookbar.js:1444
 msgid "Toolbar Layout"
-msgstr ""
+msgstr "Rozvržení panelů nástrojů"
 
 #: src/control/Control.NotebookbarBuilder.js:198
 #: src/control/Control.NotebookbarBuilder.js:570
@@ -7005,11 +7049,11 @@ msgstr "Další funkce"
 
 #: src/control/Control.NotebookbarCalc.js:2318
 msgid "Define Names"
-msgstr ""
+msgstr "Definovat názvy"
 
 #: src/control/Control.NotebookbarCalc.js:2357
 msgid "Define Range"
-msgstr ""
+msgstr "Definovat oblast"
 
 #: src/control/Control.NotebookbarCalc.js:2498
 msgid "Filter"
@@ -7028,7 +7072,7 @@ msgstr "Automatická kontrola pravopisu"
 #: src/control/Control.NotebookbarCalc.js:2789
 #: src/control/Control.NotebookbarImpress.js:2285
 msgid "Edit Dictionaries"
-msgstr ""
+msgstr "Upravit slovníky"
 
 #: src/control/Control.NotebookbarCalc.js:2807
 #: src/control/Control.NotebookbarImpress.js:2301
@@ -7125,7 +7169,7 @@ msgstr "Předloha"
 
 #: src/control/Control.NotebookbarImpress.js:568
 msgid "Beginning"
-msgstr ""
+msgstr "Začátek"
 
 #: src/control/Control.NotebookbarImpress.js:569
 #: src/slideshow/PresenterConsole.js:31
@@ -7134,11 +7178,11 @@ msgstr "Aktuální snímek"
 
 #: src/control/Control.NotebookbarImpress.js:579
 msgid "Full Screen"
-msgstr ""
+msgstr "Celá obrazovka"
 
 #: src/control/Control.NotebookbarImpress.js:580
 msgid "Window"
-msgstr ""
+msgstr "Okno"
 
 #: src/control/Control.NotebookbarImpress.js:624
 msgid "Start Slide Show"
@@ -7150,7 +7194,7 @@ msgstr "Prezentovat"
 
 #: src/control/Control.NotebookbarImpress.js:630
 msgid "Starts the slideshow with the presenting options"
-msgstr ""
+msgstr "Spustí prezentaci s nastavenými možnostmi předvádění"
 
 #: src/control/Control.NotebookbarImpress.js:639
 #: src/slideshow/SlideShowPresenter.ts:337
@@ -7163,16 +7207,15 @@ msgstr "Zobrazí snímky tak, jak je bude měnit přednášející"
 
 #: src/control/Control.NotebookbarImpress.js:650
 msgid "Presenting Options"
-msgstr ""
+msgstr "Možnosti předvádění"
 
 #: src/control/Control.NotebookbarImpress.js:659
 msgid "Present From:"
-msgstr ""
+msgstr "Předvádět od:"
 
 #: src/control/Control.NotebookbarImpress.js:668
-#, fuzzy
 msgid "View:"
-msgstr "Zobrazit"
+msgstr "Zobrazení:"
 
 #: src/control/Control.NotebookbarImpress.js:684
 msgid "Shows your notes, next slide, and a timer"
@@ -7257,7 +7300,7 @@ msgstr "Upravit body"
 
 #: src/control/Control.NotebookbarImpress.js:3101
 msgid "Connector Entry Points"
-msgstr ""
+msgstr "Spojovací body"
 
 #: src/control/Control.NotebookbarImpress.js:3151
 msgid "Effects"
@@ -7458,11 +7501,11 @@ msgstr "%1, propojeno s %2"
 
 #: src/control/Control.PartsPreview.js:1196
 msgid "New Master"
-msgstr ""
+msgstr "Nová předloha"
 
 #: src/control/Control.PartsPreview.js:1421
 msgid "Added section %1, starting at slide %2"
-msgstr ""
+msgstr "Přidána sekce %1 začínající snímkem %2"
 
 #: src/control/Control.PartsPreview.js:1554
 msgid "Linked to the presentation %1 that is missing"
@@ -7615,9 +7658,8 @@ msgid "Checking..."
 msgstr "Probíhá kontrola…"
 
 #: src/control/Control.SlideImportPane.tsx:926
-#, fuzzy
 msgid "Closed"
-msgstr "Zavřít"
+msgstr "Zavřeno"
 
 #: src/control/Control.SlideImportPane.tsx:932
 msgid "{0} changed"
@@ -7651,19 +7693,22 @@ msgstr "Hledání souboru..."
 msgid ""
 "This file is listed in the presentation. You do not have permission to open "
 "it."
-msgstr ""
+msgstr "Tento soubor je uveden v prezentaci. Nemáte oprávnění jej otevřít."
 
 #: src/control/Control.SlideImportPane.tsx:1011
 msgid ""
 "This file is listed in the presentation. Looking for it did not work this "
 "time."
 msgstr ""
+"Tento soubor je uveden v prezentaci. Tentokrát se jej nepodařilo vyhledat."
 
 #: src/control/Control.SlideImportPane.tsx:1014
 msgid ""
 "This file is listed in the presentation, but it can't be found. Choose it "
 "again to import its slides."
 msgstr ""
+"Tento soubor je uveden v prezentaci, ale nelze jej najít. Chcete-li "
+"importovat jeho snímky, vyberte jej znovu."
 
 #: src/control/Control.SlideImportPane.tsx:1019
 msgid ""
@@ -7710,6 +7755,8 @@ msgid ""
 "This file was closed after a time without use. Reload the slides to show "
 "them again."
 msgstr ""
+"Tento soubor byl po určité době nečinnosti zavřen. Chcete-li znovu zobrazit "
+"snímky, načtěte je znovu."
 
 #: src/control/Control.SlideImportPane.tsx:1048
 msgid "Choose file…"
@@ -7846,19 +7893,19 @@ msgstr "Prezentace pro import"
 
 #: src/control/Control.SlideImportPane.tsx:1627
 msgid "Kept in this presentation because it is linked"
-msgstr ""
+msgstr "V této prezentaci se uchovává, protože je propojený"
 
 #: src/control/Control.SlideImportPane.tsx:1628
 msgid "Keep in this presentation"
-msgstr ""
+msgstr "Uchovat v této prezentaci"
 
 #: src/control/Control.SlideImportPane.tsx:1632
 msgid "Anyone who opens this presentation will find it under Slide sources."
-msgstr ""
+msgstr "Každý, kdo tuto prezentaci otevře, jej najde v části Zdroje snímků."
 
 #: src/control/Control.SlideImportPane.tsx:1639
 msgid "Keep {0} in this presentation"
-msgstr ""
+msgstr "Uchovat {0} v této prezentaci"
 
 #: src/control/Control.SlideImportPane.tsx:1672
 msgid "{0} picked"
@@ -7881,9 +7928,8 @@ msgid "Select all slides"
 msgstr "Vybrat všechny snímky"
 
 #: src/control/Control.SlideImportPane.tsx:1754
-#, fuzzy
 msgid "Deselect all slides"
-msgstr "Vybrat všechny snímky"
+msgstr "Zrušit výběr všech snímků"
 
 #: src/control/Control.SlideImportPane.tsx:1769
 msgid "Link whole presentation"
@@ -7985,125 +8031,131 @@ msgstr "Chybí"
 
 #: src/control/Control.SlideLinkCompare.tsx:240
 msgid "1 change is no longer there to compare."
-msgstr ""
+msgstr "Jedna změna již není k dispozici k porovnání."
 
 #: src/control/Control.SlideLinkCompare.tsx:242
 msgid "{0} changes are no longer there to compare."
-msgstr ""
+msgstr "Změny již nejsou k dispozici k porovnání (počet: {0})."
 
 #: src/control/Control.SlideLinkCompare.tsx:303
 msgid "Leave without applying?"
-msgstr ""
+msgstr "Odejít bez použití změn?"
 
 #: src/control/Control.SlideLinkCompare.tsx:305
 msgid "The decision for 1 slide will be dropped, and no slide is updated."
 msgstr ""
+"Rozhodnutí pro jeden snímek bude zahozeno a žádný snímek se neaktualizuje."
 
 #: src/control/Control.SlideLinkCompare.tsx:307
 msgid "The decisions for {0} slides will be dropped, and no slide is updated."
 msgstr ""
+"Rozhodnutí pro snímky (počet: {0}) budou zahozena a žádný snímek se "
+"neaktualizuje."
 
 #: src/control/Control.SlideLinkCompare.tsx:311
 msgid "Stay"
-msgstr ""
+msgstr "Zůstat"
 
 #: src/control/Control.SlideLinkCompare.tsx:312
 msgid "Leave"
-msgstr ""
+msgstr "Odejít"
 
 #: src/control/Control.SlideLinkCompare.tsx:382
 msgid "1 change has no decision yet. Decide it before you apply."
 msgstr ""
+"O jedné změně dosud nebylo rozhodnuto. Před použitím změn o ní rozhodněte."
 
 #: src/control/Control.SlideLinkCompare.tsx:384
 msgid "{0} changes have no decision yet. Decide them before you apply."
 msgstr ""
+"O změnách (počet: {0}) dosud nebylo rozhodnuto. Před použitím změn o nich "
+"rozhodněte."
 
 #: src/control/Control.SlideLinkCompare.tsx:435
 msgid "Every slide has a decision already."
-msgstr ""
+msgstr "O všech snímcích již bylo rozhodnuto."
 
 #: src/control/Control.SlideLinkCompare.tsx:436
 msgid "1 more slide will be updated."
-msgstr ""
+msgstr "Aktualizuje se ještě jeden snímek."
 
 #: src/control/Control.SlideLinkCompare.tsx:437
 msgid "{0} more slides will be updated."
-msgstr ""
+msgstr "Aktualizují se další snímky (počet: {0})."
 
 #: src/control/Control.SlideLinkCompare.tsx:455
 msgid "Slide {0} will be kept as it is here."
-msgstr ""
+msgstr "Snímek {0} bude ponechán v této podobě."
 
 #: src/control/Control.SlideLinkCompare.tsx:456
 msgid "Slide {0} will be removed."
-msgstr ""
+msgstr "Snímek {0} bude odstraněn."
 
 #: src/control/Control.SlideLinkCompare.tsx:457
 msgid "Slide {0} will be updated from the source."
-msgstr ""
+msgstr "Snímek {0} bude aktualizován ze zdroje."
 
 #: src/control/Control.SlideLinkCompare.tsx:464
 msgid "Slide {0}, will be kept"
-msgstr ""
+msgstr "Snímek {0}, bude ponechán"
 
 #: src/control/Control.SlideLinkCompare.tsx:467
 msgid "Slide {0}, will be removed"
-msgstr ""
+msgstr "Snímek {0}, bude odstraněn"
 
 #: src/control/Control.SlideLinkCompare.tsx:468
 msgid "Slide {0}, will be updated"
-msgstr ""
+msgstr "Snímek {0}, bude aktualizován"
 
 #: src/control/Control.SlideLinkCompare.tsx:470
 msgid "Slide {0}, no longer in the source, not decided"
-msgstr ""
+msgstr "Snímek {0}, již není ve zdroji, nerozhodnuto"
 
 #: src/control/Control.SlideLinkCompare.tsx:471
 msgid "Slide {0}, changed here, not decided"
-msgstr ""
+msgstr "Snímek {0}, zde změněn, nerozhodnuto"
 
 #: src/control/Control.SlideLinkCompare.tsx:479
-#, fuzzy
 msgid "Slide {0} of {1}."
-msgstr "Snímek {0} z {1}"
+msgstr "Snímek {0} z {1}."
 
 #: src/control/Control.SlideLinkCompare.tsx:482
 msgid "{0} decided, {1} left."
-msgstr ""
+msgstr "Rozhodnuto: {0}, zbývá: {1}."
 
 #: src/control/Control.SlideLinkCompare.tsx:538
 msgid "Slide {0} was changed again. Decide again."
-msgstr ""
+msgstr "Snímek {0} byl znovu změněn. Rozhodněte znovu."
 
 #: src/control/Control.SlideLinkCompare.tsx:557
 msgid ""
 "{0} no longer holds this slide. An update removes it from this presentation."
 msgstr ""
+"Dokument {0} již tento snímek neobsahuje. Aktualizace jej z této prezentace "
+"odstraní."
 
 #: src/control/Control.SlideLinkCompare.tsx:577
 #: src/control/Control.SlideLinkCompare.tsx:589
 msgid "Loading the source slide..."
-msgstr ""
+msgstr "Načítá se zdrojový snímek..."
 
 #: src/control/Control.SlideLinkCompare.tsx:578
 #: src/control/Control.SlideLinkCompare.tsx:629
 #: src/control/Control.SlideLinkCompare.tsx:686
 msgid "The picture of the source slide is not available."
-msgstr ""
+msgstr "Obrázek zdrojového snímku není dostupný."
 
 #: src/control/Control.SlideLinkCompare.tsx:839
 msgid "Apply is available once every change has a decision."
-msgstr ""
+msgstr "Použít je dostupné, až bude rozhodnuto o všech změnách."
 
 #: src/control/Control.SlideLinkCompare.tsx:855
 msgid "Slides with changes"
-msgstr ""
+msgstr "Snímky se změnami"
 
 #: src/control/Control.SlideLinkCompare.tsx:861
-#, fuzzy
 msgid "Compare presentations"
-msgstr "Aktualizovat prezentace"
+msgstr "Porovnat prezentace"
 
 #: src/control/Control.SlideLinkCompare.tsx:878
 #: src/slideshow/PresenterConsole.js:43
@@ -8111,17 +8163,16 @@ msgid "Exit"
 msgstr "Ukončit"
 
 #: src/control/Control.SlideLinkCompare.tsx:886
-#, fuzzy
 msgid "This presentation"
 msgstr "Tato prezentace"
 
 #: src/control/Control.SlideLinkCompare.tsx:892
 msgid "Decision for this slide"
-msgstr ""
+msgstr "Rozhodnutí pro tento snímek"
 
 #: src/control/Control.SlideLinkCompare.tsx:904
 msgid "Keep mine"
-msgstr ""
+msgstr "Ponechat můj"
 
 #: src/control/Control.SlideLinkCompare.tsx:913
 #: src/control/Control.Zotero.js:257 src/control/Control.Zotero.js:454
@@ -8134,77 +8185,75 @@ msgstr "Předchozí"
 
 #: src/control/Control.SlideLinkCompare.tsx:928
 msgid "Update all"
-msgstr ""
+msgstr "Aktualizovat vše"
 
 #: src/control/Control.SlideLinkCompare.tsx:934
 msgid "Comparing"
-msgstr ""
+msgstr "Porovnávání"
 
 #: src/control/Control.SlideLinkCompare.tsx:995
 msgid "Change {0} of {1}"
-msgstr ""
+msgstr "Změna {0} z {1}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1002
 msgid "Source: {0}"
-msgstr ""
+msgstr "Zdroj: {0}"
 
 #: src/control/Control.SlideLinkCompare.tsx:1010
 msgid "Slide {0} as the source holds it now"
-msgstr ""
+msgstr "Snímek {0} v aktuální podobě ve zdroji"
 
 #: src/control/Control.SlideLinkCompare.tsx:1018
-#, fuzzy
 msgid "Loading the slide..."
-msgstr "Načítají se snímky…"
+msgstr "Načítá se snímek..."
 
 #: src/control/Control.SlideLinkCompare.tsx:1019
 msgid "Slide {0} of this presentation"
-msgstr ""
+msgstr "Snímek {0} této prezentace"
 
 #: src/control/Control.SlideLinkCompare.tsx:1108
 msgid "changed {0}"
-msgstr ""
+msgstr "změněno {0}"
 
 #: src/control/LinkedChapters.tsx:90
 msgid "Moved to {0}"
-msgstr ""
+msgstr "Přesunuto do {0}"
 
 #: src/control/LinkedChapters.tsx:91
 msgid "Moved"
-msgstr ""
+msgstr "Přesunuto"
 
 #: src/control/LinkedChapters.tsx:96
 msgid "Changed"
-msgstr ""
+msgstr "Změněno"
 
 #: src/control/LinkedChapters.tsx:100
 msgid "Up to date"
-msgstr ""
+msgstr "Aktuální"
 
 #: src/control/LinkedChapters.tsx:118
 msgid "The file moved to {0}. Read it there."
-msgstr ""
+msgstr "Soubor byl přesunut do {0}. Načtěte jej z tohoto umístění."
 
 #: src/control/LinkedChapters.tsx:122
 msgid "The file moved. Update the chapter."
-msgstr ""
+msgstr "Soubor byl přesunut. Aktualizujte kapitolu."
 
 #: src/control/LinkedChapters.tsx:124
 msgid "The file changed. Update the chapter."
-msgstr ""
+msgstr "Soubor byl změněn. Aktualizujte kapitolu."
 
 #: src/control/LinkedChapters.tsx:236
 msgid "Update {0}"
-msgstr ""
+msgstr "Aktualizovat {0}"
 
 #: src/control/LinkedChapters.tsx:245
 msgid "Link {0} to {1}"
-msgstr ""
+msgstr "Propojit {0} s {1}"
 
 #: src/control/LinkedChapters.tsx:248
-#, fuzzy
 msgid "Link to {0}"
-msgstr "Propojeno s {0}"
+msgstr "Propojit s {0}"
 
 #: src/control/MediaCapture.tsx:100
 msgid ""
@@ -8212,63 +8261,74 @@ msgid ""
 "in the browser. If they are already allowed, ask your administrator to "
 "enable recording."
 msgstr ""
+"Kameru nebo mikrofon zde nelze použít. Povolte je pro tuto stránku v "
+"prohlížeči. Pokud jsou již povoleny, požádejte správce o zapnutí nahrávání."
 
 #: src/control/MediaCapture.tsx:103
 msgid ""
 "The microphone cannot be used here. Allow it for this site in the browser. "
 "If it is already allowed, ask your administrator to enable recording."
 msgstr ""
+"Mikrofon zde nelze použít. Povolte jej pro tuto stránku v prohlížeči. Pokud "
+"je již povolen, požádejte správce o zapnutí nahrávání."
 
 #: src/control/MediaCapture.tsx:107
 msgid ""
 "Access to the camera or the microphone is blocked. Allow it in the browser "
 "site settings and try again."
 msgstr ""
+"Přístup ke kameře nebo mikrofonu je blokován. Povolte jej v nastavení této "
+"stránky v prohlížeči a zkuste to znovu."
 
 #: src/control/MediaCapture.tsx:110
 msgid ""
 "Access to the microphone is blocked. Allow it in the browser site settings "
 "and try again."
 msgstr ""
+"Přístup k mikrofonu je blokován. Povolte jej v nastavení této stránky v "
+"prohlížeči a zkuste to znovu."
 
 #: src/control/MediaCapture.tsx:115
 msgid "No camera or no microphone was found. Recording the camera needs both."
 msgstr ""
+"Kamera nebo mikrofon nebyly nalezeny. Pro záznam z kamery jsou zapotřebí obě "
+"zařízení."
 
 #: src/control/MediaCapture.tsx:117
 msgid "No microphone was found."
-msgstr ""
+msgstr "Mikrofon nebyl nalezen."
 
 #: src/control/MediaCapture.tsx:121
 msgid ""
 "The camera or the microphone could not be started. Another application may "
 "be using it."
 msgstr ""
+"Kameru nebo mikrofon se nepodařilo spustit. Možná je používá jiná aplikace."
 
 #: src/control/MediaCapture.tsx:124
 msgid ""
 "The microphone could not be started. Another application may be using it."
-msgstr ""
+msgstr "Mikrofon se nepodařilo spustit. Možná jej používá jiná aplikace."
 
 #: src/control/MediaCapture.tsx:127
 msgid "The recording could not be started."
-msgstr ""
+msgstr "Nahrávání se nepodařilo spustit."
 
 #: src/control/MediaCapture.tsx:164
 msgid "Recording not inserted"
-msgstr ""
+msgstr "Záznam nebyl vložen"
 
 #: src/control/MediaCapture.tsx:165
 msgid "Save the recording to this computer to keep it."
-msgstr ""
+msgstr "Chcete-li záznam zachovat, uložte jej do tohoto počítače."
 
 #: src/control/MediaCapture.tsx:166
 msgid "Save Recording"
-msgstr ""
+msgstr "Uložit záznam"
 
 #: src/control/MediaCapture.tsx:245
 msgid "This browser cannot make recordings here."
-msgstr ""
+msgstr "Tento prohlížeč zde neumí pořizovat záznamy."
 
 #: src/control/MediaCapture.tsx:345 src/slideshow/PresenterConsole.js:41
 #: templates/templates.js:40
@@ -8282,21 +8342,21 @@ msgstr "Pozastavit"
 
 #: src/control/MediaCapture.tsx:401
 msgid "The recording failed before anything was recorded."
-msgstr ""
+msgstr "Nahrávání selhalo dříve, než se podařilo cokoliv zaznamenat."
 
 #: src/control/MediaCapture.tsx:402
 msgid "Nothing was recorded."
-msgstr ""
+msgstr "Nic nebylo zaznamenáno."
 
 #: src/control/MediaCapture.tsx:412
 msgid ""
 "The recording stopped because of an error. The part recorded so far was "
 "inserted."
-msgstr ""
+msgstr "Nahrávání se zastavilo kvůli chybě. Dosud pořízená část byla vložena."
 
 #: src/control/MediaCapture.tsx:419 src/control/MediaCapture.tsx:503
 msgid "Recording"
-msgstr ""
+msgstr "Nahrávání"
 
 #: src/control/MediaCapture.tsx:455
 #: src/slideshow/engine/SlideShowHandler.ts:126
@@ -8305,19 +8365,19 @@ msgstr "Pozastaveno"
 
 #: src/control/MediaCapture.tsx:458
 msgid "Recording video"
-msgstr ""
+msgstr "Nahrávání videa"
 
 #: src/control/MediaCapture.tsx:458
 msgid "Recording audio"
-msgstr ""
+msgstr "Nahrávání zvuku"
 
 #: src/control/MediaCapture.tsx:476
 msgid "Stop and Insert"
-msgstr ""
+msgstr "Zastavit a vložit"
 
 #: src/control/MediaCapture.tsx:491
 msgid "Starting the camera..."
-msgstr ""
+msgstr "Spouští se kamera..."
 
 #: src/control/MediaCapture.tsx:495 src/control/Permission.js:948
 #: src/control/Permission.js:1061 src/control/Permission.js:1218
@@ -8327,7 +8387,7 @@ msgstr "Zahodit"
 
 #: src/control/MediaCapture.tsx:519
 msgid "Starting..."
-msgstr ""
+msgstr "Spouští se..."
 
 #: src/control/SlideSectionHeader.tsx:74
 msgid "Toggle section %1"
@@ -8397,24 +8457,27 @@ msgid ""
 "Slides without a link of their own are replaced as well, and the changes "
 "made to them in this presentation will be lost."
 msgstr ""
+"Snímky bez vlastního propojení budou také nahrazeny a změny, které jste v "
+"nich v této prezentaci provedli, budou ztraceny."
 
 #: src/slideimport/SlideLinks.ts:968
 msgid "Compare"
-msgstr ""
+msgstr "Porovnat"
 
 #: src/slideimport/SlideLinks.ts:1182
-#, fuzzy
 msgid "Updating the slides of {0}..."
-msgstr "Aktualizace snímků z dokumentu {0} se nezdařila."
+msgstr "Aktualizují se snímky dokumentu {0}..."
 
 #: src/slideimport/SlideLinks.ts:1267
 msgid "Checking the slides again..."
-msgstr ""
+msgstr "Změny snímků se znovu kontrolují..."
 
 #: src/slideimport/SlideLinks.ts:1352
 msgid ""
 "The slides changed while you compared. Check the decisions and apply again."
 msgstr ""
+"Snímky se během porovnávání změnily. Zkontrolujte rozhodnutí a znovu je "
+"použijte."
 
 #: src/slideimport/SlideLinks.ts:1368 src/slideimport/SlideLinks.ts:1440
 #: src/slideimport/SlideLinks.ts:2679
@@ -8423,89 +8486,101 @@ msgstr "Aktualizace snímků z dokumentu {0} se nezdařila."
 
 #: src/slideimport/SlideLinks.ts:1374
 msgid "The other links were updated."
-msgstr ""
+msgstr "Ostatní odkazy byly aktualizovány."
 
 #: src/slideimport/SlideLinks.ts:1409
 msgid "Nothing is left to compare."
-msgstr ""
+msgstr "K porovnání již nic nezbývá."
 
 #: src/slideimport/SlideLinks.ts:1446
 msgid "Links updated"
-msgstr ""
+msgstr "Odkazy byly aktualizovány"
 
 #: src/slideimport/SlideLinks.ts:1479
 msgid "1 slide was removed."
-msgstr ""
+msgstr "Jeden snímek byl odstraněn."
 
 #: src/slideimport/SlideLinks.ts:1482
 msgid "{0} slides were removed."
-msgstr ""
+msgstr "Byly odstraněny snímky (počet: {0})."
 
 #: src/slideimport/SlideLinks.ts:1492
 msgid "Slide {0} was kept as it is here."
-msgstr ""
+msgstr "Snímek {0} byl ponechán v této podobě."
 
 #: src/slideimport/SlideLinks.ts:1493
 msgid "1 slide was kept as it is here."
-msgstr ""
+msgstr "Jeden snímek byl ponechán v této podobě."
 
 #: src/slideimport/SlideLinks.ts:1498
 msgid "Slides {0} were kept as they are here."
-msgstr ""
+msgstr "Snímky {0} byly ponechány v této podobě."
 
 #: src/slideimport/SlideLinks.ts:1499
 msgid "{0} slides were kept as they are here."
-msgstr ""
+msgstr "Snímky byly ponechány v této podobě (počet: {0})."
 
 #: src/slideimport/SlideLinks.ts:1508
 msgid "Slide {0} was not updated, because the source holds no slide for it."
-msgstr ""
+msgstr "Snímek {0} nebyl aktualizován, protože pro něj zdroj neobsahuje snímek."
 
 #: src/slideimport/SlideLinks.ts:1511
 msgid ""
 "Slides {0} were not updated, because the source holds no slides for them."
 msgstr ""
+"Snímky {0} nebyly aktualizovány, protože pro ně zdroj neobsahuje snímky."
 
 #: src/slideimport/SlideLinks.ts:1557
 msgid ""
 "Slide {0} was changed in this presentation and differs from {1}. The update "
 "replaces it, and the change made here will be lost."
 msgstr ""
+"Snímek {0} byl v této prezentaci změněn a liší se od {1}. Aktualizace jej "
+"nahradí a zde provedená změna bude ztracena."
 
 #: src/slideimport/SlideLinks.ts:1560
 msgid ""
 "Slides {0} were changed in this presentation and differ from {1}. The "
 "update replaces them, and the changes made here will be lost."
 msgstr ""
+"Snímky {0} byly v této prezentaci změněny a liší se od {1}. Aktualizace je "
+"nahradí a zde provedené změny budou ztraceny."
 
 #: src/slideimport/SlideLinks.ts:1570
 msgid ""
 "Slide {0} was changed in this presentation and {1} no longer holds it. The "
 "update removes it."
 msgstr ""
+"Snímek {0} byl v této prezentaci změněn a dokument {1} jej již neobsahuje. "
+"Aktualizace jej odstraní."
 
 #: src/slideimport/SlideLinks.ts:1573
 msgid ""
 "Slides {0} were changed in this presentation and {1} no longer holds them. "
 "The update removes them."
 msgstr ""
+"Snímky {0} byly v této prezentaci změněny a dokument {1} je již neobsahuje. "
+"Aktualizace je odstraní."
 
 #: src/slideimport/SlideLinks.ts:1588
 msgid ""
 "Other slides that were changed in this presentation differ from {0} as "
 "well, and the update replaces them too."
 msgstr ""
+"Také další snímky změněné v této prezentaci se liší od {0} a aktualizace je "
+"rovněž nahradí."
 
 #: src/slideimport/SlideLinks.ts:1591
 msgid ""
 "Slides that were changed in this presentation differ from {0}. The update "
 "replaces them, and the changes made here will be lost."
 msgstr ""
+"Snímky změněné v této prezentaci se liší od {0}. Aktualizace je nahradí a "
+"zde provedené změny budou ztraceny."
 
 #: src/slideimport/SlideLinks.ts:1705
-#, fuzzy
 msgid "Update slides"
-msgstr "Aktualizovat odkazy"
+msgstr "Aktualizovat snímky"
 
 #: src/slideimport/SlideLinks.ts:1708
 msgid "Update links"
@@ -8524,37 +8599,48 @@ msgid ""
 "The linked presentation will hold the slides and sections that {0} holds "
 "now."
 msgstr ""
+"Propojená prezentace bude obsahovat snímky a sekce, které nyní obsahuje "
+"dokument {0}."
 
 #: src/slideimport/SlideLinks.ts:1727
 msgid ""
 "The section will hold the slides that {0} keeps outside its sections now."
 msgstr ""
+"Sekce bude obsahovat snímky, které jsou nyní v dokumentu {0} mimo jeho sekce."
 
 #: src/slideimport/SlideLinks.ts:1730
 msgid "The section will hold the slides that its section in {0} holds now."
 msgstr ""
+"Sekce bude obsahovat snímky, které jsou nyní v její zdrojové sekci v "
+"dokumentu {0}."
 
 #: src/slideimport/SlideLinks.ts:1745
 msgid ""
 "{0} linked sections will hold the slides that their sections in the source "
 "files hold now."
 msgstr ""
+"Propojené sekce (počet: {0}) budou obsahovat snímky, které jsou nyní v "
+"jejich sekcích ve zdrojových souborech."
 
 #: src/slideimport/SlideLinks.ts:1749
 msgid ""
 "{0} linked presentations will hold the slides and sections that their "
 "source files hold now."
 msgstr ""
+"Propojené prezentace (počet: {0}) budou obsahovat snímky a sekce, které nyní "
+"obsahují jejich zdrojové soubory."
 
 #: src/slideimport/SlideLinks.ts:1752
 msgid ""
 "{0} linked sections and presentations will hold the slides that their "
 "source files hold now."
 msgstr ""
+"Propojené sekce a prezentace (počet: {0}) budou obsahovat snímky, které nyní "
+"obsahují jejich zdrojové soubory."
 
 #: src/slideimport/SlideLinks.ts:1850
 msgid "Checking {0} for changes made in this presentation."
-msgstr ""
+msgstr "Kontrolují se změny provedené v této prezentaci vůči {0}."
 
 #: src/slideimport/SlideLinks.ts:2044
 msgid ""
@@ -8572,6 +8658,8 @@ msgstr "Dokument {0} se nepodařilo načíst."
 msgid ""
 "{0} was closed after a time without use. Run the update again to load it."
 msgstr ""
+"Soubor {0} byl po určité době nečinnosti zavřen. Chcete-li jej načíst, "
+"spusťte aktualizaci znovu."
 
 #: src/slideimport/SlideLinks.ts:2060
 msgid "You do not have access to {0}, so its slides cannot be updated."
@@ -8579,7 +8667,7 @@ msgstr "Nemáte přístup k dokumentu {0}, proto jeho snímky nelze aktualizovat
 
 #: src/slideimport/SlideLinks.ts:2153
 msgid "The slides of {0} are up to date."
-msgstr ""
+msgstr "Snímky dokumentu {0} jsou aktuální."
 
 #: src/slideimport/SlideLinks.ts:2402
 msgid "Cannot update the slides of {0}: source lacks the matching slides"
@@ -8964,11 +9052,11 @@ msgstr "Zadejte nový název"
 
 #: src/control/Control.UIManager.ts:1574
 msgid "The AI Assistant is turned off."
-msgstr ""
+msgstr "AI asistent je vypnutý."
 
 #: src/control/Control.UIManager.ts:1576
 msgid "You can turn it on again in the AI Assistant tab."
-msgstr ""
+msgstr "Znovu jej můžete zapnout na kartě AI asistent."
 
 #: src/control/Control.UIManager.ts:2350
 msgid "Hide Menu"
@@ -9251,27 +9339,27 @@ msgstr "Dokument nelze uzamknout."
 
 #: src/control/Permission.js:192
 msgid "A local copy is edited by: {0}. Choose how you'd like to continue:"
-msgstr ""
+msgstr "Místní kopii upravuje: {0}. Zvolte, jak chcete pokračovat:"
 
 #: src/control/Permission.js:203 src/control/Permission.js:301
 msgid "A local copy of this document is edited by: {0}"
-msgstr ""
+msgstr "Místní kopii tohoto dokumentu upravuje: {0}"
 
 #: src/control/Permission.js:205
 msgid "Join"
-msgstr ""
+msgstr "Připojit se"
 
 #: src/control/Permission.js:216
 msgid "Edited in a local copy"
-msgstr ""
+msgstr "Upravuje se místní kopie"
 
 #: src/control/Permission.js:222
 msgid "Keep viewing"
-msgstr ""
+msgstr "Pokračovat v prohlížení"
 
 #: src/control/Permission.js:223
 msgid "Their changes show once they save"
-msgstr ""
+msgstr "Jejich změny se zobrazí po uložení"
 
 #: src/control/Permission.js:231 src/control/Permission.js:691
 msgid "Join collaborative editing"
@@ -9284,11 +9372,11 @@ msgstr "Upravovat společně v reálném čase"
 
 #: src/control/Permission.js:252
 msgid "Waiting for {0} to save and edit together..."
-msgstr ""
+msgstr "Čeká se, až {0} uloží změny, abyste mohli upravovat společně..."
 
 #: src/control/Permission.js:329
 msgid "Nobody edits a local copy any more"
-msgstr ""
+msgstr "Místní kopii již nikdo neupravuje"
 
 #: src/control/Permission.js:397 src/app/Socket.ts:3119
 msgid "Wrong password provided. Please try again."
@@ -9341,17 +9429,17 @@ msgstr ""
 #: src/control/Permission.js:985
 msgid "Document recovered after a crash. Save to keep the recovered changes."
 msgstr ""
+"Dokument byl obnoven po pádu. Chcete-li obnovené změny zachovat, uložte jej."
 
 #: src/control/Permission.js:1088
-#, fuzzy
 msgid "Document has been recovered"
-msgstr "Dokument byl změněn"
+msgstr "Dokument byl obnoven"
 
 #: src/control/Permission.js:1089
 msgid ""
 "Document was recovered after a crash. What would you like to do with the "
 "recovered changes?"
-msgstr ""
+msgstr "Dokument byl obnoven po pádu. Co chcete udělat s obnovenými změnami?"
 
 #: src/control/Permission.js:1139
 msgid "Close without saving"
@@ -9370,21 +9458,24 @@ msgid ""
 "\"%FILENAME\" could not be saved to the server. Your changes are kept on "
 "this computer, and you can save them to a different file."
 msgstr ""
+"Soubor „%FILENAME“ se nepodařilo uložit na server. Vaše změny jsou uchovány "
+"na tomto počítači a můžete je uložit do jiného souboru."
 
 #: src/control/Permission.js:1158
 msgid "Cannot Save Document"
 msgstr "Dokument nelze uložit"
 
 #: src/control/Permission.js:1212
-#, fuzzy
 msgid "Save Changes?"
-msgstr "Uložit změny"
+msgstr "Uložit změny?"
 
 #: src/control/Permission.js:1213
 msgid ""
 "Save changes to \"%1\" before closing? If you don't save, your changes will "
 "be permanently lost."
 msgstr ""
+"Uložit změny v souboru „%1“ před zavřením? Pokud je neuložíte, budou trvale "
+"ztraceny."
 
 #: src/control/Permission.js:1245
 msgid "{0} wants to edit together"
@@ -9580,7 +9671,7 @@ msgstr "Přejmenovávání…"
 
 #: src/control/Toolbar.js:339
 msgid "Document signing is disabled for remote documents."
-msgstr ""
+msgstr "Podepisování vzdálených dokumentů je vypnuté."
 
 #: src/control/Toolbar.js:978
 msgid "Unable to share"
@@ -9629,7 +9720,7 @@ msgstr "Revize"
 #. one
 #: src/control/jsdialog/Control.ContextMenu.ts:485
 msgid "Select Object"
-msgstr ""
+msgstr "Vybrat objekt"
 
 #: src/control/jsdialog/Control.ContextMenu.ts:580
 msgid "Save Image to Server"
@@ -9818,11 +9909,11 @@ msgstr "Vložit lokální multimédia"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1797
 msgid "Record Camera..."
-msgstr ""
+msgstr "Nahrát z kamery..."
 
 #: src/control/jsdialog/Definitions.Menu.ts:1804
 msgid "Record Audio..."
-msgstr ""
+msgstr "Nahrát zvuk..."
 
 #: src/control/jsdialog/Definitions.Menu.ts:1814
 msgid "Compare Local Document"
@@ -9830,7 +9921,7 @@ msgstr "Porovnat lokální dokument"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1818
 msgid "Comparison Options..."
-msgstr ""
+msgstr "Možnosti porovnání..."
 
 #: src/control/jsdialog/Definitions.Menu.ts:1822
 msgid "Very Tight"
@@ -9863,11 +9954,11 @@ msgstr "Standardní"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1880
 msgid "One Row"
-msgstr ""
+msgstr "Jeden řádek"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1886
 msgid "Compact"
-msgstr ""
+msgstr "Kompaktní"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1930
 msgid "This user"
@@ -10019,23 +10110,23 @@ msgstr "Vodoznak"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2525
 msgid "To Only Curves"
-msgstr ""
+msgstr "Jen na křivky"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2531
 msgid "To Areas"
-msgstr ""
+msgstr "Na oblasti"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2537
 msgid "To Only Lines"
-msgstr ""
+msgstr "Jen na čáry"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2549
 msgid "To Lines and Curves"
-msgstr ""
+msgstr "Na čáry a křivky"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2566
 msgid "Eliminate Points"
-msgstr ""
+msgstr "Odstranit body"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2597
 msgid "Insert comment"
@@ -10286,18 +10377,16 @@ msgid "Table Cell Functions"
 msgstr "Funkce buněk tabulky"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:71
-#, fuzzy
 msgid "Selection"
-msgstr "Sekce"
+msgstr "Výběr"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:73
-#, fuzzy
 msgid "Master Slide"
 msgstr "Předloha snímku"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:75
 msgid "Position"
-msgstr ""
+msgstr "Umístění"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:80
 msgid "Size of selected shape"
@@ -10329,7 +10418,7 @@ msgstr "Režim úprav"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:238
 msgid "Go to Slide"
-msgstr ""
+msgstr "Přejít na snímek"
 
 #: src/control/jsdialog/Widget.LineWidthCustom.ts:77
 msgid "Last Custom Value"
@@ -10448,6 +10537,8 @@ msgstr "Povolit"
 msgid ""
 "A copy was saved as {filename}. This window still shows the remote document."
 msgstr ""
+"Kopie byla uložena jako {filename}. V tomto okně je stále zobrazen vzdálený "
+"dokument."
 
 #: src/app/Socket.ts:2401
 msgid "Server is now reachable. We have to refresh the page now."
@@ -10493,7 +10584,7 @@ msgstr "Dokument se převádí"
 msgid ""
 "Document has been changed in storage, so it was reloaded with the new "
 "version."
-msgstr ""
+msgstr "Dokument se v úložišti změnil, a proto byl znovu načten v nové verzi."
 
 #: src/app/Socket.ts:2876
 msgid ""
@@ -10663,11 +10754,12 @@ msgstr ""
 
 #: src/errormessages.ts:35
 msgid "You do not have access to this document."
-msgstr ""
+msgstr "K tomuto dokumentu nemáte přístup."
 
 #: src/errormessages.ts:37
 msgid "The sign-in did not complete. Refresh the page to sign in again."
 msgstr ""
+"Přihlášení nebylo dokončeno. Chcete-li se znovu přihlásit, obnovte stránku."
 
 #: src/errormessages.ts:40
 msgid ""
@@ -10680,12 +10772,16 @@ msgid ""
 "The document storage is not responding. Please try again later and report "
 "to your administrator if the issue persists."
 msgstr ""
+"Úložiště dokumentů neodpovídá. Zkuste to později znovu. Pokud problém "
+"přetrvá, obraťte se na správce."
 
 #: src/errormessages.ts:46
 msgid ""
 "The settings for this document could not be loaded. Please try again later "
 "and report to your administrator if the issue persists."
 msgstr ""
+"Nastavení tohoto dokumentu se nepodařilo načíst. Zkuste to později znovu. "
+"Pokud problém přetrvá, obraťte se na správce."
 
 #: src/errormessages.ts:48
 msgid "Authorization error was: '{errormessage}'."
@@ -11078,11 +11174,11 @@ msgstr "Bez komentářů"
 
 #: src/main.js:347
 msgid "Not connected. Your changes are kept on this computer."
-msgstr ""
+msgstr "Připojení je přerušeno. Vaše změny jsou uchovány na tomto počítači."
 
 #: src/main.js:368
 msgid "Reconnect"
-msgstr ""
+msgstr "Znovu připojit"
 
 #: src/main.js:774
 msgid "Warning! The browser you are using is not supported."
@@ -11130,7 +11226,7 @@ msgstr ""
 
 #: src/map/Clipboard.js:1781
 msgid "In a cloud document, paste with these keyboard shortcuts:"
-msgstr ""
+msgstr "V cloudovém dokumentu vkládejte pomocí těchto klávesových zkratek:"
 
 #: src/map/Clipboard.js:1782
 msgid ""
@@ -11158,7 +11254,7 @@ msgstr "Zrušit vložení jinak"
 
 #: src/map/Clipboard.js:1872
 msgid "In a cloud document, paste with the keyboard"
-msgstr ""
+msgstr "V cloudovém dokumentu vkládejte pomocí klávesnice"
 
 #: src/map/Clipboard.js:1873
 msgid "Your browser has very limited access to the clipboard"
@@ -11467,7 +11563,7 @@ msgstr "Prezentaci ukončíte kliknutím…"
 
 #: src/slideshow/SlideShowPresenter.ts:318
 msgid "%1 is presenting"
-msgstr ""
+msgstr "Předvádí %1"
 
 #: src/slideshow/SlideShowPresenter.ts:1002
 msgid "You are on the first slide"
@@ -11623,7 +11719,7 @@ msgstr "Vítejte v prezentaci"
 
 #: introdocs/introdocs.js:21 introdocs/introdocs.js:24
 msgid "Welcome to Text"
-msgstr ""
+msgstr "Vítejte v Textu"
 
 #: welcome/welcome.html%2Bhtml.head.title:9-3
 msgid "Collabora Office Welcome"
@@ -11631,11 +11727,11 @@ msgstr "Vítejte v aplikaci Collabora Office"
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.h1:22-7
 msgid "Explore The New {productname}"
-msgstr ""
+msgstr "Prozkoumejte nový {productname}"
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:23-7
 msgid "{productname}"
-msgstr ""
+msgstr "{productname}"
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:24-7
 msgid ""
@@ -11652,7 +11748,6 @@ msgstr ""
 "ios/\">aplikace</a> jsou také k dispozici pro mobilní platformy."
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:30-7
-#, fuzzy
 msgid ""
 "Check the <a target=\"_blank\" rel=\"noopener\" href=\"https://"
 "www.collaboraoffice.com/code-26-04-release-notes/\">release notes</a> and "
@@ -11661,15 +11756,14 @@ msgid ""
 msgstr ""
 "Přečtěte si <a target=\"_blank\" rel=\"noopener\" href=\"https://"
 "www.collaboraoffice.com/code-26-04-release-notes/\">poznámky k vydání</a>, "
-"kde se dozvíte vše o nejnovějším vydání aplikace Collabora Office "
-"Development Edition, určené domácím uživatelům a malým kolektivům."
+"kde se dozvíte vše o nejnovější verzi {productname}, určené domácím "
+"uživatelům a malým týmům."
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.h2:35-7
 msgid "www.collaboraoffice.org"
-msgstr ""
+msgstr "www.collaboraoffice.org"
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:36-7
-#, fuzzy
 msgid ""
 "Are you interested in contributing but don't know where to start? Head over "
 "to the <a target=\"_blank\" rel=\"noopener\" href=\"https://"
@@ -11680,13 +11774,12 @@ msgid ""
 "href=\"https://www.collaboraoffice.org/post/filebugs/\">filing a bug "
 "report</a>."
 msgstr ""
-"Chcete se zapojit, ale nevíte, kde začít? Podle <a target=\"_blank\" "
+"Chcete přispět, ale nevíte, kde začít? Podle <a target=\"_blank\" "
 "rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/build-code/\">"
-"podrobného návodu</a> můžete sestavit CODE od základů. Pomoci můžete také s "
-"<a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/"
+"podrobného návodu</a> sestavte {productname}. Pomoci můžete také s <a "
+"target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/"
 "post/translate/\">překlady</a> nebo <a target=\"_blank\" rel=\"noopener\" "
-"href=\"https://www.collaboraoffice.org/post/filebugs/\">nahlášením chyby</a> "
-"včetně všech podstatných kroků k jejímu zopakování."
+"href=\"https://www.collaboraoffice.org/post/filebugs/\">nahlášením chyby</a>."
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div:41-5
 msgid ""
