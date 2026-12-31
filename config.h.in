@@ -175,8 +175,6 @@ typedef int pid_t;
 /* _putenv_s() sets a variable. It can not remove one. */
 #define setenv(variable, value, one) _putenv_s(variable, value)
 
-#define strcasecmp _stricmp
-
 /* Provides POLLIN, POLLOUT, struct pollfd and the rest of the poll vocabulary. */
 #include <winsock2.h>
 
