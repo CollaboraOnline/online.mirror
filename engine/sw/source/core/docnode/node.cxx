@@ -1492,6 +1492,10 @@ void SwContentNode::DelFrames(SwRootFrame const*const pLayout)
             {
                 if (this != pMerged->pFirstNode)
                 {
+                    // UpdateMergedParaForDelete only removes extents that have text
+                    std::erase_if(pMerged->extents,
+                                  [this](sw::Extent const& rExtent)
+                                  { return rExtent.pNode == this && rExtent.nStart == rExtent.nEnd; });
                     // SwNodes::RemoveNode iterates *backwards* - so
                     // ensure there are no more extents pointing to this
                     // node as SwFrame::InvalidatePage() will access them.
