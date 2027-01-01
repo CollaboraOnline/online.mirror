@@ -32,7 +32,7 @@ class  SwTextFormatColl;
 struct SwPosition;
 struct SwTOXSortTabBase;
 
-class SwTOXBaseSection final : public SwTOXBase, public SwSection
+class SAL_DLLPUBLIC_RTTI SwTOXBaseSection final : public SwTOXBase, public SwSection
 {
     std::vector<std::unique_ptr<SwTOXSortTabBase>> m_aSortArr;
 
