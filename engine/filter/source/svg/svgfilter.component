@@ -27,6 +27,6 @@
   </implementation>
   <implementation name="com.sun.star.comp.Draw.SVGWriter"
     constructor="filter_SVGWriter_get_implementation">
-    <service name="com.sun.star.svg.SVGWriter"/>
+    <service name="cpo.svg.SVGWriter"/>
   </implementation>
 </component>

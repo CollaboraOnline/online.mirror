@@ -36,7 +36,7 @@
 #include <com/sun/star/text/XText.hpp>
 #include <com/sun/star/text/XTextContent.hpp>
 #include <com/sun/star/text/XTextRange.hpp>
-#include <com/sun/star/svg/XSVGWriter.hpp>
+#include <cpo/svg/XSVGWriter.hpp>
 
 #include <memory>
 #include <stack>
@@ -379,7 +379,7 @@ public:
 };
 
 
-class SVGWriter : public cppu::WeakImplHelper< css::svg::XSVGWriter, css::lang::XServiceInfo >
+class SVGWriter : public cppu::WeakImplHelper< cpo::svg::XSVGWriter, css::lang::XServiceInfo >
 {
 private:
     cpo::uno::Reference< cpo::uno::XComponentContext > mxContext;

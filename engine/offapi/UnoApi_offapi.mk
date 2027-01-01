@@ -3237,7 +3237,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/style,\
 	XStyleLoader2 \
 	XStyleSupplier \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/svg,\
+$(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/svg,\
 	XSVGWriter \
 ))
 $(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/system,\

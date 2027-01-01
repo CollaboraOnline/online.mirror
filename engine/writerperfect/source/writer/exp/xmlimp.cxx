@@ -18,7 +18,7 @@
 #include <frozen/bits/elsa_std.h>
 #include <frozen/unordered_map.h>
 
-#include <com/sun/star/svg/XSVGWriter.hpp>
+#include <cpo/svg/XSVGWriter.hpp>
 #include <cpo/uri/UriReferenceFactory.hpp>
 #include <cpo/xml/sax/InputSource.hpp>
 #include <cpo/xml/sax/Parser.hpp>
@@ -311,7 +311,7 @@ void XMLOfficeDocContext::HandleFixedLayoutPage(const FixedLayoutPage& rPage, bo
             { comphelper::makePropertyValue(u"DTDString"_ustr, false) })) };
     uno::Reference<svg::XSVGWriter> xSVGWriter(
         xCtx->getServiceManager()->createInstanceWithArgumentsAndContext(
-            u"com.sun.star.svg.SVGWriter"_ustr, aArguments, xCtx),
+            u"cpo.svg.SVGWriter"_ustr, aArguments, xCtx),
         uno::UNO_QUERY);
     if (!xSVGWriter.is())
         return;

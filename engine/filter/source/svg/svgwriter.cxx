@@ -4312,7 +4312,7 @@ OUString SVGWriter::getImplementationName()
 }
 cpo::uno::Sequence< OUString > SVGWriter::getSupportedServiceNames()
 {
-    return { u"com.sun.star.svg.SVGWriter"_ustr };
+    return { u"cpo.svg.SVGWriter"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

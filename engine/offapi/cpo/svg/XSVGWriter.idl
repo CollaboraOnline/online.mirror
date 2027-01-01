@@ -18,7 +18,7 @@
  */
 
 
- module com { module sun { module star { module svg {
+ module cpo { module svg {
 
 /** @deprecated
 */
@@ -29,6 +29,6 @@ published interface XSVGWriter: cpo::uno::XInterface
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

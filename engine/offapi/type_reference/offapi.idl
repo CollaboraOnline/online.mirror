@@ -12983,16 +12983,16 @@ module com {
      sequence< ::com::sun::star::beans::PropertyValue > getStyleLoaderOptions();
     };
    };
+  };
+ };
+};
+module cpo {
    module svg {
     /** @deprecated */ published interface XSVGWriter {
      interface ::cpo::uno::XInterface;
      void write([in] ::cpo::xml::sax::XDocumentHandler aHandler, [in] sequence< byte > aMtf);
     };
    };
-  };
- };
-};
-module cpo {
    module system {
     published interface XSimpleMailClient;
     published interface XSimpleMailClientSupplier {

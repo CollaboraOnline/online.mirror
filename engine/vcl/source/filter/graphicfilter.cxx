@@ -73,7 +73,7 @@
 #include <cpo/uno/XInterface.hpp>
 #include <com/sun/star/io/XActiveDataSource.hpp>
 #include <com/sun/star/io/XOutputStream.hpp>
-#include <com/sun/star/svg/XSVGWriter.hpp>
+#include <cpo/svg/XSVGWriter.hpp>
 #include <cpo/xml/sax/XDocumentHandler.hpp>
 #include <cpo/xml/sax/Writer.hpp>
 #include <unotools/ucbstreamhelper.hxx>
@@ -1745,8 +1745,8 @@ ErrCode GraphicFilter::ExportGraphic( const Graphic& rGraphic, std::u16string_vi
                             cpo::xml::sax::Writer::create( xContext ), cpo::uno::UNO_QUERY_THROW);
                         cpo::uno::Sequence< cpo::uno::Any > aArguments{ cpo::uno::Any(
                             aConfigItem.GetFilterData()) };
-                        cpo::uno::Reference< css::svg::XSVGWriter > xSVGWriter(
-                            xContext->getServiceManager()->createInstanceWithArgumentsAndContext( u"com.sun.star.svg.SVGWriter"_ustr, aArguments, xContext),
+                        cpo::uno::Reference< cpo::svg::XSVGWriter > xSVGWriter(
+                            xContext->getServiceManager()->createInstanceWithArgumentsAndContext( u"cpo.svg.SVGWriter"_ustr, aArguments, xContext),
                                 cpo::uno::UNO_QUERY );
                         if( xSaxWriter.is() && xSVGWriter.is() )
                         {
