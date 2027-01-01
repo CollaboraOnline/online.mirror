@@ -101,7 +101,7 @@ static ErrCode GetSvError( int nErrno )
         { EBADF,        SVSTREAM_INVALID_HANDLE },
 #if defined(NETBSD) || \
     defined(FREEBSD) || defined(MACOSX) || defined(OPENBSD) || \
-    defined(__FreeBSD_kernel__) || defined(DRAGONFLY) || \
+    defined(DRAGONFLY) || \
     defined(IOS) || defined(HAIKU)
         { EDEADLK,      SVSTREAM_LOCKING_VIOLATION },
 #else
@@ -117,8 +117,7 @@ static ErrCode GetSvError( int nErrno )
         { EISDIR,       SVSTREAM_PATH_NOT_FOUND },
         { ELOOP,        SVSTREAM_PATH_NOT_FOUND },
 #if !defined(NETBSD) && !defined (FREEBSD) && \
-    !defined(MACOSX) && !defined(OPENBSD) && !defined(__FreeBSD_kernel__) && \
-    !defined(DRAGONFLY)
+    !defined(MACOSX) && !defined(OPENBSD) && !defined(DRAGONFLY)
         { EMULTIHOP,    SVSTREAM_PATH_NOT_FOUND },
         { ENOLINK,      SVSTREAM_PATH_NOT_FOUND },
 #endif

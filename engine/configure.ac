@@ -1053,7 +1053,7 @@ default_with_system_libxml=no
 default_enable_quickjs=no
 case "$host_os" in
 
-linux-gnu*|k*bsd*-gnu*|linux-musl*)
+linux-gnu*|linux-musl*)
     using_freetype_fontconfig=yes
     using_x11=yes
     build_skia=yes
@@ -5282,30 +5282,6 @@ haiku*)
     esac
     ;;
 
-kfreebsd*)
-    COM=GCC
-    OS=LINUX
-    RTL_OS=kFreeBSD
-    P_SEP=:
-
-    case "$host_cpu" in
-
-    i*86)
-        CPUNAME=INTEL
-        RTL_ARCH=x86
-        PLATFORMID=kfreebsd_x86
-        ;;
-    x86_64)
-        CPUNAME=X86_64
-        RTL_ARCH=X86_64
-        PLATFORMID=kfreebsd_x86_64
-        ;;
-    *)
-        AC_MSG_ERROR([Unsupported host_cpu $host_cpu for host_os $host_os])
-        ;;
-    esac
-    ;;
-
 linux-gnu*|linux-musl*)
     COM=GCC
     OS=LINUX
@@ -9059,12 +9035,6 @@ if test -n "$ENABLE_JAVA" -a -z "$JAVAINC"; then
         test -d "$JAVA_HOME/include/native_thread" && JAVAINC="$JAVAINC -I$JAVA_HOME/include/native_thread"
         ;;
 
-    k*bsd*-gnu*)
-        JAVAINC="-I$JAVA_HOME/include"
-        JAVAINC="$JAVAINC -I$JAVA_HOME/include/linux"
-        test -d "$JAVA_HOME/include/native_thread" && JAVAINC="$JAVAINC -I$JAVA_HOME/include/native_thread"
-        ;;
-
     linux-gnu*|linux-musl*)
         JAVAINC="-I$JAVA_HOME/include"
         JAVAINC="$JAVAINC -I$JAVA_HOME/include/linux"
@@ -9612,7 +9582,7 @@ else
                     ;;
                 esac
               ;;
-              kfreebsd* | freebsd* | netbsd* | openbsd*)
+              freebsd* | netbsd* | openbsd*)
                 if echo __ELF__ | $CC -E - | grep __ELF__ > /dev/null; then
                   objfmt='BSD-a.out'
                 else

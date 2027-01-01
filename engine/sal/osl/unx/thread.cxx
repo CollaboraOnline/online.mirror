@@ -55,7 +55,7 @@
 #include <emscripten/console.h>
 #endif
 
-#if defined LINUX && ! defined __FreeBSD_kernel__
+#if defined LINUX
 #include <sys/syscall.h>
 #endif
 
@@ -562,7 +562,7 @@ void osl_yieldThread()
 void osl_setThreadName(char const * name)
 {
     assert( name );
-#if defined LINUX && ! defined __FreeBSD_kernel__
+#if defined LINUX
     const int LINUX_THREAD_NAME_MAXLEN = 15;
     if ( strlen( name ) > LINUX_THREAD_NAME_MAXLEN )
         SAL_INFO( "sal.osl", "osl_setThreadName truncated thread name to "
@@ -603,7 +603,7 @@ const auto HashSize = std::ssize(HashTable);
 
 static std::mutex HashLock;
 
-#if ! ((defined LINUX && !defined __FreeBSD_kernel__) || defined MACOSX || defined IOS)
+#if ! (defined LINUX || defined MACOSX || defined IOS)
 static oslThreadIdentifier LastIdent = 0;
 #endif
 
@@ -656,7 +656,7 @@ static oslThreadIdentifier insertThreadId (pthread_t hThread)
 
         pEntry->Handle = hThread;
 
-#if defined LINUX && ! defined __FreeBSD_kernel__
+#if defined LINUX
 #if defined __GLIBC__ && (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 30))
         // gettid returns a pid_t, which POSIX defines to be a signed integer type; assume that all
         // valid pid_t values on Linux are positive (zero is filtered out in the generic code

@@ -38,11 +38,6 @@
 #undef HAVE_STATFS_H
 #endif
 
-#if defined(LINUX) && defined(__FreeBSD_kernel__)
-#undef LINUX
-#define FREEBSD 1
-#endif
-
 #if defined(LINUX)
 #include <sys/statfs.h>
 #define  HAVE_STATFS_H
