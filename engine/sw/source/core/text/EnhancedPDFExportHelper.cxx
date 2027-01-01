@@ -2654,14 +2654,23 @@ SwEnhancedPDFExportHelper::~SwEnhancedPDFExportHelper()
 {
 }
 
-tools::Rectangle SwEnhancedPDFExportHelper::SwRectToPDFRect(const SwPageFrame* pCurrPage,
-    const tools::Rectangle& rRectangle) const
+tools::Rectangle
+SwEnhancedPDFExportHelper::SwRectToPDFRect(const SwPageFrame* pCurrPage,
+                                           const tools::Rectangle& rRectangle) const
 {
     if (!::sw::IsShrinkPageForPostIts(mrSh, mrPrintData)) // tdf#148729
     {
         return rRectangle;
     }
-    return MapSwRectToPDFRect(pCurrPage, rRectangle);
+    const Point aRectCenter = SwRect(rRectangle).Center();
+    if (!pCurrPage || !pCurrPage->getFrameArea().Contains(aRectCenter))
+    {
+        if (const SwPageFrame* pRectPage = mrSh.GetLayout()->GetPageAtPos(aRectCenter))
+        {
+            pCurrPage = pRectPage;
+        }
+    }
+    return MapSwRectToPDFRect(pCurrPage, rRectangle, /*bPageLocal=*/true);
 }
 
 double SwEnhancedPDFExportHelper::GetSwRectToPDFRectScale()
@@ -2670,7 +2679,8 @@ double SwEnhancedPDFExportHelper::GetSwRectToPDFRectScale()
 }
 
 tools::Rectangle SwEnhancedPDFExportHelper::MapSwRectToPDFRect(const SwPageFrame* pCurrPage,
-                                                               const tools::Rectangle& rRectangle)
+                                                               const tools::Rectangle& rRectangle,
+                                                               bool bPageLocal)
 {
     //the page has been scaled by 75% and vertically centered, so adjust these
     //rectangles equivalently
@@ -2682,8 +2692,19 @@ tools::Rectangle SwEnhancedPDFExportHelper::MapSwRectToPDFRect(const SwPageFrame
     tools::Long nOrigHeight = pCurrPage->getFrameArea().Height();
     tools::Long nNewHeight = nOrigHeight*fScale;
     tools::Long nShiftY = (nOrigHeight-nNewHeight)/2;
-    aRect.SetLeft( aRect.Left() * fScale );
-    aRect.SetTop( aRect.Top() * fScale );
+    if (bPageLocal)
+    {
+        // Scale document coordinates relative to the current page origin.
+        const tools::Long nPageLeft = pCurrPage->getFrameArea().Left();
+        const tools::Long nPageTop = pCurrPage->getFrameArea().Top();
+        aRect.SetLeft(nPageLeft + (aRect.Left() - nPageLeft) * fScale);
+        aRect.SetTop(nPageTop + (aRect.Top() - nPageTop) * fScale);
+    }
+    else
+    {
+        aRect.SetLeft(aRect.Left() * fScale);
+        aRect.SetTop(aRect.Top() * fScale);
+    }
     aRect.Move(0, nShiftY);
     aRect.SetSize(aRectSize);
     return aRect;
@@ -2758,7 +2779,14 @@ void SwEnhancedPDFExportHelper::EnhancedPDFExport(
                     continue;
                 // Link Rectangle
                 const SwRect& rNoteRect = mrSh.GetCharRect();
-                const SwPageFrame* pCurrPage = static_cast<const SwPageFrame*>(mrSh.GetLayout()->Lower());
+                const SwPageFrame* pCurrPage = mrSh.GetLayout()->GetPageAtPos(rNoteRect.Center());
+                const SwPageFrame* pFirstPage
+                    = static_cast<const SwPageFrame*>(mrSh.GetLayout()->Lower());
+                if (!pCurrPage)
+                {
+                    // Preserve the previous mapping if the point is outside all pages.
+                    pCurrPage = pFirstPage;
+                }
 
                 // Link PageNums
                 std::vector<sal_Int32> aNotePageNums = CalcOutputPageNums(rNoteRect);

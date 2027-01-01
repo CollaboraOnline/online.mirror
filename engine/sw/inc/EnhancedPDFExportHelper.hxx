@@ -277,12 +277,13 @@ class SwEnhancedPDFExportHelper
 
     ~SwEnhancedPDFExportHelper();
 
-    //scale and position rRectangle if we're scaling due to notes in margins.
+    // Scale and position rRectangle if we're scaling due to notes in margins.
     tools::Rectangle SwRectToPDFRect(const SwPageFrame* pCurrPage,
-        const tools::Rectangle& rRectangle) const;
+                                     const tools::Rectangle& rRectangle) const;
 
     static tools::Rectangle MapSwRectToPDFRect(const SwPageFrame* pCurrPage,
-                                               const tools::Rectangle& rRectangle);
+                                               const tools::Rectangle& rRectangle,
+                                               bool bPageLocal = false);
     static double GetSwRectToPDFRectScale();
 };
 
