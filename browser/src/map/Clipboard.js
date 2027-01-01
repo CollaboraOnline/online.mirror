@@ -38,6 +38,8 @@ window.L.Clipboard = window.L.Class.extend({
 		this._isActionCopy = false;
 		// Is handling a 'copy-markdown' in progress?
 		this._copyAsMarkdown = false;
+		// Does _execCommand need the div selected? See _beforeSelect.
+		this._needsDummySelection = false;
 		// Label of the copy progress indicator.
 		this._copyProgressLabel = _('Copying to clipboard');
 
@@ -58,7 +60,6 @@ window.L.Clipboard = window.L.Class.extend({
 		div.setAttribute('id', 'copy-paste-container');
 		div.style.userSelect = 'text !important';
 		div.style.opacity = '0';
-		div.setAttribute('contenteditable', 'true');
 		div.setAttribute('type', 'text');
 		div.style.position = 'fixed';
 		div.style.left = '0px';
@@ -648,12 +649,6 @@ window.L.Clipboard = window.L.Class.extend({
 		this._doInternalPaste(this._map, usePasteKeyEvent);
 	},
 
-	_checkSelection: function() {
-		var checkSelect = document.getSelection();
-		if (checkSelect && checkSelect.isCollapsed)
-			window.app.console.log('Error: collapsed selection - cannot copy/paste');
-	},
-
 	_getHtmlForClipboard: function() {
 		var text;
 
@@ -784,14 +779,31 @@ window.L.Clipboard = window.L.Class.extend({
 		return null;
 	},
 
-	// Does the selection of text before an event comes in
 	_beforeSelect: function(ev) {
-		window.app.console.log('Got event ' + ev.type + ' setting up selection');
+		window.app.console.log('Got event ' + ev.type);
 
 		if (this._isAnyInputFieldSelected(ev.type === 'beforecopy'))
 			return;
 
-		this._beforeSelectImpl();
+		ev.preventDefault(); // keeps the commands enabled with nothing selected
+		if (this._needsDummySelection)
+			this._beforeSelectImpl();
+	},
+
+	// WebKit's execCommand returns false without a selection to copy, or an editable one to cut
+	_execCommand: function(operation) {
+		const active = document.activeElement; // the selection moves the focus
+		this._needsDummySelection = window.L.Browser.safari; // WebKit
+		try {
+			return document.execCommand(operation);
+		} finally {
+			this._needsDummySelection = false;
+			if (active && active !== document.activeElement)
+				active.focus({ preventScroll: true });
+			if (document.activeElement === this._dummyDiv)
+				this._dummyDiv.blur();
+			this._dummyDiv.removeAttribute('contenteditable');
+		}
 	},
 
 	_beforeSelectImpl: function() {
@@ -800,6 +812,7 @@ window.L.Clipboard = window.L.Class.extend({
 
 		// We need some spaces in there ...
 		this._resetDiv();
+		this._dummyDiv.setAttribute('contenteditable', 'true'); // until execCommand returns
 
 		var sel = document.getSelection();
 		if (!sel)
@@ -845,18 +858,7 @@ window.L.Clipboard = window.L.Class.extend({
 
 		this._resetDiv();
 
-		var success = false;
-		var active = null;
-
-		// selection can change focus.
-		active = document.activeElement;
-
-		success = (document.execCommand(operation) &&
-			   serial !== this._clipboardSerial);
-
-		// try to restore focus if we need to.
-		if (active !== null && active !== document.activeElement)
-			active.focus();
+		const success = this._execCommand(operation) && serial !== this._clipboardSerial;
 
 		window.app.console.log('fallback ' + operation + ' ' + (success?'success':'fail'));
 
@@ -897,7 +899,7 @@ window.L.Clipboard = window.L.Class.extend({
 		}
 
 		if (!window.detect(window.features.engineClipboardProvider) && // in mobile apps, we want to drop straight to navigatorClipboardRead as execCommand will require user interaction...
-			document.execCommand(operation) &&
+			this._execCommand(operation) &&
 			serial !== this._clipboardSerial) {
 			window.app.console.log('copied successfully');
 			this._unoCommandForCopyCutPaste = null;
@@ -1504,7 +1506,6 @@ window.L.Clipboard = window.L.Class.extend({
 			}
 		} else {
 			this._unoCommandForCopyCutPaste = `.uno:${unoName}`;
-			this._checkSelection();
 
 			// This is the codepath (_navigatorClipboardWrite) where the browser initiates the clipboard operation, e.g. the keyboard is used.
 			if (!this._navigatorClipboardWrite()) {
