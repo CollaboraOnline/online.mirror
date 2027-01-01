@@ -1067,12 +1067,6 @@ linux-gnu*|k*bsd*-gnu*|linux-musl*)
     _os=Linux
     ;;
 
-gnu)
-    using_freetype_fontconfig=yes
-    using_x11=no
-    _os=GNU
-     ;;
-
 cygwin*|wsl*)
     # When building on Windows normally with MSVC under Cygwin,
     # configure thinks that the host platform (the platform the
