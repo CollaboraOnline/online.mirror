@@ -2361,7 +2361,8 @@ void SwTextFrame::SwClientNotify(SwModify const& rModify, SfxHint const& rHint)
 
     if (pRedlineDelText)
     {
-        if (m_pMergedPara)
+        // paragraphs are also merged for hidden paragraph marks and field marks
+        if (m_pMergedPara && getRootFrame()->IsHideRedlines())
         {
             sal_Int32 const nNPos = pRedlineDelText->nStart;
             sal_Int32 const nNLen = pRedlineDelText->nLen;
@@ -2386,7 +2387,7 @@ void SwTextFrame::SwClientNotify(SwModify const& rModify, SfxHint const& rHint)
     }
     else if (pRedlineUnDelText)
     {
-        if (m_pMergedPara)
+        if (m_pMergedPara && getRootFrame()->IsHideRedlines())
         {
             sal_Int32 const nNPos = pRedlineUnDelText->nStart;
             sal_Int32 const nNLen = pRedlineUnDelText->nLen;
