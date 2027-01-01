@@ -32,6 +32,7 @@
 #include <com/sun/star/drawing/XMasterPagesSupplier.hpp>
 #include <comphelper/kit.hxx>
 #include <comphelper/dispatchcommand.hxx>
+#include <comphelper/propertysequence.hxx>
 #include <comphelper/propertyvalue.hxx>
 #include <i18nlangtag/languagetag.hxx>
 #include <comphelper/sequenceashashmap.hxx>
@@ -1551,6 +1552,54 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testFormImageRemoteNotFetched)
     ScopedVclPtrInstance<VirtualDevice> pDevice(DeviceFormat::WITHOUT_ALPHA);
     pDevice->SetOutputSizePixel(Size(1024, 768));
     pImpressDocument->paintTile(*pDevice, 1024, 768, 0, 0, 15360, 7680);
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testDeleteSlideWithFocusedFormControl)
+{
+    // Given a presentation of several slides, with a push button on the first one:
+    SdXImpressDocument* pXImpressDocument = createDoc("dummy.odp");
+    SdDrawDocument* pDocument = pXImpressDocument->GetDoc();
+    dispatchCommand(mxComponent, u".uno:InsertPage"_ustr, {});
+    const sal_uInt16 nSlideCount = pDocument->GetSdPageCount(PageKind::Standard);
+    CPPUNIT_ASSERT_GREATER(sal_uInt16(1), nSlideCount);
+    pXImpressDocument->setPart(0);
+    dispatchCommand(mxComponent, u".uno:CreateControl"_ustr,
+                    comphelper::InitPropertySequence({
+                        { u"Identifier"_ustr, cpo::uno::Any(sal_uInt16(SdrObjKind::FormButton)) },
+                        { u"Inventor"_ustr, cpo::uno::Any(sal_uInt32(SdrInventor::FmForm)) },
+                        { u"X"_ustr, cpo::uno::Any(sal_Int32(1000)) },
+                        { u"Y"_ustr, cpo::uno::Any(sal_Int32(2000)) },
+                        { u"Width"_ustr, cpo::uno::Any(sal_Int32(3000)) },
+                        { u"Height"_ustr, cpo::uno::Any(sal_Int32(800)) },
+                    }));
+    // The button is a live one, which takes clicks, and not one being designed:
+    dispatchCommand(mxComponent, u".uno:SwitchControlDesignMode"_ustr, {});
+    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
+    CPPUNIT_ASSERT(!pViewShell->GetView()->IsDesignMode());
+
+    // And given that the user clicked the button, so it has the focus:
+    pXImpressDocument->postMouseEvent(COKitMouseEventType::BUTTONDOWN, 2500, 2400, 1,
+                                      MOUSE_LEFT, 0);
+    pXImpressDocument->postMouseEvent(COKitMouseEventType::BUTTONUP, 2500, 2400, 1, MOUSE_LEFT,
+                                      0);
+    Scheduler::ProcessEventsToIdle();
+    vcl::Window* pFocusWindow = Application::GetFocusWindow();
+    CPPUNIT_ASSERT(pFocusWindow);
+    CPPUNIT_ASSERT(pFocusWindow != pViewShell->GetActiveWindow());
+
+    // When deleting that slide:
+    const rtl::Reference<SdPage> xDeletedSlide = pDocument->GetSdPage(0, PageKind::Standard);
+    dispatchCommand(mxComponent, u".uno:DeletePage"_ustr, {});
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the slide is gone and the view shows the one that is now first:
+    CPPUNIT_ASSERT_EQUAL(sal_uInt16(nSlideCount - 1),
+                         pDocument->GetSdPageCount(PageKind::Standard));
+    CPPUNIT_ASSERT(!xDeletedSlide->IsInserted());
+    SdrPageView* pPageView = pViewShell->GetView()->GetSdrPageView();
+    CPPUNIT_ASSERT(pPageView);
+    CPPUNIT_ASSERT_EQUAL(static_cast<SdrPage*>(pDocument->GetSdPage(0, PageKind::Standard)),
+                         pPageView->GetPage());
 }
 
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testInsertChartAtClientVisibleCenter)

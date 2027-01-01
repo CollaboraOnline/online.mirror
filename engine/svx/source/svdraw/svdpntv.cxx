@@ -397,11 +397,10 @@ SdrPageView* SdrPaintView::ShowSdrPage(SdrPage* pPage)
 
 void SdrPaintView::HideSdrPage()
 {
-    if(mpPageView)
-    {
-        mpPageView->Hide();
-        mpPageView.reset();
-    }
+    // Hiding the page destroys its page windows, which can call back into this view. The page view
+    // leaves the member first, so a nested call finds no page view or shows one of its own.
+    if (std::unique_ptr<SdrPageView> pPageView = std::move(mpPageView))
+        pPageView->Hide();
 }
 
 void SdrPaintView::AddDeviceToPaintView(OutputDevice& rNewDev)
