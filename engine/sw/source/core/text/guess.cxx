@@ -581,6 +581,11 @@ bool SwTextGuess::Guess( const SwTextPortion& rPor, SwTextFormatInfo &rInf,
         }
     }
 
+    // cut in front of a surrogate pair, not inside it
+    if (m_nCutPos > rInf.GetIdx()
+        && rInf.GetCharLen(m_nCutPos - TextFrameIndex(1)) > TextFrameIndex(1))
+        --m_nCutPos;
+
     // we have to trigger an underflow for a footnote portion
     // which does not fit to the current line
     if ( rPor.IsFootnotePortion() )

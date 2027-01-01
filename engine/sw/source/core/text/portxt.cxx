@@ -300,7 +300,7 @@ void SwTextPortion::BreakCut( SwTextFormatInfo &rInf, const SwTextGuess &rGuess 
     // special case: first character does not fit to line
     else if ( rGuess.CutPos() == rInf.GetLineStart() )
     {
-        SetLen( TextFrameIndex(1) );
+        SetLen( rInf.GetCharLen( rInf.GetIdx() ) );
         Width( nLineWidth );
     }
     else

@@ -25,6 +25,7 @@
 
 #include <map>
 
+#include <rtl/character.hxx>
 #include <swtypes.hxx>
 #include <basegfx/units/Length.hxx>
 #include <swrect.hxx>
@@ -243,6 +244,13 @@ public:
     sal_Unicode GetChar(TextFrameIndex const nPos) const {
         if (m_pText && nPos < TextFrameIndex(m_pText->getLength())) return (*m_pText)[sal_Int32(nPos)];
         return 0;
+    }
+    /// The length of the character at nPos: 2 for a surrogate pair, otherwise 1.
+    TextFrameIndex GetCharLen(TextFrameIndex const nPos) const
+    {
+        const bool bPair = rtl::isHighSurrogate(GetChar(nPos))
+                           && rtl::isLowSurrogate(GetChar(nPos + TextFrameIndex(1)));
+        return TextFrameIndex(bPair ? 2 : 1);
     }
 
     sal_uInt16      GetTextHeight() const;

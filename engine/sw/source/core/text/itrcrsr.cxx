@@ -1238,7 +1238,7 @@ void SwTextCursor::GetCharRect_( SwRect* pOrig, TextFrameIndex const nOfst,
                         const bool bOldOnWin = aInf.OnWin();
                         TextFrameIndex const nOldLen = pPor->GetLen();
                         aInf.SetLen( pPor->GetLen() );
-                        pPor->SetLen( TextFrameIndex(1) );
+                        pPor->SetLen( aInf.GetCharLen( aInf.GetIdx() ) );
                         aInf.SetMeasureLen(pPor->GetLen());
                         if (aInf.GetLen() < aInf.GetMeasureLen())
                         {
