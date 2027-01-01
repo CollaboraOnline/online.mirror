@@ -708,15 +708,18 @@ namespace
         // and the selection does not contain the text attribute completely,
         // but overlaps its start (left), where the dummy character is.
 
-        SwPosition const & rSelectionEnd( *rPam.End() );
+        // The selection is a cursor of the document, so it follows when a part joins paragraphs.
+        std::shared_ptr<SwUnoCursor> const pSelection(
+            rPam.GetDoc().CreateUnoCursor(*rPam.GetMark()));
+        pSelection->SetMark();
+        *pSelection->GetPoint() = *rPam.GetPoint();
 
         bool bRet( true );
         // iterate from end to start, to avoid invalidating the offsets!
         auto iter( Breaks.rbegin() );
         SwNodeOffset nOffset(0);
         SwNodes const& rNodes(rPam.GetPoint()->GetNodes());
-        SwPaM aPam( rSelectionEnd, rSelectionEnd ); // end node!
-        auto [pStart, pEnd] = aPam.StartEnd(); // SwPosition*
+        auto [pStart, pEnd] = rPam.StartEnd(); // SwPosition*
         SwPosition& rEnd(*pEnd);
         SwPosition& rStart(*pStart);
 
@@ -725,18 +728,23 @@ namespace
             rStart.Assign(*rNodes[iter->first - nOffset]->GetTextNode(), iter->second + 1);
             if (rStart < rEnd) // check if part is empty
             {
-                bRet &= (rDocumentContentOperations.*pFunc)(aPam, flags);
-                nOffset = iter->first - rStart.GetNodeIndex(); // deleted fly nodes...
+                // rPam can be at the end of the part afterwards
+                SwNodeIndex const aBreakNode(rStart.GetNode());
+                bRet &= (rDocumentContentOperations.*pFunc)(rPam, flags);
+                nOffset = iter->first - aBreakNode.GetIndex(); // deleted fly nodes...
             }
             rEnd.Assign(*rNodes[iter->first - nOffset]->GetTextNode(), iter->second);
             ++iter;
         }
 
-        rStart = *rPam.Start(); // set to original start
+        rStart = *pSelection->Start(); // set to original start
         if (rStart < rEnd) // check if part is empty
         {
-            bRet &= (rDocumentContentOperations.*pFunc)(aPam, flags);
+            bRet &= (rDocumentContentOperations.*pFunc)(rPam, flags);
         }
+
+        *rPam.GetMark() = *pSelection->GetMark();
+        *rPam.GetPoint() = *pSelection->GetPoint();
 
         return bRet;
     }
@@ -3721,6 +3729,8 @@ bool DocumentContentOperationsManager::ReplaceRange( SwPaM& rPam, const OUString
 
     // set end of temp pam to original end (undo Move backward above)
     rEnd = *pEnd;
+    // the first part can join the paragraph of the original end
+    *pEnd = *pStart;
     // after first deletion, rEnd will point into the original text node again!
 
     while (iter != Breaks.rend())
@@ -3744,7 +3754,7 @@ bool DocumentContentOperationsManager::ReplaceRange( SwPaM& rPam, const OUString
         bRet &= ReplaceRangeImpl(aPam, rStr, bRegExReplace);
     }
 
-    rPam = aPam; // update original pam (is this required?)
+    rPam = aPam; // update original pam
 
     return bRet;
 }
