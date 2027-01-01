@@ -20,7 +20,7 @@
 #include <com/sun/star/lang/XComponent.hpp>
 #include <cpo/registry/XSimpleRegistry.hpp>
 
-#include <com/sun/star/system/XSystemShellExecute.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
 #include <cppuhelper/servicefactory.hxx>
 
 #include <osl/file.hxx>
@@ -40,7 +40,7 @@ using namespace ::cppu                  ;
 using namespace ::cpo::uno   ;
 using namespace ::com::sun::star::lang  ;
 using namespace std                     ;
-using namespace com::sun::star::system;
+using namespace ::cpo::system;
 
 #define RDB_SYSPATH "D:\\Projects\\gsl\\shell\\wntmsci7\\bin\\applicat.rdb"
 
@@ -82,7 +82,7 @@ int main(int nArgc, char* Argv[], char*    )
 
 
     Reference< XSystemShellExecute > xSysShExec(
-        g_xFactory->createInstance("com.sun.star.system.SystemShellExecute"), UNO_QUERY );
+        g_xFactory->createInstance("cpo.system.SystemShellExecute"), UNO_QUERY );
 
     if ( !xSysShExec.is() )
     {

@@ -20,7 +20,7 @@
 #include <sal/log.hxx>
 
 #include "shellexec.hxx"
-#include <com/sun/star/system/SystemShellExecuteException.hpp>
+#include <cpo/system/SystemShellExecuteException.hpp>
 #include <cppuhelper/supportsservice.hxx>
 
 #ifdef __EMSCRIPTEN__
@@ -30,8 +30,8 @@
 extern void execute_browser(const char* sUrl);
 #endif
 
-using com::sun::star::system::XSystemShellExecute;
-using com::sun::star::system::SystemShellExecuteException;
+using cpo::system::XSystemShellExecute;
+using cpo::system::SystemShellExecuteException;
 
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::lang;
@@ -79,7 +79,7 @@ bool ShellExec::supportsService( const OUString& ServiceName )
 
 Sequence< OUString > ShellExec::getSupportedServiceNames(   )
 {
-    return { u"com.sun.star.system.SystemShellExecute"_ustr };
+    return { u"cpo.system.SystemShellExecute"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

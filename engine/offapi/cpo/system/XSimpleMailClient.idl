@@ -18,7 +18,7 @@
  */
 
 
-module com { module sun { module star { module system {
+module cpo { module system {
 
 /** Specifies an interface for creating and sending email messages.
 */
@@ -55,14 +55,14 @@ published interface XSimpleMailClient: cpo::uno::XInterface
         if an error occurs while sending the mail.
         <p>The Message member of the exception may contain an error description.</p>
 
-        @see com::sun::star::system::XSimpleMailMessage
-        @see com::sun::star::system::SimpleMailClientFlags
+        @see cpo::system::XSimpleMailMessage
+        @see cpo::system::SimpleMailClientFlags
     */
     void sendSimpleMailMessage( [in] XSimpleMailMessage xSimpleMailMessage, [in] long aFlag )
         raises( ::com::sun::star::lang::IllegalArgumentException, ::cpo::uno::Exception );
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

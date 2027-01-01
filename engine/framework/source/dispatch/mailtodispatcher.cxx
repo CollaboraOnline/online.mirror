@@ -21,9 +21,9 @@
 #include <services.h>
 
 #include <com/sun/star/lang/IllegalArgumentException.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteException.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteException.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 #include <com/sun/star/frame/DispatchResultState.hpp>
 #include <cppuhelper/supportsservice.hxx>
 #include <utility>
@@ -178,20 +178,20 @@ bool MailToDispatcher::implts_dispatch( const css::util::URL& aURL )
 {
     bool bSuccess = false;
 
-    cpo::uno::Reference< css::system::XSystemShellExecute > xSystemShellExecute = css::system::SystemShellExecute::create( m_xContext );
+    cpo::uno::Reference< cpo::system::XSystemShellExecute > xSystemShellExecute = cpo::system::SystemShellExecute::create( m_xContext );
 
     try
     {
         // start mail client
         // Because there is no notification about success - we use case of
         // no detected exception as SUCCESS - FAILED otherwise.
-        xSystemShellExecute->execute( aURL.Complete, OUString(), css::system::SystemShellExecuteFlags::URIS_ONLY );
+        xSystemShellExecute->execute( aURL.Complete, OUString(), cpo::system::SystemShellExecuteFlags::URIS_ONLY );
         bSuccess = true;
     }
     catch (const css::lang::IllegalArgumentException&)
     {
     }
-    catch (const css::system::SystemShellExecuteException&)
+    catch (const cpo::system::SystemShellExecuteException&)
     {
     }
 

@@ -33,7 +33,7 @@
 #include <com/sun/star/script/provider/ScriptExceptionRaisedException.hpp>
 #include <com/sun/star/script/provider/ScriptFrameworkErrorException.hpp>
 #include <com/sun/star/sdbc/SQLException.hpp>
-#include <com/sun/star/system/SystemShellExecuteException.hpp>
+#include <cpo/system/SystemShellExecuteException.hpp>
 #include <cpo/task/ErrorCodeIOException.hpp>
 #include <cpo/ucb/CommandFailedException.hpp>
 #include <cpo/ucb/ContentCreationException.hpp>
@@ -242,7 +242,7 @@ static void exceptionToStringImpl(OStringBuffer& sMessage, const cpo::uno::Any &
         }
     }
     {
-        css::system::SystemShellExecuteException specialized;
+        cpo::system::SystemShellExecuteException specialized;
         if ( caught >>= specialized )
         {
             sMessage.append(" PosixError: ");

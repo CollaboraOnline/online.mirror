@@ -25,17 +25,17 @@
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 
-#include <com/sun/star/system/XSimpleMailClient.hpp>
+#include <cpo/system/XSimpleMailClient.hpp>
 
-#include <com/sun/star/system/XSimpleMailClientSupplier.hpp>
+#include <cpo/system/XSimpleMailClientSupplier.hpp>
 
 
 
 
 class CmdMailSuppl :
     public  cppu::WeakImplHelper<
-        css::system::XSimpleMailClientSupplier,
-        css::system::XSimpleMailClient,
+        cpo::system::XSimpleMailClientSupplier,
+        cpo::system::XSimpleMailClient,
         css::lang::XServiceInfo >
 {
 
@@ -48,15 +48,15 @@ public:
     // XSimpleMailClientSupplier
 
 
-    virtual cpo::uno::Reference< css::system::XSimpleMailClient > querySimpleMailClient(  ) override;
+    virtual cpo::uno::Reference< cpo::system::XSimpleMailClient > querySimpleMailClient(  ) override;
 
 
     // XSimpleMailClient
 
 
-    virtual cpo::uno::Reference< css::system::XSimpleMailMessage > createSimpleMailMessage(  ) override;
+    virtual cpo::uno::Reference< cpo::system::XSimpleMailMessage > createSimpleMailMessage(  ) override;
 
-    virtual void sendSimpleMailMessage( const cpo::uno::Reference< css::system::XSimpleMailMessage >& xSimpleMailMessage, sal_Int32 aFlag ) override;
+    virtual void sendSimpleMailMessage( const cpo::uno::Reference< cpo::system::XSimpleMailMessage >& xSimpleMailMessage, sal_Int32 aFlag ) override;
 
 
     // XServiceInfo

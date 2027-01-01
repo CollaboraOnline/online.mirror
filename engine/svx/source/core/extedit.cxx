@@ -29,11 +29,11 @@
 
 #include <memory>
 
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 
 using namespace ::cpo::uno;
-using namespace css::system;
+using namespace cpo::system;
 
 ExternalToolEdit::ExternalToolEdit()
 {

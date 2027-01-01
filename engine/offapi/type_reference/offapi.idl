@@ -12989,27 +12989,31 @@ module com {
      void write([in] ::cpo::xml::sax::XDocumentHandler aHandler, [in] sequence< byte > aMtf);
     };
    };
+  };
+ };
+};
+module cpo {
    module system {
     published interface XSimpleMailClient;
     published interface XSimpleMailClientSupplier {
      interface ::cpo::uno::XInterface;
-     ::com::sun::star::system::XSimpleMailClient querySimpleMailClient();
+     ::cpo::system::XSimpleMailClient querySimpleMailClient();
     };
-    published service SimpleCommandMail: ::com::sun::star::system::XSimpleMailClientSupplier;
+    published service SimpleCommandMail: ::cpo::system::XSimpleMailClientSupplier;
     published constants SimpleMailClientFlags {
      const long DEFAULTS = 0;
      const long NO_LOGON_DIALOG = 2;
      const long NO_USER_INTERFACE = 1;
     };
-    published service SimpleSystemMail: ::com::sun::star::system::XSimpleMailClientSupplier;
+    published service SimpleSystemMail: ::cpo::system::XSimpleMailClientSupplier;
     published exception SystemShellExecuteException: ::cpo::uno::Exception {
      long PosixError;
     };
     published interface XSystemShellExecute {
      interface ::cpo::uno::XInterface;
-     void execute([in] string aCommand, [in] string aParameter, [in] long nFlags) raises (::com::sun::star::lang::IllegalArgumentException, ::com::sun::star::system::SystemShellExecuteException);
+     void execute([in] string aCommand, [in] string aParameter, [in] long nFlags) raises (::com::sun::star::lang::IllegalArgumentException, ::cpo::system::SystemShellExecuteException);
     };
-    published service SystemShellExecute: ::com::sun::star::system::XSystemShellExecute;
+    published service SystemShellExecute: ::cpo::system::XSystemShellExecute;
     published constants SystemShellExecuteFlags {
      const long DEFAULTS = 0;
      const long NO_SYSTEM_ERROR_MESSAGE = 1;
@@ -13018,8 +13022,8 @@ module com {
     published interface XSimpleMailMessage;
     published interface XSimpleMailClient {
      interface ::cpo::uno::XInterface;
-     ::com::sun::star::system::XSimpleMailMessage createSimpleMailMessage();
-     void sendSimpleMailMessage([in] ::com::sun::star::system::XSimpleMailMessage xSimpleMailMessage, [in] long aFlag) raises (::com::sun::star::lang::IllegalArgumentException, ::cpo::uno::Exception);
+     ::cpo::system::XSimpleMailMessage createSimpleMailMessage();
+     void sendSimpleMailMessage([in] ::cpo::system::XSimpleMailMessage xSimpleMailMessage, [in] long aFlag) raises (::com::sun::star::lang::IllegalArgumentException, ::cpo::uno::Exception);
     };
     published interface XSimpleMailMessage {
      interface ::cpo::uno::XInterface;
@@ -13037,6 +13041,10 @@ module com {
      sequence< string > getAttachement();
     };
    };
+};
+module com {
+ module sun {
+  module star {
    module table {
     published enum CellVertJustify {
      STANDARD = 0,

@@ -69,8 +69,8 @@
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <com/sun/star/linguistic2/XLanguageGuessing.hpp>
 #include <cpo/uno/Any.hxx>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
 #include <com/sun/star/linguistic2/XSearchableDictionaryList.hpp>
 
 using namespace ::com::sun::star;
@@ -829,10 +829,10 @@ void SwSpellPopup::Execute( sal_uInt16 nId )
     {
         try
         {
-            uno::Reference< css::system::XSystemShellExecute > xSystemShellExecute(
-                css::system::SystemShellExecute::create( ::comphelper::getProcessComponentContext() ) );
+            uno::Reference< cpo::system::XSystemShellExecute > xSystemShellExecute(
+                cpo::system::SystemShellExecute::create( ::comphelper::getProcessComponentContext() ) );
             xSystemShellExecute->execute( m_sExplanationLink, OUString(),
-                    css::system::SystemShellExecuteFlags::URIS_ONLY );
+                    cpo::system::SystemShellExecuteFlags::URIS_ONLY );
         }
         catch (const cpo::uno::Exception&)
         {

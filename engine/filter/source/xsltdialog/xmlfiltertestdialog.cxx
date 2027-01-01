@@ -29,8 +29,8 @@
 #include <com/sun/star/frame/XStorable.hpp>
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
 #include <com/sun/star/lang/XServiceInfo.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 #include <cpo/task/InteractionHandler.hpp>
 #include <cpo/ui/dialogs/TemplateDescription.hpp>
 #include <cpo/xml/XImportFilter.hpp>
@@ -63,7 +63,7 @@ using namespace com::sun::star::frame;
 using namespace ::cpo::task;
 using namespace ::cpo::uno;
 using namespace com::sun::star::io;
-using namespace com::sun::star::system;
+using namespace ::cpo::system;
 using namespace ::cpo::xml;
 using namespace cpo::xml::sax;
 

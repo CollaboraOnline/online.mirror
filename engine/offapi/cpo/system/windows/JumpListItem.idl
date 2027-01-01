@@ -8,9 +8,9 @@
  */
 
 
-module com { module sun { module star { module system { module windows {
+module cpo { module system { module windows {
 
-/** Specifies an item for com::sun::star::system::windows::XJumpList .
+/** Specifies an item for cpo::system::windows::XJumpList .
 */
 
 struct JumpListItem
@@ -39,6 +39,6 @@ struct JumpListItem
     string iconPath;
 };
 
-}; }; }; }; };
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */

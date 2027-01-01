@@ -24,7 +24,7 @@
 #include <cpo/uno/XComponentContext.hpp>
 
 CSysShExec::CSysShExec() :
-    WeakComponentImplHelper< css::system::XSystemShellExecute, css::lang::XServiceInfo >( m_aMutex )
+    WeakComponentImplHelper< cpo::system::XSystemShellExecute, css::lang::XServiceInfo >( m_aMutex )
 {
 }
 
@@ -47,7 +47,7 @@ bool CSysShExec::supportsService( const OUString& ServiceName )
 
 cpo::uno::Sequence< OUString > CSysShExec::getSupportedServiceNames(  )
 {
-    return { u"com.sun.star.system.SystemShellExecute"_ustr };
+    return { u"cpo.system.SystemShellExecute"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

@@ -23,12 +23,12 @@
 #include <cppuhelper/implbase.hxx>
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <com/sun/star/lang/IllegalArgumentException.hpp>
-#include <com/sun/star/system/XSimpleMailMessage2.hpp>
+#include <cpo/system/XSimpleMailMessage2.hpp>
 
 
 
 
-class CSmplMailMsg : public cppu::WeakImplHelper< css::system::XSimpleMailMessage2 >
+class CSmplMailMsg : public cppu::WeakImplHelper< cpo::system::XSimpleMailMessage2 >
 {
 public:
     CSmplMailMsg( );

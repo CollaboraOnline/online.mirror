@@ -19,7 +19,7 @@
 
 #include <com/sun/star/lang/XComponent.hpp>
 #include <cpo/registry/XSimpleRegistry.hpp>
-#include <com/sun/star/system/XSimpleMailClientSupplier.hpp>
+#include <cpo/system/XSimpleMailClientSupplier.hpp>
 #include <cppuhelper/servicefactory.hxx>
 #include <rtl/ustring.hxx>
 #include <sal/types.h>
@@ -39,7 +39,7 @@ using namespace ::cppu                  ;
 using namespace ::cpo::uno   ;
 using namespace ::com::sun::star::lang  ;
 using namespace std                     ;
-using namespace com::sun::star::system;
+using namespace ::cpo::system;
 
 #define RDB_SYSPATH "D:\\Projects\\gsl\\shell\\wntmsci7\\bin\\applicat.rdb"
 
@@ -81,7 +81,7 @@ int main(int , char*, char* )
     try
     {
         Reference< XSimpleMailClientSupplier > xSmplMailClientSuppl(
-            g_xFactory->createInstance("com.sun.star.system.SimpleSystemMail"), UNO_QUERY );
+            g_xFactory->createInstance("cpo.system.SimpleSystemMail"), UNO_QUERY );
 
         if ( !xSmplMailClientSuppl.is() )
         {

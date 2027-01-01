@@ -34,8 +34,8 @@
 #include <com/sun/star/sheet/XUnnamedDatabaseRanges.hpp>
 #include <com/sun/star/sheet/XSpreadsheet.hpp>
 #include <com/sun/star/sheet/XDatabaseRange.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 #include <com/sun/star/util/XCloneable.hpp>
 
 #include <document.hxx>
@@ -535,8 +535,8 @@ void ExportAsFixedFormatHelper(
     bool bOpenAfterPublish = false;
     if ((OpenAfterPublish >>= bOpenAfterPublish) && bOpenAfterPublish)
     {
-        uno::Reference<css::system::XSystemShellExecute> xSystemShellExecute(css::system::SystemShellExecute::create(::comphelper::getProcessComponentContext()));
-        xSystemShellExecute->execute(aURL.GetMainURL(INetURLObject::DecodeMechanism::NONE), u""_ustr, css::system::SystemShellExecuteFlags::URIS_ONLY);
+        uno::Reference<cpo::system::XSystemShellExecute> xSystemShellExecute(cpo::system::SystemShellExecute::create(::comphelper::getProcessComponentContext()));
+        xSystemShellExecute->execute(aURL.GetMainURL(INetURLObject::DecodeMechanism::NONE), u""_ustr, cpo::system::SystemShellExecuteFlags::URIS_ONLY);
     }
 }
 

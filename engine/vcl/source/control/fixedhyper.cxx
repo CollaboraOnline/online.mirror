@@ -29,9 +29,9 @@
 #include <comphelper/processfactory.hxx>
 #include <cppuhelper/exc_hlp.hxx>
 
-#include <com/sun/star/system/XSystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
 
 using namespace css;
 using namespace ::cpo;
@@ -176,7 +176,7 @@ IMPL_LINK(FixedHyperlink, HandleClick, FixedHyperlink&, rHyperlink, void)
     {
         uno::Reference< system::XSystemShellExecute > xSystemShellExecute(
             system::SystemShellExecute::create(comphelper::getProcessComponentContext()));
-        //throws css::lang::IllegalArgumentException, css::system::SystemShellExecuteException
+        //throws css::lang::IllegalArgumentException, cpo::system::SystemShellExecuteException
         xSystemShellExecute->execute( rHyperlink.m_sURL, OUString(), system::SystemShellExecuteFlags::URIS_ONLY );
     }
     catch ( const cpo::uno::Exception& )

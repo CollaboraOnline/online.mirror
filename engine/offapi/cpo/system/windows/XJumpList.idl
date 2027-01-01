@@ -8,7 +8,7 @@
  */
 
 
-module com { module sun { module star { module system { module windows {
+module cpo { module system { module windows {
 
 /** Specifies an interface for adding custom jump lists to the task bar (Windows only)
 
@@ -58,7 +58,7 @@ interface XJumpList: cpo::uno::XInterface
         Must not include embedded NULs ('\\0')
 
         @param jumpListItems
-        Specifies a list of com::sun::star::system::JumpListItem.
+        Specifies a list of cpo::system::JumpListItem.
         Must contain at least one item.
         These will be added as entries below the category name in the custom jump list.
 
@@ -78,14 +78,14 @@ interface XJumpList: cpo::uno::XInterface
         When there is no open list.
     */
     void appendCategory( [in] string category,
-                         [in] sequence<com::sun::star::system::windows::JumpListItem> jumpListItems )
+                         [in] sequence<cpo::system::windows::JumpListItem> jumpListItems )
         raises( ::com::sun::star::lang::IllegalArgumentException, ::com::sun::star::util::InvalidStateException );
 
     /** Add items to the "Tasks" category. This category is system-defined and the category title cannot be changed.
         Also the user cannot remove or pin items from this category (as he can with items added via XJumpList::appendCategory ).
 
         @param jumpListItems
-        Specifies a list of com::sun::star::system::JumpListItem.
+        Specifies a list of cpo::system::JumpListItem.
         Must contain at least one item.
         These will be added as entries below the "Tasks" system category.
 
@@ -95,7 +95,7 @@ interface XJumpList: cpo::uno::XInterface
         @throws com::sun::star::util::InvalidStateException
         When there is no open list.
     */
-    void addTasks([in] sequence<com::sun::star::system::windows::JumpListItem> jumpListItems)
+    void addTasks([in] sequence<cpo::system::windows::JumpListItem> jumpListItems)
         raises( ::com::sun::star::lang::IllegalArgumentException, ::com::sun::star::util::InvalidStateException );
 
     /** Display the recently used files (populated by LibreOffice)
@@ -175,10 +175,10 @@ interface XJumpList: cpo::uno::XInterface
 
         @return List of removed items.
     */
-    sequence<com::sun::star::system::windows::JumpListItem> getRemovedItems([in] string application);
+    sequence<cpo::system::windows::JumpListItem> getRemovedItems([in] string application);
 };
 
 
-}; }; }; }; };
+}; }; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */

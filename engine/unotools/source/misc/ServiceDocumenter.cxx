@@ -7,8 +7,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 #include "ServiceDocumenter.hxx"
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
-#include <com/sun/star/system/XSystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 #include <cppuhelper/supportsservice.hxx>
 
@@ -23,10 +23,10 @@ void unotools::misc::ServiceDocumenter::showCoreDocs(const Reference<XServiceInf
     if(!xService.is())
         return;
     auto xMSF(m_xContext->getServiceManager());
-    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"com.sun.star.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
+    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"cpo.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
     xShell->execute(
         m_sCoreBaseUrl + xService->getImplementationName() + ".html", u""_ustr,
-        css::system::SystemShellExecuteFlags::URIS_ONLY);
+        cpo::system::SystemShellExecuteFlags::URIS_ONLY);
 }
 
 void unotools::misc::ServiceDocumenter::showInterfaceDocs(const Reference<XTypeProvider>& xTypeProvider)
@@ -34,7 +34,7 @@ void unotools::misc::ServiceDocumenter::showInterfaceDocs(const Reference<XTypeP
     if(!xTypeProvider.is())
         return;
     auto xMSF(m_xContext->getServiceManager());
-    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"com.sun.star.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
+    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"cpo.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
     const cpo::uno::Sequence<cpo::uno::Type> aTypes = xTypeProvider->getTypes();
     for(const auto& aType : aTypes)
     {
@@ -44,7 +44,7 @@ void unotools::misc::ServiceDocumenter::showInterfaceDocs(const Reference<XTypeP
             sUrl = sUrl.replaceFirst(".", "_1_1", &nIdx);
         xShell->execute(
             m_sServiceBaseUrl + "/interface" + sUrl + ".html", u""_ustr,
-            css::system::SystemShellExecuteFlags::URIS_ONLY);
+            cpo::system::SystemShellExecuteFlags::URIS_ONLY);
     }
 }
 
@@ -53,7 +53,7 @@ void unotools::misc::ServiceDocumenter::showServiceDocs(const Reference<XService
     if(!xService.is())
         return;
     auto xMSF(m_xContext->getServiceManager());
-    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"com.sun.star.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
+    Reference<system::XSystemShellExecute> xShell(xMSF->createInstanceWithContext(u"cpo.system.SystemShellExecute"_ustr, m_xContext), uno::UNO_QUERY);
     const cpo::uno::Sequence<OUString> aServiceNames = xService->getSupportedServiceNames();
     for(const auto& sService : aServiceNames)
     {
@@ -63,7 +63,7 @@ void unotools::misc::ServiceDocumenter::showServiceDocs(const Reference<XService
             sUrl = sUrl.replaceFirst(".", "_1_1", &nIdx);
         xShell->execute(
             m_sServiceBaseUrl + "/service" + sUrl + ".html", u""_ustr,
-            css::system::SystemShellExecuteFlags::URIS_ONLY);
+            cpo::system::SystemShellExecuteFlags::URIS_ONLY);
     }
 }
 

@@ -24,12 +24,12 @@
 #include <com/sun/star/lang/XServiceInfo.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 
-#include <com/sun/star/system/XSystemShellExecute.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
 
 
 
 
-class ShellExec : public ::cppu::WeakImplHelper< css::system::XSystemShellExecute, css::lang::XServiceInfo >
+class ShellExec : public ::cppu::WeakImplHelper< cpo::system::XSystemShellExecute, css::lang::XServiceInfo >
 {
     cpo::uno::Reference< cpo::uno::XComponentContext > m_xContext;
 

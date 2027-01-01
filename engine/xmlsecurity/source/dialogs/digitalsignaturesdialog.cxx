@@ -35,8 +35,8 @@
 #include <com/sun/star/container/XNameAccess.hpp>
 #include <cpo/security/CertificateValidity.hpp>
 #include <cpo/security/CertificateKind.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 
 #include <osl/file.hxx>
 #include <osl/process.h>
@@ -616,13 +616,13 @@ IMPL_LINK_NOARG(DigitalSignaturesDialog, CertMgrButtonHdl, weld::Button&, void)
     {
         const uno::Reference<cpo::uno::XComponentContext>& xContext
             = ::comphelper::getProcessComponentContext();
-        uno::Reference<css::system::XSystemShellExecute> xSystemShell(
-            css::system::SystemShellExecute::create(xContext));
+        uno::Reference<cpo::system::XSystemShellExecute> xSystemShell(
+            cpo::system::SystemShellExecute::create(xContext));
 
         try
         {
             xSystemShell->execute(sExecutable, OUString(),
-                                  css::system::SystemShellExecuteFlags::DEFAULTS);
+                                  cpo::system::SystemShellExecuteFlags::DEFAULTS);
         }
         catch (...)
         {

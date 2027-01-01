@@ -24,8 +24,8 @@
 #include <rtl/bootstrap.hxx>
 #include "smplmailclient.hxx"
 #include "smplmailmsg.hxx"
-#include <com/sun/star/system/SimpleMailClientFlags.hpp>
-#include <com/sun/star/system/XSimpleMailMessage2.hpp>
+#include <cpo/system/SimpleMailClientFlags.hpp>
+#include <cpo/system/XSimpleMailMessage2.hpp>
 #include <osl/file.hxx>
 #include <o3tl/char16_t2wchar_t.hxx>
 #include <systools/win32/extended_max_path.hxx>
@@ -50,11 +50,11 @@ using cpo::uno::Exception;
 using cpo::uno::Sequence;
 using css::lang::IllegalArgumentException;
 
-using css::system::XSimpleMailClient;
-using css::system::XSimpleMailMessage;
-using css::system::XSimpleMailMessage2;
-using css::system::SimpleMailClientFlags::NO_USER_INTERFACE;
-using css::system::SimpleMailClientFlags::NO_LOGON_DIALOG;
+using cpo::system::XSimpleMailClient;
+using cpo::system::XSimpleMailMessage;
+using cpo::system::XSimpleMailMessage2;
+using cpo::system::SimpleMailClientFlags::NO_USER_INTERFACE;
+using cpo::system::SimpleMailClientFlags::NO_LOGON_DIALOG;
 
 namespace /* private */
 {

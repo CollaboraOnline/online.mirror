@@ -18,28 +18,20 @@
  */
 
 
-module com { module sun { module star { module system {
-
-/** Different settings for the SystemShellExecute service.
- */
-
-published constants SystemShellExecuteFlags
-{
-    /** Uses the default settings for executing commands.
-    */
-    const long DEFAULTS                = 0;
-
-    /** Prevents the display of system error message boxes if the
-        method com::sun::star::system::XSystemShellExecute::execute() fails.
-     */
-    const long NO_SYSTEM_ERROR_MESSAGE = 1;
-
-    /** Only allows opening of absolute URI references.
-     */
-    const long URIS_ONLY = 2;
-};
+module cpo { module system {
 
 
-}; }; }; };
+published interface XSystemShellExecute;
+
+/** Specifies a system executer service. Such a service makes it possible
+    to execute an arbitrary system command.
+
+    @see cpo::system::XSystemShellExecute
+*/
+
+published service SystemShellExecute : XSystemShellExecute;
+
+
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

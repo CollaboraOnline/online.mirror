@@ -29,8 +29,8 @@
 using cpo::uno::Reference;
 using cpo::uno::Sequence;
 using com::sun::star::lang::XServiceInfo;
-using com::sun::star::system::XSimpleMailClientSupplier;
-using com::sun::star::system::XSimpleMailClient;
+using cpo::system::XSimpleMailClientSupplier;
+using cpo::system::XSimpleMailClient;
 
 using namespace cppu;
 
@@ -71,7 +71,7 @@ bool CSmplMailSuppl::supportsService(const OUString& ServiceName)
 
 Sequence<OUString> CSmplMailSuppl::getSupportedServiceNames()
 {
-    return { u"com.sun.star.system.SimpleSystemMail"_ustr };
+    return { u"cpo.system.SimpleSystemMail"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

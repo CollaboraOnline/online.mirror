@@ -28,8 +28,8 @@
 
 #include <com/sun/star/lang/IllegalArgumentException.hpp>
 #include <com/sun/star/lang/XServiceInfo.hpp>
-#include <com/sun/star/system/windows/JumpListItem.hpp>
-#include <com/sun/star/system/windows/XJumpList.hpp>
+#include <cpo/system/windows/JumpListItem.hpp>
+#include <cpo/system/windows/XJumpList.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 #include <com/sun/star/util/InvalidStateException.hpp>
 
@@ -44,7 +44,7 @@ using namespace cppu;
 using namespace css;
 using namespace ::cpo::uno;
 using namespace css::lang;
-using namespace css::system::windows;
+using namespace cpo::system::windows;
 using namespace css::util;
 using namespace osl;
 using namespace sal::systools;
@@ -522,7 +522,7 @@ Sequence<JumpListItem> JumpListImpl::getRemovedItems(const OUString& sApplicatio
 
 OUString JumpListImpl::getImplementationName()
 {
-    return u"com.sun.star.system.windows.JumpListImpl"_ustr;
+    return u"cpo.system.windows.JumpListImpl"_ustr;
 }
 
 bool JumpListImpl::supportsService(const OUString& ServiceName)
@@ -532,7 +532,7 @@ bool JumpListImpl::supportsService(const OUString& ServiceName)
 
 Sequence<OUString> JumpListImpl::getSupportedServiceNames()
 {
-    return { u"com.sun.star.system.windows.JumpList"_ustr };
+    return { u"cpo.system.windows.JumpList"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT XInterface*

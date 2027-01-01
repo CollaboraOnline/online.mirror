@@ -18,7 +18,7 @@
  */
 
 
-module com { module sun { module star { module system {
+module cpo { module system {
 
 /** Specifies an interface for executing a system command.
 */
@@ -59,16 +59,16 @@ published interface XSystemShellExecute: cpo::uno::XInterface
         with an ArgumentPosition of 0, when nFlags contains URIS_ONLY and
         aCommand is not an absolute URI reference
 
-        @throws com::sun::star::system::SystemShellExecuteException
+        @throws cpo::system::SystemShellExecuteException
         in the case of errors when trying to executed the specified command.
 
-        @see com::sun::star::system::SystemShellExecuteFlags
+        @see cpo::system::SystemShellExecuteFlags
     */
     void execute( [in] string aCommand, [in] string aParameter, [in] long nFlags )
-        raises( ::com::sun::star::lang::IllegalArgumentException, ::com::sun::star::system::SystemShellExecuteException );
+        raises( ::com::sun::star::lang::IllegalArgumentException, ::cpo::system::SystemShellExecuteException );
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

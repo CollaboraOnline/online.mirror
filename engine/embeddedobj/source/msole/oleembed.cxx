@@ -43,8 +43,8 @@
 #include <cpo/ucb/SimpleFileAccess.hpp>
 #include <com/sun/star/container/XNameAccess.hpp>
 #include <com/sun/star/container/XNameContainer.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 
 #include <cppuhelper/exc_hlp.hxx>
 #include <comphelper/multicontainer2.hxx>
@@ -970,9 +970,9 @@ void OleEmbeddedObject::doVerb( sal_Int32 nVerbID )
             if (m_aTempDumpURL.isEmpty())
                 throw embed::UnreachableStateException();
 
-            uno::Reference< css::system::XSystemShellExecute > xSystemShellExecute(
-                css::system::SystemShellExecute::create( m_xContext ) );
-            xSystemShellExecute->execute(m_aTempDumpURL, OUString(), css::system::SystemShellExecuteFlags::URIS_ONLY);
+            uno::Reference< cpo::system::XSystemShellExecute > xSystemShellExecute(
+                cpo::system::SystemShellExecute::create( m_xContext ) );
+            xSystemShellExecute->execute(m_aTempDumpURL, OUString(), cpo::system::SystemShellExecuteFlags::URIS_ONLY);
 
         }
 

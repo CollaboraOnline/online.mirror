@@ -18,28 +18,21 @@
  */
 
 
-module com { module sun { module star { module system {
+module cpo { module system {
 
-/** Implementations of this interface do provide access to a simple mail client
-    if there is one available
 
-    @see com::sun::star::system::XSimpleMailClient
+published interface XSimpleMailClientSupplier;
+
+/** Specifies a SimpleSystemMail service. Implementations of such a service
+    implement an interface to send mail messages via the currently configured
+    system mail client.
+
+    @see cpo::system::XSimpleMailClient
 */
 
-published interface XSimpleMailClientSupplier: cpo::uno::XInterface
-{
-    /** Allows a client to query for an object that implements
-        XSimpleMailClient.
-        @returns
-        An interface to a simple mail client if there is one available on the system
-        or an empty reference else.
-
-        @see com::sun::star::system::XSimpleMailClient
-    */
-    XSimpleMailClient querySimpleMailClient( );
-};
+published service SimpleSystemMail : XSimpleMailClientSupplier;
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

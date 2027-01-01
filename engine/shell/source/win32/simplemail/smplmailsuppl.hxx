@@ -23,7 +23,7 @@
 #include <cppuhelper/compbase.hxx>
 #include <osl/mutex.hxx>
 #include <com/sun/star/lang/XServiceInfo.hpp>
-#include <com/sun/star/system/XSimpleMailClientSupplier.hpp>
+#include <cpo/system/XSimpleMailClientSupplier.hpp>
 
 
 class CSmplMailSupplBase
@@ -35,7 +35,7 @@ protected:
 class CSmplMailSuppl :
     public CSmplMailSupplBase,
     public  cppu::WeakComponentImplHelper<
-            css::system::XSimpleMailClientSupplier,
+            cpo::system::XSimpleMailClientSupplier,
             css::lang::XServiceInfo >
 {
 public:
@@ -43,7 +43,7 @@ public:
     ~CSmplMailSuppl( ) override;
 
     // XSimpleMailClientSupplier
-    virtual cpo::uno::Reference< css::system::XSimpleMailClient > querySimpleMailClient(  ) override;
+    virtual cpo::uno::Reference< cpo::system::XSimpleMailClient > querySimpleMailClient(  ) override;
 
     // XServiceInfo
     virtual OUString getImplementationName(  ) override;

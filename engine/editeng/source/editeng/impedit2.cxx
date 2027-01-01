@@ -50,9 +50,9 @@
 #include <com/sun/star/i18n/ScriptType.hpp>
 #include <com/sun/star/lang/Locale.hpp>
 #include <com/sun/star/i18n/InputSequenceCheckMode.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
-#include <com/sun/star/system/XSystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
 #include <com/sun/star/i18n/UnicodeType.hpp>
 
 #include <rtl/character.hxx>
@@ -705,11 +705,11 @@ bool ImpEditEngine::MouseButtonUp( const MouseEvent& rMEvt, EditView* pView )
         {
             try
             {
-                cpo::uno::Reference<css::system::XSystemShellExecute> exec(
-                    css::system::SystemShellExecute::create(
+                cpo::uno::Reference<cpo::system::XSystemShellExecute> exec(
+                    cpo::system::SystemShellExecute::create(
                         comphelper::getProcessComponentContext()));
                 exec->execute(pUrlField->GetURL(), OUString(),
-                              css::system::SystemShellExecuteFlags::URIS_ONLY);
+                              cpo::system::SystemShellExecuteFlags::URIS_ONLY);
             }
             catch (const cpo::uno::Exception&)
             {

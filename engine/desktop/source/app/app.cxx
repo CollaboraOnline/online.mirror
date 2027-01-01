@@ -66,8 +66,8 @@
 #include <cpo/task/OfficeRestartManager.hpp>
 #include <cpo/task/XRestartManager.hpp>
 #include <com/sun/star/document/XDocumentEventListener.hpp>
-#include <com/sun/star/system/XSystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecute.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
 #include <cpo/loader/XImplementationLoader.hpp>
 
 #include <desktop/exithelper.h>

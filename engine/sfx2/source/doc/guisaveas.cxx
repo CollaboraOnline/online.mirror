@@ -89,8 +89,8 @@
 #include <officecfg/Office/Common.hxx>
 
 #include <vcl/FilterConfigItem.hxx>
-#include <com/sun/star/system/SystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 
 #include <svl/cryptosign.hxx>
 
@@ -127,7 +127,7 @@ constexpr OUString aFilterOptionsString = u"FilterOptions"_ustr;
 constexpr OUString aFilterDataString = u"FilterData"_ustr;
 
 using namespace ::com::sun::star;
-using namespace css::system;
+using namespace cpo::system;
 using namespace ::cpo;
 
 namespace {

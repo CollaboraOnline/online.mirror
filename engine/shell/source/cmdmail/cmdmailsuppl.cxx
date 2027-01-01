@@ -27,7 +27,7 @@
 #include <rtl/strbuf.hxx>
 #include "cmdmailsuppl.hxx"
 #include "cmdmailmsg.hxx"
-#include <com/sun/star/system/SimpleMailClientFlags.hpp>
+#include <cpo/system/SimpleMailClientFlags.hpp>
 #include <com/sun/star/container/XNameAccess.hpp>
 #include <com/sun/star/configuration/theDefaultProvider.hpp>
 #include <com/sun/star/beans/PropertyValue.hpp>
@@ -36,15 +36,15 @@
 #include <comphelper/diagnose_ex.hxx>
 
 using com::sun::star::beans::PropertyValue;
-using com::sun::star::system::XSimpleMailClientSupplier;
-using com::sun::star::system::XSimpleMailClient;
-using com::sun::star::system::XSimpleMailMessage;
-using com::sun::star::system::XSimpleMailMessage2;
+using cpo::system::XSimpleMailClientSupplier;
+using cpo::system::XSimpleMailClient;
+using cpo::system::XSimpleMailMessage;
+using cpo::system::XSimpleMailMessage2;
 using com::sun::star::container::XNameAccess;
 using osl::FileBase;
 
 using namespace cppu;
-using namespace com::sun::star::system::SimpleMailClientFlags;
+using namespace cpo::system::SimpleMailClientFlags;
 using namespace ::cpo::uno;
 using namespace com::sun::star::lang;
 using namespace com::sun::star::configuration;
@@ -274,7 +274,7 @@ bool CmdMailSuppl::supportsService( const OUString& ServiceName )
 
 Sequence< OUString > CmdMailSuppl::getSupportedServiceNames(    )
 {
-    return { u"com.sun.star.system.SimpleCommandMail"_ustr };
+    return { u"cpo.system.SimpleCommandMail"_ustr };
 }
 
 extern "C" SAL_DLLPUBLIC_EXPORT cpo::uno::XInterface*

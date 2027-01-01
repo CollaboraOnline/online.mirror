@@ -37,7 +37,7 @@
   modifications listed above)
 
 08/18/2004 (JSC/JL): BugID=i31702
-  remove needs entry in com.sun.star.system.SimpleCommandMail because needs is
+  remove needs entry in cpo.system.SimpleCommandMail because needs is
   deprecated and it caused an assertion in the cli_ure project while generating
   the cli interfaces from type library.
 

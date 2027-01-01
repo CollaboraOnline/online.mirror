@@ -20,10 +20,10 @@
 #include <dispatch/systemexec.hxx>
 #include <services.h>
 
-#include <com/sun/star/system/SystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecute.hpp>
 #include <com/sun/star/util/PathSubstitution.hpp>
 #include <com/sun/star/util/XStringSubstitution.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 #include <com/sun/star/frame/DispatchResultState.hpp>
 #include <cppuhelper/supportsservice.hxx>
 #include <utility>
@@ -110,9 +110,9 @@ void SystemExec::dispatchWithNotification( const css::util::URL&                
 
         OUString sSystemURL = xPathSubst->substituteVariables(sSystemURLWithVariables, true); // true force an exception if unknown variables exists !
 
-        cpo::uno::Reference< css::system::XSystemShellExecute > xShell = css::system::SystemShellExecute::create( m_xContext );
+        cpo::uno::Reference< cpo::system::XSystemShellExecute > xShell = cpo::system::SystemShellExecute::create( m_xContext );
 
-        xShell->execute(sSystemURL, OUString(), css::system::SystemShellExecuteFlags::URIS_ONLY);
+        xShell->execute(sSystemURL, OUString(), cpo::system::SystemShellExecuteFlags::URIS_ONLY);
         impl_notifyResultListener(xListener, css::frame::DispatchResultState::SUCCESS);
     }
     catch(const cpo::uno::Exception&)

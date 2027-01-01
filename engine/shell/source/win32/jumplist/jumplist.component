@@ -10,8 +10,8 @@
 
 <component loader="cpo.loader.SharedLibrary" environment="@CPPU_ENV@"
     xmlns="http://openoffice.org/2010/uno-components">
-  <implementation name="com.sun.star.system.windows.JumpListImpl"
+  <implementation name="cpo.system.windows.JumpListImpl"
     constructor="shell_JumpListExec_get_implementation">
-    <service name="com.sun.star.system.windows.JumpList"/>
+    <service name="cpo.system.windows.JumpList"/>
   </implementation>
 </component>

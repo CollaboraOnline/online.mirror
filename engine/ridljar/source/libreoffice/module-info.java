@@ -97,7 +97,7 @@ module org.libreoffice.uno
     exports com.sun.star.smarttags;
     exports com.sun.star.style;
     exports com.sun.star.svg;
-    exports com.sun.star.system;
+    exports cpo.system;
     exports com.sun.star.table;
     exports cpo.task;
     exports com.sun.star.text;

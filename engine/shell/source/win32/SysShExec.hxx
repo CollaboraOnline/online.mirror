@@ -24,7 +24,7 @@
 #include <osl/mutex.hxx>
 #include <com/sun/star/lang/XServiceInfo.hpp>
 
-#include <com/sun/star/system/XSystemShellExecute.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
 
 
 
@@ -38,7 +38,7 @@ protected:
 class CSysShExec :
     public CSysShExecBase,
     public  cppu::WeakComponentImplHelper<
-            css::system::XSystemShellExecute,
+            cpo::system::XSystemShellExecute,
             css::lang::XServiceInfo >
 {
 public:

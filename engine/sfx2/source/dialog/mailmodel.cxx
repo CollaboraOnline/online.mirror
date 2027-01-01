@@ -31,10 +31,10 @@
 #include <com/sun/star/frame/XStorable.hpp>
 #include <com/sun/star/io/IOException.hpp>
 #include <com/sun/star/lang/XMultiServiceFactory.hpp>
-#include <com/sun/star/system/SimpleSystemMail.hpp>
-#include <com/sun/star/system/SimpleCommandMail.hpp>
-#include <com/sun/star/system/XSimpleMailClientSupplier.hpp>
-#include <com/sun/star/system/SimpleMailClientFlags.hpp>
+#include <cpo/system/SimpleSystemMail.hpp>
+#include <cpo/system/SimpleCommandMail.hpp>
+#include <cpo/system/XSimpleMailClientSupplier.hpp>
+#include <cpo/system/SimpleMailClientFlags.hpp>
 #include <cpo/ucb/CommandAbortedException.hpp>
 #include <cpo/ui/dialogs/XExecutableDialog.hpp>
 #include <cpo/uno/Reference.h>
@@ -67,7 +67,7 @@ using namespace ::com::sun::star::lang;
 using namespace ::cpo;
 using namespace ::cpo::uno;
 using namespace ::com::sun::star::util;
-using namespace ::com::sun::star::system;
+using namespace ::cpo::system;
 
 namespace {
 

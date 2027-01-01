@@ -21,6 +21,6 @@
     xmlns="http://openoffice.org/2010/uno-components">
   <implementation name="com.sun.star.comp.system.SystemShellExecute"
     constructor="shell_ShellExec_get_implementation">
-    <service name="com.sun.star.system.SystemShellExecute"/>
+    <service name="cpo.system.SystemShellExecute"/>
   </implementation>
 </component>

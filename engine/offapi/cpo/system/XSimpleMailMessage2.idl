@@ -17,23 +17,15 @@
  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  */
 
+module cpo { module system {
 
-module com { module sun { module star { module system {
-
-/** May be thrown in cases of errors executing a command using the SystemShellExecute service.
-    cpo::uno::Exception::Message may contain a
-    system error message, but it is not mandatory.
-    The member PosixError specifies a POSIX conforming error code or -1 for
-    unknown errors.
- */
-published exception SystemShellExecuteException: cpo::uno::Exception
+/** This interface extends XSimpleMailMessage
+*/
+interface XSimpleMailMessage2 : XSimpleMailMessage
 {
-    /** A POSIX conforming error code or -1 for unknown errors.
-    */
-    long PosixError;
+    [attribute] string Body;
 };
 
-
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

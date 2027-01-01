@@ -24,14 +24,14 @@
 #include <cppuhelper/implbase.hxx>
 #include <com/sun/star/container/XNameAccess.hpp>
 
-#include <com/sun/star/system/XSimpleMailMessage2.hpp>
+#include <cpo/system/XSimpleMailMessage2.hpp>
 
 
 
 
 class CmdMailMsg :
     public  cppu::WeakImplHelper<
-        css::system::XSimpleMailMessage2,
+        cpo::system::XSimpleMailMessage2,
         css::container::XNameAccess >
 {
     OUString                        m_aBody;

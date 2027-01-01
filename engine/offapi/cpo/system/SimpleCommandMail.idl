@@ -18,21 +18,21 @@
  */
 
 
-module com { module sun { module star { module system {
+module cpo { module system {
 
 
 published interface XSimpleMailClientSupplier;
 
-/** Specifies a SimpleSystemMail service. Implementations of such a service
-    implement an interface to send mail messages via the currently configured
-    system mail client.
+/** Specifies a SimpleCommandMail service. Implementations of such a service, do
+    implement an interface to send mail messages via the current configured
+    command line mail application.
 
-    @see com::sun::star::system::XSimpleMailClient
+    @see cpo::system::XSimpleMailClient
 */
 
-published service SimpleSystemMail : XSimpleMailClientSupplier;
+published service SimpleCommandMail : XSimpleMailClientSupplier;
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

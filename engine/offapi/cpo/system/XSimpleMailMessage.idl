@@ -18,7 +18,7 @@
  */
 
 
-module com { module sun { module star { module system {
+module cpo { module system {
 
 /** This interface lets a client set or get the information of a simple mail
     message.
@@ -121,6 +121,6 @@ published interface XSimpleMailMessage: cpo::uno::XInterface
 };
 
 
-}; }; }; };
+}; };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */

@@ -328,7 +328,7 @@ $(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,com/sun/star/smarttags,\
 	SmartTagAction \
 	SmartTagRecognizer \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,com/sun/star/system,\
+$(eval $(call gb_UnoApi_add_idlfiles_nohdl,offapi,cpo/system,\
 	SimpleCommandMail \
 	SimpleSystemMail \
 	SystemShellExecute \
@@ -3240,7 +3240,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/style,\
 $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/svg,\
 	XSVGWriter \
 ))
-$(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/system,\
+$(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/system,\
 	SimpleMailClientFlags \
 	SystemShellExecuteException \
 	SystemShellExecuteFlags \
@@ -3251,7 +3251,7 @@ $(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/system,\
 	XSystemShellExecute \
 ))
 
-$(eval $(call gb_UnoApi_add_idlfiles,offapi,com/sun/star/system/windows,\
+$(eval $(call gb_UnoApi_add_idlfiles,offapi,cpo/system/windows,\
 	JumpList \
 	JumpListItem \
 	XJumpList \

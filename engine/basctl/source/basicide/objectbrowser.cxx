@@ -32,8 +32,8 @@
 #include <vcl/taskpanelist.hxx>
 #include <vcl/weld.hxx>
 
-#include <com/sun/star/system/XSystemShellExecute.hpp>
-#include <com/sun/star/system/SystemShellExecuteFlags.hpp>
+#include <cpo/system/XSystemShellExecute.hpp>
+#include <cpo/system/SystemShellExecuteFlags.hpp>
 #include <cpo/uno/XComponentContext.hpp>
 #include <com/sun/star/lang/XMultiComponentFactory.hpp>
 
@@ -587,12 +587,12 @@ void OpenDoxygenDocumentation(const vcl::Window* pParent, const IdeSymbolInfo& r
         cpo::uno::Reference<css::lang::XMultiComponentFactory> xServiceManager
             = xContext->getServiceManager();
 
-        cpo::uno::Reference<css::system::XSystemShellExecute> xSystemShell(
+        cpo::uno::Reference<cpo::system::XSystemShellExecute> xSystemShell(
             xServiceManager->createInstanceWithContext(
-                u"com.sun.star.system.SystemShellExecute"_ustr, xContext),
+                u"cpo.system.SystemShellExecute"_ustr, xContext),
             cpo::uno::UNO_QUERY_THROW);
 
-        xSystemShell->execute(sUrl, OUString(), css::system::SystemShellExecuteFlags::URIS_ONLY);
+        xSystemShell->execute(sUrl, OUString(), cpo::system::SystemShellExecuteFlags::URIS_ONLY);
     }
     catch (const cpo::uno::Exception& e)
     {
