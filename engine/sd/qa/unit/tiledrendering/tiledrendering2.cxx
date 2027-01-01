@@ -1554,38 +1554,47 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testFormImageRemoteNotFetched)
     pImpressDocument->paintTile(*pDevice, 1024, 768, 0, 0, 15360, 7680);
 }
 
+namespace
+{
+/// Inserts a live push button on the slide that the view shows, and gives the button the focus.
+void insertFocusedPushButton(SdXImpressDocument& rDocument)
+{
+    const cpo::uno::Reference<css::lang::XComponent> xComponent(&rDocument);
+    unotest::MacrosTest::dispatchCommand(
+        xComponent, u".uno:CreateControl"_ustr,
+        comphelper::InitPropertySequence({
+            { u"Identifier"_ustr, cpo::uno::Any(sal_uInt16(SdrObjKind::FormButton)) },
+            { u"Inventor"_ustr, cpo::uno::Any(sal_uInt32(SdrInventor::FmForm)) },
+            { u"X"_ustr, cpo::uno::Any(sal_Int32(1000)) },
+            { u"Y"_ustr, cpo::uno::Any(sal_Int32(2000)) },
+            { u"Width"_ustr, cpo::uno::Any(sal_Int32(3000)) },
+            { u"Height"_ustr, cpo::uno::Any(sal_Int32(800)) },
+        }));
+    // The button is a live one, which takes clicks, and not one being designed.
+    unotest::MacrosTest::dispatchCommand(xComponent, u".uno:SwitchControlDesignMode"_ustr, {});
+    sd::ViewShell* pViewShell = rDocument.GetDocShell()->GetViewShell();
+    CPPUNIT_ASSERT(!pViewShell->GetView()->IsDesignMode());
+
+    // A click on the button gives it the focus.
+    rDocument.postMouseEvent(COKitMouseEventType::BUTTONDOWN, 2500, 2400, 1, MOUSE_LEFT, 0);
+    rDocument.postMouseEvent(COKitMouseEventType::BUTTONUP, 2500, 2400, 1, MOUSE_LEFT, 0);
+    Scheduler::ProcessEventsToIdle();
+    vcl::Window* pFocusWindow = Application::GetFocusWindow();
+    CPPUNIT_ASSERT(pFocusWindow);
+    CPPUNIT_ASSERT(pFocusWindow != pViewShell->GetActiveWindow());
+}
+}
+
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testDeleteSlideWithFocusedFormControl)
 {
-    // Given a presentation of several slides, with a push button on the first one:
+    // Given a presentation of several slides, with a focused push button on the first one:
     SdXImpressDocument* pXImpressDocument = createDoc("dummy.odp");
     SdDrawDocument* pDocument = pXImpressDocument->GetDoc();
     dispatchCommand(mxComponent, u".uno:InsertPage"_ustr, {});
     const sal_uInt16 nSlideCount = pDocument->GetSdPageCount(PageKind::Standard);
     CPPUNIT_ASSERT_GREATER(sal_uInt16(1), nSlideCount);
     pXImpressDocument->setPart(0);
-    dispatchCommand(mxComponent, u".uno:CreateControl"_ustr,
-                    comphelper::InitPropertySequence({
-                        { u"Identifier"_ustr, cpo::uno::Any(sal_uInt16(SdrObjKind::FormButton)) },
-                        { u"Inventor"_ustr, cpo::uno::Any(sal_uInt32(SdrInventor::FmForm)) },
-                        { u"X"_ustr, cpo::uno::Any(sal_Int32(1000)) },
-                        { u"Y"_ustr, cpo::uno::Any(sal_Int32(2000)) },
-                        { u"Width"_ustr, cpo::uno::Any(sal_Int32(3000)) },
-                        { u"Height"_ustr, cpo::uno::Any(sal_Int32(800)) },
-                    }));
-    // The button is a live one, which takes clicks, and not one being designed:
-    dispatchCommand(mxComponent, u".uno:SwitchControlDesignMode"_ustr, {});
-    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
-    CPPUNIT_ASSERT(!pViewShell->GetView()->IsDesignMode());
-
-    // And given that the user clicked the button, so it has the focus:
-    pXImpressDocument->postMouseEvent(COKitMouseEventType::BUTTONDOWN, 2500, 2400, 1,
-                                      MOUSE_LEFT, 0);
-    pXImpressDocument->postMouseEvent(COKitMouseEventType::BUTTONUP, 2500, 2400, 1, MOUSE_LEFT,
-                                      0);
-    Scheduler::ProcessEventsToIdle();
-    vcl::Window* pFocusWindow = Application::GetFocusWindow();
-    CPPUNIT_ASSERT(pFocusWindow);
-    CPPUNIT_ASSERT(pFocusWindow != pViewShell->GetActiveWindow());
+    insertFocusedPushButton(*pXImpressDocument);
 
     // When deleting that slide:
     const rtl::Reference<SdPage> xDeletedSlide = pDocument->GetSdPage(0, PageKind::Standard);
@@ -1596,10 +1605,31 @@ CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testDeleteSlideWithFocusedFormControl
     CPPUNIT_ASSERT_EQUAL(sal_uInt16(nSlideCount - 1),
                          pDocument->GetSdPageCount(PageKind::Standard));
     CPPUNIT_ASSERT(!xDeletedSlide->IsInserted());
+    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
     SdrPageView* pPageView = pViewShell->GetView()->GetSdrPageView();
     CPPUNIT_ASSERT(pPageView);
     CPPUNIT_ASSERT_EQUAL(static_cast<SdrPage*>(pDocument->GetSdPage(0, PageKind::Standard)),
                          pPageView->GetPage());
+}
+
+CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testMasterPageCachingWithFocusedFormControl)
+{
+    // Given a slide with a focused push button:
+    SdXImpressDocument* pXImpressDocument = createDoc("dummy.odp");
+    insertFocusedPushButton(*pXImpressDocument);
+    sd::View* pView = pXImpressDocument->GetDocShell()->GetViewShell()->GetView();
+    SdrPageView* pPageView = pView->GetSdrPageView();
+
+    // When changing how the view caches the master page, which rebuilds what it shows:
+    pView->SetMasterPagePaintCaching(!pView->IsMasterPagePaintCaching());
+    Scheduler::ProcessEventsToIdle();
+
+    // Then the view still shows the slide, and can paint it:
+    CPPUNIT_ASSERT_EQUAL(pPageView, pView->GetSdrPageView());
+    CPPUNIT_ASSERT(pPageView->IsVisible());
+    ScopedVclPtrInstance<VirtualDevice> pDevice(DeviceFormat::WITHOUT_ALPHA);
+    pDevice->SetOutputSizePixel(Size(256, 256));
+    pXImpressDocument->paintTile(*pDevice, 256, 256, 0, 0, 15360, 15360);
 }
 
 CPPUNIT_TEST_FIXTURE(SdTiledRenderingTest, testInsertChartAtClientVisibleCenter)

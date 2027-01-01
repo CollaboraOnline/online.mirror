@@ -37,6 +37,8 @@
 #include <tools/debug.hxx>
 #include <vcl/window.hxx>
 
+#include <utility>
+
 using namespace ::com::sun::star;
 using namespace ::cpo;
 
@@ -514,11 +516,9 @@ bool SdrPageWindow::HasObjectContact() const
 // #i26631#
 void SdrPageWindow::ResetObjectContact()
 {
-    if (mpImpl->mpObjectContact)
-    {
-        delete mpImpl->mpObjectContact;
-        mpImpl->mpObjectContact = nullptr;
-    }
+    // Deleting the object contact can call back into this page window. The pointer is cleared
+    // first, so a nested call makes an object contact of its own, which this page window keeps.
+    delete std::exchange(mpImpl->mpObjectContact, nullptr);
 }
 
 void SdrPageWindow::SetDesignMode( bool _bDesignMode ) const
