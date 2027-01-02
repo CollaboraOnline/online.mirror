@@ -3539,7 +3539,8 @@ EditPaM EditDoc::RemoveText()
 
 EditPaM EditDoc::InsertText( EditPaM aPaM, const OUString& rStr )
 {
-    DBG_ASSERT( rStr.indexOf( 0x0A ) == -1, "EditDoc::InsertText: Newlines prohibited in paragraph!" );
+    // Single-line text may contain line separators inside a paragraph, see
+    // ImpEditEngine::ImpInsertText() and EEControlBits::SINGLELINE.
     DBG_ASSERT( rStr.indexOf( 0x0D ) == -1, "EditDoc::InsertText: Newlines prohibited in paragraph!" );
     DBG_ASSERT( rStr.indexOf( '\t' ) == -1, "EditDoc::InsertText: Newlines prohibited in paragraph!" );
 
